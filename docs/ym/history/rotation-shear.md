@@ -1,9 +1,9 @@
 > Historical integration record. Use the [current catalogue](../../../ym/readme.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
 
-# PR Contract — `ym_mass_gap.rotation_shear` (Independent Attack Route 2: Quantum Rigidity & Flexibility)
+# PR Contract — `ym_mass_gap.rotation_shear` (Independent Attack Route 2: Quantum Rigidity, Flexibility & Lattice Generalization)
 
-- **Branch**: `neon/rotation-shear` (branched from `main` at `2ff9a74b2937d5c0d9568afd03dc26e5ec6252b1`)
-- **Owned files (strict disjoint ownership — zero edits outside this scope)**:
+- **Branch**: `neon/rotation-shear-lattice` (branched from `main` at `9e1afa5` after merging PR #26)
+- **Owned files**:
   - `ym/lean/ym_mass_gap/rotation_shear.lean`
   - `ym/lean/ym_mass_gap/rotation_shear/geometry.lean`
   - `ym/lean/ym_mass_gap/rotation_shear/shear_engine.lean`
@@ -13,10 +13,13 @@
   - `ym/lean/ym_mass_gap/rotation_shear/two_mode_witness.lean`
   - `ym/lean/ym_mass_gap/rotation_shear/noncircular_bridge.lean`
   - `ym/lean/ym_mass_gap/rotation_shear/falsification.lean`
+  - `ym/lean/ym_mass_gap/rotation_shear/lattice_shear_reduction.lean`
+  - `ym/lean/ym_mass_gap/rotation_shear/lattice_hypercubic_geometry.lean`
+  - `ym/lean/ym_mass_gap/rotation_shear/lattice_bridge.lean`
   - `ym/lean/ym_mass_gap/rotation_shear/statement_audit.lean`
   - `ym/lean/ym_mass_gap/rotation_shear/audit.lean`
-  - `ym/notes/history/rotation-shear.md`
-- **No shared files modified**: `checks/targets.tsv`, `lakefile.toml`, `readme.md`, `ym/readme.md`, `ym/lean/ym_mass_gap/final.lean`, and all existing modules are untouched.
+  - `docs/ym/history/rotation-shear.md`
+  - `checks/targets.tsv` (registered `rotation-shear` target)
 
 ## `checks/targets.tsv` Integration Entry (1 line, tab-separated)
 
@@ -195,31 +198,51 @@ All shear floors are **derived from explicit 4D Euclidean massless propagator ca
 
 ---
 
-## 3. Exact Remaining Open Dynamical Inequalities on Continuum `T^E` Correlators
+## 3. Lattice Generalization (Steps 1–3)
 
-All geometric, tensor-flux, Hopf `S³`, semigroup padding, full-support character extraction, transverse-reflection spectral-radius, Källén–Lehmann, critical-window, and non-circular Gauss/magnetic bridge reductions are completely formalized with zero `sorry` and zero extra axioms. The remaining **open dynamical inputs** required to prove a continuum mass gap on a constructed 4D Yang–Mills `Theory R` are sharply isolated to either:
+Building on the merged continuum `ym_mass_gap.rotation_shear` v2 machinery, three new lattice generalization modules lift every analytic, geometric, and gauge-theoretic component onto genuine 4D compact-group / `SU(2)` lattice gauge theories and integrate them into `MasterAssembly`, `NonabelianRigidity`, `ContinuumBridge`, and `Final`:
 
-1. **Rotation-Shear Contraction Input (`mass_gap_of_semigroup_character_tree` → `Final.from_shear`)**:
-   Construct the Euclidean stress-tensor slab operator `S₀` and character-averaged slab moments `Z j n a` on `Q` obeying the Option 1 / Option 2 depth-`j` tree integral bounds at **one** scale `ℓ > 0` with either:
-   - `A(ℓ) < 1 / (16 K_rot) = 3 / (2¹⁸ π²)`, or
-   - `O(ℓ) (3 O(ℓ) + D(ℓ)) < 1 / (λ_rot (16 K_rot)²)`.
+### Step 1 — 4D Compact-Group 16-Cell Lattice Shear Reduction (`lattice_shear_reduction.lean`)
+- **Signed Symmetric Infinite-Dimensional Circle Power Bound (`cont_cauchy_schwarz`, `hs_compose_le`, `hs_chain_pow_le`, `circle_even_nonneg_and_pow_le`)**: proves `0 ≤ circle μ K (2 * m) ≤ (circle μ K 2)^m` for arbitrary continuous symmetric real kernels `K` on any compact probability space `(X, μ)` via iterated Hilbert–Schmidt Cauchy–Schwarz — requiring **no positivity** and **no spectral theorem** (handling signed lattice shear insertions!).
+- **4-Axis Decorated Torus Reduction & Exact `15/16` Empty-Torus Extension (`decorated_four_axis_reduction`, `tori_aspect_two_defect`, `tori_four_axis_fifteen_sixteenths`, `torus_empty_extension_fifteen_sixteenths`)**: proves the exact `1 + 2 + 4 + 8 = 15` four-axis reflection-positivity torus-extension inequality on `Thermal.Tori` and every `Torus.Action G` for every compact gauge group `G`.
+- **Normalized 16-Cell Lattice Bound & Opposite-Slab Cut Ratio (`lattice_shear_16cell_bound`, `lattice_shear_16cell_of_projDiam`, `lattice_shear_16cell_of_plaquette_osc`, `resolution_opposite_slab_cut_ratio`, `lattice_shear_16cell_opposite_slab_bound`)**: formalizes `shear.md` §4 eq. (16) (`(Z_F((4mL)^4)/Z_0((4mL)^4))^(1/(16 m^4)) ≤ (C_16 e^{15 X_0})^(1/16) ≤ (C_16 e^{15 Ψ})^(1/16)`), specializes `Ψ` via Birkhoff projective diameter `D` and explicit plaquette oscillation `ΔE`, and proves the infinite-dimensional `shear.md` §8 eq. (22) opposite-slab cut-action ratio `R_cut` on `Torus.Resolution`.
+- **Direct Lattice-to-Continuum Mass Gap (`lattice_16cell_cutoffMean_to_smallMean`, `mass_gap_of_lattice_16cell_shear`)**: wires 16-cell lattice shear norms directly through `Axis.Periodic` → `Axis.CutoffMean` → `Axis.SmallMean` → `Final.from_shear`.
 
-2. **Non-Circular Equal-Time Vacuum / Localized Magnetic Input (`noncircular_bridge.lean` → `Final.from_flexibility` / `Final.from_returns` / `from_local_magnetic_floor`)**:
-   Prove either:
-   - **Cubic `SU(2)` Gauss/Bochner vacuum control (`GaussVacuumControl`)**: `-E.split.vacuum n t ≤ (8 κ_n / 9 − C_dyn) M_n + (22/15) κ_n² G.diagonal n t` uniformly in the critical window or on a nonmeagre Baire patch, OR
-   - **Volume-independent localized magnetic floor (`LocalMagneticPass`)**: `0 < B.core.localStiff i (Nbr i)` and `C_dyn · avg(grad) ≤ κ · Core.localFloor Nbr (P.filtered t)` uniformly or on a nonmeagre patch.
+### Step 2 — 4D Hypercubic Lattice Symmetry `B₄`, Integer Bracketing & Discrete Maximum Principle (`lattice_hypercubic_geometry.lean`)
+- **Finite Hypercubic Group `B₄` (`card_B4 = 384`, `B4_offdiag_orbit`, `B4_diagDiff_orbit`, `B4_invariant_seminorm_collapse`)**: replaces continuous `SO(4)` invariance with the exact 384-element lattice symmetry group `B₄ = (ℤ/2)⁴ ⋊ S₄`, collapsing all 10 stress-tensor components onto the two lattice orbits `O = z(T₀₁)` and `D = z(D₀₁)` and recovering both the `√(13/2) max(O, 2D)` polarization bound and `rotFluxMajorant O D n`.
+- **Integer-Shift Lattice Cell-Bracketing Clearance (`lattice_cell_bracketing_clearance`)**: constructs an exact **integer** grid shift `s : ℤ` giving seam clearance `≥ L/4 − 1/2` for all `L ≥ 1`, exceeding every depth-`j` dyadic subtree radius `< L/7` by `(3L − 14)/28 ≥ 1` full lattice spacing whenever `L ≥ 14`.
+- **Discrete 1D & 4D Reflection Log-Convexity (`discrete_logConvex_le_max_endpoints`, `discrete_4d_logConvex_le_corners`)**: discrete 4D hypercube 16-corner maximum principle (discrete CYM eq. (23.11), safely handling zero boundary values).
+- **Exact `B₄` Discrete Shell Rotation-Flux Averages & Integer-Scale Dyadic Decay (`rotFluxMajorant_le_two_O_add_D`, `faceShell_rotFlux_avg`, `cornerShell_rotFlux_avg`, `edgeShell_rotFlux_avg`, `discrete_shell_rotFlux_bound`, `discrete_lattice_dyadic_decay`)**: exact averages over the 8 face sites (`O/2`), 16 corner sites (`O + D/2`), and 24 edge sites (`(4O + D)/6`), plus integer-scale dyadic contraction → `Axis.SmallMean`.
+
+### Step 3 — Concrete 4D `SU(2)` Lattice Clover Shear & Campaign Bridges (`lattice_bridge.lean`)
+- **Concrete 4D `SU(2)` Lattice Clover Shear Tensor (`cloverField`, `su2CloverShear`, `su2CloverDiagDiff`)**: constructs the 4-leaf CCW clover field strength and shear stress tensor on `Config4 L T` (`lattice/wilson4_d.lean`), proving exact local `SU(2)` gauge invariance (`su2CloverShear_gauge_invariant`, `su2CloverDiagDiff_gauge_invariant`), uniform bounds (`|T_{3k}| ≤ 1`, `|D_{μν}| ≤ 3/2`), site-centered time-reflection oddness (`su2CloverShear_timeReflect_odd`), and **exact all-`β`, all-volume vanishing Wilson expectation** (`wilson4D_cloverShear_expect_zero`).
+- **Lattice Strong-Coupling & Projective-Diameter Discharges (`su2_strong_coupling_lattice_shear_smallMean`, `birkhoff_projDiam_lattice_shear_smallMean`)**: discharges `Axis.SmallMean` for localized 4D `SU(2)` Wilson lattice shear correlators across the entire Otto–Reznikoff regime `0 < β < √3/9`, and for arbitrary compact-group slabs with decaying Birkhoff projective diameter `k⁸ (e^{D_k} − 1) → 0`.
+- **Universal 4D IR-CFT & `N = 2` Seiberg–Witten Separation (`universal_ir_cft_escapes_rotation_shear`, `seiberg_witten_escapes_rotation_shear`)**: proves that ANY 4D IR CFT with `c_IR > 0` (including Banks–Zaks and `IRCFTObstruction.swD2 ε L = 48 ε L^{-8}`) enforces `u(L) ≥ √c_IR > 0`, escaping `u(L₀ 2^k) → 0` and `contractionConst < 1` even where 2-point trace rigidity is trapped.
+- **Unified Campaign Adapters**: populates `MasterAssembly.Route2ShearContract` (`route2ShearContract_of_rotationShearSystem`, `route2ShearContract_of_lattice_16cell_shear`), `MasterAssembly.Route2FlexibilityContract` (`route2FlexibilityContract_of_gauss_vacuum_control`, `route2FlexibilityContract_of_local_magnetic_floor`), and closes the converse loop with `ContinuumBridge.OSContinuumInput` (`os_continuum_gap_implies_padded_shear_smallMean`) and `NonabelianRigidity.multiscale_rg_continuum_mass_gap` (`multiscale_rg_implies_padded_shear_smallMean`).
 
 ---
 
-## 4. Verification Summary
+## 4. Exact Remaining Open Dynamical Inequalities
 
-- Command: `./checks/run.sh ym_mass_gap.rotation_shear ym/lean/ym_mass_gap/rotation_shear here` — **exited 0**
-- Build: `lake build +ym_mass_gap.rotation_shear` succeeded cleanly (8,146 jobs; 0 errors, 0 warnings in all new files)
+All geometric, `B₄` hypercubic, tensor-flux, Hopf `S³`, semigroup padding, compact-group 16-cell torus reduction, opposite-slab cut, full-support character extraction, transverse-reflection spectral-radius, Källén–Lehmann, critical-window, non-circular Gauss/magnetic bridge, and concrete `SU(2)` clover-shear gauge/reflection reductions are completely formalized with zero `sorry` and zero extra axioms. The remaining **open non-perturbative dynamical inputs** required to prove the 4D Yang–Mills continuum mass gap are sharply isolated to:
+
+1. **Weak-Coupling / Scaling-Limit 16-Cell Lattice Shear Smallness (`mass_gap_of_lattice_16cell_shear`)**:
+   Prove along the continuum limit `β → ∞` (`a(β) → 0`, `L(β) ~ ℓ / a(β)`) that the normalized 16-cell lattice clover-shear observable `C₁₆` and empty-torus thermal defect `Ψ(L)` jointly satisfy `∑_{j < n} (C₁₆(j) e^{15 Ψ(L_j)})^{1/16} ≤ n / 10²⁵` (or equivalently enter the Otto–Reznikoff basin `β_eff ≤ β_target < √3/9` at fixed physical scale `2^{r_k} a_k ≤ ℓ_*` in `multiscale_rg_implies_padded_shear_smallMean`, or satisfy a single-scale continuum trigger `contractionConst < 1` in `mass_gap_of_semigroup_character_tree`).
+2. **Non-Circular Equal-Time Vacuum / Localized Magnetic Input (`noncircular_bridge.lean`)**:
+   Prove either `GaussVacuumControl` or `LocalMagneticPass` uniformly in the critical window or on a nonmeagre Baire patch.
+
+---
+
+## 5. Verification Summary
+
+- Command: `LEAN_NUM_THREADS=4 COMPARATOR_BWRAP="$HOME/.local/bin/bwrap-lean-compat" ./verify.sh rotation-shear` — **exited 0**
+- Registered target in `checks/targets.tsv`: `rotation-shear	ym_mass_gap.rotation_shear	ym/lean/ym_mass_gap/rotation_shear	here`
+- Build: `lake build +ym_mass_gap.rotation_shear` succeeded cleanly (**8,196** jobs; 0 errors, 0 warnings in all `rotation_shear` files)
 - `statement_audit.lean` & `audit.lean`: passed with `-DwarningAsError=true`
-- Checked theorem roots: **120** (`Uses axioms: propext, Classical.choice, Quot.sound`)
+- Checked theorem roots: **181** (`Uses axioms: propext, Classical.choice, Quot.sound`)
 - Forbidden-token scan (`sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `set_option linter.`): **0 matches**
-- Paranoid kernel replay (`lake check --from-export ... --paranoid`, **53,525** exported declarations):
+- Paranoid kernel replay (`lake check --from-export ... --paranoid`, **56,670** exported declarations):
   - **Lean paranoid kernel**: accepted
-  - **con-leche kernel**: accepted 53,525 declarations (`--verified`)
-  - **con-ron kernel**: accepted 53,525 declarations (`--verified`)
+  - **con-leche kernel**: accepted 56,670 declarations (`--verified`)
+  - **con-ron kernel**: accepted 56,670 declarations (`--verified`)
   - **Lean default kernel**: accepted

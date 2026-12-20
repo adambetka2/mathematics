@@ -524,3 +524,364 @@ example {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpa
     (hgapless : (detector S h).edge = 0) :
     ¬ F.PredictionTest p spacing δ :=
   gapless_probe_escapes_predictionTest F p hδ hx h hgapless
+
+/-! ## 8. Lattice Generalization Step 1: 4D Compact-Group 16-Cell Torus Reduction -/
+
+section LatticeAudit
+open YMMassGap.NonabelianRigidity
+
+example {X : Type} [TopologicalSpace X] [CompactSpace X] [SecondCountableTopology X]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
+    {K : X → X → ℝ} (hc : Torus.Regular₂ K) (sym : ∀ x y, K x y = K y x)
+    {m : ℕ} (hm : 1 ≤ m) :
+    0 ≤ Torus.circle μ K (2 * m) ∧ Torus.circle μ K (2 * m) ≤ (Torus.circle μ K 2) ^ m :=
+  circle_even_nonneg_and_pow_le hc sym hm
+
+example {Z_F : ℕ → ℕ → ℕ → ℕ → ℝ} {L m : ℕ}
+    (hm : 1 ≤ m) (D : DecoratedFourAxisStep Z_F L m) :
+    0 ≤ Z_F (2 * m * L) (2 * m * L) (2 * m * L) (2 * m * L) ∧
+    0 ≤ Z_F (2 * L) (2 * L) (2 * L) (2 * L) ∧
+    Z_F (2 * m * L) (2 * m * L) (2 * m * L) (2 * m * L) ≤
+      (Z_F (2 * L) (2 * L) (2 * L) (2 * L)) ^ (m ^ 4) ∧
+    (Z_F (2 * m * L) (2 * m * L) (2 * m * L) (2 * m * L)) ^ (1 / (16 * (m : ℝ) ^ 4)) ≤
+      (Z_F (2 * L) (2 * L) (2 * L) (2 * L)) ^ (1 / 16 : ℝ) :=
+  decorated_four_axis_reduction hm D
+
+example {Z : ℕ → ℕ → ℕ → ℕ → ℝ} (H : Gromov.Quantum.Thermal.Tori Z)
+    {L m : ℕ} (hL : 3 ≤ L) (hm : 1 ≤ m) :
+    Z (2 * L) (2 * L) (2 * L) (2 * L) / 16 -
+        Z (2 * m * L) (2 * m * L) (2 * m * L) (2 * m * L) / (16 * (m : ℝ) ^ 4) ≤
+      (15 / 16 : ℝ) * H.thermal (2 * L) (2 * L) (2 * L) L ∧
+    Z (2 * L) (2 * L) (2 * L) (2 * L) / 16 -
+        Z (2 * m * L) (2 * m * L) (2 * m * L) (2 * m * L) / (16 * (m : ℝ) ^ 4) ≤
+      (15 / 16 : ℝ) * latticeThermalDefect Z L :=
+  tori_four_axis_fifteen_sixteenths H hL hm
+
+example {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    [T2Space G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {ν : Measure G} [IsProbabilityMeasure ν] [ν.IsInvInvariant] [ν.IsOpenPosMeasure]
+    (A : Torus.Action G) {L m : ℕ} (hL : 3 ≤ L) (hm : 1 ≤ m) :
+    (Torus.torus A ν (4 * L) (4 * L) (4 * L) (4 * L)) ^ (1 / 16 : ℝ) /
+        (Torus.torus A ν (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L)) ^
+          (1 / (16 * (m : ℝ) ^ 4)) ≤
+      Real.exp ((15 / 16 : ℝ) * (Torus.tori A ν).thermal (2 * L) (2 * L) (2 * L) L) ∧
+    Real.exp ((15 / 16 : ℝ) * (Torus.tori A ν).thermal (2 * L) (2 * L) (2 * L) L) ≤
+      Real.exp ((15 / 16 : ℝ) * latticeThermalDefect (Torus.table A ν) L) :=
+  torus_empty_extension_fifteen_sixteenths A hL hm
+
+example {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    [T2Space G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {ν : Measure G} [IsProbabilityMeasure ν] [ν.IsInvInvariant] [ν.IsOpenPosMeasure]
+    (A : Torus.Action G) {Z_F : ℕ → ℕ → ℕ → ℕ → ℝ} {L m : ℕ} (hL : 3 ≤ L) (hm : 1 ≤ m)
+    (D : DecoratedFourAxisStep Z_F (2 * L) m) :
+    let C16 := Z_F (4 * L) (4 * L) (4 * L) (4 * L) /
+      Torus.torus A ν (4 * L) (4 * L) (4 * L) (4 * L)
+    let X0 := (Torus.tori A ν).thermal (2 * L) (2 * L) (2 * L) L
+    let Ψ := latticeThermalDefect (Torus.table A ν) L
+    0 ≤ C16 ∧
+    (Z_F (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L) /
+      Torus.torus A ν (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L)) ^
+        (1 / (16 * (m : ℝ) ^ 4)) ≤
+      (C16 * Real.exp (15 * X0)) ^ (1 / 16 : ℝ) ∧
+    (C16 * Real.exp (15 * X0)) ^ (1 / 16 : ℝ) ≤
+      (C16 * Real.exp (15 * Ψ)) ^ (1 / 16 : ℝ) :=
+  lattice_shear_16cell_bound A hL hm D
+
+example {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    [T2Space G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {ν : Measure G} [IsProbabilityMeasure ν] [ν.IsInvInvariant] [ν.IsOpenPosMeasure]
+    (A : Torus.Action G) {Z_F : ℕ → ℕ → ℕ → ℕ → ℝ} {L m : ℕ} (hL : 3 ≤ L) (hm : 1 ≤ m)
+    (D_step : DecoratedFourAxisStep Z_F (2 * L) m)
+    {D : ℝ} (hD : MasterAssembly.HasProjDiam
+      (Torus.slab A ν (Torus.shift₃ (4 * L) (4 * L) (4 * L)) L) D) :
+    latticeThermalDefect (Torus.table A ν) L ≤ D ∧
+    (Z_F (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L) /
+      Torus.torus A ν (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L)) ^
+        (1 / (16 * (m : ℝ) ^ 4)) ≤
+      ((Z_F (4 * L) (4 * L) (4 * L) (4 * L) / Torus.torus A ν (4 * L) (4 * L) (4 * L) (4 * L)) *
+        Real.exp (15 * D)) ^ (1 / 16 : ℝ) :=
+  lattice_shear_16cell_of_projDiam A hL hm D_step hD
+
+example {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    [T2Space G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {ν : Measure G} [IsProbabilityMeasure ν] [ν.IsInvInvariant] [ν.IsOpenPosMeasure]
+    (A : Torus.Action G) {Z_F : ℕ → ℕ → ℕ → ℕ → ℝ} {L m : ℕ} (hL : 3 ≤ L) (hm : 1 ≤ m)
+    (D_step : DecoratedFourAxisStep Z_F (2 * L) m)
+    {ΔE : ℝ} (hΔE_nn : 0 ≤ ΔE) (hΔE : ∀ a b : G, |A.E a - A.E b| ≤ ΔE) :
+    let D₁ := 6 * ((4 * L) ^ 3 : ℕ) * ΔE
+    let D_L := D₁ * (Real.tanh (D₁ / 4)) ^ (L - 1)
+    latticeThermalDefect (Torus.table A ν) L ≤ D_L ∧
+    (Z_F (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L) /
+      Torus.torus A ν (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L)) ^
+        (1 / (16 * (m : ℝ) ^ 4)) ≤
+      ((Z_F (4 * L) (4 * L) (4 * L) (4 * L) / Torus.torus A ν (4 * L) (4 * L) (4 * L) (4 * L)) *
+        Real.exp (15 * D_L)) ^ (1 / 16 : ℝ) :=
+  lattice_shear_16cell_of_plaquette_osc A hL hm D_step hΔE_nn hΔE
+
+example {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    [T2Space G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {ν : Measure G} [IsProbabilityMeasure ν] [ν.IsInvInvariant] [ν.IsOpenPosMeasure]
+    (A : Torus.Action G) {Z_F : ℕ → ℕ → ℕ → ℕ → ℝ} {L m : ℕ} (hL : 3 ≤ L) (hm : 1 ≤ m)
+    (D_step : DecoratedFourAxisStep Z_F (2 * L) m)
+    (w : Lp ℝ 2 (Torus.spaceLaw ν (2 * L) (2 * L) (2 * L)))
+    (hw : 0 < ⟪w, Torus.op (Torus.spaceLaw ν (2 * L) (2 * L) (2 * L))
+      (Torus.iter_cont (μ := Torus.spaceLaw ν (2 * L) (2 * L) (2 * L))
+        (Torus.kern_cont (ν := ν) A (Torus.shift₃ (2 * (2 * L)) (2 * (2 * L)) (2 * (2 * L))))
+        (L - 1)) w⟫) :
+    let C16 := Z_F (4 * L) (4 * L) (4 * L) (4 * L) /
+      Torus.torus A ν (4 * L) (4 * L) (4 * L) (4 * L)
+    let R_cut := Torus.torus A ν (4 * L) (4 * L) (4 * L) (2 * L) * ‖w‖ ^ 4 /
+      ⟪w, Torus.op (Torus.spaceLaw ν (2 * L) (2 * L) (2 * L))
+        (Torus.iter_cont (μ := Torus.spaceLaw ν (2 * L) (2 * L) (2 * L))
+          (Torus.kern_cont (ν := ν) A (Torus.shift₃ (2 * (2 * L)) (2 * (2 * L)) (2 * (2 * L))))
+          (L - 1)) w⟫ ^ 2
+    Real.exp ((Torus.tori A ν).thermal (2 * L) (2 * L) (2 * L) L) ≤ R_cut ∧
+    (Z_F (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L) /
+      Torus.torus A ν (4 * m * L) (4 * m * L) (4 * m * L) (4 * m * L)) ^
+        (1 / (16 * (m : ℝ) ^ 4)) ≤
+      (C16 * R_cut ^ 15) ^ (1 / 16 : ℝ) :=
+  lattice_shear_16cell_opposite_slab_bound A hL hm D_step w hw
+
+example {g : Gauge} {R : Reference g} (Q : Theory R)
+    (F : AxisContinuum.Family Q)
+    {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    [T2Space G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {ν : Measure G} [IsProbabilityMeasure ν] [ν.IsInvInvariant] [ν.IsOpenPosMeasure]
+    (A : ℕ → Torus.Action G)
+    (L : ℕ → ℕ → ℕ)
+    (hL : ∀ j m_cut, 3 ≤ L j m_cut)
+    (Z_F : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ)
+    (hD : ∀ j r m_cut, 1 ≤ r → DecoratedFourAxisStep (Z_F j m_cut) (2 * L j m_cut) r)
+    (hP : ∀ j, Axis.Periodic (F.K j) (fun q : ℕ × ℕ =>
+      (Z_F j q.2 (4 * q.1 * L j q.2) (4 * q.1 * L j q.2) (4 * q.1 * L j q.2) (4 * q.1 * L j q.2) /
+        Torus.torus (A q.2) ν (4 * q.1 * L j q.2) (4 * q.1 * L j q.2) (4 * q.1 * L j q.2)
+          (4 * q.1 * L j q.2)) ^ (1 / (16 * (q.1 : ℝ) ^ 4))))
+    (hmean : ∃ᶠ n : ℕ in atTop, ∃ᶠ m_cut : ℕ in atTop,
+      ∑ j ∈ Finset.range n,
+        ((Z_F j m_cut (4 * L j m_cut) (4 * L j m_cut) (4 * L j m_cut) (4 * L j m_cut) /
+          Torus.torus (A m_cut) ν (4 * L j m_cut) (4 * L j m_cut) (4 * L j m_cut) (4 * L j m_cut)) *
+          Real.exp (15 * latticeThermalDefect (Torus.table (A m_cut) ν) (L j m_cut))) ^ (1 / 16 : ℝ)
+        ≤ (n : ℝ) / 10 ^ 25) :
+    (∃ᶠ j : ℕ in atTop, ∃ m : ℝ, Final.AtMass Q m ∧ F.s₀ / 2 ^ j / 2 ≤ m) ∧
+    (∃! m : ℝ, Final.AtMass Q m) :=
+  mass_gap_of_lattice_16cell_shear Q F A L hL Z_F hD hP hmean
+
+/-! ## 9. Lattice Generalization Step 2: 4D Hypercubic `B₄` Geometry & Discrete Maximum Principle -/
+
+example : Fintype.card B4 = 384 :=
+  card_B4
+
+example {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {T : Fin 4 → Fin 4 → V} (hsymm : ∀ i j, T i j = T j i)
+    {z : V → ℝ} (hz0 : z 0 = 0) (hzadd : ∀ x y, z (x + y) ≤ z x + z y)
+    (hzsmul : ∀ (a : ℝ) (x : V), z (a • x) ≤ |a| * z x)
+    (hB4_off : ∀ g : B4, z (g.actTensor T 0 1) = z (T 0 1))
+    (hB4_diag : ∀ g : B4, z (tensorDiff (g.actTensor T) 0 1) = z (tensorDiff T 0 1)) :
+    let O := z (T 0 1)
+    let D := z (tensorDiff T 0 1)
+    (∀ i j : Fin 4, i ≠ j → z (T i j) = O) ∧
+    (∀ i j : Fin 4, i ≠ j → z (tensorDiff T i j) = D) ∧
+    (∀ i j : Fin 4, 0 ≤ D → z (T i i - T j j) ≤ 2 * D) ∧
+    (∀ {p q : Fin 4 → ℝ},
+      0 ≤ O → 0 ≤ D →
+      (∑ i : Fin 4, p i ^ 2 = 1) → (∑ i : Fin 4, q i ^ 2 = 1) → (∑ i : Fin 4, p i * q i = 0) →
+      z (tensorBilin T p q) ≤ Real.sqrt (13 / 2) * max O (2 * D)) ∧
+    (∀ n : Fin 4 → ℝ, z (tensorBilin T n (rotVec12 n)) ≤ rotFluxMajorant O D n) :=
+  B4_invariant_seminorm_collapse hsymm hz0 hzadd hzsmul hB4_off hB4_diag
+
+example {L : ℕ} (hL : 1 ≤ L) {x y : ℤ} (hxy : x ≤ y) (hδ : y - x ≤ L) :
+    ∃ s : ℤ,
+      (∀ k : ℤ,
+        (L : ℝ) / 4 - 1 / 2 ≤ |(x : ℝ) - ((s + k * (L : ℤ) : ℤ) : ℝ)| ∧
+        (L : ℝ) / 4 - 1 / 2 ≤ |(y : ℝ) - ((s + k * (L : ℤ) : ℤ) : ℝ)|) ∧
+      ((2 * (y - x) < (L : ℤ) → s < x ∧ y ≤ s + (L : ℤ)) ∧
+       ((L : ℤ) ≤ 2 * (y - x) → s - (L : ℤ) ≤ x ∧ x ≤ s ∧ s ≤ y ∧ y ≤ s + (L : ℤ))) ∧
+      (14 ≤ L → ∀ j : ℕ,
+        (L : ℝ) * (∑ r ∈ Finset.range j, (1 / 8 : ℝ) ^ (r + 1)) +
+          ((3 * (L : ℝ) - 14) / 28) < (L : ℝ) / 4 - 1 / 2 ∧
+        1 ≤ (3 * (L : ℝ) - 14) / 28) :=
+  lattice_cell_bracketing_clearance hL hxy hδ
+
+example {N : Fin 4 → ℕ} {F : (Fin 4 → ℕ) → ℝ}
+    (hnn : ∀ x : Fin 4 → ℕ, (∀ μ, x μ ≤ N μ) → 0 ≤ F x)
+    (hconv : ∀ (μ : Fin 4) (x : Fin 4 → ℕ), (∀ ν, x ν ≤ N ν) → 1 ≤ x μ → x μ < N μ →
+      F x ^ 2 ≤ F (Function.update x μ (x μ - 1)) * F (Function.update x μ (x μ + 1))) :
+    ∀ x : Fin 4 → ℕ, (∀ μ, x μ ≤ N μ) →
+      ∃ c : Fin 4 → Bool, F x ≤ F (fun μ => if c μ then N μ else 0) :=
+  discrete_4d_logConvex_le_corners hnn hconv
+
+example (O D : ℝ) :
+    (1 / 8 : ℝ) * ∑ idx : Fin 4 × Bool, rotFluxMajorant O D (faceShellVec idx) = (1 / 2 : ℝ) * O ∧
+    (1 / 16 : ℝ) * ∑ s : Fin 4 → Bool, rotFluxMajorant O D (cornerShellVec s) = O + (1 / 2 : ℝ) * D ∧
+    (1 / 24 : ℝ) * ∑ idx : Fin 6 × Bool × Bool, rotFluxMajorant O D (edgeShellVec idx) =
+      (4 * O + D) / 6 :=
+  ⟨faceShell_rotFlux_avg O D, cornerShell_rotFlux_avg O D, edgeShell_rotFlux_avg O D⟩
+
+example {u : ℕ → ℝ} {ℓ_lat L₀ : ℕ} {K_lat b : ℝ}
+    (hℓ : 14 ≤ ℓ_lat) (hL₀ : 1 ≤ L₀) (hK : 0 < K_lat) (hb0 : 0 ≤ b) (hb1 : b < 1)
+    (hnn : ∀ L : ℕ, 1 ≤ L → 0 ≤ u L)
+    (hbase : u (2 * ℓ_lat) ≤ K_lat⁻¹ * b)
+    (hstep : ∀ j : ℕ, u (2 * ℓ_lat * 8 ^ (j + 1)) ≤ K_lat * (u (2 * ℓ_lat * 8 ^ j)) ^ 2)
+    (hpad : ∀ {L₁ L₂ : ℕ}, 1 ≤ L₁ → L₁ ≤ L₂ → u L₂ ≤ ((L₂ : ℝ) / (L₁ : ℝ)) ^ 4 * u L₁) :
+    (∀ j : ℕ, u (2 * ℓ_lat * 8 ^ j) ≤ K_lat⁻¹ * b ^ (2 ^ j)) ∧
+    Tendsto (fun k : ℕ => u (L₀ * 2 ^ k)) atTop (𝓝 0) ∧
+    Axis.SmallMean (fun k : ℕ => u (L₀ * 2 ^ k)) :=
+  discrete_lattice_dyadic_decay hℓ hL₀ hK hb0 hb1 hnn hbase hstep hpad
+
+/-! ## 10. Lattice Generalization Step 3: Concrete 4D `SU(2)` Clover Shear & Campaign Bridges -/
+
+example {L T : ℕ} [NeZero L] [NeZero T]
+    (g : Site4 L T → SU2) (U : Config4 L T) (x : Site4 L T) {k : Fin 4} (hk : k ≠ 3) :
+    su2CloverShear (gaugeTransform4 g U) x k = su2CloverShear U x k ∧
+    |su2CloverShear U x k| ≤ 1 ∧
+    su2CloverShear (linkTimeReflect (siteCenterReflect x.2.2.2) U) x k = -su2CloverShear U x k :=
+  ⟨su2CloverShear_gauge_invariant g U x k,
+   abs_su2CloverShear_le_one U x hk,
+   su2CloverShear_timeReflect_odd U x hk⟩
+
+example (L T : ℕ) [NeZero L] [NeZero T] (β : ℝ) (x : Site4 L T) {k : Fin 4} (hk : k ≠ 3) :
+    wilsonExpect4 L T β (fun U => su2CloverShear U x k) = 0 :=
+  wilson4D_cloverShear_expect_zero L T β x hk
+
+example {β : ℝ} (hβ0 : 0 < β) (hβ1 : β < Real.sqrt 3 / 9)
+    {R : ℕ} {M_F M_G : ℝ} (hMF : 0 ≤ M_F) (hMG : 0 ≤ M_G)
+    {L T : ℕ → ℕ} [∀ k, NeZero (L k)] [∀ k, NeZero (T k)]
+    {H : ℕ → Type*} [∀ k, NormedAddCommGroup (H k)] [∀ k, InnerProductSpace ℝ (H k)]
+    (S : ∀ k, GlauberL2System (Link4 (L k) (T k)) (H k))
+    (hρ : ∀ k, (S k).ρ = 3)
+    (hC : ∀ k e f, (S k).C e f = wilson4DMatrix (su2Coeff β / 4) e f)
+    (A B : ∀ k, Finset (Link4 (L k) (T k)))
+    (ha : ∀ k, ∀ e ∈ A k, Feedback.dist e.1.2.2.2 ≤ R)
+    (hd : ∀ k, ∀ e ∈ B k, k ≤ Feedback.dist e.1.2.2.2)
+    (F G : ∀ k, H k)
+    (hF_supp : ∀ k e, e ∉ A k → (S k).gNorm e (F k) = 0)
+    (hG_dep : ∀ k e, e ∉ B k → (S k).cond e (G k) = G k)
+    (hF_bd : ∀ k, ∑ e ∈ A k, (S k).gNorm e (F k) ≤ M_F)
+    (hG_bd : ∀ k, ‖(S k).center (G k)‖ ≤ M_G) :
+    let C_β := (Feedback.cap (su2Coeff β) R / Real.sqrt (su2PoincareGap4D β)) * M_F * M_G
+    (∀ k : ℕ, (k : ℝ) ^ 8 * |(S k).cov (F k) (G k)| ≤
+      C_β * ((k : ℝ) ^ 8 * Real.exp (-(su2Rate4D β) * (k : ℝ)))) ∧
+    Tendsto (fun k : ℕ => Real.sqrt ((k : ℝ) ^ 8 * |(S k).cov (F k) (G k)|)) atTop (𝓝 0) ∧
+    Axis.SmallMean (fun k : ℕ => Real.sqrt ((k : ℝ) ^ 8 * |(S k).cov (F k) (G k)|)) :=
+  su2_strong_coupling_lattice_shear_smallMean hβ0 hβ1 hMF hMG S hρ hC A B ha hd F G
+    hF_supp hG_dep hF_bd hG_bd
+
+example {X Y : ℕ → Type}
+    [∀ k, TopologicalSpace (X k)] [∀ k, CompactSpace (X k)]
+    [∀ k, SecondCountableTopology (X k)] [∀ k, MeasurableSpace (X k)] [∀ k, BorelSpace (X k)]
+    [∀ k, TopologicalSpace (Y k)] [∀ k, CompactSpace (Y k)]
+    [∀ k, SecondCountableTopology (Y k)] [∀ k, MeasurableSpace (Y k)] [∀ k, BorelSpace (Y k)]
+    (μ : ∀ k, Measure (X k)) [∀ k, IsProbabilityMeasure (μ k)]
+    (ν : ∀ k, Measure (Y k)) [∀ k, IsProbabilityMeasure (ν k)]
+    (q : ∀ k, X k → Y k → ℝ) (D : ℕ → ℝ) (f : ∀ k, X k → ℝ) (g : ∀ k, Y k → ℝ)
+    {M : ℝ} (hM : 0 ≤ M)
+    (hq_cont : ∀ k, Continuous (fun p : X k × Y k => q k p.1 p.2))
+    (hq_pos : ∀ k x y, 0 < q k x y)
+    (hq_sum : ∀ k, ∫ x, ∫ y, q k x y ∂(ν k) ∂(μ k) = 1)
+    (hD : ∀ k, MasterAssembly.HasProjDiam (q k) (D k))
+    (hf_cont : ∀ k, Continuous (f k)) (hg_cont : ∀ k, Continuous (g k))
+    (hf_zero : ∀ k, ∫ x, f k x * (∫ y, q k x y ∂(ν k)) ∂(μ k) = 0)
+    (hf_var : ∀ k, ∫ x, (f k x) ^ 2 * (∫ y, q k x y ∂(ν k)) ∂(μ k) ≤ M)
+    (hg_var : ∀ k, ∫ y, (g k y) ^ 2 * (∫ x, q k x y ∂(μ k)) ∂(ν k) ≤ M)
+    (hD_decay : Tendsto (fun k : ℕ => (k : ℝ) ^ 8 * (Real.exp (D k) - 1)) atTop (𝓝 0)) :
+    Tendsto (fun k : ℕ =>
+      Real.sqrt ((k : ℝ) ^ 8 * |∫ x, ∫ y, f k x * g k y * q k x y ∂(ν k) ∂(μ k)|)) atTop (𝓝 0) ∧
+    Axis.SmallMean (fun k : ℕ =>
+      Real.sqrt ((k : ℝ) ^ 8 * |∫ x, ∫ y, f k x * g k y * q k x y ∂(ν k) ∂(μ k)|)) :=
+  birkhoff_projDiam_lattice_shear_smallMean μ ν q D f g hM hq_cont hq_pos hq_sum hD
+    hf_cont hg_cont hf_zero hf_var hg_var hD_decay
+
+example {c_IR L₀ : ℝ} (hc : 0 < c_IR) (hL₀ : 0 < L₀)
+    {S_shear u : ℝ → ℝ} (hu_nn : ∀ L > 0, 0 ≤ u L)
+    (hIR : ∀ L > 0, c_IR / L ^ 8 ≤ |S_shear L|)
+    (hOS : ∀ L > 0, |S_shear L| ≤ u L ^ 2 / L ^ 8) :
+    (∀ L > 0, Real.sqrt c_IR ≤ u L) ∧
+    (¬ Tendsto (fun k : ℕ => u (L₀ * (2 : ℝ) ^ k)) atTop (𝓝 0)) ∧
+    (1 / (10 : ℝ) ^ 25 < Real.sqrt c_IR → ¬ Axis.SmallMean (fun k : ℕ => u (L₀ * (2 : ℝ) ^ k))) ∧
+    (∀ {ℓ A O D : ℝ}, 0 < ℓ → 0 ≤ A →
+      u (dyadicScale ℓ 0) ≤ K_rot⁻¹ * contractionConst A O D →
+      (∀ j, u (dyadicScale ℓ (j + 1)) ≤ K_rot * (u (dyadicScale ℓ j)) ^ 2) →
+      (∀ {L₁ L₂}, 0 < L₁ → L₁ ≤ L₂ → u L₂ ≤ (L₂ / L₁) ^ 4 * u L₁) →
+      1 ≤ contractionConst A O D) :=
+  universal_ir_cft_escapes_rotation_shear hc hL₀ hu_nn hIR hOS
+
+example {ε L₀ : ℝ} (hε : 0 < ε) (hL₀ : 0 < L₀)
+    {u : ℝ → ℝ} (hu_nn : ∀ L > 0, 0 ≤ u L)
+    (hOS : ∀ L > 0, NonabelianRigidity.IRCFTObstruction.swD2 ε L ≤ u L ^ 2 / L ^ 8) :
+    (∀ L > 0, Real.sqrt (48 * ε) ≤ u L) ∧
+    (¬ Tendsto (fun k : ℕ => u (L₀ * (2 : ℝ) ^ k)) atTop (𝓝 0)) :=
+  seiberg_witten_escapes_rotation_shear hε hL₀ hu_nn hOS
+
+example {g : Gauge} {R : Reference g} (Q : Theory R)
+    (S : RotationShearSystem Q) (hb : contractionConst S.A S.O S.D < 1) :
+    MasterAssembly.Route2ShearContract g R :=
+  route2ShearContract_of_rotationShearSystem Q S hb
+
+example {g : Gauge} {R : Reference g} (Q : Theory R)
+    (F : Vacuum.Family Q.sector) (G : F.Blocks) (p : SemigroupPredictions F)
+    {spacing : ℕ → ℝ} {δ α C_dyn : ℝ}
+    (hδ : 0 < δ) (hα_nn : 0 ≤ α)
+    (hk : Tendsto F.κ atTop atTop)
+    (hpos : ∀ᶠ n in atTop, 0 < spacing n ∧ δ ≤ F.κ n / 2)
+    (hquad : Tendsto (fun n => F.κ n * spacing n ^ 2) atTop (𝓝 α))
+    (hctrl : ∀ x, ∀ hx : x ∈ F.probes, ∀ h : Q.sector.center x ≠ 0,
+      ∃ᶠ t : ℝ in atTop, 0 < t ∧
+        δ + (α / 6) * (third (detector Q.sector h) t / (detector Q.sector h).N t) < C_dyn ∧
+        ∃ᶠ n in atTop, GaussVacuumControl (G x hx h) n t C_dyn) :
+    MasterAssembly.Route2FlexibilityContract g R :=
+  route2FlexibilityContract_of_gauss_vacuum_control Q F G p hδ hα_nn hk hpos hquad hctrl
+
+example {g : Gauge} {R : Reference g} (Q : Theory R)
+    {P : Set Q.H} (total : Dense (Submodule.span ℂ P : Set Q.H))
+    {B : ℕ → Vacuum.Magnetic.Box} [∀ n, DecidableEq (Vacuum.Magnetic.Axis (B n).Link)]
+    (Nbr : ∀ n, Vacuum.Magnetic.Axis (B n).Link → Finset (Vacuum.Magnetic.Axis (B n).Link))
+    (read : ∀ x ∈ P, ∀ h : Q.sector.center x ≠ 0,
+      Vacuum.Magnetic.Match B (Vacuum.detector Q.sector h))
+    (p : SemigroupPredictions (magneticFamily Q total B read))
+    {spacing : ℕ → ℝ} {δ α C_dyn : ℝ}
+    (hδ : 0 < δ) (hα_nn : 0 ≤ α)
+    (hk : Tendsto (fun n => (B n).κ) atTop atTop)
+    (hpos : ∀ᶠ n in atTop, 0 < spacing n ∧ δ ≤ (B n).κ / 2)
+    (hquad : Tendsto (fun n => (B n).κ * spacing n ^ 2) atTop (𝓝 α))
+    (hlocal : ∀ x, ∀ hx : x ∈ P, ∀ h : Q.sector.center x ≠ 0,
+      ∃ᶠ t : ℝ in atTop, 0 < t ∧
+        δ + (α / 6) * (third (detector Q.sector h) t / (detector Q.sector h).N t) < C_dyn ∧
+        ∃ᶠ n in atTop, LocalMagneticPass ((read x hx h).probe n) (Nbr n) t C_dyn) :
+    MasterAssembly.Route2FlexibilityContract g R :=
+  route2FlexibilityContract_of_local_magnetic_floor Q total Nbr read p hδ hα_nn hk hpos hquad hlocal
+
+example {g : Gauge} (I : ContinuumBridge.OSContinuumInput g) {Δ : ℝ} (hΔ : 0 < Δ)
+    (hgap : I.HamiltonianSpecGap Δ)
+    (S₀ : I.toTheory.H →L[ℂ] I.toTheory.H)
+    (hvac_r : S₀ I.toTheory.sector.Ω = 0)
+    (hvac_l : ∀ x : I.toTheory.H, inner ℂ I.toTheory.sector.Ω (S₀ x) = 0)
+    {L₀ : ℝ} (hL₀ : 0 < L₀) :
+    (∃ m : ℝ, Δ ≤ m ∧ Final.AtMass I.toTheory m) ∧
+    Tendsto (fun j : ℕ => ‖paddedOpComplex I.toTheory.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖) atTop (𝓝 0) ∧
+    Axis.SmallMean (fun j : ℕ => ‖paddedOpComplex I.toTheory.sector.T S₀ (L₀ * (2 : ℝ) ^ j)‖) :=
+  os_continuum_gap_implies_padded_shear_smallMean I hΔ hgap S₀ hvac_r hvac_l hL₀
+
+example {S : ContinuousOSSystem} {D : ℕ → DiscreteOSSystem} {a : ℕ → ℝ}
+    (hScale : Survival.Scaling S D a)
+    {r : ℕ → ℕ} {β_eff : ℕ → ℝ} {β_target ℓ_star : ℝ}
+    (hβt_pos : 0 < β_target) (hβt_lt : β_target < Real.sqrt 3 / 9)
+    (hℓ_pos : 0 < ℓ_star)
+    (hβ_pos : ∀ k, 0 < β_eff k)
+    (hβ_le : ∀ k, β_eff k ≤ β_target)
+    (hPhysScale : ∀ k, ((2 : ℝ) ^ (r k)) * a k ≤ ℓ_star)
+    (hBlockedGap : ∀ k, ∀ x : OSHilbert (D k), ⟪x, osVac (D k)⟫ = 0 →
+      ⟪x, (osTransfer (D k))^[2 ^ (r k)] x⟫ ≤
+        Real.exp (-(su2Rate4D (β_eff k))) * ‖x‖ ^ 2)
+    (S₀ : OSContHilbert S →L[ℝ] OSContHilbert S)
+    (hvac_r : S₀ (osContVac S) = 0)
+    (hvac_l : ∀ x : OSContHilbert S, ⟪osContVac S, S₀ x⟫ = 0)
+    {L₀ : ℝ} (hL₀ : 0 < L₀) :
+    let δ := su2Rate4D β_target / ℓ_star
+    0 < δ ∧
+    (∀ L > 0, ‖paddedOpReal (osContSemigroup S) S₀ L‖ ≤ L ^ 4 * Real.exp (-δ * L) * ‖S₀‖) ∧
+    Tendsto (fun j : ℕ => ‖paddedOpReal (osContSemigroup S) S₀ (L₀ * (2 : ℝ) ^ j)‖) atTop (𝓝 0) ∧
+    Axis.SmallMean (fun j : ℕ => ‖paddedOpReal (osContSemigroup S) S₀ (L₀ * (2 : ℝ) ^ j)‖) :=
+  multiscale_rg_implies_padded_shear_smallMean hScale hβt_pos hβt_lt hℓ_pos
+    hβ_pos hβ_le hPhysScale hBlockedGap S₀ hvac_r hvac_l hL₀
+
+end LatticeAudit

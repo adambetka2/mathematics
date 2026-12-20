@@ -8,12 +8,15 @@ public import ym_mass_gap.rotation_shear.critical_window
 public import ym_mass_gap.rotation_shear.two_mode_witness
 public import ym_mass_gap.rotation_shear.noncircular_bridge
 public import ym_mass_gap.rotation_shear.falsification
+public import ym_mass_gap.rotation_shear.lattice_shear_reduction
+public import ym_mass_gap.rotation_shear.lattice_hypercubic_geometry
+public import ym_mass_gap.rotation_shear.lattice_bridge
 
 /-!
 # Quantum rigidity, flexibility, and rotation-shear contraction (`ym_mass_gap.rotation_shear`)
 
 Public entry point for Independent Attack Route 2 on continuum 4D Yang–Mills
-`YMMassGap.ContinuumTarget.Theory R`:
+`YMMassGap.ContinuumTarget.Theory R` and its 3-step lattice generalization:
 
 - `rotation_shear.geometry`: exact `SO(4)` rotation-shear constants `K_rot`,
   `lam_rot`, `contractionConst`, exact 4D diagonal-transport & coordinate-plane
@@ -56,4 +59,37 @@ Public entry point for Independent Attack Route 2 on continuum 4D Yang–Mills
   propagator-derived shear floors escaping `Final.from_shear`, plus trace-anomaly,
   non-abelian bending, and gapless-spectrum escapes from `Final.from_flexibility`
   and `Final.from_returns`.
+- `rotation_shear.lattice_shear_reduction` (**Lattice Generalization Step 1**):
+  infinite-dimensional signed symmetric Hilbert–Schmidt circle power bound
+  (`circle_even_nonneg_and_pow_le`, no positivity or spectral theorem needed),
+  4-axis decorated torus reduction (`decorated_four_axis_reduction`), exact
+  `1 + 2 + 4 + 8 = 15` empty-torus extension (`torus_empty_extension_fifteen_sixteenths`)
+  on `Torus.Action G` for every compact gauge group `G`, exact normalized 16-cell
+  lattice bound (`lattice_shear_16cell_bound`, `lattice_shear_16cell_of_projDiam`,
+  `lattice_shear_16cell_of_plaquette_osc`), infinite-dimensional opposite-slab cut
+  ratio (`lattice_shear_16cell_opposite_slab_bound`), and direct wiring to
+  `Axis.CutoffMean` → `Axis.SmallMean` → `Final.from_shear`
+  (`mass_gap_of_lattice_16cell_shear`).
+- `rotation_shear.lattice_hypercubic_geometry` (**Lattice Generalization Step 2**):
+  finite 4D hypercubic symmetry group `B₄` (`card_B4 = 384`), exact representation
+  collapse of all 10 stress components onto the two lattice orbits `O` and `D`
+  (`B4_invariant_seminorm_collapse`), integer-shift lattice cell-bracketing clearance
+  (`lattice_cell_bracketing_clearance`, seam clearance `≥ L/4 − 1/2`, exceeding
+  dyadic subtree radii by `≥ 1` lattice unit for `L ≥ 14`), discrete 1D & 4D
+  reflection log-convexity 16-corner maximum principle (`discrete_4d_logConvex_le_corners`),
+  exact `B₄` discrete shell rotation-flux averages (`faceShell_rotFlux_avg`,
+  `cornerShell_rotFlux_avg`, `edgeShell_rotFlux_avg`, `discrete_shell_rotFlux_bound`),
+  and integer-scale dyadic lattice decay (`discrete_lattice_dyadic_decay`).
+- `rotation_shear.lattice_bridge` (**Lattice Generalization Step 3**):
+  concrete 4D `SU(2)` Wilson lattice clover field strength & shear stress tensor
+  (`su2CloverShear`, `su2CloverDiagDiff`) with exact local gauge invariance,
+  uniform bounds (`|T_{3k}| ≤ 1`, `|D_{μν}| ≤ 3/2`), site-centered time-reflection
+  oddness, and all-`β` vanishing Wilson expectation (`wilson4D_cloverShear_expect_zero`);
+  Otto–Reznikoff strong-coupling (`β < √3/9`) and Birkhoff projective-diameter
+  lattice shear `Axis.SmallMean` discharges (`su2_strong_coupling_lattice_shear_smallMean`,
+  `birkhoff_projDiam_lattice_shear_smallMean`); universal 4D IR-CFT and `N = 2`
+  Seiberg–Witten shear obstruction (`universal_ir_cft_escapes_rotation_shear`,
+  `seiberg_witten_escapes_rotation_shear`); and direct adapters into
+  `MasterAssembly.Route2ShearContract`, `MasterAssembly.Route2FlexibilityContract`,
+  `ContinuumBridge.OSContinuumInput`, and `NonabelianRigidity.multiscale_rg_continuum_mass_gap`.
 -/
