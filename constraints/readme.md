@@ -1,17 +1,17 @@
 # Einstein and Yang–Mills constraints
 
-The [overview](notes/overview.md) gives the formal statements. For the scale dependence of a localized repair, start with the vacuum family and the ten test fields.
+The [overview](../docs/constraints/overview.md) gives the formal statements. For the scale dependence of a localized repair, start with the vacuum family and the ten test fields.
 
-[Overview](notes/overview.md) · [Proofs](lean/) · [Notes](notes/) · [Experiments](experiments/)
+[Overview](../docs/constraints/overview.md) · [Proofs](lean/) · [Notes](../docs/constraints/) · [Experiments](experiments/)
 
 **Vacuum family**
 
-[Vacuum](notes/vacuum.md) · [Vacuum modes](notes/vacuum-modes.md) · [Projected](notes/projected.md)
+[Vacuum](../docs/constraints/vacuum.md) · [Vacuum modes](../docs/constraints/vacuum-modes.md) · [Projected](../docs/constraints/projected.md)
 
 **Cost of a repair**
 
-[Sharp cost](notes/sharp-cost.md) · [Shrinking](notes/shrinking.md) · [Cost law](notes/cost-law.md)
+[Sharp cost](../docs/constraints/sharp-cost.md) · [Shrinking](../docs/constraints/shrinking.md) · [Cost law](../docs/constraints/cost-law.md)
 
 **Observations**
 
-[Nonlinear](notes/nonlinear.md) · [Observation](notes/observation.md)
+[Nonlinear](../docs/constraints/nonlinear.md) · [Observation](../docs/constraints/observation.md)

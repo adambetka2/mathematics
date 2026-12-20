@@ -1,0 +1,33 @@
+Lipschitz field on the three-torus, spectral exponential Euler
+  mass^2=3.0 gain=1.0 t=0.4 size/bound=0.886610 separation/bound=0.882419
+  pass  decay and separation bounds
+  mass^2=1.0 gain=2.5 t=0.4 size/bound=0.881915 separation/bound=0.881958
+  pass  decay and separation bounds
+Yang-Mills energy identity at random potentials (no equation imposed)
+  largest source term=544.115 identity error=5.88e-09 Bianchi error=2.02e-10
+  pass  energy identity and Bianchi
+Color-locked SU(2) solution a''=-2a^3
+  amplitude=2.0 period=2.622058 period*amplitude=5.244115 energy drift=8.2e-14
+  amplitude=1.0 period=5.244115 period*amplitude=5.244115 energy drift=8.2e-14
+  amplitude=0.25 period=20.976460 period*amplitude=5.244115 energy drift=8.2e-14
+  pass  energy conservation and classical scaling
+Running coupling with an irrelevant remainder
+  scales=  100 g2 5.00e-02->0.1035 error=0.3356 bound=0.7758 marginal gain=4.014e+00 cap=1.834e+01
+  pass  remainder, logarithmic error and marginal gain
+  scales= 1000 g2 9.09e-03->0.1134 error=1.1849 bound=2.6923 marginal gain=1.371e+02 cap=2.425e+04
+  pass  remainder, logarithmic error and marginal gain
+  scales=10000 g2 9.90e-04->0.1300 error=2.3084 bound=5.2028 marginal gain=1.474e+04 cap=2.973e+08
+  pass  remainder, logarithmic error and marginal gain
+Independent two-state sites, flip probability 0.3 per layer
+  sites=   1 best global constant=0.400000 lower bound=0.083485 one-site constant=0.400000
+  pass  global constant exceeds the lower bound
+  sites=  10 best global constant=0.802383 lower bound=0.581788 one-site constant=0.400000
+  pass  global constant exceeds the lower bound
+  sites=  50 best global constant=0.996697 lower bound=0.987207 one-site constant=0.400000
+  pass  global constant exceeds the lower bound
+  sites= 200 best global constant=1.000000 lower bound=1.000000 one-site constant=0.400000
+  pass  global constant exceeds the lower bound
+Planar transport on the non-Abelian group S3, jump rate 0.8
+  one strip against 40 pieces=1.4e-16 decay=0.090717953 exact=0.090717953
+  pass  subdivision, centrality and rate
+All checks passed

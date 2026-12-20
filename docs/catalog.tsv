@@ -1,0 +1,199 @@
+area	module	path	wired	status	purpose	verify
+geometry	gromov.rigidity	76-rigidity/lean/gromov/rigidity.lean	main	proved	Cartan local & connected rigidity for q < s	./verify.sh rigidity
+geometry	gromov.micro	77-micro/lean/gromov/micro.lean	main	proved	Infinitesimal right inverse (q > s), Spencer lower bound (q <= s), short parametric lifting	./verify.sh
+geometry	gromov.joint	openness/lean/gromov/joint.lean	main	proved	De Leo smooth local metric openness for q > s	./verify.sh openness
+geometry	gromov.freedom	77-multiplicity/lean/gromov/freedom.lean	main	proved	Asymptotic bending derivative density q - s & multiplicity cubes	./verify.sh multiplicity
+geometry	gromov.curved	42-curved/lean/gromov/curved.lean	main	proved	Gromov 42 analytic/algebraic targets & smooth targets through n <= 9	./verify.sh curved
+geometry	gromov.curved_nonlinear	42-nonlinear/lean/gromov/curved_nonlinear.lean	main	partial	Gromov 42 smooth targets n <= 10, 12->80, 16->139; 11->67 reduced to Dilation.Lift	./verify.sh eleven
+geometry	gromov.equal_metrics	78-metrics/lean/gromov/equal_metrics.lean	main	partial	Gromov 78 C^0-dense equal-metric m-tuples on R^n & T^n + sharp isotropic obstructions	./verify.sh equal-metrics
+geometry	gromov.local_decomp	local/lean/gromov/local_decomp.lean	main	proved	Local Riemannian & 4D Lorentzian R^{10,1} embeddings, conformal threshold q >= s, Gromov 75	./verify.sh local-embed
+geometry	gromov.lorentz	lorentz/lean/gromov/lorentz.lean	main	proved	4D Lorentzian lifting in R^{10,1} & global split-signature R^{11,11} embedding	./verify.sh lorentz
+geometry	gromov.methods	methods/lean/gromov/unification.lean	main	proved	Shared adjoint value recovery, rank variation, jet avoidance, threshold unification	./verify.sh unification
+pde	higher_order_pde	higher-pde/lean/higher_order_pde.lean	main	proved	All-points openness for Psi_2 (G73-74) & Monge-Ampere/von Karman; odd-degree Waring bounds	./verify.sh higher-pde
+coloring	dpcoloring	coloring/lean/dpcoloring.lean	main	disproof	DP coloring non-polynomiality counterexample to Kaul-Mudrock Q7 (symbolic rank<=3 table)	./verify.sh dp-coloring
+constraints	gromov.physics	constraints/lean/gromov/physics.lean	main	proved	Einstein augmented F_x^+ recovery, sharp shrinking-ball cost, Borsuk-Ulam obstruction, YM Gauss law	./verify.sh einstein
+quantum	gromov.quantum	quantum/lean/gromov/quantum.lean	main	proved	Finite pulse control, minimax qubit error, OS transfer repair <-> gap, static sources	./verify.sh quantum
+quantum	gromov.quantum.gtg	quantum/lean/gromov/quantum/gtg.lean	ym_main	proved	Dynamical GTG core: nested depth-independent overlap, silent removal, orbit contraction	./verify.sh gtg-dynamics
+quantum	gromov.quantum.gtg.covariant	quantum/lean/gromov/quantum/gtg/covariant.lean	standalone	proved	Gauge-covariant dGTG evolution, constant YM flow, SU(2) compact transfer kernel	./verify.sh gtg-covariant
+conjectures	wave3.higher_freeness.conjecture	conjectures/lean/wave3/higher_freeness/conjecture.lean	Conjectures	proved	#26 De Leo, Conjecture 1 ($k$-free maps on $T^2$) — Proved for every $k \ge 2$	lake build Conjectures
+conjectures	wave3.homotopy_classes.proof	conjectures/lean/wave3/homotopy_classes/proof.lean	Conjectures	proved	#27 De Leo, formal homotopy classes of free maps on $T^n$ — Proved for every $n \ge 2$	lake build Conjectures
+conjectures	wave3.free_tori.proof	conjectures/lean/wave3/free_tori/proof.lean	Conjectures	proved	#25 G22, De Leo critical free maps on all tori — Proved + all cross dimensions classified	lake build Conjectures
+conjectures	wave3.mixed_hessian.proof	conjectures/lean/wave3/mixed_hessian/proof.lean	Conjectures	proved	#33 De Leo, cross-free maps with two odd factors — Proved (including $(2,3),(3,3)$)	lake build Conjectures
+conjectures	wave3.partial_freeness.proof	conjectures/lean/wave3/partial_freeness/proof.lean	Conjectures	proved	#31 De Leo, partial immersions to partially free maps — Proved	lake build Conjectures
+conjectures	wave3.free_surfaces.proof	conjectures/lean/wave3/free_surfaces/proof.lean	Conjectures	proved	#32 De Leo, free embeddings of closed surfaces in $\mathbb{R}^5$ — Partial (connected sums proved; surface classification external)	lake build Conjectures
+conjectures	wave3.differential_powers.proof	conjectures/lean/wave3/differential_powers/proof.lean	Conjectures	proved	#1 G45, entire differential powers — Proved (complex polynomials, all $p \ge 2$)	lake build Conjectures
+conjectures	wave3.nash_twist.proof	conjectures/lean/wave3/nash_twist/proof.lean	Conjectures	proved	#2 G60, entire Nash twist — Proved (polynomial twist, all $p \ge 2$)	lake build Conjectures
+conjectures	wave3.weighted_powers.proof	conjectures/lean/wave3/weighted_powers/proof.lean	Conjectures	proved	#3 G59, polynomial & entire weighted powers — Proved (complex & odd real classification + even obstruction)	lake build Conjectures
+conjectures	wave3.stein_sources.proof	conjectures/lean/wave3/stein_sources/proof.lean	Conjectures	proved	#4 G46, Stein sources — Proved (retract presentation; Docquier–Grauert external)	lake build Conjectures
+conjectures	wave3.differential_waring.proof	conjectures/lean/wave3/differential_waring/proof.lean	Conjectures	proved	#7 G13, differential Waring on manifolds — Proved ($(p+2)(S_p+n)$ compact, $2p(S_p+n)$ general)	lake build Conjectures
+conjectures	wave3.exact_cubes.proof	conjectures/lean/wave3/exact_cubes/proof.lean	Conjectures	proved	#8 G28, exact cubes — Proved ($5(S_3+n)$ compact, $6(S_3+n)$ general)	lake build Conjectures
+conjectures	wave3.representation_topology.proof	conjectures/lean/wave3/representation_topology/proof.lean	Conjectures	proved	#9 G15, topology of odd-power representations — Proved (stable null-homotopy)	lake build Conjectures
+conjectures	wave3.formal_realizations.proof	conjectures/lean/wave3/formal_realizations/proof.lean	Conjectures	proved	#10 G24, formal realizations — Proved (continuous manifold solutions at $S_p+n$)	lake build Conjectures
+conjectures	wave3.section_topology.proof	conjectures/lean/wave3/section_topology/proof.lean	Conjectures	proved	#11 G25, topology of formal section spaces — Proved (stable null-homotopy)	lake build Conjectures
+conjectures	wave3.minimum_width.general_quadratic	conjectures/lean/wave3/minimum_width/general_quadratic.lean	Conjectures	partial	#21 G44, minimum number of powers — Partial (null planes & quadratics excluded)	lake build Conjectures
+conjectures	wave3.local_realization.readme.md	conjectures/lean/wave3/local_realization/readme.md	Conjectures	public	#23 G53, higher-degree local realization — Already public	lake build Conjectures
+conjectures	wave3.globalization.proof	conjectures/lean/wave3/globalization/proof.lean	Conjectures	proved	#24 G54, globalization of odd-degree realization — Proved (compact realization; scaling open)	lake build Conjectures
+conjectures	wave3.elliptic_surfaces.bolza	conjectures/lean/wave3/elliptic_surfaces/bolza.lean	Conjectures	disproved	#30 G55, elliptic surface immersions — Disproved on the Bolza hyperbolic disk quotient	lake build Conjectures
+conjectures	wave3.analyticity.proof	conjectures/lean/wave3/analyticity/proof.lean	Conjectures	disproved	#14 G81A, automatic analyticity — Disproved on round spheres $S^n \to \mathbb{R}^q$ ($q \ge n+2$)	lake build Conjectures
+conjectures	wave3.multiplicity.proof	conjectures/lean/wave3/multiplicity/proof.lean	Conjectures	proved	#6 G77, global multiplicity — Proved (Hilbert cube $[0,1]^{\mathbb{N}}$ for $q > s_n$)	lake build Conjectures
+conjectures	wave3.ambient_diffeomorphisms.proof	conjectures/lean/wave3/ambient_diffeomorphisms/proof.lean	Conjectures	proved	#15 G33, ambient diffeomorphisms — Proved (local realization for compact embedded $M^n$)	lake build Conjectures
+conjectures	wave3.periodic_metrics.proof	conjectures/lean/wave3/periodic_metrics/proof.lean	Conjectures	proved	#16 G73, periodic higher metric maps $\Psi_2$ — Proved (all-points openness on $T^n$)	lake build Conjectures
+conjectures	wave3.analytic_targets.arbitrary	conjectures/lean/wave3/analytic_targets/arbitrary.lean	Conjectures	proved	#20 G42, cocompact locally analytic targets — Proved (arbitrary atlas, all $q > s_n$)	lake build Conjectures
+conjectures	wave3.split_signature.proof	conjectures/lean/wave3/split_signature/proof.lean	Conjectures	proved	#12 G38, universal split-signature formulas — Proved (order-zero bounds $q_- \ge s, q_+ \ge s+n$)	lake build Conjectures
+conjectures	wave3.quadrics.proof	conjectures/lean/wave3/quadrics/proof.lean	Conjectures	proved	#13 G39, other algebraic targets (quadrics) — Proved (horosphere example)	lake build Conjectures
+conjectures	wave3.jet_dimension.smooth	conjectures/lean/wave3/jet_dimension/smooth.lean	Conjectures	proved	#17 G74, minimum target dimension — Proved (jet lower bound $q \ge s + S_4$)	lake build Conjectures
+conjectures	wave3.mixed_decomposition.proof	conjectures/lean/wave3/mixed_decomposition/proof.lean	Conjectures	proved	#18 G58, mixed Nash decomposition — Proved (jet + Spencer inversion obstructions)	lake build Conjectures
+conjectures	wave3.weighted_pullbacks.smooth	conjectures/lean/wave3/weighted_pullbacks/smooth.lean	Conjectures	proved	#19 G75, weighted pullbacks — Proved (lower bound $\sum(q_i+1) \ge s$)	lake build Conjectures
+conjectures	wave3.equal_metrics.proof	conjectures/lean/wave3/equal_metrics/proof.lean	Conjectures	partial	#5 G78, equal metrics on surfaces — Partial (compact sources embedded in $\mathbb{R}^d$)	lake build Conjectures
+conjectures	wave3.smooth_targets.readme.md	conjectures/lean/wave3/smooth_targets/readme.md	Conjectures	pending	#22 G42, arbitrary smooth targets ($11 \to 67$) — Pending (Frobenius rigidity reduction WIP)	lake build Conjectures
+conjectures	wave3.analytic_immersions.proof	conjectures/lean/wave3/analytic_immersions/proof.lean	Conjectures	partial	#28 G2, real-analytic parallelizable manifolds — Partial (analytic warped tori)	lake build Conjectures
+conjectures	wave3.fibration.proof	conjectures/lean/wave3/fibration/proof.lean	Conjectures	partial	#29 G21, smooth fibration — Partial (circle transport)	lake build Conjectures
+conjectures	wave3.strain_correction.audit	conjectures/lean/wave3/strain_correction/audit.lean	Conjectures	partial	#36 Lewicka, Monge–Ampère / von Kármán flexibility — Already on `main`	lake build Conjectures
+conjectures	wave3.local_embedding.proof	conjectures/lean/wave3/local_embedding/proof.lean	Conjectures	partial	#40 Long, smooth local 4D embedding — Partial (Gram & quartic certificates)	lake build Conjectures
+conjectures	wave3.global_embedding.family	conjectures/lean/wave3/global_embedding/family.lean	Conjectures	partial	#41 Yang–Wang, global smooth embedding in $s+28$ — Partial (uniform correction estimates)	lake build Conjectures
+conjectures	wave3.center_symmetry.proof	conjectures/lean/wave3/center_symmetry/proof.lean	Conjectures	proved	#39 Chatterjee (`arXiv:2006.16229`), center symmetry $\Rightarrow$ confinement — Proved (fundamental 4D $SU(2)$, all $\beta$)	lake build Conjectures
+conjectures	wave3.area_quantifier.proof	conjectures/lean/wave3/area_quantifier/proof.lean	Conjectures	disproved	#34 Chatterjee 4.1, unrestricted area-law quantifier — Disproved ($SU(2) \hookrightarrow U(5)$ scope counterexample)	lake build Conjectures
+conjectures	wave3.continuum_quantifier.proof	conjectures/lean/wave3/continuum_quantifier/proof.lean	Conjectures	disproved	#35 Chatterjee 5.2, unrestricted continuum ansatz — Disproved ($SU(2) \hookrightarrow U(5)$ scope counterexample)	lake build Conjectures
+conjectures	wave3.gauss_extension.annulus	conjectures/lean/wave3/gauss_extension/annulus.lean	Conjectures	partial	#38 Oh–Tataru, YM excision & extension — Partial (4D critical $L^2$ covariant Hardy & annular extension)	lake build Conjectures
+conjectures	wave3.casimir_scaling.proof	conjectures/lean/wave3/casimir_scaling/proof.lean	Conjectures	partial	#42 Hong et al., scalar glueball Casimir scaling — Partial (exact spectral-limit equivalence)	lake build Conjectures
+conjectures	wave3.confinement.proof	conjectures/lean/wave3/confinement/proof.lean	Conjectures	partial	#45 Wilson confinement for fundamental $SU(2)$ — Partial (all-$\beta$ time decay + conditional area law)	lake build Conjectures
+conjectures	wave3.killing_data.proof	conjectures/lean/wave3/killing_data/proof.lean	Conjectures	partial	#37 Beig–Chruściel–Schoen, nongeneric KIDs — Partial (open dense formal vacuum 1-jet exclusion)	lake build Conjectures
+conjectures	wave3.null_dust.flat	conjectures/lean/wave3/null_dust/flat.lean	Conjectures	partial	#43 Touati, reverse Burnett for null dusts — Partial (2-term beam expansion & flat repair)	lake build Conjectures
+conjectures	wave3.reverse_burnett.interactions	conjectures/lean/wave3/reverse_burnett/interactions.lean	Conjectures	partial	#44 Huneau–Luk, reverse Burnett beyond $U(1)$ — Partial (combinatorial interaction avoidance)	lake build Conjectures
+ym-main	ym.main.local	ym/main/local.lean	ym_main	open-wired	Constructive local Clay Problem tables facade (Final + scale_anomaly + clay_track + multiscale_polymer)	lake build YMMain
+ym-main	ym.main.routes	ym/main/routes.lean	ym_main	ym_main	Constructive facade surfacing all wired & standalone YM Lean packages	lake build YMMain
+ym-main	YangMills.FinalV2.Problem	ym/main/v2/final_v2.lean	standalone-spec	open-spec	Self-contained Lean 4.32.0 Clay specification (Mathlib only, 330 pinned spec modules)	cd ym/main/v2 && lake env lean final_v2.lean
+ym-wightman	wightman.openai_continuum_adapter	ym/lean/wightman/openai_continuum_adapter.lean	pinned-run	conditional	Stripped OpenAI 4D Continuum Yang–Mills Adapter (`openai_continuum_adapter.lean`)	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.openai_shift	ym/lean/wightman/openai_shift.lean	pinned-run	conditional	A single translated periodic boundary condition as a gap test	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.opposite_realizes	ym/lean/wightman/opposite_realizes.lean	pinned-run	conditional	The two opposite-slice criteria on the pinned Wilson mesh. The finite	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.opposite_transfer	ym/lean/wightman/opposite_transfer.lean	pinned-run	conditional	Conditional bridge to the pinned Wightman interface. The matching	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.physical_decay	ym/lean/wightman/physical_decay.lean	pinned-run	conditional	The dynamical target for four-dimensional Wilson Yang–Mills theory.	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.physical_decay_check	ym/lean/wightman/physical_decay_check.lean	pinned-run	conditional	Statement audit only. Compare the rate on the very same refinement in	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.physical_decay_joint	ym/lean/wightman/physical_decay_joint.lean	pinned-run	conditional	Necessary simultaneous finite-volume signatures of a counterexample.	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.physical_decay_obstruction	ym/lean/wightman/physical_decay_obstruction.lean	pinned-run	conditional	Exact negation on realized refinements and a scalar spectral control.	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.physical_decay_scale	ym/lean/wightman/physical_decay_scale.lean	pinned-run	conditional	A Wilson trajectory cannot enter the small-volume saddle regime	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.pressure_certificate	ym/lean/wightman/pressure_certificate.lean	pinned-run	conditional	A finite certificate on any fixed window, using mean energies at	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.pressure_descent	ym/lean/wightman/pressure_descent.lean	pinned-run	conditional	A finite sequence of pressure comparisons on the same Wilson family.	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.pressure_grid	ym/lean/wightman/pressure_grid.lean	pinned-run	conditional	Finite sampling of the coupling integral, with certified errors for every	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.pressure_plateau	ym/lean/wightman/pressure_plateau.lean	pinned-run	conditional	A bounded initial pressure and strictly subunit excited ratios on	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.realized_drops	ym/lean/wightman/realized_drops.lean	pinned-run	conditional	Apply the three-time test to the run's own continuum limit.	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_account	ym/lean/wightman/shift_account.lean	pinned-run	conditional	Accounting for finite insertions in the ordinary Wilson law	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_bits	ym/lean/wightman/shift_bits.lean	pinned-run	conditional	A single fair bit chooses between ordinary opposite slices and a translation	CHECK_SHIFT=bits sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_block	ym/lean/wightman/shift_block.lean	pinned-run	conditional	Detecting the stress response in a spatial block	CHECK_SHIFT=block sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_boost	ym/lean/wightman/shift_boost.lean	pinned-run	conditional	One discrete spatial translation detects every positive energy	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_box	ym/lean/wightman/shift_box.lean	pinned-run	conditional	One fixed smooth energy-density test	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_bump	ym/lean/wightman/shift_bump.lean	pinned-run	conditional	Shrinking tensor tests on the exact joint configuration space	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_charge	ym/lean/wightman/shift_charge.lean	pinned-run	conditional	One fixed energy-density vector detects the mass threshold	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_closure	ym/lean/wightman/shift_closure.lean	pinned-run	conditional	What must be supplied for the Wilson proof?	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_common	ym/lean/wightman/shift_common.lean	pinned-run	conditional	Common translations and adjoints inside each individual phase	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_complex	ym/lean/wightman/shift_complex.lean	pinned-run	conditional	A complex estimate at precisely the Realizes cutoffs	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_copies	ym/lean/wightman/shift_copies.lean	pinned-run	conditional	All fixed endpoint moments are ordinary separated correlations	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_cut	ym/lean/wightman/shift_cut.lean	pinned-run	conditional	Cutting an arbitrary ordered configuration into two positive words	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_decode	ym/lean/wightman/shift_decode.lean	pinned-run	conditional	Reading the periodic tape as the published Wilson configuration	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_detector_coupling	ym/lean/wightman/shift_detector_coupling.lean	pinned-run	conditional	In the ShiftStress workspace, compile quantum_rigidity/detector_coupling.lean	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_diagonal	ym/lean/wightman/shift_diagonal.lean	pinned-run	conditional	The reflected diagonal controls every mixed pair	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_direction	ym/lean/wightman/shift_direction.lean	pinned-run	conditional	Analytic change of the direction of differentiation	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_edge	ym/lean/wightman/shift_edge.lean	pinned-run	conditional	The one shifted partition function theorem	CHECK_SHIFT=edge sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_eighth	ym/lean/wightman/shift_eighth.lean	pinned-run	conditional	The proposed m = floor(R/8) test of shift-bits.md §3. Choose a valid	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_energy	ym/lean/wightman/shift_energy.lean	pinned-run	conditional	Scalar spectral calculus for the local charge	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_frame	ym/lean/wightman/shift_frame.lean	pinned-run	conditional	Separated words, exact finite coordinates and locality	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_glue	ym/lean/wightman/shift_glue.lean	pinned-run	conditional	Discharging the finite gluing premise from the pinned Wilson data	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_gtg	ym/lean/wightman/shift_gtg.lean	pinned-run	conditional	Reflection and propagation on the actual unselected stress sequence.	CHECK_SHIFT=gtg sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_hierarchy	ym/lean/wightman/shift_hierarchy.lean	pinned-run	conditional	From the Wilson construction interface to the shift test	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_implements	ym/lean/wightman/shift_implements.lean	pinned-run	conditional	The local time translation identity at finite radius	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_innovation	ym/lean/wightman/shift_innovation.lean	pinned-run	conditional	The varying-slab criterion (stress-innovation.md §1). The finite Gram	CHECK_SHIFT=innovation sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_local	ym/lean/wightman/shift_local.lean	pinned-run	conditional	An interface with identities of finite words as input	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_locality	ym/lean/wightman/shift_locality.lean	pinned-run	conditional	Spacelike separation along one axis	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_mean	ym/lean/wightman/shift_mean.lean	pinned-run	conditional	From unselected Euclidean readings to the sharp selected edge	CHECK_SHIFT=mean sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_mixture	ym/lean/wightman/shift_mixture.lean	pinned-run	conditional	A sparse diagonal criterion on the unselected Euclidean hierarchy	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_odd	ym/lean/wightman/shift_odd.lean	pinned-run	conditional	Finite periodic error for time-odd probes, pairing a stress token with its	CHECK_SHIFT=odd sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_packing	ym/lean/wightman/shift_packing.lean	pinned-run	conditional	Sharp edge from packed odd probes, stress-packing.md (2). The success	CHECK_SHIFT=packing sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_padded	ym/lean/wightman/shift_padded.lean	pinned-run	conditional	Reflection positivity of padded Euclidean words	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_plateau	ym/lean/wightman/shift_plateau.lean	pinned-run	conditional	The constant commutator and its exponential bound	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_point	ym/lean/wightman/shift_point.lean	pinned-run	conditional	One point pair controls the entire two-field channel	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_products	ym/lean/wightman/shift_products.lean	pinned-run	conditional	Unbounded products in spacelike separated words	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_profiles	ym/lean/wightman/shift_profiles.lean	pinned-run	conditional	Continuing a smeared reflected pair	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_radial	ym/lean/wightman/shift_radial.lean	pinned-run	conditional	Radial lower bound on the stress cost. The boost identity for the phase	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_radial_transfer	ym/lean/wightman/shift_radial_transfer.lean	pinned-run	conditional	From a phase boost integral to stress power decay	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_rates	ym/lean/wightman/shift_rates.lean	pinned-run	conditional	Propagating the single time-derivative estimate to a total set	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_read	ym/lean/wightman/shift_read.lean	pinned-run	conditional	The reflected translated reading as four ordinary moments	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_realizes	ym/lean/wightman/shift_realizes.lean	pinned-run	conditional	Shifted trace on the selected hierarchy of Construction.Realizes	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_register	ym/lean/wightman/shift_register.lean	pinned-run	conditional	Two separated readouts of bounded approximations to one stress difference.	CHECK_SHIFT=register sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_resolvent	ym/lean/wightman/shift_resolvent.lean	pinned-run	conditional	Local prediction losses and pointwise approximation on the realized hierarchy.	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_response	ym/lean/wightman/shift_response.lean	pinned-run	conditional	The optimizer in stress-response.md is tested two indices earlier after	CHECK_SHIFT=response sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_sensor	ym/lean/wightman/shift_sensor.lean	pinned-run	conditional	From a single stress measurement to the whole time signal	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_shell	ym/lean/wightman/shift_shell.lean	pinned-run	conditional	Interface in stress-dilation.md. The positive measure absorbs the	CHECK_SHIFT=shell sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_signal	ym/lean/wightman/shift_signal.lean	pinned-run	conditional	Calculus of finite marked words on the periodic Wilson tape	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_simple	ym/lean/wightman/shift_simple.lean	pinned-run	conditional	A short continuum criterion for a positive edge. Only the two- and four-copy	CHECK_SHIFT=simple sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_single	ym/lean/wightman/shift_single.lean	pinned-run	conditional	Equation (8) in stress-divergence.md. The translated odd Gram data	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_stress	ym/lean/wightman/shift_stress.lean	pinned-run	conditional	A single unselected Wilson stress pair	CHECK_SHIFT=stress sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_surface	ym/lean/wightman/shift_surface.lean	pinned-run	conditional	Translating the joint tempered boundary	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_tensor	ym/lean/wightman/shift_tensor.lean	pinned-run	conditional	Real translations and the cyclic Wightman words	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_total	ym/lean/wightman/shift_total.lean	pinned-run	conditional	Compact words are total in each published phase	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_track	ym/lean/wightman/shift_track.lean	pinned-run	conditional	Integer lifts of separated insertions in ordered limits	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_transverse	ym/lean/wightman/shift_transverse.lean	pinned-run	conditional	The mixture bound (7) of stress-boost-bound.md for the actual unselected	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_wave	ym/lean/wightman/shift_wave.lean	pinned-run	conditional	Euclidean translated readings in the actual time tube	CHECK_SHIFT=wave sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_wilson	ym/lean/wightman/shift_wilson.lean	pinned-run	conditional	Relabeling the pinned Wilson family for the shifted trace	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_window	ym/lean/wightman/shift_window.lean	pinned-run	conditional	Moving sign comparisons for the actual stress mark (shift-bits.md §3).	CHECK_SHIFT=window sh checks/openai_continuum.sh
+ym-wightman	wightman.shift_words	ym/lean/wightman/shift_words.lean	pinned-run	conditional	Translation derivatives of local polynomials	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.stress_three	ym/lean/wightman/stress_three.lean	pinned-run	conditional	A realized hierarchy cannot have vanishing centered third stress moments.	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.wightman_gap	ym/lean/wightman/wightman_gap.lean	pinned-run	conditional	Spectral and scale tests on the actual Wilson and Wightman types of	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym-wightman	wightman.word_drops	ym/lean/wightman/word_drops.lean	pinned-run	conditional	A direct three-time test on the Wightman theory. Subtraction removes	CHECK_SHIFT=closure sh checks/openai_continuum.sh
+ym	ym_mass_gap.angular	ym/lean/ym_mass_gap/angular.lean	standalone	proved/bridge	Collective response to link rotations in the four-dimensional SU(2) Wilson law	lake build +ym_mass_gap.angular
+ym	ym_mass_gap.assembly	ym/lean/ym_mass_gap/assembly.lean	standalone	proved/bridge	Public assembly module for NEON 5 (4D Yang–Mills proof search)	./verify.sh assembly
+ym	ym_mass_gap.axis	ym/lean/ym_mass_gap/axis.lean	standalone	proved/bridge	A conditional one-axis test for a supplied continuous OS system.	./verify.sh ym-axis
+ym	ym_mass_gap.axis_continuum	ym/lean/ym_mass_gap/axis_continuum.lean	standalone	proved/bridge	One continuum theory throughout the dyadic test. These are implications.	./verify.sh axis-continuum
+ym	ym_mass_gap.bending	ym/lean/ym_mass_gap/bending.lean	standalone	proved/bridge	YM package bending	./verify.sh bending
+ym	ym_mass_gap.clay_track	ym/lean/ym_mass_gap/clay_track.lean	wired	proved/bridge	Universal Clay Track Package (`ym_mass_gap.clay_track`)	./verify.sh clay-track
+ym	ym_mass_gap.compensation	ym/lean/ym_mass_gap/compensation.lean	routes	proved/bridge	How much of an excitation's cost the vacuum can cancel.	./verify.sh ym-compensation
+ym	ym_mass_gap.continuum_bridge	ym/lean/ym_mass_gap/continuum_bridge.lean	standalone	proved/bridge	Continuum & Periodic Torus Matching Bridges (`ym_mass_gap.continuum_bridge`)	./verify.sh continuum-bridge
+ym	ym_mass_gap.continuum_target	ym/lean/ym_mass_gap/continuum_target.lean	standalone	proved/bridge	YM package continuum_target	./verify.sh continuum-target
+ym	ym_mass_gap.crossing	ym/lean/ym_mass_gap/crossing.lean	standalone	proved/bridge	YM package crossing	./verify.sh crossing
+ym	ym_mass_gap.defs	ym/lean/ym_mass_gap/defs.lean	standalone	proved/bridge	Core Definitions for `YMMassGap`	lake build +ym_mass_gap.defs
+ym	ym_mass_gap.derived	ym/lean/ym_mass_gap/derived.lean	standalone	proved/bridge	Derivations of inputs to the Yang–Mills spectral and vacuum arguments.	./verify.sh ym-derived
+ym	ym_mass_gap.descent	ym/lean/ym_mass_gap/descent.lean	standalone	proved/bridge	YM package descent	./verify.sh descent
+ym	ym_mass_gap.entropy	ym/lean/ym_mass_gap/entropy.lean	standalone	proved/bridge	The fundamental Wilson action and the transverse link force on symmetric tori.	./verify.sh ym-entropy
+ym	ym_mass_gap.feedback	ym/lean/ym_mass_gap/feedback.lean	standalone	proved/bridge	YM package feedback	./verify.sh feedback
+ym	ym_mass_gap.final	ym/lean/ym_mass_gap/final.lean	wired	proved/bridge	Four-dimensional quantum Yang–Mills existence and mass gap	./verify.sh ym-final
+ym	ym_mass_gap.freedom	ym/lean/ym_mass_gap/freedom.lean	standalone	proved/bridge	Which freedoms can a gauge vacuum offer a disturbance?	./verify.sh ym-freedom
+ym	ym_mass_gap.holonomy	ym/lean/ym_mass_gap/holonomy.lean	standalone	proved/bridge	Local curvature and memory in Wilson theory	lake build +ym_mass_gap.holonomy
+ym	ym_mass_gap.identifiability	ym/lean/ym_mass_gap/identifiability.lean	standalone	proved/bridge	YM package identifiability	./verify.sh identifiability
+ym	ym_mass_gap.infrared	ym/lean/ym_mass_gap/infrared.lean	standalone	proved/bridge	Infrared Structure of the Pure 3+1-Dimensional Yang–Mills Vacuum (`ym_mass_gap.infrared`)	./verify.sh infrared
+ym	ym_mass_gap.layer	ym/lean/ym_mass_gap/layer.lean	standalone	proved/bridge	The two-sided Wilson bond integral at the flat background.	./verify.sh ym-layer
+ym	ym_mass_gap.locality	ym/lean/ym_mass_gap/locality.lean	standalone	proved/bridge	Identities for the vacuum score, dual estimates and transported tests.	./verify.sh ym-locality
+ym	ym_mass_gap.master_assembly	ym/lean/ym_mass_gap/master_assembly.lean	wired	proved/bridge	Master Clay Assembly & Birkhoff–Hopf Projective Slab Contraction (`ym_mass_gap.master_assembly`)	./verify.sh master-assembly
+ym	ym_mass_gap.moment_twins	ym/lean/ym_mass_gap/moment_twins.lean	standalone	proved/bridge	Positive energy laws with identical moments of all nonnegative integer	lake build +ym_mass_gap.moment_twins
+ym	ym_mass_gap.multiscale_polymer	ym/lean/ym_mass_gap/multiscale_polymer.lean	wired	proved/bridge	Multiscale Blocked Polymer RG & Exact Balaban Coarse-Graining (`ym_mass_gap.multiscale_polymer`)	./verify.sh multiscale-polymer
+ym	ym_mass_gap.nonabelian_rigidity	ym/lean/ym_mass_gap/nonabelian_rigidity.lean	routes	proved/bridge	Non-Abelian Rigidity Package (`ym_mass_gap.nonabelian_rigidity`)	./verify.sh nonabelian-rigidity
+ym	ym_mass_gap.opposite	ym/lean/ym_mass_gap/opposite.lean	standalone	proved/bridge	YM package opposite	./verify.sh ym-opposite
+ym	ym_mass_gap.overlap	ym/lean/ym_mass_gap/overlap.lean	standalone	proved/bridge	Loop angle tests and propagation with the positive Wilson transfer.	./verify.sh ym-overlap
+ym	ym_mass_gap.periodic	ym/lean/ym_mass_gap/periodic.lean	standalone	proved/bridge	A sufficient condition using periodic second and fourth moments. This	./verify.sh ym-periodic
+ym	ym_mass_gap.periodic_phase	ym/lean/ym_mass_gap/periodic_phase.lean	standalone	proved/bridge	The thermal loss test passes from a mixture to every phase, including	./verify.sh ym-periodic
+ym	ym_mass_gap.periodic_square	ym/lean/ym_mass_gap/periodic_square.lean	standalone	proved/bridge	Comparison of the three extended-period numerators to measurements on	lake build +ym_mass_gap.periodic_square
+ym	ym_mass_gap.plaquette_decay	ym/lean/ym_mass_gap/plaquette_decay.lean	routes	proved/bridge	YM package plaquette_decay	./verify.sh plaquette-decay
+ym	ym_mass_gap.quantum_rigidity	ym/lean/ym_mass_gap/quantum_rigidity.lean	routes	proved/bridge	Quantum rigidity and flexibility. For the assumptions of each route,	./verify.sh quantum-rigidity
+ym	ym_mass_gap.response	ym/lean/ym_mass_gap/response.lean	standalone	proved/bridge	YM package response	./verify.sh response
+ym	ym_mass_gap.rigidity_step	ym/lean/ym_mass_gap/rigidity_step.lean	standalone	proved/bridge	YM package rigidity_step	./verify.sh rigidity-step
+ym	ym_mass_gap.rotation_shear	ym/lean/ym_mass_gap/rotation_shear.lean	routes	proved/bridge	Quantum rigidity, flexibility, and rotation-shear contraction (`ym_mass_gap.rotation_shear`)	./verify.sh rotation-shear
+ym	ym_mass_gap.scale_anomaly	ym/lean/ym_mass_gap/scale_anomaly.lean	wired	proved/bridge	Scale-Anomaly Heat-Capacity Shield, Bulk-Variance Cancellation, and Intensive Strain Compensation	lake build +ym_mass_gap.scale_anomaly
+ym	ym_mass_gap.self_rotor	ym/lean/ym_mass_gap/self_rotor.lean	standalone	proved/bridge	YM package self_rotor	./verify.sh selfrotor
+ym	ym_mass_gap.shift	ym/lean/ym_mass_gap/shift.lean	standalone	proved/bridge	Shifted Wilson gluing	./verify.sh ym-shift
+ym	ym_mass_gap.slice_swap	ym/lean/ym_mass_gap/slice_swap.lean	standalone	proved/bridge	Estimates for deciding whether the next two slices have been exchanged.	lake build +ym_mass_gap.slice_swap
+ym	ym_mass_gap.sparse_pressure	ym/lean/ym_mass_gap/sparse_pressure.lean	standalone	proved/bridge	Spectral exclusion from sparse positive-time triples on any family of	./verify.sh ym-sparse-pressure
+ym	ym_mass_gap.strand	ym/lean/ym_mass_gap/strand.lean	standalone	proved/bridge	Conditional screening for selected links. The Gibbs disintegration,	./verify.sh ym-strand
+ym	ym_mass_gap.stress_estimates	ym/lean/ym_mass_gap/stress_estimates.lean	standalone	proved/bridge	YM package stress_estimates	./verify.sh ym-stress-estimates
+ym	ym_mass_gap.strings	ym/lean/ym_mass_gap/strings.lean	routes	proved/bridge	Confinement, Scalar Glueball Casimir Scaling, and Neutral–Flux Comparison	./verify.sh strings
+ym	ym_mass_gap.strip_response	ym/lean/ym_mass_gap/strip_response.lean	standalone	proved/bridge	The response of the pressure to the coupling, for lattice gauge theories	./verify.sh strip-response
+ym	ym_mass_gap.thermal	ym/lean/ym_mass_gap/thermal.lean	wired	proved/bridge	YM package thermal	./verify.sh ym-thermal
+ym	ym_mass_gap.thermal_bridge	ym/lean/ym_mass_gap/thermal_bridge.lean	standalone	proved/bridge	YM package thermal_bridge	./verify.sh ym-thermal-bridge
+ym	ym_mass_gap.torus	ym/lean/ym_mass_gap/torus.lean	standalone	proved/bridge	Finite-volume results for gauge theories on the four-torus, for the Haar	./verify.sh ym-torus
+ym	ym_mass_gap.turning	ym/lean/ym_mass_gap/turning.lean	standalone	proved/bridge	YM package turning	./verify.sh turning
+ym	ym_mass_gap.twoway	ym/lean/ym_mass_gap/twoway.lean	standalone	proved/bridge	The square measurement for periodic autocorrelations	lake build +ym_mass_gap.twoway
+ym	ym_mass_gap.vacuum	ym/lean/ym_mass_gap/vacuum.lean	wired	proved/bridge	Primary route. The detector and balance use one centered state.	./verify.sh ym-vacuum
+ym	ym_mass_gap.volume_gap	ym/lean/ym_mass_gap/volume_gap.lean	routes	proved/bridge	Volume-Uniform Mass Gap in Physical Units (`ym_mass_gap.volume_gap`)	./verify.sh volume-gap
+ym	ym_mass_gap.windows	ym/lean/ym_mass_gap/windows.lean	standalone	proved/bridge	Resolving an energy threshold with early Euclidean measurements	lake build +ym_mass_gap.windows
+ym	ym_mass_gap.classical_result	ym/lean/ym_mass_gap/classical_result	standalone	proved/bridge	YM submodule directory (4 Lean files)	lake build +ym_mass_gap.classical_result
+ym	ym_mass_gap.lattice	ym/lean/ym_mass_gap/lattice	standalone	proved/bridge	YM submodule directory (48 Lean files)	lake build +ym_mass_gap.lattice
+ym	ym_mass_gap.path_loss	ym/lean/ym_mass_gap/path_loss	standalone	proved/bridge	YM submodule directory (8 Lean files)	lake build +ym_mass_gap.path_loss
+ym	ym_mass_gap.quantum	ym/lean/ym_mass_gap/quantum	standalone	proved/bridge	YM submodule directory (3 Lean files)	lake build +ym_mass_gap.quantum
+ym	ym_mass_gap.shared	ym/lean/ym_mass_gap/shared	standalone	proved/bridge	YM submodule directory (2 Lean files)	lake build +ym_mass_gap.shared

@@ -1,0 +1,80 @@
+================================================================================
+STEP 4 LAB: INTERMEDIATE-COUPLING BARRIER, CHARACTER POLYMER THRESHOLD,
+SHARP S^3 L^1/TV DOBRUSHIN, AND 4D SU(2) vs. U(1) 2^4 BLOCK-SPIN RG FLOW
+================================================================================
+
+[1] SHARP ALL-r S^3 L^1 / TOTAL-VARIATION SENSITIVITY (vs. Cauchy-Schwarz 1/4)
+  Exact r=0 value: 2/(3*pi) = 0.212207  (vs 1/4 = 0.250000)
+       r    TV_rad(r)    TV_trn(r)     u_1/2(r)          r/4  u_1/2 <= r/4
+    0.00     0.212207     0.212207     0.000000     0.000000          True
+    0.20     0.211520     0.211995     0.049917     0.050000          True
+    0.50     0.207996     0.210900     0.123718     0.125000          True
+    1.00     0.196468     0.207198     0.240194     0.250000          True
+    1.50     0.180296     0.201663     0.344144     0.375000          True
+    2.00     0.162411     0.194988     0.433127     0.500000          True
+    3.00     0.129273     0.180581     0.567924     0.750000          True
+    5.00     0.085931     0.155310     0.719341     1.250000          True
+   10.00     0.044909     0.118123     0.854185     2.500000          True
+   20.00     0.022816     0.086392     0.925988     5.000000          True
+  --> Global supremum TV_S3 = 0.212207 = 2/(3*pi) (achieved at r = 0, monotone decreasing!)
+  --> Sharp single-link Dobrushin radius:
+      - Cauchy-Schwarz 1/4 (proved in Module 30):  full |beta| < 1/9 = 0.11111, axial |beta| < 1/7 = 0.14286
+      - Sharp L^1 TV 2/(3*pi):                     full |beta| < pi/24 = 0.13090, axial |beta| < 3*pi/56 = 0.16830
+
+[2] EXACT 4D CHARACTER-EXPANSION POLYMER WEIGHTS & OSTERWALDER-SEILER KP THRESHOLD
+    In 4D, each plaquette shares links with 4*(2*3 - 1) = 20 other plaquettes (degree d_p = 20);
+    Wait: each of 4 links touches 5 other plaquettes -> 20 neighbors (12 sharing 1 link in diff planes, etc.).
+    By Klarner/Ruelle lattice-animal bound, # connected animals of n plaquettes containing p0 <= (e * 20)^n,
+    and minimal closed 2-surface in 4D is a 3-cube boundary of area A_min = 6 plaquettes.
+    Kotecky-Preiss criterion with per-plaquette polymer weight rho(beta):
+      sum_{n >= 6} N_closed(n) * rho(beta)^n * exp(c * n) <= c.
+    Crude universal animal threshold: rho_L2(beta) < 1 / (e * 20) = 0.01839 (or Osterwalder-Seiler L^1).
+    Tighter Seiler (1982) closed-surface threshold: u_{1/2}(beta) < ~1/12 = 0.0833 (exact 1st-order cube weight: 4 * 6 * u^6).
+    beta   u_1/2(SU2)   ||w/c0-1||_2   sum(2j+1)^2 u_j     u_1(U1)     (u_1/2)^6
+   0.100     0.024990       0.049995          0.103791    0.049938     2.435e-10
+   0.143     0.035720       0.071485          0.150786    0.071318     2.077e-09
+   0.250     0.062338       0.124919          0.274046    0.124034     5.868e-08
+   0.500     0.123718       0.249355          0.598253    0.242500     3.586e-06
+   0.750     0.183254       0.372847          0.974850    0.350887     3.787e-05
+   1.000     0.240194       0.494975          1.404882    0.446390     1.920e-04
+   1.500     0.344144       0.733761          2.424042    0.596133     1.661e-03
+   2.000     0.433127       0.963666          3.645344    0.697775     6.602e-03
+   2.250     0.471951       1.074965          4.326286    0.734840     1.105e-02
+   2.600     0.520342       1.226622          5.352239    0.775451     1.985e-02
+  Threshold [SU(2) L^2 char norm <= 1/(e*20) = 0.01839 (crude 4D KP)]: beta_max = 0.0368
+  Threshold [SU(2) L^2 char norm <= 1/6 = 0.1667 (closed-surface KP)]: beta_max = 0.3337
+  Threshold [SU(2) fundamental u_1/2 <= 1/6 = 0.1667]: beta_max = 0.6794
+  Threshold [SU(2) fundamental u_1/2 <= 1/4 = 0.2500]: beta_max = 1.0445
+
+[3] 4D SU(2) NON-PERTURBATIVE 2^4 SWENDSEN-APE BLOCK-SPIN RG FLOW (L=4 -> L=2)
+   beta    <P_fine>     <P_blk>   beta_eff    Delta_b  <R_blk>/<P_b>^2   GTG_fine    GTG_blk  GTG_ratio
+   0.25     0.06232    -0.00114     0.0000    -0.2500        8127.1427    0.74106    0.75182      1.015
+   0.50     0.12536    -0.00685     0.0000    -0.5000         130.6641    0.73471    0.76055      1.035
+   1.00     0.24456     0.01625     0.0652    -0.9348         -20.4816    0.69245    0.76776      1.109
+   1.50     0.35927     0.03814     0.1530    -1.3470           6.8047    0.61939    0.75322      1.216
+   1.80     0.44115     0.08702     0.3479    -1.4521           2.1826    0.55275    0.74390      1.346
+   2.00     0.50421     0.14427     0.5793    -1.4207           0.7941    0.49936    0.75253      1.507
+   2.20     0.56751     0.25318     1.0376    -1.1624           1.5164    0.43454    0.71070      1.636
+   2.40     0.63232     0.40605     1.6714    -0.7286           1.4314    0.36048    0.59734      1.657
+   2.60     0.67292     0.47374     1.9034    -0.6966           1.3186    0.30957    0.54763      1.769
+   2.80     0.70339     0.54093     2.1160    -0.6840           1.2326    0.27304    0.48255      1.767
+
+  Measured non-perturbative 2^4 RG trajectory starting at beta_0 = 2.60:
+    RG step k = 0 (scale 2^0 a): beta_k = 2.6000  
+    RG step k = 1 (scale 2^1 a): beta_k = 1.9034  
+    RG step k = 2 (scale 2^2 a): beta_k = 0.4675  
+    RG step k = 3 (scale 2^3 a): beta_k = 0.0000  <-- INSIDE PROVED AXIAL DOBRUSHIN BASIN (beta < 1/7 = 0.1429)!
+    (Also inside full 4D Dobrushin basin beta < 1/9 = 0.1111!)
+
+[4] 4D U(1) CONTRAST ON IDENTICAL 4^4 -> 2^4 SWENDSEN-APE BLOCKING (Coulomb transition beta_c ~ 1.01)
+   beta    <P_fine>     <P_blk>   beta_eff    Delta_b                Regime
+   0.50     0.24222     0.00488     0.0101    -0.4899  CONFINED (beta < 1.01)
+   0.80     0.39486     0.05027     0.1038    -0.6962  CONFINED (beta < 1.01)
+   1.00     0.61608     0.36864     0.7485    -0.2515  CONFINED (beta < 1.01)
+   1.15     0.73789     0.63964     1.0290    -0.1210   COULOMB (massless!)
+   1.40     0.79842     0.74146     1.1647    -0.2353   COULOMB (massless!)
+   1.80     0.84950     0.80921     1.4845    -0.3155   COULOMB (massless!)
+   2.20     0.87927     0.84441     1.7602    -0.4398   COULOMB (massless!)
+
+Elapsed: 9.8s
+DONE.

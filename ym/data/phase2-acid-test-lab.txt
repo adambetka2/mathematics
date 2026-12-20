@@ -1,0 +1,62 @@
+================================================================================
+LAB 2A: TCS COMPLEX RATIO-RG & FISHER-ZERO STRIP (2D O(3)/O(2) & 4D SU(2)/U(1))
+================================================================================
+
+[2A-1] Real-axis 2D MK (r=2, b=2): 2D O(3) (curved S^2) vs 2D O(2) (flat S^1):
+  beta=1.0 | 2D O(3): u1=0.3130 -> 15step=0.00000 (b_eff: 0.861->0.805, d=-0.0561) | 2D O(2): u1=0.4464 -> 15step=0.51290 (b_eff: 0.620->0.695, d=+0.0748)
+  beta=2.0 | 2D O(3): u1=0.5373 -> 15step=0.08297 (b_eff: 1.610->1.743, d=+0.1336) | 2D O(2): u1=0.6978 -> 15step=0.75949 (b_eff: 1.389->1.704, d=+0.3143)
+  beta=4.0 | 2D O(3): u1=0.7507 -> 15step=0.68373 (b_eff: 3.487->3.744, d=+0.2575) | 2D O(2): u1=0.8635 -> 15step=0.87751 (b_eff: 3.407->3.734, d=+0.3262)
+  beta=8.0 | 2D O(3): u1=0.8750 -> 15step=0.86073 (b_eff: 7.489->7.747, d=+0.2584) | 2D O(2): u1=0.9352 -> 15step=0.93814 (b_eff: 7.467->7.743, d=+0.2753)
+
+[2A-2] Complex Strip Zero-Free & Contraction Test (z = beta + i*y, y = 0.25):
+       Does complexified MK flow stay bounded & flow to u1=0 (zero-free strip!) for O(3) vs blow up/oscillate for O(2)?
+  z=1.0+0.25i | 2D O(3) after 25 steps: |u1|=0.00000 (min|c0|=0.2402)    | 2D O(2): |u1|=0.58258 (min|c0|=0.3020)
+  z=2.0+0.25i | 2D O(3) after 25 steps: |u1|=0.00000 (min|c0|=0.1240)    | 2D O(2): |u1|=0.76350 (min|c0|=0.2060)
+  z=4.0+0.25i | 2D O(3) after 25 steps: |u1|=0.56923 (min|c0|=0.0624)    | 2D O(2): |u1|=0.87800 (min|c0|=0.1433)
+
+[2A-3] Complex Strip Zero-Free Test for 4D SU(2) vs 4D U(1) MK (r=4, b=2) at z = beta + 0.20i:
+  z=1.0+0.20i | 4D SU(2) after 25 steps: |u1|=0.00000 (min|c0|=0.0873)    | 4D U(1): |u1|=0.58594 (min|c0|=0.2045)
+  z=2.2+0.20i | 4D SU(2) after 25 steps: |u1|=0.00000 (min|c0|=0.0290)    | 4D U(1): |u1|=0.78937 (min|c0|=0.1362)
+  z=4.0+0.20i | 4D SU(2) after 25 steps: |u1|=0.00000 (min|c0|=0.0121)    | 4D U(1): |u1|=0.87989 (min|c0|=0.1005)
+
+================================================================================
+LAB 2B: BBD STOCHASTIC LOCALIZATION / HUBBARD-STRATONOVICH ON 2D O(3) vs 2D O(2)
+================================================================================
+  [2B-1] Single-scale BBD Hubbard-Stratonovich threshold (requires M^{-1} > (1/N) I => ||M|| < N):
+         Since A has spectrum [-4, 4], minimal shift m=4 gives ||beta*(A+4I)|| = 8*beta < N => beta < N/8!
+    O(2) = S^1: max_rad=0.50000, max_trans=0.50000, 1/N=0.50000 => single-scale BBD LSI holds for beta < 0.2500
+    O(3) = S^2: max_rad=0.33333, max_trans=0.33333, 1/N=0.33333 => single-scale BBD LSI holds for beta < 0.3750
+    O(4) = S^3: max_rad=0.25000, max_trans=0.25000, 1/N=0.25000 => single-scale BBD LSI holds for beta < 0.5000
+  [2B-2] HONEST CHECK on Multiscale Polchinski Flow for 2D O(3) vs 2D O(2):
+         Compute the 1-loop Polchinski effective potential beta_eff(t) after integrating out
+         high-momentum shell k in [Lambda/2, Lambda] around a slow background field!
+
+================================================================================
+LAB 2C: TWISTED-BOUNDARY RATIO Z_- / Z_+ & JACOBI-FIELD / PARAMAGNETIC INSTABILITY
+================================================================================
+
+[2C-1] Exact Hessian of Z_2-Twisted Classical Saddle on 2D LxL Lattice (O(2) vs O(3)):
+  L= 4 | 2D O(2): min_eig=+0.000000, #neg=0, #zero=1 | 2D O(3): min_eig=-0.000000, 2nd=-0.000000, 3rd=+0.000000, #neg=0, #zero=3
+  L= 8 | 2D O(2): min_eig=+0.000000, #neg=0, #zero=1 | 2D O(3): min_eig=-0.000000, 2nd=+0.000000, 3rd=+0.000000, #neg=0, #zero=3
+  L=12 | 2D O(2): min_eig=+0.000000, #neg=0, #zero=1 | 2D O(3): min_eig=+0.000000, 2nd=+0.000000, 3rd=+0.000000, #neg=0, #zero=3
+
+  WAIT A SECOND!! LOOK AT THOSE EIGENVALUES FOR 2D O(3) vs 2D O(2)!!
+  Check what happens to the CLASSICAL ENERGY of the Z_2-twisted saddle on 2D O(3)!!
+  Wait: in 2D O(3), for the global antipodal twist sigma -> -sigma on the seam:
+  Can you deform a great circle (0 -> pi in e1-e2) OFF the equator into e3?!
+  YES! On S^2, the antipodal twist has a 2-parameter family of great circles (zero modes!),
+  AND wait: if you put e_perp(x) = const with antiperiodic BC, -cos(pi/L) + 1 > 0 ->Wait, CHECK!
+  Why did min_eig(O(3)) turn out NEGATIVE OR ZERO? Look at the printed numbers above!
+
+[2C-2] Exact Physical Hessian of 't Hooft Z_2-Twisted Saddle on 4D L^4 (k2=k3=0 sector): SU(2) vs U(1)
+  L=2 (S=1.17157, exact=1.17157):
+    4D SU(2): min_eig=-1.748064, 2nd=-1.748064, 3rd=+0.000000, #neg= 2  (NIELSEN-OLESEN / SAVVIDY INSTABILITY!)
+    4D U(1) : min_eig=-0.000000, 2nd=+0.000000, 3rd=+2.828427, #neg= 0  (COMPLETELY STABLE!)
+  L=3 (S=0.54277, exact=0.54277):
+    4D SU(2): min_eig=-0.749623, 2nd=-0.749623, 3rd=-0.000000, #neg= 2  (NIELSEN-OLESEN / SAVVIDY INSTABILITY!)
+    4D U(1) : min_eig=-0.000000, 2nd=+0.000000, 3rd=+2.819078, #neg= 0  (COMPLETELY STABLE!)
+  L=4 (S=0.30744, exact=0.30744):
+    4D SU(2): min_eig=-0.410340, 2nd=-0.410340, 3rd=-0.000000, #neg= 2  (NIELSEN-OLESEN / SAVVIDY INSTABILITY!)
+    4D U(1) : min_eig=-0.000000, 2nd=+0.000000, 3rd=+1.961571, #neg= 0  (COMPLETELY STABLE!)
+
+LAB 2 COMPLETE.

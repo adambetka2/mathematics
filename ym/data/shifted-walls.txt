@@ -1,0 +1,11 @@
+side 2 off-shell max entry / local chord bound 0.99020663
+side 2 axial 16.92481488777 covariant 16.92481488777 slice 16.92481488777 |grad| 1.52e-16 |L D| 3.41e-15
+side 3 off-shell max entry / local chord bound 0.99748464
+side 3 axial 181.69662568493 covariant 181.69662568493 slice 181.69662568493 |grad| 3.39e-16 |L D| 1.34e-14
+side 4 off-shell max entry / local chord bound 0.99968654
+side 4 axial 772.81326614902 covariant 772.81326614902 slice 772.81326614902 |grad| 5.61e-16 |L D| 3.09e-14
+constant-flux prediction for 2 to 4 gain 0.3599940182
+rough amplitude 1.00 all-color curvature 0.3631425463 difference from flat +0.003149
+rough amplitude 0.30 all-color curvature 0.3609945836 difference from flat +0.001001
+rough amplitude 0.10 all-color curvature 0.3603327645 difference from flat +0.0003387
+rough amplitude 0.00 all-color curvature 0.3599940231 difference from flat +4.827e-09

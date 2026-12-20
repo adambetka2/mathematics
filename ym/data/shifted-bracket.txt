@@ -1,0 +1,6 @@
+velocity error 2.1e-11 curl duality passed
+step    max endpoint error   max rise/step^2 original   corrected   orderings
+0.1000        1.44e-15                   59.4931            1.8102       4
+0.0200        1.11e-15                  281.1124            1.7884       4
+0.0040        1.55e-15                 1387.6282            1.7783       4
+0.0008        8.88e-16                 6919.9108            1.7761       4

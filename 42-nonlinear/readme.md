@@ -2,7 +2,7 @@
 
 The proof combines the [curved-target inverse](../42-curved/readme.md) with the [local openness argument](../openness/readme.md).
 
-The [smooth extensions](notes/next42.md) include $12\to80$ and $16\to139$. Our [compact analytic result](lean/gromov/curved_nonlinear/analytic.lean) covers every $n\ge1$ and $q>n(n+1)/2$ under the [atlas hypothesis](../42-curved/notes/analytic.md). For general smooth targets $11\to67$ remains open. Run `./verify.sh next42` and `./verify.sh analytic` from the math directory for these extensions.
+The [smooth extensions](../docs/geometry/nonlinear/next42.md) include $12\to80$ and $16\to139$. Our [compact analytic result](lean/gromov/curved_nonlinear/analytic.lean) covers every $n\ge1$ and $q>n(n+1)/2$ under the [atlas hypothesis](../docs/geometry/curved/analytic.md). For general smooth targets $11\to67$ remains open. Run `./verify.sh next42` and `./verify.sh analytic` from the math directory for these extensions.
 
 ## Modules
 

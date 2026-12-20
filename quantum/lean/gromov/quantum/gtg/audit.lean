@@ -1,0 +1,25 @@
+import gromov.quantum.gtg
+#print axioms Gromov.Quantum.GTG.Best.split
+#print axioms Gromov.Quantum.GTG.Best.minimal
+#print axioms Gromov.Quantum.GTG.Best.eliminate
+#print axioms Gromov.Quantum.GTG.Best.transport
+#print axioms Gromov.Quantum.GTG.shared
+#print axioms Gromov.Quantum.GTG.project
+#print axioms Gromov.Quantum.GTG.Best.obstructed
+#print axioms Gromov.Quantum.GTG.quartic
+#print axioms Gromov.Quantum.GTG.matched
+#print axioms Gromov.Quantum.GTG.of_rows
+#print axioms Gromov.Quantum.GTG.cancel_power
+#print axioms Gromov.Quantum.GTG.Overlap.residual
+#print axioms Gromov.Quantum.GTG.from_odd
+#print axioms Gromov.Quantum.GTG.from_endpoints
+#print axioms Gromov.Quantum.GTG.clean
+#print axioms Gromov.Quantum.GTG.Tests.loss
+#print axioms Gromov.Quantum.GTG.Tests.coercive
+#print axioms Gromov.Quantum.GTG.reconstruction
+#print axioms Gromov.Quantum.GTG.Tests.of_reconstruction
+#print axioms Gromov.Quantum.GTG.recurrent
+#print axioms Gromov.Quantum.GTG.orbit
+#print axioms Gromov.Quantum.GTG.separate
+#print axioms Gromov.Quantum.GTG.layers
+#print axioms Gromov.Quantum.GTG.multiscale

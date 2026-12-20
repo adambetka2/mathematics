@@ -1,6 +1,6 @@
 # How many local changes preserve the metric?
 
-[Lean statements](lean/gromov/freedom/threshold.lean) · [Nonlinear multiplicity](lean/gromov/freedom/multiplicity.lean) · [Audit](lean/gromov/freedom/audit.lean) · [Scope and earlier work](../plan/notes/frontiers.md) · [The anchored test](../methods/notes/unification.md)
+[Lean statements](lean/gromov/freedom/threshold.lean) · [Nonlinear multiplicity](lean/gromov/freedom/multiplicity.lean) · [Audit](lean/gromov/freedom/audit.lean) · [Scope and earlier work](../docs/plan/frontiers.md) · [The anchored test](../docs/geometry/methods/unification.md)
 
 Write $s=n(n+1)/2$ and $\Phi_h(f)=f^*h$. Take a point $p$ and a closed neighborhood $D$, as small as desired. Keep $f$ fixed outside $D$. How much can the derivatives of $f$ at $p$ change while leaving its metric unchanged?
 
@@ -10,7 +10,7 @@ Write $s=n(n+1)/2$ and $\Phi_h(f)=f^*h$. Take a point $p$ and a closed neighborh
 | $q=s$ | Finite differential inversion fails in Euclidean space. These theorems do not classify the metric fibres. |
 | $q>s$ | Localized bending derivatives have asymptotic dimension $(q-s)k^n+o(k^n)$. Actual isometric paths yield the same spans. Every nonempty proper open region supports families of pairwise noncongruent realizations with arbitrarily many independent continuous parameters. |
 
-The generic comparison assumes the source admits an immersion. It uses the strong Whitney topology relative to immersions. All maps and manifolds are smooth, without boundary, Hausdorff and second countable as in the [statements](../77-micro/notes/statement.md). The pointwise counts below allow disconnected sources on the flexible side.
+The generic comparison assumes the source admits an immersion. It uses the strong Whitney topology relative to immersions. All maps and manifolds are smooth, without boundary, Hausdorff and second countable as in the [statements](../docs/geometry/micro/statement.md). The pointwise counts below allow disconnected sources on the flexible side.
 
 ## The common calculation
 
@@ -35,7 +35,7 @@ For instance the limiting dimension per derivative index is one for $4\to11$ in 
 ## Where the three questions meet
 
 1. **Item 42** supplies the inverse in the curved ranges proved here. [Freedom.curved](lean/gromov/freedom/threshold.lean) gives this dimension law and local extension of infinitesimal solutions on the same generic family. The calculation applies conditionally to every remaining dimension pair.
-2. **Item 77** supplies generic inversion in the Euclidean case. On the regular class with [parametric lifting](../77-micro/notes/lifting.md) and [integration of velocities](../methods/notes/bendings.md), [same_jets](lean/gromov/freedom/paths.lean) identifies the span of derivatives of actual initial velocities with the bending span at **every** finite order. Localizing to the interior of $D$ suffices for equality. This step uses separate integration results for Euclidean space.
+2. **Item 77** supplies generic inversion in the Euclidean case. On the regular class with [parametric lifting](../docs/geometry/micro/lifting.md) and [integration of velocities](../docs/geometry/methods/bendings.md), [same_jets](lean/gromov/freedom/paths.lean) identifies the span of derivatives of actual initial velocities with the bending span at **every** finite order. Localizing to the interior of $D$ suffices for equality. This step uses separate integration results for Euclidean space.
 3. **Item 76** and [infinitesimal rigidity](../methods/lean/gromov/bendings/below.lean) below the threshold force $m_k=0$ for every proper closed $D$ on a connected source. An ambient infinitesimal motion vanishing on the open exterior vanishes by local affine span. [Freedom.unified_reorder](lean/gromov/freedom/threshold.lean) links the tests by equivalences away from equality in the range where the truth of `Case42` is decided. The equivalences use the dimension theorem and do not infer the missing curved cases from the flat ones.
 
 ## Distinct maps in the same fibre
@@ -59,4 +59,4 @@ $$
 
 ## Comparing all three questions
 
-For connected nontrivial sources admitting an immersion, $n,q>0$ and $q\ne s$, [unified_background](lean/gromov/freedom/threshold.lean) and [geometric_tests](lean/gromov/freedom/multiplicity.lean) give the following equivalences. The assertion of generic differential inversion for **all** targets in the [specified class](../42-curved/notes/background.md) holds exactly when localized bendings are abundant for generic Euclidean immersions, equivalently when they admit the local paths or the cubes above. Its negation is equivalent to generic Euclidean kernel rigidity and to generic uniqueness up to rigid motion. The common proof goes through the dimension inequality. These results do not convert flat motions to nonlinear paths on an arbitrary curved manifold.
+For connected nontrivial sources admitting an immersion, $n,q>0$ and $q\ne s$, [unified_background](lean/gromov/freedom/threshold.lean) and [geometric_tests](lean/gromov/freedom/multiplicity.lean) give the following equivalences. The assertion of generic differential inversion for **all** targets in the [specified class](../docs/geometry/curved/background.md) holds exactly when localized bendings are abundant for generic Euclidean immersions, equivalently when they admit the local paths or the cubes above. Its negation is equivalent to generic Euclidean kernel rigidity and to generic uniqueness up to rigid motion. The common proof goes through the dimension inequality. These results do not convert flat motions to nonlinear paths on an arbitrary curved manifold.

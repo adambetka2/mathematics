@@ -12,6 +12,7 @@ case "${1:-}" in
     done < checks/targets.tsv
     exec lake build "$@" ;;
   list) cut -f1 checks/targets.tsv; printf '%s\n' build integration crossover wightman; exit ;;
+  dp-coloring) python3 -B coloring/compile_cube.py ;;
   integration|crossover|wightman) name=$1; shift; exec "./checks/$name.sh" "$@" ;;
 esac
 while read -r name lib dir statements; do

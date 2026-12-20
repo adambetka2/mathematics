@@ -1,0 +1,14 @@
+Z2 pair: 30 real and complex checks on integrated link matrices passed
+Velocity calibration using r=exp(-0.25/D)
+D   3, R  4, cost 0.0706508249, rescaled 3.8574043
+D   3, R  8, cost 0.00134095068, rescaled 3.9973176
+D   3, R 12, cost 2.45765474e-05, rescaled 3.9999508
+D  83, R  4, cost 0.0706508249, rescaled 3.8574043
+D  83, R  8, cost 0.00134095068, rescaled 3.9973176
+D  83, R 12, cost 2.45765474e-05, rescaled 3.9999508
+D 729, R  4, cost 0.0706508249, rescaled 3.8574043
+D 729, R  8, cost 0.00134095068, rescaled 3.9973176
+D 729, R 12, cost 2.45765474e-05, rescaled 3.9999508
+Uncompensated failure at z = 0.990453+0.130396j, Re(Zh/Z) = -0.998719
+Reduced divisor: log|f(r)/r^n| 3.070515272, Jensen 3.070515272, sufficient charge 3.256608982
+Common zeros drop out, spurious separate pole charge 8.407759

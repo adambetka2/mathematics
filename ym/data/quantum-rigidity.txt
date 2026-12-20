@@ -1,0 +1,51 @@
+=== 1. General su(N) Lie Algebra, Casimirs, and 4D Geometric Floors ===
+ Group  dim  C_A      C_F  Ric=C_A/4  Gauss=7C_A/36  Total=4C_A/9  b0*48pi^2    max_err
+  U(1)    1    0        0          0              0             0          0      exact
+ SU(2)    3    2      3/4        1/2           7/18           8/9         22   4.44e-16
+ SU(3)    8    3      8/6        3/4           7/12           4/3         33   1.33e-15
+ SU(4)   15    4     15/8          1            7/9          16/9         44   1.78e-15
+ SU(5)   24    5    24/10        5/4          35/36          20/9         55   1.78e-15
+
+=== 2. Exact SU(N) Two-Plaquette Orientation-Rearrangement Theorem ===
+Exact r_real(N) = 3*(4*N - 5)*(4*N + 5)*(4*N**2 - 3)/(2*(96*N**4 - 215*N**2 + 104))
+Exact r_full(N) = 3*(4*N - 5)*(4*N + 5)*(4*N**2 - 3)*(7*N**2 - 8)/(16*(2*N**2 - 3)*(3*N**2 - 2)*(14*N**2 - 17))
+1 - r_real(N)   = (14*N**2 - 17)/(2*(96*N**4 - 215*N**2 + 104))
+1 - r_full(N)   = (100*N**4 - 247*N**2 + 168)/(16*(2*N**2 - 3)*(3*N**2 - 2)*(14*N**2 - 17))
+ Group     r_real (exact)      decimal       r_full (exact)      decimal
+  U(1)                  0   0.00000000                    0   0.00000000
+ SU(2)              39/40   0.97500000                39/40   0.97500000
+ SU(3)        11781/11890   0.99083263          43197/43600   0.99075688
+ SU(4)          4697/4720   0.99512712          61061/61364   0.99506225
+ SU(5)        12125/12162   0.99695774      2024875/2031152   0.99690964
+SU(10)      625275/625736   0.99926327  108172575/108253864   0.99924909
+  7-link Laplacian closure SU(2): max |T_num - T_ana| = 3.89e-06
+  7-link Laplacian closure SU(3): max |T_num - T_ana| = 3.89e-06
+  7-link Laplacian closure SU(4): max |T_num - T_ana| = 6.37e-06
+
+=== 3. 4D Reciprocal Mass-Shell Fisher Rigidity vs Two-Mass Crossover ===
+Two-mass 4D stress crossover: mu_1 = 1.0, mu_2 = 5.0, crossover at T_* = 12.0
+  Initial T = 2.0: x(T)/T = 3.946364 (dominated by mu_2 = 5.0)
+  Peak at crossover: max(Var_q(x_mu)) = 570.75, max(V - 6) = 568.65 >> x(T) = 7.89
+  Linear escape (V - 6 <= c < x(T)): FAILS (peak 568.7 >> 7.89)
+  Additive Fisher bound (Eq. 12):    -0.031737  (< 0: FAILS!)
+  Reciprocal Fisher bound (Var/x^2): +0.796974  (ALWAYS > 0; exact mu_1 = 1.0)
+  Reciprocal [V-6]_+/x^2 bound:      +0.813405  (<= exact 0.975433 -> 1.0)
+Strong crossover (mu1=0.2, mu2=5.0, T0=0.5):
+  Additive Fisher bound:   -2.220894  (< 0: FAILS!)
+  Reciprocal Fisher bound: +0.053812  (> 0: SUCCEEDS, true edge = 0.2!)
+
+=== 4. Z_N Paired-Flux Exact S_4 Invariance for SU(2), SU(3), SU(4) ===
+SU(2) (Z_2):   64 twists,  8 sectors, S_N = -0.656517, max S_4 err (CC only) = 8.88e-16, (phys) = 8.88e-16
+SU(3) (Z_3):  729 twists, 27 sectors, S_N = 2.181391, max S_4 err (CC only) = 1.33e-15, (phys) = 1.33e-15
+SU(4) (Z_4): 4096 twists, 64 sectors, S_N = 0.068882, max S_4 err (CC only) = 1.08e-15, (phys) = 9.44e-16
+
+=== 5. 4D SU(N) Schwinger-Dyson Non-Freezing Floor & 't Hooft Scaling ===
+ Group       beta=1       beta=2       beta=6    lambda=1 (beta=N^2)
+ SU(2)     0.200000     0.111111     0.040000             0.05882353
+ SU(3)     0.400000     0.250000     0.100000             0.06896552
+ SU(4)     0.555556     0.384615     0.172414             0.07246377
+SU(10)     0.891892     0.804878     0.578947             0.07621247
+SU(100)     0.998801     0.997606     0.992851             0.07691598
+ N->oo         -> 1         -> 1         -> 1             0.07692308 (lambda/(12+lambda))
+
+ALL SYMBOLIC AND NUMERICAL CHECKS PASSED.

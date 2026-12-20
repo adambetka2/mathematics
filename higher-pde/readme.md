@@ -8,9 +8,9 @@ Write $s_{n,p} = \binom{n+p-1}{p}$ for the dimension of symmetric $p$-tensors on
 
 ## Scope of the local results
 
-For the second-order metric operator we now prove [simultaneous openness at all points](notes/axis.md). The [moving-frame argument](lean/higher_order_pde/higher_isometric/all_dimensions/theorem_result.lean) and [coordinate-axis argument](lean/higher_order_pde/higher_isometric/axis/conclusion.lean) give the same quantifiers. The original [low-dimensional proof](lean/higher_order_pde/higher_isometric/all_points.lean) supplies ingredients for the latter. The lower bounds concern differential right inverses.
+For the second-order metric operator we now prove [simultaneous openness at all points](../docs/geometry/pde/axis.md). The [moving-frame argument](lean/higher_order_pde/higher_isometric/all_dimensions/theorem_result.lean) and [coordinate-axis argument](lean/higher_order_pde/higher_isometric/axis/conclusion.lean) give the same quantifiers. The original [low-dimensional proof](lean/higher_order_pde/higher_isometric/all_points.lean) supplies ingredients for the latter. The lower bounds concern differential right inverses.
 
-The local Waring and von Kármán openness results below fix a point first. For odd-degree Waring forms we also have two universal constructions, [affine](notes/exact.md) and [nonlinear](notes/cone.md), with [bounds on the number of components](notes/bounds.md).
+The local Waring and von Kármán openness results below fix a point first. For odd-degree Waring forms we also have two universal constructions, [affine](../docs/geometry/pde/exact.md) and [nonlinear](../docs/geometry/pde/cone.md), with [bounds on the number of components](../docs/geometry/pde/bounds.md).
 
 ## Summary of proved results
 

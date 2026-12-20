@@ -1,0 +1,33 @@
+================================================================================
+PART 1: EXACT 4D MOMENTUM-SPACE 1-LOOP UV-SHELL BETA FUNCTION (2^4 BLOCKING)
+================================================================================
+  Exact 1-loop continuum 4D SU(2) b=2 RG shift (beta = 4/g^2):
+    Diamagnetic (Landau orbital) shift : +0.023410  (screening:  +1/12)
+    Paramagnetic (spin-1 Zeeman) shift : -0.280922  (anti-screen:-12/12)
+    NET 4D SU(2) shift Delta(beta)     : -0.257512  (= -11/(3*pi^2)*ln 2)
+    NET 4D U(1)  shift Delta(beta)     : +0.000000  (identically 0!)
+
+================================================================================
+PART 2: EXACT LITERAL 4D LATTICE BACKGROUND-FIELD HESSIAN & 1-LOOP SHIFT
+================================================================================
+  Exact 4D Lattice 1-Loop Scale-Doubling Shift (IR shell m -> m/2 on literal L^4 torus):
+  (Checking: Delta(beta) = Delta_dia + Delta_para -> -11/(3*pi^2)*ln 2 = -0.257503!)
+  L= 8 (B=0.0982, m2=0.295..1.178): dia=+0.04387, para=-0.38501 (exact UB=-0.37338) => NET Delta(beta)=-0.34115  [exact=-0.25750]
+  L=12 (B=0.0436, m2=0.080..0.320): dia=+0.07907, para=-0.39547 (exact UB=-0.35014) => NET Delta(beta)=-0.31640  [exact=-0.25750]
+  L=16 (B=0.0245, m2=0.080..0.320): dia=+0.04210, para=-0.33915 (exact UB=-0.33016) => NET Delta(beta)=-0.29705  [exact=-0.25750]
+
+================================================================================
+PART 3: LITERAL 4D WILSON LATTICE EXACT HESSIAN VERIFICATION (L=3, FULL 3-COLOR SU(2))
+================================================================================
+  Literal L=4 periodic constant-B background (alpha = 2*pi/4^2 = 0.39270, B_adj = 2*alpha = 0.78540):
+    Wilson defect S_def(U_bg) = 1.217927, exact L^2*(1 - cos(alpha)) = 1.217927
+    Color decoupling max|H_gf[u1, non-Abelian]| = 0.00e+00 (EXACT block diagonal!)
+    Neutral color e_3 (4D U(1)):  min_eig = -0.000000, 3rd_eig = +1.847759  (>= 0 ALWAYS!)
+    Charged colors e_1,e_2 (SU2): min_eig = -0.848954, 2nd_eig = -0.848954  (STRICTLY NEGATIVE!)
+    Compare cos(alpha)*min(-Delta_B) = +0.655347, shift = 1.504301
+      candidate Z = 2*sin(alpha)             (0.765367): max spectral err = 7.389338e-01
+      candidate Z = 4*sin(alpha)             (1.530734): max spectral err = 1.251818e+00
+      candidate Z = 2*sin(2*alpha)           (1.414214): max spectral err = 1.135298e+00
+      candidate Z = 2*sin(alpha)*cos(alpha)  (0.707107): max spectral err = 7.971939e-01
+
+DONE.

@@ -1,0 +1,37 @@
+==============================================================================
+[PART 1] EXACT WORST-CASE 1-PLAQUETTE & 4D HESSIAN OF S_def = sum (1 - q0(P))
+==============================================================================
+  1-plaquette antipode (P=-1) Hess eigenvalues: [-4. -4. -4. -0. -0. -0. -0. -0.  0.  0.  0.  0.]
+  => exact worst-case 1-plaq min eig = -4.0000; 4D (6 plaqs/link) worst-case = -24.0000 * beta
+  => Bare Bakry-Emery (2 + Hess V_0 > 0) works unconditionally ONLY for beta < 0.08333 (= 1/12)
+
+==============================================================================
+[PART 2] EXACT 2-PLAQUETTE (SHARED LINK) POLCHINSKI HESSIAN vs. INDEPENDENT SUM!
+==============================================================================
+  S^3 quadrature check: sum(W) = 1.000000000000, E[h0^2] = 0.250000000000 (exact 0.25)
+  Note: for 2 plaquettes sharing 1 link, additive bound (NO cross-terms) = 5 * min_Hess(v_{4t})!
+  beta = 0.5:
+    t=0.05 | additive(5*mh)= -1.503 | EXACT (-1,-1)= -1.546, (mid,opp)= -1.288, (mid,same)= -1.307 | ratio=1.029
+    t=0.10 | additive(5*mh)= -0.814 | EXACT (-1,-1)= -0.837, (mid,opp)= -0.700, (mid,same)= -0.712 | ratio=1.029
+    t=0.20 | additive(5*mh)= -0.233 | EXACT (-1,-1)= -0.236, (mid,opp)= -0.201, (mid,same)= -0.204 | ratio=1.015
+    t=0.35 | additive(5*mh)= -0.037 | EXACT (-1,-1)= -0.038, (mid,opp)= -0.032, (mid,same)= -0.032 | ratio=1.004
+  beta = 1.0:
+    t=0.05 | additive(5*mh)= -3.292 | EXACT (-1,-1)= -3.498, (mid,opp)= -2.771, (mid,same)= -2.878 | ratio=1.063
+    t=0.10 | additive(5*mh)= -1.738 | EXACT (-1,-1)= -1.841, (mid,opp)= -1.475, (mid,same)= -1.540 | ratio=1.060
+    t=0.20 | additive(5*mh)= -0.468 | EXACT (-1,-1)= -0.482, (mid,opp)= -0.405, (mid,same)= -0.415 | ratio=1.029
+    t=0.35 | additive(5*mh)= -0.073 | EXACT (-1,-1)= -0.074, (mid,opp)= -0.063, (mid,same)= -0.064 | ratio=1.007
+  beta = 2.2:
+    t=0.05 | additive(5*mh)= -8.896 | EXACT (-1,-1)=-10.326, (mid,opp)= -6.805, (mid,same)= -7.858 | ratio=1.161
+    t=0.10 | additive(5*mh)= -4.188 | EXACT (-1,-1)= -4.718, (mid,opp)= -3.351, (mid,same)= -3.828 | ratio=1.127
+    t=0.20 | additive(5*mh)= -0.974 | EXACT (-1,-1)= -1.027, (mid,opp)= -0.834, (mid,same)= -0.885 | ratio=1.055
+    t=0.35 | additive(5*mh)= -0.143 | EXACT (-1,-1)= -0.145, (mid,opp)= -0.124, (mid,same)= -0.126 | ratio=1.013
+
+==============================================================================
+[PART 3] EXACT 4D CLOSED-SURFACE PROLIFERATION / KP THRESHOLD FOR P_t e^{-beta S_W}
+==============================================================================
+  beta=0.22: u_(1/2)=0.05489, u_1=0.00201, 6-plaq cube wt=4*u^6=1.094e-07, (4*u^6)*4cubes=4.376e-07
+  beta=0.50: u_(1/2)=0.12372, u_1=0.01026, 6-plaq cube wt=4*u^6=1.434e-05, (4*u^6)*4cubes=5.737e-05
+  beta=1.00: u_(1/2)=0.24019, u_1=0.03923, 6-plaq cube wt=4*u^6=7.681e-04, (4*u^6)*4cubes=3.072e-03
+  beta=1.50: u_(1/2)=0.34414, u_1=0.08228, 6-plaq cube wt=4*u^6=6.645e-03, (4*u^6)*4cubes=2.658e-02
+  beta=2.20: u_(1/2)=0.46448, u_1=0.15549, 6-plaq cube wt=4*u^6=4.017e-02, (4*u^6)*4cubes=1.607e-01
+  beta=3.00: u_(1/2)=0.56792, u_1=0.24277, 6-plaq cube wt=4*u^6=1.342e-01, (4*u^6)*4cubes=5.369e-01

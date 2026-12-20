@@ -1,0 +1,16 @@
+transport  0  dE/dt -5.47464595  one-probe upper -3.73534176
+transport  3  dE/dt -5.47464595  one-probe upper -3.73534176
+transport 30  dE/dt -5.47464595  one-probe upper -3.73534176
+step  0  squared error ratio 1  upper 1
+step  8  squared error ratio 1.52588e-05  upper 1.52588e-05
+step 24  squared error ratio 3.55271e-15  upper 3.55271e-15
+logistic factor identity checked on 4097 points
+reflection matrix PSD within 1e-12
+period   8  lowest nonzero mode time-one ratio  m=0 0.455938  m=.4 0.414206
+period  32  lowest nonzero mode time-one ratio  m=0 0.821725  m=.4 0.640444
+period 128  lowest nonzero mode time-one ratio  m=0 0.952098  m=.4 0.668312
+quartic transfer  states 256  raw q 0.999999945223  factored q 0.981684361111
+layer 0  oscillation 1.00000000  raw 1.00000000  factored 1.00000000
+layer 1  oscillation 0.49945481  raw 0.99999995  factored 0.98168436
+layer 4  oscillation 0.13155729  raw 0.99999978  factored 0.92872576
+layer 8  oscillation 0.00086000  raw 0.99999956  factored 0.86253153

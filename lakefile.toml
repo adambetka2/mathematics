@@ -121,3 +121,19 @@ roots = ["ym_mass_gap"]
 name = "Quantum"
 srcDir = "quantum/lean"
 roots = ["gromov.quantum"]
+
+[[lean_lib]]
+name = "Conjectures"
+srcDir = "conjectures/lean"
+roots = ["wave3"]
+globs = ["wave3", "wave3.+"]
+
+[[lean_lib]]
+name = "DPColoring"
+srcDir = "coloring/lean"
+roots = ["dpcoloring"]
+
+[[lean_lib]]
+name = "YMMain"
+srcDir = "ym/main"
+roots = ["local", "routes"]

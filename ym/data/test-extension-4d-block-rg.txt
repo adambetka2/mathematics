@@ -1,0 +1,45 @@
+==============================================================================
+TEST 1: 4D [0,2]^4 CONDITIONAL LANDSCAPE (SMALL-FIELD vs HAAR BOUNDARIES)
+==============================================================================
+  8-link star (small-field eps=0.2 ): spurious= 0/50, max_gap=0.00000
+  8-link star (small-field eps=0.4 ): spurious= 0/50, max_gap=0.00000
+  8-link star (moderate eps=0.6    ): spurious= 2/50, max_gap=0.47199
+  8-link star (strong eps=0.9      ): spurious= 0/50, max_gap=0.00000
+  8-link star (very strong eps=1.3 ): spurious= 0/50, max_gap=0.00000
+  8-link star (full Haar           ): spurious= 1/50, max_gap=0.01882
+
+Full 152 interior links of [0,2]^4 given fixed coarse 1-skeleton:
+  152-link interior (small-field eps=0.2): spurious= 0/15, max_gap=0.00000
+  152-link interior (moderate eps=0.5  ): spurious= 3/15, max_gap=0.51410
+  152-link interior (strong eps=0.8    ): spurious= 3/15, max_gap=0.22751
+  152-link interior (full Haar 1-skel  ): spurious= 2/15, max_gap=1.34598
+  (Test 1 elapsed: 238.8s)
+
+==============================================================================
+TEST 2: BENIGN 4-VERTEX SU(2) SYSTEMS — CONNECTED vs DISCONNECTED GLOBAL MIN
+==============================================================================
+  Random Haar K4 (w=+1)                       : spurious=0/60, distinct_sigs=0/60, mid_barrier=0
+  Random signed K4 (w=+-1, Haar B)            : spurious=0/60, distinct_sigs=0/60, mid_barrier=0
+  2x2 cycle w=+1, holonomy=-I (2D block!)     : spurious=0/10, distinct_sigs=0/10, mid_barrier=0
+  Pure Z_2 frustrated K4 (w=+1, B in {+1,-1}) : spurious=0/40, distinct_sigs=5/40, mid_barrier=5
+  Quaternionic i,j,k K4                       : spurious=0/10, distinct_sigs=0/10, mid_barrier=0
+
+==============================================================================
+TEST 3: LITERAL 4D 8-LINK STAR HESSIAN MIN PHYSICAL EIGENVALUE (21 DOF)
+==============================================================================
+  8-link star (flat (eps=0)  ): 4th eig min=6.00000, med=6.00000, max=6.00000
+  8-link star (small eps=0.15): 4th eig min=4.42850, med=4.89114, max=5.08293
+  8-link star (small eps=0.3 ): 4th eig min=2.18703, med=3.19404, max=3.81092
+  8-link star (mod eps=0.6   ): 4th eig min=0.28152, med=0.73005, max=1.32678
+  8-link star (full Haar     ): 4th eig min=0.40162, med=0.81408, max=2.02338
+  8-link star (Z_2 vortex    ): 4th eig min=-0.00000, med=0.00000, max=1.03777
+
+==============================================================================
+TEST 4: ZEGARLINSKI / TWO-SCALE INTERACTION NORM ON 4D SU(2) AS BETA GROWS
+==============================================================================
+  Literal 4D 8-link star touches 24 plaquettes and 48 distinct boundary links.
+  Exact flat H_ss_exact eigenvalues: [-0.  6.  6.  6.  6.  8.  8.  8.]
+  Per-link L1 boundary sensitivity (beta->infty): min=2.0000, max=2.0000 (need < 1 for Dobrushin!)
+  Gauge-invariant 2-link coarse line L1 sensitivity: 4.0000 (2-link scale => Dobrushin needs < 2.0!)
+  L2 spectral norm ||R||_op = 0.5774
+  Total elapsed: 251.2s

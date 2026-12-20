@@ -1,0 +1,91 @@
+import ym_mass_gap.scale_anomaly
+
+-- Module 1: Scale-Anomaly Heat-Capacity Shield & Reflection-Positivity Landau–Kolmogorov Bound
+#print axioms YMMassGap.ScaleAnomaly.landau_kolmogorov_one_sided
+#print axioms YMMassGap.ScaleAnomaly.landau_kolmogorov_sharp_witness
+#print axioms YMMassGap.ScaleAnomaly.landau_kolmogorov_optimal
+#print axioms YMMassGap.ScaleAnomaly.landau_kolmogorov_concave
+#print axioms YMMassGap.ScaleAnomaly.scaleHeatDefect_cancels_bulk
+#print axioms YMMassGap.ScaleAnomaly.groupResponse_eq_energyMean_diff
+#print axioms YMMassGap.ScaleAnomaly.hasDerivAt_groupResponse
+#print axioms YMMassGap.ScaleAnomaly.reading_nonneg_all
+#print axioms YMMassGap.ScaleAnomaly.reading_slope_of_scaleHeatDefect
+#print axioms YMMassGap.ScaleAnomaly.corridor_slope_of_scaleHeatDefect
+#print axioms YMMassGap.ScaleAnomaly.slope_of_nonpos_scaleHeatDefect
+
+-- Module 2: Exact 4D Infinite-Temperature Bulk Heat-Capacity Cancellation
+#print axioms YMMassGap.ScaleAnomaly.links_integral_equiv
+#print axioms YMMassGap.ScaleAnomaly.links_integral_comp_emb
+#print axioms YMMassGap.ScaleAnomaly.links_integral_mul_disjoint
+#print axioms YMMassGap.ScaleAnomaly.energyMean_at_zero_exact_volume_law
+#print axioms YMMassGap.ScaleAnomaly.energyVar_at_zero_exact_volume_law
+#print axioms YMMassGap.ScaleAnomaly.scaleHeatDefect_at_zero_eq_zero
+
+-- Module 3: Corridor, All-Group Clay Endpoints, Falsification, & Shifted-Seam Bridge
+#print axioms YMMassGap.ScaleAnomaly.scaleAnomalyShield_zero_coupling
+#print axioms YMMassGap.ScaleAnomaly.corridor_of_scale_anomaly_shield
+#print axioms YMMassGap.ScaleAnomaly.passes_of_scale_anomaly_shield
+#print axioms YMMassGap.ScaleAnomaly.passes_of_log_sq_scaleHeatDefect
+#print axioms YMMassGap.ScaleAnomaly.soft_coupling_forces_scaleHeatDefect_blowup
+#print axioms YMMassGap.ScaleAnomaly.length_bound_of_uniform_scaleHeatDefect
+#print axioms YMMassGap.ScaleAnomaly.reached_of_log_sq_scaleHeatDefect
+#print axioms YMMassGap.ScaleAnomaly.clay_adjoint_reached_of_scale_anomaly
+#print axioms YMMassGap.ScaleAnomaly.su2Fund_reached_of_scale_anomaly
+#print axioms YMMassGap.ScaleAnomaly.clay_problem_of_scale_anomaly_shield
+#print axioms YMMassGap.ScaleAnomaly.reading_le_of_le_rung
+#print axioms YMMassGap.ScaleAnomaly.two_thousand_le_rung_of_six_le
+#print axioms YMMassGap.ScaleAnomaly.shift_pass_of_subscale_pressure
+#print axioms YMMassGap.ScaleAnomaly.shift_pass_of_rg_scale_anomaly
+
+-- Module 4: Coupling-Flow Strain Identity, Variational Susceptibility, & Heat-Flow Balance
+#print axioms YMMassGap.ScaleAnomaly.variational_giveback_upper
+#print axioms YMMassGap.ScaleAnomaly.variational_giveback_lower
+#print axioms YMMassGap.ScaleAnomaly.variational_slope_sqrt_susceptibility
+#print axioms YMMassGap.ScaleAnomaly.surviving_fraction_of_susceptibility
+#print axioms YMMassGap.ScaleAnomaly.strain_hessian_cancellation
+#print axioms YMMassGap.ScaleAnomaly.strain_div_free_zero
+#print axioms YMMassGap.ScaleAnomaly.dirichlet_grad_norm_sq
+#print axioms YMMassGap.ScaleAnomaly.intensive_strain_gap_survival
+#print axioms YMMassGap.ScaleAnomaly.heat_gap_rate_identity
+#print axioms YMMassGap.ScaleAnomaly.connected_vacuum_strain_negative
+
+-- Module 5: Formal Dynamical Verdict (Positive Strong/Post-Crossover Proofs, Disproofs, & 5-Way Equivalence)
+#print axioms YMMassGap.ScaleAnomaly.ScaleAnomalyShield.mono
+#print axioms YMMassGap.ScaleAnomaly.reading_le_two_thousandth_strong_coupling
+#print axioms YMMassGap.ScaleAnomaly.scaleAnomalyShield_strong_coupling
+#print axioms YMMassGap.ScaleAnomaly.su2Fund_bound_two
+#print axioms YMMassGap.ScaleAnomaly.su2Fund_scaleAnomalyShield_strong_coupling
+#print axioms YMMassGap.ScaleAnomaly.shifted_corridor_of_weak_scale_anomaly
+#print axioms YMMassGap.ScaleAnomaly.passes_of_weak_coupling_scale_anomaly
+#print axioms YMMassGap.ScaleAnomaly.length_bound_of_weak_coupling_corridor_shield
+#print axioms YMMassGap.ScaleAnomaly.bulk_coexistence_disproves_scaleAnomalyShield
+#print axioms YMMassGap.ScaleAnomaly.two_phase_corridor_scaleHeatDefect_exponential_blowup
+#print axioms YMMassGap.ScaleAnomaly.sixStaple_dobrushin_obstruction
+#print axioms YMMassGap.ScaleAnomaly.local_strainFlow_impossible_for_suN
+#print axioms YMMassGap.ScaleAnomaly.global_trace_floor_permits_nonlocal_flow
+#print axioms YMMassGap.ScaleAnomaly.existing_methods_four_obstructions
+#print axioms YMMassGap.ScaleAnomaly.scaleAnomalyShield_iff_passes_interval
+#print axioms YMMassGap.ScaleAnomaly.uniform_corridor_shield_calibration_linear_growth
+#print axioms YMMassGap.ScaleAnomaly.clay_sized_scaleAnomalyShield_five_way_iff
+#print axioms YMMassGap.ScaleAnomaly.su2Fund_scaleAnomalyShield_five_way_iff
+
+-- Module 6: Audit of Proved & Open Gromov Conjectures for Mode-Averaged StrainFlow
+#print axioms YMMassGap.ScaleAnomaly.gromov_div_free_eigenmode_invariance_and_reduction
+#print axioms YMMassGap.ScaleAnomaly.gromov_all_mode_bound_iff_range_bound
+#print axioms YMMassGap.ScaleAnomaly.div_free_increases_l2_flow_cost
+#print axioms YMMassGap.ScaleAnomaly.gromov_continuity_repair_iff_poincare_gap
+#print axioms YMMassGap.ScaleAnomaly.two_stage_casimir_wilson_strain_split
+#print axioms YMMassGap.ScaleAnomaly.intrinsic_strain_cartan_rigid_deficit
+#print axioms YMMassGap.ScaleAnomaly.constant_kernel_blocks_local_right_inverse
+#print axioms YMMassGap.ScaleAnomaly.equivariant_horizontal_trace_floor
+#print axioms YMMassGap.ScaleAnomaly.suN_horizontal_trace_enhancement
+#print axioms YMMassGap.ScaleAnomaly.su2_horizontal_floor_razor_margin
+
+-- Module 7: Nonlocal & Stage-2 Coupling-Flow Strain Revisit
+#print axioms YMMassGap.ScaleAnomaly.su2_im_sq_casimir_split
+#print axioms YMMassGap.ScaleAnomaly.su2_im_dot_casimir_split
+#print axioms YMMassGap.ScaleAnomaly.su2_commutator_eq_two_cross_sq
+#print axioms YMMassGap.ScaleAnomaly.stage2_casimir_luscher_inversion
+#print axioms YMMassGap.ScaleAnomaly.integrated_wilson_flow_continuity_and_sd
+#print axioms YMMassGap.ScaleAnomaly.langevin_sqrt_mass_recovery
+#print axioms YMMassGap.ScaleAnomaly.su2_langevin_horizontal_headroom

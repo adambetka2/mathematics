@@ -1,0 +1,23 @@
+# Arbitrary formal target metrics
+
+Fix $n\ge1$, $q>n(n+1)/2$ and a symmetric $q\times q$ matrix $h$ of formal power series over $\mathbb R$ at a target point. Assume only that its constant matrix is invertible. For this one germ there is a finite differential formula for $V$ that solves
+
+$$
+\partial_\ell h_{ab}(X)V^\ell X^a_i X^b_j+
+h_{ab}(X)\big(\partial_i V^a X^b_j+X^a_i\partial_j V^b\big)=g_{ij}
+$$
+
+for every symmetric **formal** right-hand side $g$. Here $X$ in the target coefficients means the displacement from its center. The identity holds at every Taylor order. One formula works on all map tables where a finite jet polynomial $b$ has nonzero constant term. At fixed map value there are such tables even if each positive-order derivative is restricted to an arbitrary infinite subset of $\mathbb R$. At each zero of $b$ one of finitely many tests gives $n+1$ vanishing polynomials with triangular, nonsingular Jacobian in positive-order map derivatives.
+
+See [metric_inverse and eleven_formal](../../../42-curved/lean/gromov/curved/extension/conclusion.lean) and the [expanded statement](../../../42-curved/lean/gromov/curved/extension/statement_audit.lean). This includes $11\to67$ and all signatures. The formula may depend on the entire germ. Taylor data do not detect smooth errors flat at a point. Passing to smooth charts still requires an identity on neighborhoods and compatible finite orders. The unrestricted smooth version of 42 is still open in this work.
+
+## Why coefficient extension helps
+
+The universal row module contains all derivatives of the formal adjoint. A multiplier clears each undifferentiated unknown into that module. We first read the connection letters in a larger differential ring $S$ and **then** take the multipliers of the extended row module $N$. This lets the linear combinations use coefficients from $S$.
+
+1. For a minimal prime $Q$ over those multipliers, saturate $N$ at $Q$, then contract the whole differential module to the universal polynomial ring. Clearing denominators and using minimality shows that the contracted prime is minimal over the new contracted module's multipliers. Naive contraction of a minimal prime would leave a gap. See [System](../../../42-curved/lean/gromov/curved/extension/system.lean), [Saturation](../../../42-curved/lean/gromov/curved/extension/saturation.lean) and [Unbounded](../../../42-curved/lean/gromov/curved/extension/unbounded.lean).
+2. The [relative argument](../../../42-curved/lean/gromov/curved/background/relative.lean) now applies to that module. In the absence of the triangular tests, arbitrarily high map derivatives must move the prime. Their partial derivations lift through the extension. Iteration gives unbounded prime chains. See [Height](../../../42-curved/lean/gromov/curved/extension/height.lean), [Ring](../../../42-curved/lean/gromov/curved/extension/ring_result.lean) and [Chain](../../../42-curved/lean/gromov/curved/extension/chain.lean).
+3. Take $S=C[X]$, with $C$ a Noetherian differential real algebra and $X$ all map letters. Failure of the tests at a prime above the multipliers implies that all but finitely many positive map partials preserve it. Euler operators separate the powers of each such variable, so the prime is generated in a finite polynomial subring. Retract any proposed finite prime chain to finitely many variables containing its witnesses and these generators. Krull's height bound there contradicts step 2. Compactness yields finite lists. See [Tail](../../../42-curved/lean/gromov/curved/extension/tail.lean), [Krull](../../../42-curved/lean/gromov/curved/extension/krull.lean) and [Tests](../../../42-curved/lean/gromov/curved/extension/tests.lean).
+4. The ring $\mathbb R[[Y_1,\ldots,Y_q]]$ is Noetherian. Its derivatives encode arbitrary prescribed connection derivatives with factorial normalization. The [fiber](../../../42-curved/lean/gromov/curved/extension/fiber.lean) retains the tests. Signed transposition gives finite lists of differential words applied to $g/b$. Formal substitution and the chain rule realize the words in source series. Raising the index with the inverse metric yields the three displayed terms. See [Series](../../../42-curved/lean/gromov/curved/extension/series.lean), [Transpose](../../../42-curved/lean/gromov/curved/extension/transpose.lean), [Formal](../../../42-curved/lean/gromov/curved/extension/formal.lean) and [Variation](../../../42-curved/lean/gromov/curved/extension/variation.lean).
+
+Run `./verify.sh extension` from the math directory for the build, statement checks, axiom report and independent kernel replays.

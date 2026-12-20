@@ -1,0 +1,74 @@
+================================================================================
+BARE 4D WILSON LATTICE MONTE CARLO RIGIDITY PROBE: SU(2), SU(3), SU(4) vs U(1)
+================================================================================
+
+[SECTION 1] 4D Bare Wilson Schwinger-Dyson Non-Freezing Floor (4^4 torus)
+Lean Theorem (su_n_algebra.lean): 1 - <w_p> >= (N^2 - 1) / (12*beta + N^2 - 1)
+Weak-coupling 1-loop benchmark:   1 - <w_p> ~  (N^2 - 1) / (4*beta)  [= 3x SD floor]
+--------------------------------------------------------------------------------
+Group     beta     <w_p>   1-<w_p>  SD Floor   Ratio    1-loop    acc Check
+--------------------------------------------------------------------------------
+SU(2)     0.50   0.12606   0.87394   0.33333   2.622   1.50000   0.71 PASS
+SU(2)     1.50   0.36094   0.63906   0.14286   4.473   0.50000   0.50 PASS
+SU(2)     2.30   0.60733   0.39267   0.09804   4.005   0.32609   0.45 PASS
+SU(2)     3.00   0.71745   0.28255   0.07692   3.673   0.25000   0.45 PASS
+SU(3)     1.50   0.09416   0.90584   0.30769   2.944   1.33333   0.69 PASS
+SU(3)     4.00   0.29250   0.70750   0.14286   4.953   0.50000   0.51 PASS
+SU(3)     5.70   0.50426   0.49574   0.10471   4.734   0.35088   0.47 PASS
+SU(3)     6.20   0.54638   0.45362   0.09709   4.672   0.32258   0.49 PASS
+SU(4)     3.00   0.09569   0.90431   0.29412   3.075   1.25000   0.65 PASS
+SU(4)     8.00   0.29123   0.70877   0.13514   5.245   0.46875   0.50 PASS
+SU(4)    10.70   0.43011   0.56989   0.10460   5.448   0.35047   0.47 PASS
+SU(4)    12.00   0.49649   0.50351   0.09434   5.337   0.31250   0.47 PASS
+Section 1 all Schwinger-Dyson floors satisfied: True
+
+[SECTION 2] Concrete 4D SU(4) Local Commutator Floor & Z_4 Polyakov Symmetry (4^4)
+Lean Theorem (su4_local_rigidity.lean): E[M_4(P, Q)] >= 240 / (D_beta^(4))^2
+Lean Theorem (su4_strong_coupling.lean): E[(1/4) Re Tr(P_x)] = 0 (Z_4 center)
+--------------------------------------------------------------------------------
+  beta   E[M_4(P,Q)]    Lean Floor      Margin   E[ReTrP/4]   E[|TrP|/4] Check
+--------------------------------------------------------------------------------
+  3.00      0.919853     1.782e-05    5.16e+04     +0.00126      0.21906 PASS
+  8.00      0.786472     2.680e-06    2.93e+05     +0.00707      0.22774 PASS
+ 10.70      0.632697     1.514e-06    4.18e+05     -0.01396      0.22473 PASS
+ 12.00      0.549412     1.208e-06    4.55e+05     -0.00685      0.22610 PASS
+Section 2 all 4D SU(4) commutator floors satisfied: True
+
+[SECTION 3] Bare 4D Time-Slice Correlators & Discrete Flexibility (4^3 x 8 torus)
+Comparing connected spatial-plaquette (0++) and U(1) transverse magnetic photon channels
+--------------------------------------------------------------------------------
+SU(2) gapped     beta= 2.00 | D(1)/D(0)= 0.0487 (±0.0270), D(2)/D(0)= 0.0060 (±0.0215) | m_raw(0)=3.023, m_cosh(0)=3.023
+SU(3) gapped     beta= 5.40 | D(1)/D(0)= 0.2455 (±0.0645), D(2)/D(0)= 0.1078 (±0.0575) | m_raw(0)=1.405, m_cosh(0)=1.405
+SU(4) gapped     beta=10.00 | D(1)/D(0)= 0.2553 (±0.0672), D(2)/D(0)= 0.0139 (±0.0860) | m_raw(0)=1.365, m_cosh(0)=1.365
+U(1) confined 4^3x8  beta= 0.70 <w_p>=0.3476
+   0++ scalar : D(1)/D(0)=-0.0110 (±0.0112), D(2)/D(0)=-0.0049 (±0.0132)
+   B_T photon : D(1)/D(0)= 0.0109 (±0.0054), D(2)/D(0)=-0.0046 (±0.0057), D(3)/D(0)= 0.0005 (±0.0045)
+   B_T photon eff mass: m_cosh(0)=4.515, m_cosh(1)=0.000 (exact free massless lattice photon E(2pi/4)=1.317)
+U(1) Coulomb  4^3x8  beta= 1.35 <w_p>=0.7866
+   0++ scalar : D(1)/D(0)= 0.0217 (±0.0158), D(2)/D(0)=-0.0398 (±0.0137)
+   B_T photon : D(1)/D(0)= 0.2455 (±0.0090), D(2)/D(0)= 0.0665 (±0.0096), D(3)/D(0)= 0.0264 (±0.0093)
+   B_T photon eff mass: m_cosh(0)=1.405, m_cosh(1)=1.311 (exact free massless lattice photon E(2pi/4)=1.317)
+U(1) Coulomb  6^3x8  beta= 1.35 <w_p>=0.7860
+   0++ scalar : D(1)/D(0)= 0.0737 (±0.0274), D(2)/D(0)= 0.0183 (±0.0165)
+   B_T photon : D(1)/D(0)= 0.3296 (±0.0171), D(2)/D(0)= 0.0936 (±0.0141), D(3)/D(0)= 0.0136 (±0.0179)
+   B_T photon eff mass: m_cosh(0)=1.111, m_cosh(1)=1.264 (exact free massless lattice photon E(2pi/6)=0.962)
+
+[SECTION 4] Weak-Coupling Asymptotic-Freedom Scale Separation (weak_coupling_scaling.lean)
+c_N = 12 * pi^2 / (11 * N^2), a(beta) = exp(-c_N * beta) (units Lambda = 1)
+Verifying SD non-freezing floor >> a(beta) and required all-orders cancellation:
+--------------------------------------------------------------------------------
+Group        c_N   beta      a(beta)    SD floor         a/SD    t0(tau=5)
+--------------------------------------------------------------------------------
+SU(2)     2.6917   2.50    1.195e-03     0.09091    1.315e-02         4182
+SU(2)     2.6917   4.00    2.109e-05     0.05882    3.585e-04       237109
+SU(2)     2.6917   6.00    9.683e-08     0.04000    2.421e-06     51634450
+SU(3)     1.1963   6.00    7.633e-04     0.10000    7.633e-03         6550
+SU(3)     1.1963   9.00    2.109e-05     0.06897    3.058e-04       237109
+SU(3)     1.1963  12.00    5.826e-07     0.05263    1.107e-05      8582416
+SU(4)     0.6729  11.00    6.099e-04     0.10204    5.977e-03         8197
+SU(4)     0.6729  16.00    2.109e-05     0.07246    2.910e-04       237109
+SU(4)     0.6729  22.00    3.720e-07     0.05376    6.919e-06     13441325
+
+================================================================================
+ALL CHECKS COMPLETED in 20.4s | SD floors: True | SU(4) comm floors: True
+================================================================================

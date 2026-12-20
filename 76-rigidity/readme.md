@@ -1,6 +1,6 @@
 # Local Cartan rigidity below the metric dimension
 
-[Statement](lean/gromov/rigidity/statement.lean) · [Theorem](lean/gromov/rigidity/manifold.lean) · [Audited roots](lean/gromov/rigidity/audit.lean) · [General tools](../methods/notes/theory.md) · [Connected domains and lifting](../methods/notes/unification.md)
+[Statement](lean/gromov/rigidity/statement.lean) · [Theorem](lean/gromov/rigidity/manifold.lean) · [Audited roots](lean/gromov/rigidity/audit.lean) · [General tools](../docs/geometry/methods/theory.md) · [Connected domains and lifting](../docs/geometry/methods/unification.md)
 
 **Lean result.** [Gromov's item 76](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) asks about generic local smooth rigidity. We formalize rigidity as local uniqueness up to Euclidean motions. Let $n>0$, $q<s=n(n+1)/2$ and let $M^n$ be a nonempty Hausdorff second-countable smooth manifold without boundary. The theorem `Gromov.Rigidity.cartan : Cartan76` gives a strong Whitney-open dense subset of the smooth immersions $X:M\to\mathbb R^q$, relative to immersions. For every $X$ in that class, every open $V\subset M$ and every smooth $Y:V\to\mathbb R^q$,
 

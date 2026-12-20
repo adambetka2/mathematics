@@ -78,7 +78,7 @@ theorem Direction.second_residual (Y Z : C.Direction) (h : C.Character) :
     C.H (residual (Y.act (Z.act C.ℓ)) (-Y.act (Z.act C.V))) =
       (a+a)+(a+a)+(a+a)+(d+d) := by
   have he := congrArg Y.act (Z.eigen h)
-  rw [Y.killing,map_neg,map_add,map_add,map_neg] at he
+  simp only [Y.killing, map_neg, map_add] at he
   rw [C.H_residual _ _ he,Y.riccati Z]
   ring
 

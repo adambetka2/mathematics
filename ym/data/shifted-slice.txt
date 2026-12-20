@@ -1,0 +1,7 @@
+parity coefficients checked exactly
+SU(2) minimum at zero 1.000000, relative errors 4.5e-07 (ordinary), 2.5e-09 (parity)
+SU(3) minimum at zero 1.000000, relative errors 5.8e-07 (ordinary), 7.0e-09 (parity)
+SU(4) minimum at zero 1.000000, relative errors 1.2e-06 (ordinary), 1.3e-08 (parity)
+SU(5) minimum at zero 1.000000, relative errors 2.0e-06 (ordinary), 2.1e-08 (parity)
+SU(6) minimum at zero 1.000000, relative errors 3.0e-06 (ordinary), 3.1e-08 (parity)
+literal 4^3 matrix of size 576, minimum singular value 0.0015063, Fourier error 3.4e-14

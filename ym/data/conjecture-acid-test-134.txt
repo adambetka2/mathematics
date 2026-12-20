@@ -1,0 +1,67 @@
+================================================================================
+ACID TEST #1: LIEB-SOKAL (1981) ISOTROPIC O(3) (S^2) & O(4) (S^3=SU(2)) LEE-YANG
+================================================================================
+  [Sanity] Z_O3_2spin(0,0,0) = 1.000000000000, Z_O3_tri(0,0,0,0,0,0) = 1.000000000000
+  [Sanity] Z_O4_2spin(0,0,0) = 1.000000000000, Z_O4_tri(0,0,0,0,0,0) = 1.000000000000
+  [Sanity] 2-spin vs degenerate triangle err: O(3)=5.24e-16, O(4)=5.34e-15
+
+[1A] Uniform field h in C on 2-spin & 3-spin triangle (Argument Principle in Re(h) in [0.02, 10], Im(h) in [-12, 12]):
+  O(3) 2-spin J=3.0        | #zeros in RHP(Re>=0.02) = +0.0000 | max Re(zero) = +2.73e-14 | first zeros: +2.7e-14+1.7453i, -1.6e-17+3.4299i, -7.9e-15+5.0901i, -1.4e-16+6.7203i
+  O(3) tri (2,2,2)         | #zeros in RHP(Re>=0.02) = -0.0000 | max Re(zero) = +1.10e-13 | first zeros: +1.1e-13+1.2148i, -3.2e-16+2.3896i, +1.3e-16+3.5363i, +8.4e-17+4.6645i
+  O(3) tri (5,5,5)         | #zeros in RHP(Re>=0.02) = +0.0000 | max Re(zero) = +1.04e-14 | first zeros: +1.0e-14+1.0999i, -1.2e-17+2.1988i, +2.4e-16+3.2961i, +1.2e-16+4.3912i
+  O(3) tri (6,0.5,0.5)     | #zeros in RHP(Re>=0.02) = +0.0000 | max Re(zero) = +5.92e-16 | first zeros: -3.6e-16+1.3835i, -2.0e-17+2.5776i, -8.2e-15+3.5941i, +5.9e-16+4.7606i
+  O(4) 2-spin J=3.0        | #zeros in RHP(Re>=0.02) = +0.0000 | max Re(zero) = +1.04e-14 | first zeros: +1.0e-14+2.2231i, +1.4e-16+3.9710i, -5.9e-16+5.6715i, -4.3e-16+7.3290i
+  O(4) tri (2,2,2)         | #zeros in RHP(Re>=0.02) = +0.0000 | max Re(zero) = +7.14e-13 | first zeros: +5.4e-16+1.5915i, +1.0e-14+2.8340i, +4.4e-17+4.0240i, +1.8e-16+5.1854i
+  O(4) tri (5,5,5)         | #zeros in RHP(Re>=0.02) = +0.0000 | max Re(zero) = +1.40e-15 | first zeros: +8.4e-16+1.3759i, +2.9e-16+2.5172i, -1.5e-15+3.6459i, -5.2e-16+4.7679i
+  O(4) tri (6,0.5,0.5)     | #zeros in RHP(Re>=0.02) = -0.0000 | max Re(zero) = +3.09e-13 | first zeros: +6.6e-16+1.7873i, +7.8e-14+3.0728i, -1.4e-16+4.1065i, +2.7e-15+5.2846i
+
+[1B] STRESS TEST — Multivariable Lee-Yang: fix h2, h3 in RHP (Re>0), hunt for zeros of h1 in RHP (Re>0)!
+  O(3) 2-spin J=4, h2=0.1+2.5i               | #zeros in RHP(Re>=0.02) = -0.0000 (min|Z| on bdry = 5.862e-02)
+  O(3) tri(4,4,4), h2=0.1+2i, h3=0.1+3i      | #zeros in RHP(Re>=0.02) = +0.0000 (min|Z| on bdry = 1.005e+01)
+  O(3) tri(5,2,1), h2=0.05+4i, h3=0.05-3i    | #zeros in RHP(Re>=0.02) = +0.0000 (min|Z| on bdry = 2.346e-01)
+  O(4) 2-spin J=4, h2=0.1+2.5i               | #zeros in RHP(Re>=0.02) = +0.0000 (min|Z| on bdry = 1.325e-02)
+  O(4) tri(4,4,4), h2=0.1+2i, h3=0.1+3i      | #zeros in RHP(Re>=0.02) = +0.0000 (min|Z| on bdry = 1.609e+00)
+  O(4) tri(5,2,1), h2=0.05+4i, h3=0.05-3i    | #zeros in RHP(Re>=0.02) = +0.0000 (min|Z| on bdry = 4.358e-02)
+  O(4) tri(6,6,6), h2=0.05+3i, h3=0.05+3i    | #zeros in RHP(Re>=0.02) = +0.0000 (min|Z| on bdry = 8.827e+01)
+
+[1C] EXTREME MULTIVARIABLE LEE-YANG HUNT (20 random RHP configs (J, h2, h3) for O(3) & O(4)):
+  Summary (12 random extreme RHP triangles): O(3) RHP zeros = 0/12, O(4) RHP zeros = 0/12
+
+================================================================================
+ACID TEST #3: GROSS (1991) PINNED BRIDGE SPECTRAL GAP — SU(2) (S^3) vs U(1) (S^1)
+================================================================================
+
+[3A] Identity Pinning (g = +I) — N=3 Bridge Spectral Gap lambda_1(beta):
+  beta= 0.5 | U(1) g=+1: lambda_1 =   0.8437 | SU(2) g=+1: l=0 gap =   2.6525, l=1 RQ =   2.7169
+  beta= 1.0 | U(1) g=+1: lambda_1 =   0.9022 | SU(2) g=+1: l=0 gap =   2.6244, l=1 RQ =   2.6344
+  beta= 2.0 | U(1) g=+1: lambda_1 =   1.5374 | SU(2) g=+1: l=0 gap =   3.2807, l=1 RQ =   2.9816
+  beta= 4.0 | U(1) g=+1: lambda_1 =   3.4027 | SU(2) g=+1: l=0 gap =   6.4074, l=1 RQ =   4.5881
+  beta= 8.0 | U(1) g=+1: lambda_1 =   6.6916 | SU(2) g=+1: l=0 gap =  12.4949, l=1 RQ =   8.4141
+  beta=14.0 | U(1) g=+1: lambda_1 =  10.6910 | SU(2) g=+1: l=0 gap =  18.3355, l=1 RQ =  14.3448
+
+[3B] ANTIPODAL PINNING (g = -I, CUT LOCUS!) — N=3 Bridge Spectral Gap lambda_1(beta):
+     Prediction: U(1) collapses EXPONENTIALLY (2 disconnected geodesics), SU(2) stays O(1) -> 4/3 (connected S^2)!
+  beta= 0.5 | U(1) g=-1: lambda_1 =   0.810064 (COLLAPSES!) | SU(2) g=-1: l=0 gap =   2.6315, l=1 S^2-mode RQ =   3.6601 (target 4/3=1.3333)
+  beta= 1.0 | U(1) g=-1: lambda_1 =   0.689144 (COLLAPSES!) | SU(2) g=-1: l=0 gap =   2.4802, l=1 S^2-mode RQ =   3.4878 (target 4/3=1.3333)
+  beta= 2.0 | U(1) g=-1: lambda_1 =   0.504360 (COLLAPSES!) | SU(2) g=-1: l=0 gap =   2.4278, l=1 S^2-mode RQ =   3.2743 (target 4/3=1.3333)
+  beta= 4.0 | U(1) g=-1: lambda_1 =   0.265826 (COLLAPSES!) | SU(2) g=-1: l=0 gap =   2.7686, l=1 S^2-mode RQ =   2.8609 (target 4/3=1.3333)
+  beta= 8.0 | U(1) g=-1: lambda_1 =   0.065125 (COLLAPSES!) | SU(2) g=-1: l=0 gap =   3.9954, l=1 S^2-mode RQ =   2.1710 (target 4/3=1.3333)
+  beta=14.0 | U(1) g=-1: lambda_1 =   0.005833 (COLLAPSES!) | SU(2) g=-1: l=0 gap =   6.2155, l=1 S^2-mode RQ =   1.7184 (target 4/3=1.3333)
+
+================================================================================
+ACID TEST #4: BARRY SIMON PROBLEM 5C (1984) — d/dJ_{ab} <sigma_x . sigma_y> >= 0 ?
+================================================================================
+[4A] 3-spin triangle Cov(s1.s2, s2.s3) over 80 random ferromagnetic J in [0.05, 6.0]^3:
+  O(3) (S^2): min Cov = +7.436940e-04 at J=[4.064084 3.159814 0.14186 ]
+  O(4) (S^3): min Cov = +1.000922e-03 at J=[4.064084 3.159814 0.14186 ]
+
+[4B] 4-spin K_4 DISJOINT-EDGE Cov(s1.s2, s3.s4) for O(3) & O(4) (ferromagnetic J >= 0):
+  O(3) K_4 (40 trials): min Cov(s1.s2, s3.s4) = -6.560501e-04 +/- 1.43e-03 (z=-0.46) at J=[1.  3.  1.  0.2 0.2 0. ]
+  O(4) K_4 (40 trials): min Cov(s1.s2, s3.s4) = -1.758426e-03 +/- 1.53e-03 (z=-1.15) at J=[0.  0.2 3.  0.  0.  0. ]
+
+[4C] Component-wise vs O(N)-invariant GKS-2 check on 2-spin O(3) & O(4) (sanity contrast!):
+  O(2) 2-spin J=2.0: Cov(s1_x*s2_x, s1_y*s2_y) = -0.084191  (<0 means component GKS-2 fails!)
+  O(3) 2-spin J=2.0: Cov(s1_x*s2_x, s1_y*s2_y) = -0.018998  (<0 means component GKS-2 fails!)
+  O(4) 2-spin J=2.0: Cov(s1_x*s2_x, s1_y*s2_y) = -0.005962  (<0 means component GKS-2 fails!)
+
+ALL ACID TESTS (#1, #3, #4) COMPLETE.

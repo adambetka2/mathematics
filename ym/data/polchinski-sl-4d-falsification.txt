@@ -1,0 +1,65 @@
+==============================================================================
+[TEST 1] EXACT S^3 HEAT KERNEL -log p_t(theta) HESSIAN (CUT-LOCUS CHECK!)
+==============================================================================
+  t=0.02: min_meridian_Hess=-301651211.142 (at th=3.104), min_lat_Hess=-23315559.816, 1/(2t)= 25.00
+  t=0.05: min_meridian_Hess=-300895367.126 (at th=3.107), min_lat_Hess=-23227866.292, 1/(2t)= 10.00
+  t=0.10: min_meridian_Hess=   -74.426 (at th=3.130), min_lat_Hess=   -74.046, 1/(2t)=  5.00
+  t=0.20: min_meridian_Hess=   -16.630 (at th=3.130), min_lat_Hess=   -16.648, 1/(2t)=  2.50
+  t=0.50: min_meridian_Hess=    -1.881 (at th=3.130), min_lat_Hess=    -1.881, 1/(2t)=  1.00
+
+==============================================================================
+[TEST 2] EXACT 1-PLAQUETTE POLCHINSKI RICCATI INTEGRAL ON (S^3)^4!
+         V_t(U1..U4) = v_{4t}(P) => min Hess_{(S^3)^4} V_t = 4 * min(0, min Hess_{S^3} v_{4t})
+         Curved Polchinski: kappa(t) = 2 + 2 * min_Hess_{(S^3)^4} V_t,
+         Poincare bound C_P = 2 * int_0^inf exp(-2 * int_0^t kappa(s) ds) dt!
+==============================================================================
+  Case M=1 (EXACT 1-plaquette (S^3)^4):
+    beta=0.25: t_pos=0.000, min_kappa=  +0.00, peak_amp=exp(-2*int)= 1.000e+00, C_P= 6.499e-01
+    beta=0.50: t_pos=0.068, min_kappa=  -2.00, peak_amp=exp(-2*int)= 1.138e+00, C_P= 8.716e-01
+    beta=1.00: t_pos=0.125, min_kappa=  -6.00, peak_amp=exp(-2*int)= 2.015e+00, C_P= 1.696e+00
+    beta=1.50: t_pos=0.158, min_kappa= -10.00, peak_amp=exp(-2*int)= 4.267e+00, C_P= 3.655e+00
+    beta=2.20: t_pos=0.183, min_kappa= -16.43, peak_amp=exp(-2*int)= 1.453e+01, C_P= 1.242e+01
+  Case M=6 (OPTIMISTIC 4D (M=6, ignoring multi-plaq cross-terms)):
+    beta=0.25: t_pos=0.153, min_kappa= -10.00, peak_amp=exp(-2*int)= 3.166e+00, C_P= 2.766e+00
+    beta=0.50: t_pos=0.210, min_kappa= -22.00, peak_amp=exp(-2*int)= 2.309e+01, C_P= 2.052e+01
+    beta=1.00: t_pos=0.265, min_kappa= -46.00, peak_amp=exp(-2*int)= 2.229e+03, C_P= 1.975e+03
+    beta=1.50: t_pos=0.295, min_kappa= -70.00, peak_amp=exp(-2*int)= 3.702e+05, C_P= 3.277e+05
+    beta=2.20: t_pos=0.320, min_kappa=-108.58, peak_amp=exp(-2*int)= 9.600e+08, C_P= 8.487e+08
+
+==============================================================================
+[TEST 3] LITERAL 4D STOCHASTIC LOCALIZATION mu_{t, Y_t}: ||Cov||_op & DOBRUSHIN THRESHOLD
+==============================================================================
+CRITICAL CHECK: At t=0, Cov(U) = (1/4)I by gauge invariance; at t>0, external field Y_t
+breaks gauge symmetry and tests whether gauge-orbit + physical correlations blow up ||Cov(mu_{t,Y_t})||_op!
+  Lattice 2^3 x 2 (4|E|=256), beta=0.5:
+    t= 0.0: ||Cov(U)||_op= 0.912, max_link_var=0.9997, min|h_e|= 0.00, mean|h_e|= 0.00
+    t= 0.5: ||Cov(U)||_op= 0.818, max_link_var=0.9980, min|h_e|= 0.19, mean|h_e|= 1.39
+    t= 1.0: ||Cov(U)||_op= 0.753, max_link_var=0.9860, min|h_e|= 0.47, mean|h_e|= 2.07
+    t= 2.0: ||Cov(U)||_op= 0.649, max_link_var=0.9440, min|h_e|= 0.99, mean|h_e|= 3.24
+    t= 4.0: ||Cov(U)||_op= 0.493, max_link_var=0.8396, min|h_e|= 2.16, mean|h_e|= 5.37
+    t= 8.0: ||Cov(U)||_op= 0.336, max_link_var=0.5430, min|h_e|= 4.01, mean|h_e|= 9.47
+    t=16.0: ||Cov(U)||_op= 0.184, max_link_var=0.2803, min|h_e|= 9.41, mean|h_e|=17.56
+  Lattice 2^3 x 2 (4|E|=256), beta=2.2:
+    t= 0.0: ||Cov(U)||_op= 1.646, max_link_var=0.9996, min|h_e|= 0.00, mean|h_e|= 0.00
+    t= 0.5: ||Cov(U)||_op= 1.697, max_link_var=0.9884, min|h_e|= 0.44, mean|h_e|= 1.48
+    t= 1.0: ||Cov(U)||_op= 2.224, max_link_var=0.9257, min|h_e|= 0.63, mean|h_e|= 2.23
+    t= 2.0: ||Cov(U)||_op= 1.716, max_link_var=0.7506, min|h_e|= 1.20, mean|h_e|= 3.49
+    t= 4.0: ||Cov(U)||_op= 0.856, max_link_var=0.6588, min|h_e|= 1.70, mean|h_e|= 5.75
+    t= 8.0: ||Cov(U)||_op= 0.372, max_link_var=0.4573, min|h_e|= 3.58, mean|h_e|=10.03
+    t=16.0: ||Cov(U)||_op= 0.167, max_link_var=0.2304, min|h_e|= 7.64, mean|h_e|=18.37
+  Lattice 3^3 x 2 (4|E|=864), beta=0.5:
+    t= 0.0: ||Cov(U)||_op= 1.780, max_link_var=0.9999, min|h_e|= 0.00, mean|h_e|= 0.00
+    t= 0.5: ||Cov(U)||_op= 1.583, max_link_var=0.9861, min|h_e|= 0.42, mean|h_e|= 1.44
+    t= 1.0: ||Cov(U)||_op= 1.436, max_link_var=0.9798, min|h_e|= 0.48, mean|h_e|= 2.14
+    t= 2.0: ||Cov(U)||_op= 1.259, max_link_var=0.9895, min|h_e|= 0.42, mean|h_e|= 3.32
+    t= 4.0: ||Cov(U)||_op= 0.942, max_link_var=0.9042, min|h_e|= 1.39, mean|h_e|= 5.45
+    t= 8.0: ||Cov(U)||_op= 0.602, max_link_var=0.7403, min|h_e|= 2.54, mean|h_e|= 9.52
+    t=16.0: ||Cov(U)||_op= 0.352, max_link_var=0.3991, min|h_e|= 5.61, mean|h_e|=17.57
+  Lattice 3^3 x 2 (4|E|=864), beta=2.2:
+    t= 0.0: ||Cov(U)||_op= 4.171, max_link_var=0.9994, min|h_e|= 0.00, mean|h_e|= 0.00
+    t= 0.5: ||Cov(U)||_op= 4.226, max_link_var=0.9921, min|h_e|= 0.34, mean|h_e|= 1.42
+    t= 1.0: ||Cov(U)||_op= 4.172, max_link_var=0.9909, min|h_e|= 0.49, mean|h_e|= 2.12
+    t= 2.0: ||Cov(U)||_op= 3.105, max_link_var=0.9589, min|h_e|= 0.92, mean|h_e|= 3.29
+    t= 4.0: ||Cov(U)||_op= 1.180, max_link_var=0.7196, min|h_e|= 1.34, mean|h_e|= 5.40
+    t= 8.0: ||Cov(U)||_op= 0.539, max_link_var=0.4667, min|h_e|= 1.77, mean|h_e|= 9.46
+    t=16.0: ||Cov(U)||_op= 0.283, max_link_var=0.2434, min|h_e|= 5.38, mean|h_e|=17.49

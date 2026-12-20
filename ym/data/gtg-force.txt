@@ -1,0 +1,19 @@
+noncommuting transfer, 23 second differences, max error 9.87e-16
+row sum 0.7844373729   full norm squared 60.0907281419
+centered cost 24.0907281419   first step ratio 0.0149831662
+r    curl covariance     centered force      scaled / asymptotic
+  0    5.00000000e-01     2.40907281e+01   0
+  1    6.88747458e-02     3.60955383e-01   0.3255587
+  2    1.11527177e-02     6.75012317e-03   6.234296
+  4    6.05396262e-04     6.64520226e-06   6.28469
+  8    2.70232074e-05     1.62428107e-09   1.573029
+ 16    1.57728940e-06     1.11280982e-12   1.103561
+ 32    9.71031520e-08     1.00871704e-15   1.024342
+ 64    6.04660042e-09     9.67433498e-19   1.005997
+128    3.77566070e-10     9.40530363e-22   1.001494
+256    2.35924765e-11     9.17458902e-25   1.000373
+beta=  16   max multiplier error 3.20287e+01   sqrt(beta) x error 128.11463
+beta=  64   max multiplier error 1.45477e+01   sqrt(beta) x error 116.38138
+beta= 256   max multiplier error 7.24120e+00   sqrt(beta) x error 115.85924
+beta=1024   max multiplier error 3.67025e+00   sqrt(beta) x error 117.44804
+beta=4096   max multiplier error 1.69318e+00   sqrt(beta) x error 108.36352

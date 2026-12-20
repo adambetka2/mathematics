@@ -1,0 +1,8 @@
+Signed lower bound: 43092879/3125000000 0.01378972128
+Uniform event constant at one link: K <= 120
+spoke incidence and four-variable interaction graph passed
+derivatives 104880 exact cone coefficients passed
+product 173880 exact cone coefficients passed
+adjacent 309672 exact cone coefficients passed
+opposite 309672 exact cone coefficients passed
+Total: 898104

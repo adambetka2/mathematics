@@ -1,0 +1,10 @@
+Taylor, tilt, shell, gauge and time-weight constants passed
+spoke incidence and four-variable interaction graph passed
+derivatives   sign +1      52440 cone coefficients
+derivatives   sign -1      52440 cone coefficients
+product       sign +1      86940 cone coefficients
+product       sign -1      86940 cone coefficients
+adjacent      sign +1     154836 cone coefficients
+adjacent      sign -1     154836 cone coefficients
+opposite      sign +1     154836 cone coefficients
+opposite      sign -1     154836 cone coefficients

@@ -1,0 +1,45 @@
+# One obstruction left at nine into forty-six
+
+[Boundary theorem](../../../42-curved/lean/gromov/curved/coupled/boundary.lean) · [Earlier dimension theorem](../../../42-curved/lean/gromov/curved/overlap/range.lean) · [Projective ratio](mixed.md) · [Item 42](../../../42-curved/lean/gromov/curved/statement.lean)
+
+Write $s=n(n+1)/2$ and $r=q-s>0$. [Coupled.persistent_only](../../../42-curved/lean/gromov/curved/coupled/boundary.lean) proves
+$$
+9\le n\le 2r+7,\quad \neg\mathrm{Case42}(n,q)
+\quad\Longrightarrow\quad \mathrm{Persistent}(n,q).
+$$
+At $9\to46$ this eliminates the need to consider a displaced conormal. It leaves a stable prime carrying a characteristic of the graded module. The [local square argument](layer.md) subsequently excludes this possibility.
+
+## What's different with three remaining conditions?
+
+A two-dimensional symbol kernel costs at least $2(r+2)$ conditions at the displaced point. At $n=2r+7$ there may be three more. For one triple of normal rows a [dependence among six gradients](../../../42-curved/lean/gromov/curved/many/rank.lean) would force their span to have dimension at least $n-1-3\ge5$. Either way [five suffice](../../../42-curved/lean/gromov/curved/coupled/rank.lean) to prescribe a skew form before imposing the remaining conditions. A skew matrix annihilating five independent directions in dimension six is zero. For any one nonzero kernel member [the corresponding three gradients are independent](../../../42-curved/lean/gromov/curved/coupled/project.lean).
+
+Retain the ratio $t$ of the two residual columns and the [earlier notation](mixed.md). Write
+$$
+a(y)=A+y\,\operatorname{axial}B(0)+y^2 C,\qquad
+\operatorname{axial}(B)_i=B_{kj}-B_{jk}
+$$
+for cyclic $i,j,k$. The three blocks $A,B(0),C$ encode all 15 entries of the skew form.
+
+## The varying ratio
+
+If $a(t)\ne0$, the Hamiltonian equations give $a(y)^\top B(0)a(y)=0$ identically. A nonzero combination of any [four proposed changes](../../../42-curved/lean/gromov/curved/coupled/four.lean) must lift to a derivation. Under the scalar identity [the constant term is nonzero and the values span at least a plane](../../../42-curved/lean/gromov/curved/coupled/vector.lean).
+
+Take two linear measurements $P,Q$ of $a$ with $P(0)\ne0$, $Q(0)=0$ and $Q\ne0$. Pure symmetric changes of $B(0)$ fix $a$. Three choices give rates proportional to $P^2,PQ,Q^2$. These polynomials are independent. If the fourth proposal prescribes an arbitrary change of all three vector coefficients, its multiplier in a surviving combination has to be nonzero. Rescale to obtain [every coefficient velocity](../../../42-curved/lean/gromov/curved/coupled/rates.lean).
+
+Consequently [the coefficient matrix is invertible](../../../42-curved/lean/gromov/curved/coupled/dual.lean). Differentiating a nonzero relation would put every vector in its image. Thus three linear measurements of $a$ give $1,y,y^2$. Four symmetric changes now test $1,y,y^2,y^3$. A nontrivial combination would vanish at $0,1,-1,2$, [an impossibility](../../../42-curved/lean/gromov/curved/coupled/cubic.lean).
+
+## The stationary ratio
+
+If $a(t)=0$, varying the ratio absorbs one equation provided $a'(t)\ne0$. A repeated root would use all three restrictions on the changes of $a(t)$, leaving a fourth change of $a'(t)$ transverse to $C$. [Root](../../../42-curved/lean/gromov/curved/coupled/root.lean) rules this out.
+
+The nested bracket matrix $T_{i\ell}=\{F_\ell,\{F_j,F_k\}\}$ with $F=f-tg$ has trace zero by [Jacobi](../../../42-curved/lean/gromov/curved/coupled/jacobi.lean), with $t$ frozen in the brackets. The [fourth derivative in omitted row $m$](../../../42-curved/lean/gromov/curved/coupled/dyad.lean) fixes the cubic data and contributes a scalar quadratic factor times $(v\times e_m)v^\top$ after projection. [Interpolation](../../../42-curved/lean/gromov/curved/coupled/realize.lean) removes the scalar factor. Choosing unit vectors and their sums in all three rows gives every off-diagonal entry and both diagonal differences. Hence [the image is precisely the trace-zero subspace](../../../42-curved/lean/gromov/curved/coupled/span.lean), independently of the prescribed cubic data.
+
+Propose two changes preserving $a(t)$ at fixed $t$, and two changes transverse to $a'(t)$. The differentiated root equation forces the last two coefficients and $\dot t$ to vanish. The first pair can therefore realize
+$$
+\dot B=\begin{pmatrix}x&0&0\\y&y&x\\0&0&y\end{pmatrix},\qquad
+\dot T=\begin{pmatrix}0&x&0\\0&0&0\\0&y&0\end{pmatrix},
+\qquad (x,y)\ne(0,0).
+$$
+The [single derivation](../../../42-curved/lean/gromov/curved/coupled/stationary.lean) matters. The 15 mixed products have to survive [specialization of both matrices together](../../../42-curved/lean/gromov/curved/coupled/limit.lean). Exact certificates for [the affine chart](../../../42-curved/lean/gromov/curved/coupled/affine.lean) and [the endpoint](../../../42-curved/lean/gromov/curved/coupled/endpoint.lean) detect every state through depth three. This contradicts the [nonzero functional](../../../42-curved/lean/gromov/curved/mixed/alternative.lean) obtained from the generic column ratio.
+
+The argument so far uses a prime closed under brackets. The persistent annihilator need not be prime. Its radical cannot simply be substituted in this argument.

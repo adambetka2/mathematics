@@ -2,15 +2,15 @@
 
 We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\Phi_h(f)$. An inverse $L_fR_f=1$ lets us correct metric errors. The complementary operator $1-R_fL_f$ creates infinitesimal motions that keep the metric fixed.
 
-[Research program](../plan/notes/program.md) · [Verification](../readme.md#verification) · [Extensions](../plan/notes/extensions.md) · [Open problems and prior work](../plan/notes/frontiers.md) · [Other nonlinear PDEs](../plan/notes/pde.md)
+[Research program](../docs/plan/program.md) · [Verification](../readme.md#verification) · [Extensions](../docs/plan/extensions.md) · [Open problems and prior work](../docs/plan/frontiers.md) · [Other nonlinear PDEs](../docs/plan/pde.md)
 
 | Problem | Method | Where we use it |
 | --- | --- | --- |
-| Count independent derivatives | [Dimension bounds](lean/gromov/dimensions.lean), [Spencer calculation](lean/gromov/spencer.lean), [filtered symbol comparison](notes/theory.md) | [Rigidity](../76-rigidity/readme.md) and [the sharp lower bound](../77-micro/lean/gromov/lower.lean) |
-| Convert formal identities into a local inverse | [Rank variation](lean/gromov/pencil.lean), [selection of minors](lean/gromov/selection.lean), [multipliers](lean/gromov/multiplier.lean) | [Euclidean construction](../77-micro/notes/proof.md) and [curved adjoint](../42-curved/notes/conormal.md) |
+| Count independent derivatives | [Dimension bounds](lean/gromov/dimensions.lean), [Spencer calculation](lean/gromov/spencer.lean), [filtered symbol comparison](../docs/geometry/methods/theory.md) | [Rigidity](../76-rigidity/readme.md) and [the sharp lower bound](../77-micro/lean/gromov/lower.lean) |
+| Convert formal identities into a local inverse | [Rank variation](lean/gromov/pencil.lean), [selection of minors](lean/gromov/selection.lean), [multipliers](lean/gromov/multiplier.lean) | [Euclidean construction](../docs/geometry/micro/proof.md) and [curved adjoint](../docs/geometry/curved/conormal.md) |
 | Exclude exceptional derivatives | [Prime separation](lean/gromov/prime.lean), [field extensions](lean/gromov/extension.lean), [conormal estimates](lean/gromov/conormal.lean), [avoidance](lean/gromov/avoid.lean) | [Density on a manifold](../77-micro/lean/gromov/density.lean) |
-| Pass from infinitesimal motions to actual families | [Bending and repair](notes/bendings.md), [short lifting](../77-micro/notes/lifting.md) | [Families of inequivalent realizations](../77-multiplicity/lean/gromov/freedom/multiplicity.lean) |
-| Relate 76, 77 and 42 | [Fix one patch and move another](notes/unification.md), [count local bending derivatives](../77-multiplicity/lean/gromov/freedom/density.lean) | [Comparison through the dimension threshold](../77-multiplicity/lean/gromov/freedom/threshold.lean) |
+| Pass from infinitesimal motions to actual families | [Bending and repair](../docs/geometry/methods/bendings.md), [short lifting](../docs/geometry/micro/lifting.md) | [Families of inequivalent realizations](../77-multiplicity/lean/gromov/freedom/multiplicity.lean) |
+| Relate 76, 77 and 42 | [Fix one patch and move another](../docs/geometry/methods/unification.md), [count local bending derivatives](../77-multiplicity/lean/gromov/freedom/density.lean) | [Comparison through the dimension threshold](../77-multiplicity/lean/gromov/freedom/threshold.lean) |
 | Quantum rigidity and flexibility | [Anchored sectors, controlled measurements and time blocks](../quantum/readme.md) | [Two-qubit experiment](../quantum/experiments/experiment.py) |
 
 ## Working with Lean

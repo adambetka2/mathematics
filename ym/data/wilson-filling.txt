@@ -1,0 +1,18 @@
+R=3   tree=255   free=80   triangular check passed
+R=4   tree=624   free=351   triangular check passed
+R=5   tree=1295   free=1024   triangular check passed
+R=8   tree=6560   free=8575   triangular check passed
+R=2   tree=80   free=7   triangular check passed
+flat curvature before filling=7.695674  after=1.000000
+# curvature on interacting faces=0.0532364
+# harmonic prediction for variance ratio at infinity=0.0438254
+beta    direct      moved   beta*Var(direct)  beta*Var(moved)  ESS/n  paired error +/- SE
+   8    0.99663    0.99677       6.327649        0.000300   0.980  -0.00014 +/- 0.02237
+  32    0.95543    0.99920       6.647749        0.000073   0.999  -0.04376 +/- 0.02251
+ 128    1.00277    0.99980       6.669816        0.000018   1.000  +0.00297 +/- 0.02304
+ 512    0.98277    0.99995       6.707141        0.000005   1.000  -0.01718 +/- 0.02709
+flat beta^2 Var(moved score) / active curvature, bound >= 0.00010352
+   8  0.0450678 +/- 0.0002733
+  32  0.0440078 +/- 0.0002551
+ 128  0.0434742 +/- 0.0003082
+ 512  0.0438508 +/- 0.0002512

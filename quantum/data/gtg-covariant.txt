@@ -1,0 +1,25 @@
+Lorenz
+  sync error t=5        6.645e-06  bound 4.150e-02
+  square identity       -10.95566  endpoint value -10.95566
+  height integral       -51191.7  bound 6.550
+  mean height           23.4450  ceiling 27.0
+  absorbing margin      0.000  must be nonnegative
+Tent map, f=x^2 with slope 2, g=cos 3x
+  n=0  correlation 1.991e-01  bound 2.000e+00
+  n=2  correlation 1.226e-02  bound 5.000e-01
+  n=4  correlation 7.660e-04  bound 1.250e-01
+  n=6  correlation 4.787e-05  bound 3.125e-02
+  n=8  correlation 2.992e-06  bound 7.812e-03
+Constant su(2) potentials in four directions
+  size-4tV margin       0.000e+00  must be nonnegative, zero at t=0
+  round t=1             6.000000e-02  formula 6.000000e-02
+  round t=5             3.401361e-03  formula 3.401361e-03
+  round t=20            2.286237e-04  formula 2.286237e-04
+Covariant reaction-diffusion on a circle, su(2)
+  potential size 0      rate -583.38128604  balance -583.38128604
+  potential size 1      rate -197.04701417  balance -197.04701417
+  potential size 10     rate -3264.24788268  balance -3264.24788268
+SU(2), two links sharing a commutator plaquette, beta=0.25, rate 0.6321
+  magnetic coupling 0.0   measured/bound  n=1 1.294e-01/1.259e+00  n=3 5.833e-04/5.032e-01  n=6 1.891e-07/1.271e-01
+  magnetic coupling 2.0   measured/bound  n=1 1.593e-01/1.259e+00  n=3 1.340e-03/5.032e-01  n=6 1.026e-06/1.271e-01
+  magnetic coupling 20.0  measured/bound  n=1 2.266e-01/1.259e+00  n=3 3.228e-03/5.032e-01  n=6 5.659e-06/1.271e-01
