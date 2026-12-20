@@ -1,6 +1,6 @@
 # Nonlinear PDEs to try next
 
-These are research directions based on the verified results. The first entry has formal and actual deformation results. For a curved target, [the conormal argument](../../conjectures/42-curved/lean/gromov/curved/overlap/range.lean) gives a finite-order right inverse at the linearized level for $q>s$ when $n\le3(q-s)+5$, where $s=n(n+1)/2$. The remaining entries describe proposed deductions or tests. The full curved-target conjecture is still unsettled in this project.
+These are research directions based on the verified results. The first entry has formal and actual deformation results. For a curved target, [the conormal argument](../../results/gromov-42-curved-targets/lean/gromov/curved/overlap/range.lean) gives a finite-order right inverse at the linearized level for $q>s$ when $n\le3(q-s)+5$, where $s=n(n+1)/2$. The remaining entries describe proposed deductions or tests. The full curved-target conjecture is still unsettled in this project.
 
 Write $\Phi(X)=(dX)^\top dX$ and $L_X=d\Phi(X)$. The available Euclidean tool is a simultaneous differential inverse $R_X$ at regular maps when $q>s$, together with local openness and [short lifting](../geometry/micro/lifting.md).
 
@@ -10,7 +10,7 @@ Given $L_XV=0$, can one construct an actual path with $\Phi(X_t)=\Phi(X)$, $X_0=
 $$
 L_X W=-\Phi(V).
 $$
-[Formal.bending](../../conjectures/77-micro/lean/gromov/lifting/formal.lean) handles all orders. [Bending.generic](../../conjectures/77-micro/lean/gromov/lifting/velocity.lean) also gives actual paths on $\mathbb R^n$ for compact families of compactly supported velocities at regular maps.
+[Formal.bending](../../results/gromov-77-microflexibility/lean/gromov/lifting/formal.lean) handles all orders. [Bending.generic](../../results/gromov-77-microflexibility/lean/gromov/lifting/velocity.lean) also gives actual paths on $\mathbb R^n$ for compact families of compactly supported velocities at regular maps.
 
 [Paths.generic](../../methods/lean/gromov/bendings/manifold.lean) now treats the allowed source manifolds, including compact supports meeting several charts. For compact families with a common compact support bound, [Paths.iff_path](../../methods/lean/gromov/bendings/necessary.lean) identifies the kernel of $L_X$ with the possible smooth initial velocities of exact isometric paths. The right difference quotients converge in every spatial order on compact chart sets. [Paths.local_paths](../../methods/lean/gromov/bendings/conclusion.lean) also realizes each local velocity near a chosen compact set.
 
@@ -34,7 +34,7 @@ For a reference metric $g_0$ and strain tensor $E$, solve
 $$
 \tfrac12(\Phi(X)-g_0)=E.
 $$
-The reduction to $\Phi(X)=g_0+2E$ is exact. On a surface the present threshold starts at $q=4$. For a curved target the corresponding next step is a nonlinear local correction using the verified infinitesimal inverse and estimates for the metric-dependent terms. A practical test is to support a small strain increment in an interior patch and keep the exterior fixed. The local solver in [Localized](../../conjectures/openness/lean/gromov/localized.lean) controls support. This leaves equilibrium, bending energy, injectivity, and the physically common $q=3$ case as separate issues.
+The reduction to $\Phi(X)=g_0+2E$ is exact. On a surface the present threshold starts at $q=4$. For a curved target the corresponding next step is a nonlinear local correction using the verified infinitesimal inverse and estimates for the metric-dependent terms. A practical test is to support a small strain increment in an interior patch and keep the exterior fixed. The local solver in [Localized](../../results/de-leo-smooth-openness/lean/gromov/localized.lean) controls support. This leaves equilibrium, bending energy, injectivity, and the physically common $q=3$ case as separate issues.
 
 ## 5. Horizontal immersions
 

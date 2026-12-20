@@ -1,6 +1,6 @@
 # Infinitesimal bending at the quantum vacuum
 
-16 December 2026 · [Gromov 77](../../conjectures/77-micro/README.md) · [Quantum framework](../../quantum/README.md) · [Hypothesis](../ym/rigidity.md) · [Lean proof](../../quantum/lean/gromov/quantum/vacuum_jet.lean) · [Experiment](../../quantum/experiments/vacuum_jet.py)
+16 December 2026 · [Gromov 77](../../results/gromov-77-microflexibility/README.md) · [Quantum framework](../../quantum/README.md) · [Hypothesis](../ym/rigidity.md) · [Lean proof](../../quantum/lean/gromov/quantum/vacuum_jet.lean) · [Experiment](../../quantum/experiments/vacuum_jet.py)
 
 **Can we change what a disturbance costs while keeping its distance from the vacuum fixed?** The first derivative of the energy at the vacuum gives no information. It vanishes in every direction. Gromov's prescription question becomes useful one order later, when the unknown is the direction itself.
 
@@ -29,7 +29,7 @@ $$
               +\langle\partial_i P,\nabla_j W\rangle_{FS}.
 $$
 
-In a finite Hilbert space of complex dimension $d\ge2$ the target has real dimension $q=2(d-1)$. It is compact, and its metric is analytic in the usual affine atlas. For example its Hermitian matrix is the complex Hessian of $\log(1+|z|^2)$. Thus the [compact analytic target theorem](../geometry/curved/analytic.md) and its [nonlinear extension](../../conjectures/42-nonlinear/lean/gromov/curved_nonlinear/analytic.lean) apply to unrestricted smooth ray maps. With $n>0$ and the manifold hypotheses there, the generic finite differential inversion threshold is
+In a finite Hilbert space of complex dimension $d\ge2$ the target has real dimension $q=2(d-1)$. It is compact, and its metric is analytic in the usual affine atlas. For example its Hermitian matrix is the complex Hessian of $\log(1+|z|^2)$. Thus the [compact analytic target theorem](../geometry/curved/analytic.md) and its [nonlinear extension](../../results/gromov-42-smooth-targets/lean/gromov/curved_nonlinear/analytic.lean) apply to unrestricted smooth ray maps. With $n>0$ and the manifold hypotheses there, the generic finite differential inversion threshold is
 
 $$
 \boxed{2(d-1)> n(n+1)/2.}

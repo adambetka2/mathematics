@@ -1,8 +1,8 @@
 # A unique ratio at a persistent point
 
-[Statement in Lean](../../../conjectures/42-curved/lean/gromov/curved/orbit/boundary.lean) · [Local obstruction](torsion.md) · [The moving analogue](mixed.md)
+[Statement in Lean](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/boundary.lean) · [Local obstruction](torsion.md) · [The moving analogue](mixed.md)
 
-Suppose a persistent obstruction as in [ResidualPoint](../../../conjectures/42-curved/lean/gromov/curved/torsion/obstruction.lean) survives, with $n\ge9$ and $q>0$. This is a necessary condition for failure when $9\le n\le2(q-s)+7$ and $q>s=n(n+1)/2$. The six entries $f_i,g_i$ vanish at the point, so they cannot be divided there. Their brackets nevertheless select a unique ratio.
+Suppose a persistent obstruction as in [ResidualPoint](../../../results/gromov-42-curved-targets/lean/gromov/curved/torsion/obstruction.lean) survives, with $n\ge9$ and $q>0$. This is a necessary condition for failure when $9\le n\le2(q-s)+7$ and $q>s=n(n+1)/2$. The six entries $f_i,g_i$ vanish at the point, so they cannot be divided there. Their brackets nevertheless select a unique ratio.
 
 Write $\Omega$ for the bracket matrix after evaluation. Its two alternating diagonal blocks are encoded by $A_i=\{f_j,f_k\}$ and $C_i=\{g_j,g_k\}$ for cyclic $i,j,k$, and its mixed block is $B_{ij}=\{f_i,g_j\}$. Put $d_i=B_{kj}-B_{jk}$. Then
 $$
@@ -21,7 +21,7 @@ C=(-y,z,x).
 $$
 A nonzero combination lifts. At a pole, normalize $\Omega$ and separately normalize the [twelve-coordinate functional](symbol-pair.md). Its three undifferentiated row equations leave nine coordinates, the three vectors $G,V,U$ of values on $g_i e_0,f_i e_0,-f_i e_1$. Another observation gives $A\cdot G+d\cdot V+C\cdot U=0$.
 
-[Six identities](../../../conjectures/42-curved/lean/gromov/curved/orbit/weights.lean) express nonzero integer multiples of $x^5 U_i,y^5 U_i$ through the trace observations after at most four further actions. [Digits](../../../conjectures/42-curved/lean/gromov/curved/orbit/digits.lean) and [Certificate](../../../conjectures/42-curved/lean/gromov/curved/orbit/certificate.lean) prove the arithmetic check sound. The exponent of a monomial $x^a y^b z^{5-a-b}v_i$ is $a+6b+36i$, with base $2^{300}$. Every coefficient has absolute value below that base. A zero integer forces the lowest occupied coefficient divisible by the base, which is impossible. The proof uses exact kernel reduction. If either $x$ or $y$ survives, invariance then kills $V$ and $G$. Consequently [the only possible limit](../../../conjectures/42-curved/lean/gromov/curved/orbit/limit.lean) has $x=y=0$ and we may normalize $z=1$.
+[Six identities](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/weights.lean) express nonzero integer multiples of $x^5 U_i,y^5 U_i$ through the trace observations after at most four further actions. [Digits](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/digits.lean) and [Certificate](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/certificate.lean) prove the arithmetic check sound. The exponent of a monomial $x^a y^b z^{5-a-b}v_i$ is $a+6b+36i$, with base $2^{300}$. Every coefficient has absolute value below that base. A zero integer forces the lowest occupied coefficient divisible by the base, which is impossible. The proof uses exact kernel reduction. If either $x$ or $y$ survives, invariance then kills $V$ and $G$. Consequently [the only possible limit](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/limit.lean) has $x=y=0$ and we may normalize $z=1$.
 
 ## Why the conclusion holds before specialization
 
@@ -29,4 +29,4 @@ The limit alone would allow a new root to appear. The denominator $\Delta$ is a 
 $$
 a_i G_j,\qquad V_j-tG_j,\qquad U_j-2tV_j+t^2G_j.
 $$
-These fifteen coordinates obey a [closed system](../../../conjectures/42-curved/lean/gromov/curved/orbit/normal.lean). If any survives in the original field, normalize this list independently at the same valuation. The first three entries vanish by the identity above. Twelve [explicit observations](../../../conjectures/42-curved/lean/gromov/curved/orbit/sample.lean) force all the rest to vanish. This contradiction proves [the common root](../../../conjectures/42-curved/lean/gromov/curved/orbit/ratio.lean). It gives a constraint on any surviving obstruction, with no assertion of existence. The [next step](layer.md) uses it to rule the obstruction out.
+These fifteen coordinates obey a [closed system](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/normal.lean). If any survives in the original field, normalize this list independently at the same valuation. The first three entries vanish by the identity above. Twelve [explicit observations](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/sample.lean) force all the rest to vanish. This contradiction proves [the common root](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/ratio.lean). It gives a constraint on any surviving obstruction, with no assertion of existence. The [next step](layer.md) uses it to rule the obstruction out.

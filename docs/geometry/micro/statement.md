@@ -1,6 +1,6 @@
 # The precise targets
 
-[The original Lean declarations](../../../conjectures/77-micro/lean/gromov/targets.lean) fix the targets. [The joint theorem](../../../conjectures/openness/lean/gromov/joint.lean) proves A and B. [The sharp threshold](../../../conjectures/77-micro/lean/gromov/threshold.lean) and [the obstruction on any nonempty chart](../../../conjectures/77-micro/lean/gromov/lower.lean) establish C.
+[The original Lean declarations](../../../results/gromov-77-microflexibility/lean/gromov/targets.lean) fix the targets. [The joint theorem](../../../results/de-leo-smooth-openness/lean/gromov/joint.lean) proves A and B. [The sharp threshold](../../../results/gromov-77-microflexibility/lean/gromov/threshold.lean) and [the obstruction on any nonempty chart](../../../results/gromov-77-microflexibility/lean/gromov/lower.lean) establish C.
 The source is [Gromov, item 77, printed p. 69, and the definition around item 42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69).
 For the nonlinear question see [De Leo, introduction and §2](https://arxiv.org/pdf/1711.01709).
 
@@ -41,7 +41,7 @@ is of differential operators. It is local in $h$ and extends to germs. The term
 “Microflexibility Conjecture” here denotes precisely item 77, not an additional
 global homotopy principle. The construction also uses uniform orders independent of $M$.
 
-**Coordinate interpretation in Lean.** [The predicate `Infinitesimal`](../../../conjectures/77-micro/lean/gromov/targets.lean) uses one open set and one smooth rule per atlas chart, with the same orders $a,b$ everywhere. Compatibility is imposed by requiring all evaluations on actual input fields to equal a single global smooth variation $Y$. The formula is constructed from one locally finite sum in [Micro](../../../conjectures/77-micro/lean/gromov/micro.lean). [The gluing argument](proof.md#4-a-single-global-differential-formula) explains the bundle notation above. The theorem does not impose compatibility on arbitrary nonsymmetric derivative arrays outside the realized jets.
+**Coordinate interpretation in Lean.** [The predicate `Infinitesimal`](../../../results/gromov-77-microflexibility/lean/gromov/targets.lean) uses one open set and one smooth rule per atlas chart, with the same orders $a,b$ everywhere. Compatibility is imposed by requiring all evaluations on actual input fields to equal a single global smooth variation $Y$. The formula is constructed from one locally finite sum in [Micro](../../../results/gromov-77-microflexibility/lean/gromov/micro.lean). [The gluing argument](proof.md#4-a-single-global-differential-formula) explains the bundle notation above. The theorem does not impose compatibility on arbitrary nonsymmetric derivative arrays outside the realized jets.
 
 ## B. Local openness
 

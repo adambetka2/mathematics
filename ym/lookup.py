@@ -16,7 +16,7 @@ COMMENT = re.compile(r"/-.*?-/|--[^\n]*", re.S)
 def hits(query, mode):
     suffix, q = ("*.md" if mode == "notes" else "*.lean"), query.casefold()
     token = re.compile(rf"(?<!\w){re.escape(query)}(?!\w)")
-    for folder in ("docs", "ym", "quantum", "conjectures"):
+    for folder in ("docs", "ym", "quantum", "results"):
         for path in sorted((ROOT / folder).rglob(suffix)):
             if "history" in path.parts or path.name.endswith("audit.lean"):
                 continue

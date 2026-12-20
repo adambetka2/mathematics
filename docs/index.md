@@ -8,7 +8,7 @@
 # Search every Lean library, package, status, wiring flag, and verify command:
 grep -i "<keyword>" docs/catalog.tsv
 
-# Find any Lean declaration, caller, or research note across docs/, ym/, quantum/, conjectures/:
+# Find any Lean declaration, caller, or research note across docs/, ym/, quantum/, results/:
 uv run python ym/lookup.py <name>
 uv run python ym/lookup.py --uses <name>
 uv run python ym/lookup.py --notes <keyword>
@@ -16,7 +16,7 @@ uv run python ym/lookup.py --notes <keyword>
 # List and run verified audit targets:
 ./verify.sh list
 ./verify.sh ym-final
-lake build YMMain Conjectures DPColoring
+lake build YMMain Results DPColoring
 ```
 
 ## Directory layout
@@ -24,11 +24,11 @@ lake build YMMain Conjectures DPColoring
 | Path | Contents |
 | --- | --- |
 | `ym/main/` | **Dead-end-free Yang–Mills proof hub:** [README.md](../ym/main/README.md), [local.lean](../ym/main/local.lean), [routes.lean](../ym/main/routes.lean), [wightman.md](../ym/main/wightman.md), standalone Clay spec [v2/final_v2.lean](../ym/main/v2/final_v2.lean) |
-| `conjectures/` | **All proved/disproved/partial conjecture modules:** core Gromov (`42-curved`, `42-nonlinear`, `76-rigidity`, `77-micro`, `77-multiplicity`, `78-metrics`), `openness`, `higher-pde`, `local`, `lorentz`, `coloring` (Kaul–Mudrock Q7), `spectral` (13 Duhamel–Cazenave inequalities), plus 45 audited literature targets — see [conjectures/README.md](../conjectures/README.md) |
+| `results/` | **All 57 proved/disproved/partial problem folders** in searchable `<author>-<topic>` layout (Gromov, De Leo, Kaul–Mudrock Q7, Duhamel–Cazenave spectral corpus, Chatterjee, Oh–Tataru, GR/Burnett) — see [results/README.md](../results/README.md) |
 | `methods/` | Shared formal-adjoint value recovery, rank variation, jet avoidance, and threshold unification engines |
 | `constraints/` | Einstein augmented constraints, sharp shrinking-ball cost law, Borsuk–Ulam observation obstruction, Yang–Mills prolonged/weak Gauss law |
 | `quantum/`, `ym/` | Quantum rigidity/flexibility, dynamical GTG (`quantum/lean/gromov/quantum/gtg/`), and all 4D Yang–Mills lattice/continuum Lean libraries (`ym/lean/ym_mass_gap/`, `ym/lean/wightman/`) |
-| `docs/` | **All research documentation:** `index.md`, `catalog.tsv`, `controls.md`, `ym/`, `quantum/`, `geometry/`, `constraints/`, `plan/`, `conjectures/` |
+| `docs/` | **All research documentation:** `index.md`, `catalog.tsv`, `controls.md`, `ym/`, `quantum/`, `geometry/`, `constraints/`, `plan/`, `results/` |
 | `checks/` | Verification scripts (`run.sh`, `audit.py`, `openai_continuum.sh`, `targets.tsv`, `paper_claims.py`, `integration.lean`) |
 
 ---
@@ -64,6 +64,6 @@ Many high-value YM packages compile cleanly and pass 4-kernel audits without bei
 - **Negative controls & dead ends (external + internal):** [docs/controls.md](controls.md)
 - **YM proof hub (dead-end-free):** [ym/main/README.md](../ym/main/README.md)
 - **YM live status & latest revisit:** [docs/ym/status.md](ym/status.md) · [docs/ym/abandoned-threads-revisit.md](ym/abandoned-threads-revisit.md) · [docs/ym/analysis/assessment.md](ym/analysis/assessment.md)
-- **45-target conjectures index:** [conjectures/README.md](../conjectures/README.md) · [docs/plan/targets.md](plan/targets.md)
+- **Full results catalogue:** [results/README.md](../results/README.md) · [docs/plan/targets.md](plan/targets.md)
 - **Master program & geometry roadmap:** [docs/plan/program.md](plan/program.md) · [docs/plan/roadmap.md](plan/roadmap.md)
 - **Machine-searchable full module table:** [docs/catalog.tsv](catalog.tsv)

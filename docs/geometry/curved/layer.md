@@ -1,34 +1,34 @@
 # Why the local square must vanish
 
-[Dimension theorem](../../../conjectures/42-curved/lean/gromov/curved/layer/range.lean) · [Local contradiction](../../../conjectures/42-curved/lean/gromov/curved/layer/boundary.lean) · [The root](orbit.md) · [The opposite inequality](torsion.md)
+[Dimension theorem](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/range.lean) · [Local contradiction](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/boundary.lean) · [The root](orbit.md) · [The opposite inequality](torsion.md)
 
-Write $s=n(n+1)/2$ and $r=q-s>0$. [Layer.range42](../../../conjectures/42-curved/lean/gromov/curved/layer/range.lean) proves the simultaneous curved inverse for all allowed source and target manifolds and smooth metrics of any signature if
+Write $s=n(n+1)/2$ and $r=q-s>0$. [Layer.range42](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/range.lean) proves the simultaneous curved inverse for all allowed source and target manifolds and smooth metrics of any signature if
 
 $$
 0<n\le9\quad\text{or}\quad 0<n\le3r+5.
 $$
 
-The new case is $9\to46$. The proof below works throughout $9\le n\le2r+7$. The [overlap argument](overlap.md) gives the other range. The [exact reduction](../../../conjectures/42-curved/lean/gromov/curved/layer/range.lean) leaves $n\ge10$ and $1\le r\le\lfloor(n-6)/3\rfloor$. The first such pair is $10\to56$.
+The new case is $9\to46$. The proof below works throughout $9\le n\le2r+7$. The [overlap argument](overlap.md) gives the other range. The [exact reduction](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/range.lean) leaves $n\ge10$ and $1\le r\le\lfloor(n-6)/3\rfloor$. The first such pair is $10\to56$.
 
 ## What has to be ruled out
 
-A failure in the new range would yield a [persistent point](../../../conjectures/42-curved/lean/gromov/curved/torsion/obstruction.lean). Write $M$ for the graded symbol quotient localized at the evaluation prime and $I$ for the ideal of six residual entries. The [lower bound](../../../conjectures/42-curved/lean/gromov/curved/torsion/square.lean) gives $I^2 M\ne0$. We prove $I^2 M=0$ at the very same point. The proof never chooses a highest nonvanishing power of $I$.
+A failure in the new range would yield a [persistent point](../../../results/gromov-42-curved-targets/lean/gromov/curved/torsion/obstruction.lean). Write $M$ for the graded symbol quotient localized at the evaluation prime and $I$ for the ideal of six residual entries. The [lower bound](../../../results/gromov-42-curved-targets/lean/gromov/curved/torsion/square.lean) gives $I^2 M\ne0$. We prove $I^2 M=0$ at the very same point. The proof never chooses a highest nonvanishing power of $I$.
 
-The original columns $f^0,g$ satisfy $f^0_i x+g_i y^0=0$ on a generating pair. The [common root](../../../conjectures/42-curved/lean/gromov/curved/orbit/boundary.lean) gives a fraction $w$ with unit denominator. Use it in the local ring to set
+The original columns $f^0,g$ satisfy $f^0_i x+g_i y^0=0$ on a generating pair. The [common root](../../../results/gromov-42-curved-targets/lean/gromov/curved/orbit/boundary.lean) gives a fraction $w$ with unit denominator. Use it in the local ring to set
 $$
 f=f^0-wg,\qquad y=y^0+wx,\qquad f_i x+g_i y=0.
 $$
-For cyclic $(i,j,k)$, define $a_i=\{f_j,f_k\}$, $B_{ij}=\{f_i,g_j\}$, $c_i=\{g_j,g_k\}$, $d_i=B_{kj}-B_{jk}$ and $T_{i\ell}=\{f_\ell,a_i\}$. In these expressions compute brackets with an indeterminate held constant, then insert $w$. The entries of $a,f,g$ have zero evaluation. The [choice of the fraction](../../../conjectures/42-curved/lean/gromov/curved/layer/grid.lean) gives $a_0 c_1=a_1 c_0$ in the ring and $d_0 c_1-d_1 c_0$ has nonzero evaluation.
+For cyclic $(i,j,k)$, define $a_i=\{f_j,f_k\}$, $B_{ij}=\{f_i,g_j\}$, $c_i=\{g_j,g_k\}$, $d_i=B_{kj}-B_{jk}$ and $T_{i\ell}=\{f_\ell,a_i\}$. In these expressions compute brackets with an indeterminate held constant, then insert $w$. The entries of $a,f,g$ have zero evaluation. The [choice of the fraction](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/grid.lean) gives $a_0 c_1=a_1 c_0$ in the ring and $d_0 c_1-d_1 c_0$ has nonzero evaluation.
 
 ## Why the lower layers matter
 
-Each cyclic minor $f_j^0g_k-f_k^0g_j$ acts by a Hamiltonian derivative. Its [two symbol layers](../../../conjectures/42-curved/lean/gromov/curved/layer/two.lean) prescribe an additive operator on the generators. [Clearing a common denominator](../../../conjectures/42-curved/lean/gromov/curved/layer/clear_result.lean) proves this respects all relations after localization. [Centering](../../../conjectures/42-curved/lean/gromov/curved/layer/motion.lean) the operator adds a scalar term. In differentiating $f$ and $y$ the derivative of $w$ must now be included.
+Each cyclic minor $f_j^0g_k-f_k^0g_j$ acts by a Hamiltonian derivative. Its [two symbol layers](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/two.lean) prescribe an additive operator on the generators. [Clearing a common denominator](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/clear_result.lean) proves this respects all relations after localization. [Centering](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/motion.lean) the operator adds a scalar term. In differentiating $f$ and $y$ the derivative of $w$ must now be included.
 
-Let $G_j=g_jx$, $V_j=-g_jy=f_jx$, $U_j=-f_jy$. The unknown lower layers cancel from the [trace relation](../../../conjectures/42-curved/lean/gromov/curved/layer/laws.lean)
+Let $G_j=g_jx$, $V_j=-g_jy=f_jx$, $U_j=-f_jy$. The unknown lower layers cancel from the [trace relation](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/laws.lean)
 $$
 a\cdot G+d\cdot V+c\cdot U=0.
 $$
-If the square survives, the finite submodule generated by $a_iG_j,V_j,U_j,g_iG_j$ is nonzero. A [nonzero functional on its residue](../../../conjectures/42-curved/lean/gromov/curved/layer/detect.lean) therefore exists. Write brackets $[\,]$ for its values. Keep
+If the square survives, the finite submodule generated by $a_iG_j,V_j,U_j,g_iG_j$ is nonzero. A [nonzero functional on its residue](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/detect.lean) therefore exists. Write brackets $[\,]$ for its values. Keep
 $$
 Z_{ij}=[a_iG_j]+d_i[V_j]+c_i[U_j],\qquad
 u_j=[U_j],\qquad Q_{ij}=[g_iG_j].
@@ -37,7 +37,7 @@ Coefficients outside brackets now denote evaluations. These are $9+3+6=18$ coord
 
 ## A finite observation test
 
-The trace of $Z$ is zero. Applying each minor flow to the relations [preserves the space of readings](../../../conjectures/42-curved/lean/gromov/curved/layer/products.lean). The derivative of the center cancels in $Z$. With $J_\ell$ the alternating matrix with $(j,k)$ entry $1$ for cyclic $(\ell,j,k)$, let $P=B^\top J_\ell$. The [update](../../../conjectures/42-curved/lean/gromov/curved/layer/signal.lean) is
+The trace of $Z$ is zero. Applying each minor flow to the relations [preserves the space of readings](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/products.lean). The derivative of the center cancels in $Z$. With $J_\ell$ the alternating matrix with $(j,k)$ entry $1$ for cyclic $(\ell,j,k)$, let $P=B^\top J_\ell$. The [update](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/signal.lean) is
 $$
 \begin{aligned}
 Q' &= PQ+QP^\top,\\
@@ -49,10 +49,10 @@ Z' &= d Z_{\ell,:}+ZP^\top+T J_\ell Q\\
 $$
 In particular the trace vanishes after every finite word in these three updates.
 
-A [simultaneous variation](../../../conjectures/42-curved/lean/gromov/curved/layer/direction.lean) fixes the root and changes $(B,c,T)$ at rates
+A [simultaneous variation](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/direction.lean) fixes the root and changes $(B,c,T)$ at rates
 $$
 (E_{00}+E_{12}, e_1, E_{01}).
 $$
-Two transverse variations exhaust the two possible restrictions, leaving this change available. At a pole of $B_{00}$ the scaled coefficients [reduce to exactly these rates](../../../conjectures/42-curved/lean/gromov/curved/layer/limit.lean). When scaling all coefficients by $s$, scale $Z,Q$ by $s$ and leave $u$ unchanged. Each update then contributes one additional common factor $s$. Normalize the full weighted vector separately so it stays nonzero after reduction.
+Two transverse variations exhaust the two possible restrictions, leaving this change available. At a pole of $B_{00}$ the scaled coefficients [reduce to exactly these rates](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/limit.lean). When scaling all coefficients by $s$, scale $Z,Q$ by $s$ and leave $u$ unchanged. Each update then contributes one additional common factor $s$. Normalize the full weighted vector separately so it stays nonzero after reduction.
 
-At this sample, [eighteen explicit rational combinations](../../../conjectures/42-curved/lean/gromov/curved/layer/sample.lean) recover every independent entry from traces through length three. All traces vanish, a contradiction. [The localization argument](../../../conjectures/42-curved/lean/gromov/curved/layer/products_local.lean) converts the resulting vanishing into the square inclusion in the original ring. This proves [no_point](../../../conjectures/42-curved/lean/gromov/curved/layer/boundary.lean) and hence [nine_forty_six](../../../conjectures/42-curved/lean/gromov/curved/layer/range.lean). It gives no numerical inverse order and no solution of the global prescribed-metric problem.
+At this sample, [eighteen explicit rational combinations](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/sample.lean) recover every independent entry from traces through length three. All traces vanish, a contradiction. [The localization argument](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/products_local.lean) converts the resulting vanishing into the square inclusion in the original ring. This proves [no_point](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/boundary.lean) and hence [nine_forty_six](../../../results/gromov-42-curved-targets/lean/gromov/curved/layer/range.lean). It gives no numerical inverse order and no solution of the global prescribed-metric problem.

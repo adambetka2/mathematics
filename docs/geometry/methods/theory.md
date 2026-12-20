@@ -1,6 +1,6 @@
 # Three tools for differential equations
 
-[Lean imports](../../../methods/lean/gromov/theory_result.lean) · [Audited roots](../../../methods/lean/gromov/theory_result/audit.lean) · [Worked example](../../../conjectures/76-rigidity/README.md) · [Nonlinear applications](../../plan/pde.md)
+[Lean imports](../../../methods/lean/gromov/theory_result.lean) · [Audited roots](../../../methods/lean/gromov/theory_result/audit.lean) · [Worked example](../../../results/gromov-76-cartan-rigidity/README.md) · [Nonlinear applications](../../plan/pde.md)
 
 The starting question is whether two unknown maps satisfying a differential relation can carry as many independently variable derivatives as one arbitrary map. The tools below apply to differential identities over fields of characteristic zero. The passage to ordinary smooth maps is a separate step.
 
@@ -46,8 +46,8 @@ $$
 
 Otherwise choose a prime disjoint from all such products and then a minimal prime over $I$ inside it. The derivations descend to its fraction field by [Fraction](../../../methods/lean/gromov/theory_result/fraction.lean). Algebraic independence outside $B$ and horizontal stability force full independence by [Omission](../../../methods/lean/gromov/theory_result/omission.lean), contradicting the original vanishing implication.
 
-[Certificates](../../../methods/lean/gromov/theory_result/certificates.lean) converts a plentiful collection of such polynomial tests into one polynomial defining an open relation with a finite cover of the failures by regular equations of codimension at least $n+1$. The smooth transversality and manifold arguments use [Transverse](../../../conjectures/42-curved/lean/gromov/curved/transverse.lean) and [Source](../../../conjectures/42-curved/lean/gromov/curved/source.lean).
+[Certificates](../../../methods/lean/gromov/theory_result/certificates.lean) converts a plentiful collection of such polynomial tests into one polynomial defining an open relation with a finite cover of the failures by regular equations of codimension at least $n+1$. The smooth transversality and manifold arguments use [Transverse](../../../results/gromov-42-curved-targets/lean/gromov/curved/transverse.lean) and [Source](../../../results/gromov-42-curved-targets/lean/gromov/curved/source.lean).
 
 There is an important limitation for item 42. The ideal of consequences of an equality between two metrics is stable under every total derivative. The ideal of value multipliers for an adjoint system has no such automatic stability. Differentiating $fE=0$ gives $(D_i f)E=-fD_i E$. Dropping the term on the right would invalidate the argument.
 
-[The curved background construction](../curved/background.md) uses this distinction. Place the stable ideal of identities of the chart family inside the equation module first. Then form the multiplier ideal. A failure would give independent polynomials in the connection derivatives even as functions on the original family. This rules out the failure for the class in [Background.manifold](../../../conjectures/42-curved/lean/gromov/curved/background/manifold.lean).
+[The curved background construction](../curved/background.md) uses this distinction. Place the stable ideal of identities of the chart family inside the equation module first. Then form the multiplier ideal. A failure would give independent polynomials in the connection derivatives even as functions on the original family. This rules out the failure for the class in [Background.manifold](../../../results/gromov-42-curved-targets/lean/gromov/curved/background/manifold.lean).

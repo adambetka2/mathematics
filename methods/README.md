@@ -6,11 +6,11 @@ We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\
 
 | Problem | Method | Where we use it |
 | --- | --- | --- |
-| Count independent derivatives | [Dimension bounds](lean/gromov/dimensions.lean), [Spencer calculation](lean/gromov/spencer.lean), [filtered symbol comparison](../docs/geometry/methods/theory.md) | [Rigidity](../conjectures/76-rigidity/README.md) and [the sharp lower bound](../conjectures/77-micro/lean/gromov/lower.lean) |
+| Count independent derivatives | [Dimension bounds](lean/gromov/dimensions.lean), [Spencer calculation](lean/gromov/spencer.lean), [filtered symbol comparison](../docs/geometry/methods/theory.md) | [Rigidity](../results/gromov-76-cartan-rigidity/README.md) and [the sharp lower bound](../results/gromov-77-microflexibility/lean/gromov/lower.lean) |
 | Convert formal identities into a local inverse | [Rank variation](lean/gromov/pencil.lean), [selection of minors](lean/gromov/selection.lean), [multipliers](lean/gromov/multiplier.lean) | [Euclidean construction](../docs/geometry/micro/proof.md) and [curved adjoint](../docs/geometry/curved/conormal.md) |
-| Exclude exceptional derivatives | [Prime separation](lean/gromov/prime.lean), [field extensions](lean/gromov/extension.lean), [conormal estimates](lean/gromov/conormal.lean), [avoidance](lean/gromov/avoid.lean) | [Density on a manifold](../conjectures/77-micro/lean/gromov/density.lean) |
-| Pass from infinitesimal motions to actual families | [Bending and repair](../docs/geometry/methods/bendings.md), [short lifting](../docs/geometry/micro/lifting.md) | [Families of inequivalent realizations](../conjectures/77-multiplicity/lean/gromov/freedom/multiplicity.lean) |
-| Relate 76, 77 and 42 | [Fix one patch and move another](../docs/geometry/methods/unification.md), [count local bending derivatives](../conjectures/77-multiplicity/lean/gromov/freedom/density.lean) | [Comparison through the dimension threshold](../conjectures/77-multiplicity/lean/gromov/freedom/threshold.lean) |
+| Exclude exceptional derivatives | [Prime separation](lean/gromov/prime.lean), [field extensions](lean/gromov/extension.lean), [conormal estimates](lean/gromov/conormal.lean), [avoidance](lean/gromov/avoid.lean) | [Density on a manifold](../results/gromov-77-microflexibility/lean/gromov/density.lean) |
+| Pass from infinitesimal motions to actual families | [Bending and repair](../docs/geometry/methods/bendings.md), [short lifting](../docs/geometry/micro/lifting.md) | [Families of inequivalent realizations](../results/gromov-77-multiplicity/lean/gromov/freedom/multiplicity.lean) |
+| Relate 76, 77 and 42 | [Fix one patch and move another](../docs/geometry/methods/unification.md), [count local bending derivatives](../results/gromov-77-multiplicity/lean/gromov/freedom/density.lean) | [Comparison through the dimension threshold](../results/gromov-77-multiplicity/lean/gromov/freedom/threshold.lean) |
 | Quantum rigidity and flexibility | [Anchored sectors, controlled measurements and time blocks](../quantum/README.md) | [Two-qubit experiment](../quantum/experiments/experiment.py) |
 
 ## Working with Lean
