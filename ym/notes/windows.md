@@ -54,7 +54,7 @@ There is also a [finite-norm construction](../lean/ym_mass_gap/windows/spectra.l
 
 ## Resolving the other side of the scale
 
-For a positive Laplace correlation $C(t)$ write $\mu$ for the image of $e^{-hE}d\sigma(E)$ under $E\mapsto e^{-hE}$. The finite measure has moments $m_j=C((j+1)h)$. The proof works directly for finite positive measures on $[0,1]$. A raw periodic thermal trace may have transfer eigenvalue **ratios above one**. One must justify passing to the one-sided representation before using this argument.
+For a positive Laplace correlation $C(t)$ write $\mu$ for the image of $e^{-hE}d\sigma(E)$ under $E\mapsto e^{-hE}$. The finite measure has moments $m_j=C((j+1)h)$. The proof works directly for finite positive measures on $[0,1]$. A raw periodic thermal trace may have transfer eigenvalue **ratios above one**. One must justify passing to the one-sided representation before using this argument. The [periodic square test](twoway.md) treats both directions explicitly under its trace hypotheses.
 
 The local research note on the reflected Chebyshev walk already suggested $T_n(2e^h z-1)$ as an amplifier. For $E\ge1$ its absolute value is at most one. For $E\le1/2$ it is at least $\cosh(n\sqrt h)$. A direct estimate against total spectral mass can cost $O(h^{-8})$. We can remove this factor using a divided difference. Define
 
