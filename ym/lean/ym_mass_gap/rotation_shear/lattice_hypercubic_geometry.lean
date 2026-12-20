@@ -10,7 +10,7 @@ public import Mathlib.Data.Fintype.Pi
 # 4D Hypercubic Lattice $B_4$ Geometry, Integer Cell Bracketing & Discrete Shell Contraction
 
 Generalizes the continuous `SO(4)` geometry of `rotation_shear/geometry.lean` and
-`ym/notes/rotation.md` §§1–4 to the 4D hypercubic lattice $\mathbb{Z}^4$:
+`docs/ym/rotation.md` §§1–4 to the 4D hypercubic lattice $\mathbb{Z}^4$:
 
 1. **Exact 4D Hypercubic Symmetry Group $B_4$ (`§1`, `|B_4| = 384`)**:
    - `B4 := (Fin 4 → Bool) × Equiv.Perm (Fin 4)` (`card_B4 : Fintype.card B4 = 384`).

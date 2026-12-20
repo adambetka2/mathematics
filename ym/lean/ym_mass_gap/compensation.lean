@@ -19,7 +19,7 @@ a power law in the coupling. With the fraction of asymptotic scaling it obeys
 the scaling law. If the gap closes at a positive coupling the cancellation is
 complete there in the limit.
 
-This package formalizes the complete program of `ym/notes/compensation.md`:
+This package formalizes the complete program of `docs/ym/compensation.md`:
 
 - `split.lean`, `flow.lean`, `controls.lean`: bounded-operator Hellmann–Feynman
   split (`μ = K + U`, `s μ' = K - U`), surviving-fraction flow laws, and

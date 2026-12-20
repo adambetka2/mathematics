@@ -23,7 +23,7 @@ The operators are bounded. The electric operator of a lattice gauge theory is
 not, so these statements cover its finite truncations and models. When the
 family is the Dirichlet operator of a moving metric with a fixed measure, the
 first theorem is the algebraic content of the strain identity of
-`ym/notes/compensation.md`, which is proved there on paper.
+`docs/ym/compensation.md`, which is proved there on paper.
 -/
 
 @[expose] public section

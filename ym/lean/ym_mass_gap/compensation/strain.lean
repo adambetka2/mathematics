@@ -6,9 +6,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# The Geometric Strain Identity for Coupling Flows (`ym/notes/compensation.md` §3)
+# The Geometric Strain Identity for Coupling Flows (`docs/ym/compensation.md` §3)
 
-Formalizes the core geometric theorem of `ym/notes/compensation.md` §3 (equations (3), (4), (5))
+Formalizes the core geometric theorem of `docs/ym/compensation.md` §3 (equations (3), (4), (5))
 in two complementary layers:
 
 1. **General Bi-Invariant Lie-Frame Layer (`LieFrame`, §§1–4)**:

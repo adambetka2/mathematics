@@ -34,7 +34,7 @@ rotation-shear	ym_mass_gap.rotation_shear	ym/lean/ym_mass_gap/rotation_shear	her
 ### 1A. First-Principles Rotation-Shear Contraction Engine → `Final.from_shear`
 (`geometry.lean`, `shear_engine.lean`, `contraction.lean`)
 
-Exact constants (`ym/notes/rotation.md` §§2–5, eqs. (55)–(63)):
+Exact constants (`docs/ym/rotation.md` §§2–5, eqs. (55)–(63)):
 - `K_rot = 8^4 * (4 * π^2 / 3)`
 - `lam_rot = (3 / (2 * π)) * √(13 / 2)`
 - `contractionConst A O D = 16 * K_rot * min A (√(lam_rot * O * (3 * O + D)))`

@@ -5,9 +5,9 @@ public import ym_mass_gap.compensation.controls
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 /-!
-# Solvable Controls & Falsification-First Obstructions (`ym/notes/compensation.md` §§2, 5, 6)
+# Solvable Controls & Falsification-First Obstructions (`docs/ym/compensation.md` §§2, 5, 6)
 
-Formalizes every exact model control and critical-point obstruction from `ym/notes/compensation.md`:
+Formalizes every exact model control and critical-point obstruction from `docs/ym/compensation.md`:
 
 1. **Critical-Point Stretching Obstruction (`§1`, `compensation.md` §6)**:
    - `strain_integral_diverges_at_critical_point`: if a gap closes (`f → 0` as `lam → lam_c⁻`)
