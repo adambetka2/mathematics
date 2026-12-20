@@ -66,7 +66,7 @@ $$
 
 Their products are respectively g^k, g^k and g^(-k), because each endpoint occurs twice. For any one channel let h be g, g or 1/g respectively. Choose frames t₁=1 and tᵢ₊₁=tᵢ h/aᵢ. The product identity is exactly the condition tₖ₊₁=t₁. Thus the channel is the gauge transform of the constant channel h.
 
-For the matrix version replace each constant leg by hP for a common rank-one orthogonal projector P, and use arbitrary invertible frames Gᵢ. The trace of the closed product of Mᵢ=Gᵢ(hP)Gᵢ₊₁⁻¹ is h^k by [cyclic gauge invariance](../../../ym/lean/ym_mass_gap/quantum_rigidity/gauge_tensor_geometry.lean#L144). The [GTG injective norm estimate](../../../ym/lean/ym_mass_gap/quantum_rigidity/gauge_tensor_geometry.lean#L238) gives
+For the matrix version replace each constant leg by hP for a common rank-one orthogonal projector P, and use arbitrary invertible frames Gᵢ. The trace of the closed product of Mᵢ=Gᵢ(hP)Gᵢ₊₁⁻¹ is h^k by [cyclic gauge invariance](../../ym/lean/ym_mass_gap/quantum_rigidity/gauge_tensor_geometry.lean#L144). The [GTG injective norm estimate](../../ym/lean/ym_mass_gap/quantum_rigidity/gauge_tensor_geometry.lean#L238) gives
 
 $$
 h^k\le\prod_i\|M_i\|_F\le (k^{-1}\sum_i\|M_i\|_F)^k.
@@ -111,8 +111,8 @@ Use R ≥ √(n−1) by Bollobás–Erdős ([Cazenave, Corollary 5](https://arxi
 From the repository root, with the GTG module built, NumPy and NetworkX installed, run
 
 ```sh
-lake env lean docs/ym/spectral/trace.lean
-uv run python docs/ym/spectral/check.py
+lake env lean conjectures/spectral/trace.lean
+uv run python conjectures/spectral/check.py
 ```
 
 The Python check also accepts a local copy of the ZIP as its first argument. It parses the source prefix formulas and tests all 995 connected graph atlas representatives of orders 2–7. It checks the stronger matching bound and the energy accounting independently. The numerical checks are regression tests only.

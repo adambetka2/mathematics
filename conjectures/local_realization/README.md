@@ -8,11 +8,11 @@ Source — [G53, higher-degree local realization](https://www.ihes.fr/~gromov/wp
 
 ## Already public
 
-[universal_odd](../../higher-pde/lean/higher_order_pde/waring/exact_result/universal.lean)
+[universal_odd](../higher-pde/lean/higher_order_pde/waring/exact_result/universal.lean)
 gives a single smooth H with a linear left projection B. Its SectionAt
 property only needs differentiability and symmetry at the point, even when
-the field vanishes. [projection_derivative](../../higher-pde/lean/higher_order_pde/waring/exact_result/lift.lean#L49)
+the field vanishes. [projection_derivative](../higher-pde/lean/higher_order_pde/waring/exact_result/lift.lean#L49)
 says the same B is a left inverse on tangent vectors. These two public
 results supply the requested odd diagonal local case. Both were already
-listed in the [public audit](../../higher-pde/lean/higher_order_pde/waring/exact_result/audit.lean)
+listed in the [public audit](../higher-pde/lean/higher_order_pde/waring/exact_result/audit.lean)
 on origin/main. No new proof claimed.

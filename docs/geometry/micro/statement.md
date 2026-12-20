@@ -1,6 +1,6 @@
 # The precise targets
 
-[The original Lean declarations](../../../conjectures/77-micro/lean/gromov/targets.lean) fix the targets. [The joint theorem](../../../openness/lean/gromov/joint.lean) proves A and B. [The sharp threshold](../../../conjectures/77-micro/lean/gromov/threshold.lean) and [the obstruction on any nonempty chart](../../../conjectures/77-micro/lean/gromov/lower.lean) establish C.
+[The original Lean declarations](../../../conjectures/77-micro/lean/gromov/targets.lean) fix the targets. [The joint theorem](../../../conjectures/openness/lean/gromov/joint.lean) proves A and B. [The sharp threshold](../../../conjectures/77-micro/lean/gromov/threshold.lean) and [the obstruction on any nonempty chart](../../../conjectures/77-micro/lean/gromov/lower.lean) establish C.
 The source is [Gromov, item 77, printed p. 69, and the definition around item 42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69).
 For the nonlinear question see [De Leo, introduction and §2](https://arxiv.org/pdf/1711.01709).
 

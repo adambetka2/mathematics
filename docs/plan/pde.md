@@ -34,7 +34,7 @@ For a reference metric $g_0$ and strain tensor $E$, solve
 $$
 \tfrac12(\Phi(X)-g_0)=E.
 $$
-The reduction to $\Phi(X)=g_0+2E$ is exact. On a surface the present threshold starts at $q=4$. For a curved target the corresponding next step is a nonlinear local correction using the verified infinitesimal inverse and estimates for the metric-dependent terms. A practical test is to support a small strain increment in an interior patch and keep the exterior fixed. The local solver in [Localized](../../openness/lean/gromov/localized.lean) controls support. This leaves equilibrium, bending energy, injectivity, and the physically common $q=3$ case as separate issues.
+The reduction to $\Phi(X)=g_0+2E$ is exact. On a surface the present threshold starts at $q=4$. For a curved target the corresponding next step is a nonlinear local correction using the verified infinitesimal inverse and estimates for the metric-dependent terms. A practical test is to support a small strain increment in an interior patch and keep the exterior fixed. The local solver in [Localized](../../conjectures/openness/lean/gromov/localized.lean) controls support. This leaves equilibrium, bending energy, injectivity, and the physically common $q=3$ case as separate issues.
 
 ## 5. Horizontal immersions
 

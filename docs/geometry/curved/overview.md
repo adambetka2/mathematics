@@ -71,7 +71,7 @@ Suppose $hT=\rho I$ for a smooth field of linear maps $T$ and nowhere-zero scala
 $$
 K_h(u,v,Tw)=D\rho[u]\,(v\cdot w)+D\rho[v]\,(u\cdot w).
 $$
-Then the product rule cancels the last term. Given the [Euclidean inverse](../../../openness/lean/gromov/joint.lean) $R_X^0$, the curved inverse is
+Then the product rule cancels the last term. Given the [Euclidean inverse](../../../conjectures/openness/lean/gromov/joint.lean) $R_X^0$, the curved inverse is
 $$
 R_X^h g=T(X) R_X^0\big(g/\rho(X)\big).
 $$

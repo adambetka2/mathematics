@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 down=.lake/downstream
 rev=50675b4f6bbce9b2c9e91d8d1f5ab4499a5bced8
 export GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 MATHLIB_NO_CACHE_ON_UPDATE=1
@@ -17,9 +17,9 @@ if [ ! -e "$down" ]; then
 fi
 test "$(git -C "$down" rev-parse HEAD)" = "$rev"
 cmp lean-toolchain "$down/lean-toolchain"
-git -C "$down" apply --reverse --check "$PWD/nightly.patch" 2>/dev/null || {
-  git -C "$down" apply --check "$PWD/nightly.patch"
-  git -C "$down" apply "$PWD/nightly.patch"
+git -C "$down" apply --reverse --check "$PWD/checks/nightly.patch" 2>/dev/null || {
+  git -C "$down" apply --check "$PWD/checks/nightly.patch"
+  git -C "$down" apply "$PWD/checks/nightly.patch"
 }
 lean --version
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-6}"

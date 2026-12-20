@@ -4,14 +4,14 @@ Source — [G74, minimum target dimension](https://www.ihes.fr/~gromov/wp-conten
 
 ## Target from the shortlist
 
-**Direct lower bound for full-dimensional data classes.** Count $k$-jets of the two tensors against $(k+2)$-jets of maps. This forces $q\ge s+S_4$ for universal realization of an open jet class. [Differential inversion](../../higher-pde/README.md) needs strict inequality. Equality for existence is undecided.
+**Direct lower bound for full-dimensional data classes.** Count $k$-jets of the two tensors against $(k+2)$-jets of maps. This forces $q\ge s+S_4$ for universal realization of an open jet class. [Differential inversion](../higher-pde/README.md) needs strict inequality. Equality for existence is undecided.
 
 ## Statement check
 
 Gromov p. 67 asks for minimum dimension as a function of regularity.
 Here the target is the shortlist's necessary bound for full-dimensional
 jet data at order two. We use the project's Ψ₂ convention in
-[higher_isometric.lean](../../higher-pde/lean/higher_order_pde/defs/higher_isometric.lean),
+[higher_isometric.lean](../higher-pde/lean/higher_order_pde/defs/higher_isometric.lean),
 including all three pairings and their factor 1/3. Raw derivatives use
 the project's iterated Leibniz product. Symmetric entries are indexed by
 multisets, once each. Instead of total degree the proof uses rectangular

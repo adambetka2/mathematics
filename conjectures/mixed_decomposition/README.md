@@ -4,7 +4,7 @@ Source — [G58, mixed Nash decomposition](https://www.ihes.fr/~gromov/wp-conten
 
 ## Target from the shortlist
 
-**Near obstruction.** With $a$ weighted and $b$ ordinary summands, $2a+b<s$ fails by jet counting. At equality the [Spencer argument](../../higher-pde/lean/higher_order_pde/engine/spencer_bound.lean) should exclude differential inversion via translation of a potential. This does not exclude existence at equality.
+**Near obstruction.** With $a$ weighted and $b$ ordinary summands, $2a+b<s$ fails by jet counting. At equality the [Spencer argument](../higher-pde/lean/higher_order_pde/engine/spencer_bound.lean) should exclude differential inversion via translation of a potential. This does not exclude existence at equality.
 
 ## Statement check
 

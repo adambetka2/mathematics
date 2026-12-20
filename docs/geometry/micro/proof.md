@@ -1,6 +1,6 @@
 # From the domain theorem to the manifold statement
 
-**Research draft for review.** [The precise targets](statement.md) have Lean proofs. [Micro](../../../conjectures/77-micro/lean/gromov/micro.lean) gives infinitesimal inversion, [Joint](../../../openness/lean/gromov/joint.lean) includes nonlinear openness on the same set, and [Lower](../../../conjectures/77-micro/lean/gromov/lower.lean) and [Local](../../../conjectures/77-micro/lean/gromov/local_result.lean) give the sharp threshold for finite differential inversion. [Audit](../../../conjectures/77-micro/lean/audit.lean) lists the proof roots. A reader should check the definitions against the intended geometry. No priority claim is intended.
+**Research draft for review.** [The precise targets](statement.md) have Lean proofs. [Micro](../../../conjectures/77-micro/lean/gromov/micro.lean) gives infinitesimal inversion, [Joint](../../../conjectures/openness/lean/gromov/joint.lean) includes nonlinear openness on the same set, and [Lower](../../../conjectures/77-micro/lean/gromov/lower.lean) and [Local](../../../conjectures/77-micro/lean/gromov/local_result.lean) give the sharp threshold for finite differential inversion. [Audit](../../../conjectures/77-micro/lean/audit.lean) lists the proof roots. A reader should check the definitions against the intended geometry. No priority claim is intended.
 
 The question is [Gromov's item 77, printed p. 69](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69). Take a nonempty smooth Hausdorff second-countable manifold $M$ without boundary, of dimension $n>0$. Put $s=n(n+1)/2$. For smooth maps to $\mathbb R^q$ write $\Phi(X)=X^*\delta$ and $L_X=d\Phi_X$.
 
@@ -61,7 +61,7 @@ This is the assertion A. It makes no naturality assumption on $R$ under changing
 
 The usual route from infinitesimal inversion to openness uses the [Nash–Gromov theorem](https://preprints.ihes.fr/storage/HVLE.pdf#page=18). Here is the direct argument used in Lean. In this section $k$ denotes one common finite order for both inputs of the linear inverse. Every constant below may depend on the compact patch and that inverse.
 
-Fix compact sets $K\subset\operatorname{int}L$ in a chart and a reference map with admissible jets on $L$. Let $m\ge k+1$ be the requested order of control. [Localized](../../../openness/lean/gromov/localized.lean) gives one $\epsilon>0$ for all nearby smooth base maps $X$ and smooth symmetric increments $e$ supported in $K$. It suffices that the change in the base on $L$ and the increment are $\epsilon$-small through order
+Fix compact sets $K\subset\operatorname{int}L$ in a chart and a reference map with admissible jets on $L$. Let $m\ge k+1$ be the requested order of control. [Localized](../../../conjectures/openness/lean/gromov/localized.lean) gives one $\epsilon>0$ for all nearby smooth base maps $X$ and smooth symmetric increments $e$ supported in $K$. It suffices that the change in the base on $L$ and the increment are $\epsilon$-small through order
 $$
   \ell(m)=29m+89.
 $$
@@ -78,7 +78,7 @@ $$
  \|S_{t,p}v\|_j\le C_j t^j2^p\|v\|_0,\qquad
  \|v-S_{t,p}v\|_j\le 2^p t^{-r}\|v\|_{j+r}.
 $$
-The support grows by at most $p/t$. For the first estimate telescope the sum of $A_t(I-A_t)^a v$ and differentiate the kernel. For the second, differentiating the input commutes with convolution. Use the mean value bound $r$ times and the bound $2$ on the other factors. See [Mollify](../../../openness/lean/gromov/mollify.lean), [Residual](../../../openness/lean/gromov/residual.lean) and [Smoothing](../../../openness/lean/gromov/smoothing.lean).
+The support grows by at most $p/t$. For the first estimate telescope the sum of $A_t(I-A_t)^a v$ and differentiate the kernel. For the second, differentiating the input commutes with convolution. Use the mean value bound $r$ times and the bound $2$ on the other factors. See [Mollify](../../../conjectures/openness/lean/gromov/mollify.lean), [Residual](../../../conjectures/openness/lean/gromov/residual.lean) and [Smoothing](../../../conjectures/openness/lean/gromov/smoothing.lean).
 
 ### Iteration
 
@@ -90,7 +90,7 @@ Linearity in the input jet gives $\|V_i\|_0\le C\|E_i\|_k$. The cancellation is 
 $$
  E_{i+1}=L_{X_i}(V_i-Y_i)-\Phi(Y_i).
 $$
-Thus $\|E_{i+1}\|_k\le C(\|V_i-Y_i\|_m+\|Y_i\|_m^2)$ as long as the low norms of $X_i$ remain bounded. This is the reason to smooth the correction. See [Gram](../../../openness/lean/gromov/gram.lean), [Machine](../../../openness/lean/gromov/machine.lean) and [Advance](../../../openness/lean/gromov/advance.lean).
+Thus $\|E_{i+1}\|_k\le C(\|V_i-Y_i\|_m+\|Y_i\|_m^2)$ as long as the low norms of $X_i$ remain bounded. This is the reason to smooth the correction. See [Gram](../../../conjectures/openness/lean/gromov/gram.lean), [Machine](../../../conjectures/openness/lean/gromov/machine.lean) and [Advance](../../../conjectures/openness/lean/gromov/advance.lean).
 
 Set
 $$
@@ -103,9 +103,9 @@ Assuming $\|E_i\|_k\le t_i^{-d_0}$ through the preceding steps, each displacemen
 $$
  \|Y_i\|_j \le C_j (2^{-i}/t_0)\,t_i^{\max(0,j-m)}.
 $$
-Summation keeps the order $m$ change arbitrarily small. Higher derivatives through order $m+j$ grow at most as $C_j T_i^j$, where $T_0=1$ and $T_i=t_{i-1}$ for $i>0$. This controls all lower derivatives simultaneously. [OrbitBounds](../../../openness/lean/gromov/orbit_bounds.lean) and [Stage](../../../openness/lean/gromov/stage.lean) make these assertions inductive.
+Summation keeps the order $m$ change arbitrarily small. Higher derivatives through order $m+j$ grow at most as $C_j T_i^j$, where $T_0=1$ and $T_i=t_{i-1}$ for $i>0$. This controls all lower derivatives simultaneously. [OrbitBounds](../../../conjectures/openness/lean/gromov/orbit_bounds.lean) and [Stage](../../../conjectures/openness/lean/gromov/stage.lean) make these assertions inductive.
 
-Differentiating $V_i$ another $j$ times costs at most $C_jT_i^j$. Indeed $R$ is a smooth function of the two jets, the metric is bilinear in derivatives, and products of derivatives of total order $j$ cost at most $T_i^j$. The bounds for $X,G$ needed here are only through $m+1+j$. See [Control](../../../openness/lean/gromov/control.lean), [Products](../../../openness/lean/gromov/products.lean) and [the high derivative estimate](../../../openness/lean/gromov/stage.lean).
+Differentiating $V_i$ another $j$ times costs at most $C_jT_i^j$. Indeed $R$ is a smooth function of the two jets, the metric is bilinear in derivatives, and products of derivatives of total order $j$ cost at most $T_i^j$. The bounds for $X,G$ needed here are only through $m+1+j$. See [Control](../../../conjectures/openness/lean/gromov/control.lean), [Products](../../../conjectures/openness/lean/gromov/products.lean) and [the high derivative estimate](../../../conjectures/openness/lean/gromov/stage.lean).
 
 If $\|E_i\|_k\le t_i^{-d}$, $d\ge d_0$ and $p_i\ge r(d)$, the two errors satisfy
 $$
@@ -114,9 +114,9 @@ $$
  \|Y_i\|_m^2\le C\, t_i^{2(m+1-d)}
           \le C t_{i+1}^{-(d+2)} .
 $$
-Use $T_i^3\le t_i^2$ and $t_{i+1}^2=t_i^3$. The [exponent checks](../../../openness/lean/gromov/balance.lean) are inequalities in real numbers. At $d=d_0$ the constants are bounded in terms of only the prescribed finite data. Choose $t_0$ large enough to absorb them, then take the initial error at most $t_0^{-d_0}$. This closes the induction. In the formal proof the basic finite data order is $m+1+(m+r(d_0))$. The extra derivative in $\ell(m)$ covers taking the initial metric of the variable base.
+Use $T_i^3\le t_i^2$ and $t_{i+1}^2=t_i^3$. The [exponent checks](../../../conjectures/openness/lean/gromov/balance.lean) are inequalities in real numbers. At $d=d_0$ the constants are bounded in terms of only the prescribed finite data. Choose $t_0$ large enough to absorb them, then take the initial error at most $t_0^{-d_0}$. This closes the induction. In the formal proof the basic finite data order is $m+1+(m+r(d_0))$. The extra derivative in $\ell(m)$ covers taking the initial metric of the variable base.
 
-For each fixed smooth input the higher constants are finite. Eventually $p_i\ge r(d)$ for each fixed $d$. The same inequalities imply the bound $t_{i+1}^{-(d+1)}$ for all sufficiently late steps. Induction on $d$ gives rapid decay along the original sequence. All derivatives of the increments have summable uniform majorants. The sum is smooth, and first derivatives converge to its first derivative. The limiting error vanishes. See [Rapid](../../../openness/lean/gromov/rapid.lean), [Limit](../../../openness/lean/gromov/limit.lean) and [Exact](../../../openness/lean/gromov/exact_result.lean).
+For each fixed smooth input the higher constants are finite. Eventually $p_i\ge r(d)$ for each fixed $d$. The same inequalities imply the bound $t_{i+1}^{-(d+1)}$ for all sufficiently late steps. Induction on $d$ gives rapid decay along the original sequence. All derivatives of the increments have summable uniform majorants. The sum is smooth, and first derivatives converge to its first derivative. The limiting error vanishes. See [Rapid](../../../conjectures/openness/lean/gromov/rapid.lean), [Limit](../../../conjectures/openness/lean/gromov/limit.lean) and [Exact](../../../conjectures/openness/lean/gromov/exact_result.lean).
 
 ## 6. One uniform derivative order on a noncompact manifold
 
@@ -130,20 +130,20 @@ Choose $P$ so that no $n+2$ distinct indices tie at a positive score anywhere. T
 $$
   z=V^{-1}\big(t-\log \rho_i(x)\big)_i,\qquad V_{ij}=i^j\quad(0\le j\le n+1)
 $$
-where the rows range over the tuple. The Vandermonde matrix is invertible. Wherever this expression is relevant, $x$ lies in the first index's chart and all these weights are positive. The possible parameters form an image of Hausdorff dimension at most $n+1$, since the formula is smooth in $(x,t)$. A countable union over tuples retains this bound. This is [Ties](../../../openness/lean/gromov/ties.lean).
+where the rows range over the tuple. The Vandermonde matrix is invertible. Wherever this expression is relevant, $x$ lies in the first index's chart and all these weights are positive. The possible parameters form an image of Hausdorff dimension at most $n+1$, since the formula is smooth in $(x,t)$. A countable union over tuples retains this bound. This is [Ties](../../../conjectures/openness/lean/gromov/ties.lean).
 
-For a nonempty finite set $A$ of at most $n+1$ indices take the open patch on which the scores in $A$ are positive and strictly larger than all scores outside $A$. At any point choose $A$ to consist of the maximizers. Two patches with the same cardinality are disjoint unless they are identical. These sets are locally finite since in a neighborhood of each point only finitely many indices can score positively. Each lies inside a single original good chart. Shrink the cover twice, obtaining compact inner and outer sets with the separation property for the outer sets. See [TopSets](../../../openness/lean/gromov/top_sets.lean) and [Colors](../../../openness/lean/gromov/colors.lean).
+For a nonempty finite set $A$ of at most $n+1$ indices take the open patch on which the scores in $A$ are positive and strictly larger than all scores outside $A$. At any point choose $A$ to consist of the maximizers. Two patches with the same cardinality are disjoint unless they are identical. These sets are locally finite since in a neighborhood of each point only finitely many indices can score positively. Each lies inside a single original good chart. Shrink the cover twice, obtaining compact inner and outer sets with the separation property for the outer sets. See [TopSets](../../../conjectures/openness/lean/gromov/top_sets.lean) and [Colors](../../../conjectures/openness/lean/gromov/colors.lean).
 
 Now take a fresh smooth partition $\chi_i$ subordinate to the refined inner sets. For each color solve for the metric increments $\chi_i e$ simultaneously in its disjoint outer sets. The base is the map obtained at the preceding round. The identity
 $$
  \Phi(X_{\mathrm{next}})-\Phi(X_{\mathrm{current}})
     =\Big(\sum_{i\text{ of this color}}\chi_i\Big)e
 $$
-holds in every chart by the tensor transformation law. It follows locally from the single-patch identity, since the displacement agrees near any point with a single correction or with zero. See [Cut](../../../openness/lean/gromov/cut.lean), [Place](../../../openness/lean/gromov/place.lean) and [Round](../../../openness/lean/gromov/round.lean).
+holds in every chart by the tensor transformation law. It follows locally from the single-patch identity, since the displacement agrees near any point with a single correction or with zero. See [Cut](../../../conjectures/openness/lean/gromov/cut.lean), [Place](../../../conjectures/openness/lean/gromov/place.lean) and [Round](../../../conjectures/openness/lean/gromov/round.lean).
 
-Choose tolerances backwards. A prescribed Whitney window meets each compact outer patch in only finitely many tests. The derivatives of every relevant transition are bounded on the corresponding compact intersections. By [Gauge](../../../openness/lean/gromov/gauge.lean) one may therefore choose a positive tolerance for each patch, with the same order everywhere. Give half the tolerance to earlier rounds and half to the current changes. The compact theorem specifies the additional order and tolerances needed for the previous map and the target increment. There are finitely many rounds. Thus the original increment need only satisfy a single strong Whitney window, even when local tolerances tend to zero. A harmless empty color zero is included in the Lean induction.
+Choose tolerances backwards. A prescribed Whitney window meets each compact outer patch in only finitely many tests. The derivatives of every relevant transition are bounded on the corresponding compact intersections. By [Gauge](../../../conjectures/openness/lean/gromov/gauge.lean) one may therefore choose a positive tolerance for each patch, with the same order everywhere. Give half the tolerance to earlier rounds and half to the current changes. The compact theorem specifies the additional order and tolerances needed for the previous map and the target increment. There are finitely many rounds. Thus the original increment need only satisfy a single strong Whitney window, even when local tolerances tend to zero. A harmless empty color zero is included in the Lean induction.
 
-Summing the metric increments gives exactly $e$. Include both the desired window and the one guaranteeing continued membership in $\mathcal U$. [Rounds](../../../openness/lean/gromov/rounds.lean) and [Joint](../../../openness/lean/gromov/joint.lean) give B on the very same family as A.
+Summing the metric increments gives exactly $e$. Include both the desired window and the one guaranteeing continued membership in $\mathcal U$. [Rounds](../../../conjectures/openness/lean/gromov/rounds.lean) and [Joint](../../../conjectures/openness/lean/gromov/joint.lean) give B on the very same family as A.
 
 ## 7. Sharpness in the original definition
 

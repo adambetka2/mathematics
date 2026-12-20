@@ -4,7 +4,7 @@ Source — [G33, ambient diffeomorphisms](https://www.ihes.fr/~gromov/wp-content
 
 ## Target from the shortlist
 
-**Direct local answer.** For a compact regular embedded source in Euclidean space, all sufficiently small smooth metric changes are realized by ambient diffeomorphisms. Use [openness](../../openness/lean/gromov/joint.lean), stability of embeddings and isotopy extension. Restricted pseudogroups remain separate.
+**Direct local answer.** For a compact regular embedded source in Euclidean space, all sufficiently small smooth metric changes are realized by ambient diffeomorphisms. Use [openness](../openness/lean/gromov/joint.lean), stability of embeddings and isotopy extension. Restricted pseudogroups remain separate.
 
 ## Statement check
 

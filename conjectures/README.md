@@ -7,16 +7,22 @@ Build the 45-target bundle: `lake build Conjectures`. Independent 4-kernel repla
 - De Leo formal homotopy classes ($n \ge 3$): `sh conjectures/homotopy_classes/verify.sh`
 - Gromov 55 on Bolza quotient: `sh conjectures/elliptic_surfaces/verify.sh`
 
-## Core Gromov libraries
+## Core Gromov, PDE, embedding & graph-theory libraries
 
 | Folder | Topic | Literature status | Lean status | Entry |
 | --- | --- | --- | --- | --- |
 | [76-rigidity](76-rigidity) | Infinitesimal & local Cartan rigidity ($q < s_n$) | **Published** (Hanyu Liu, `hexagon:2612.00183v1`, Dec 2026) | Proved | [README.md](76-rigidity/README.md) |
 | [77-micro](77-micro) | Infinitesimal inversion & microflexibility ($q > s_n$) | **Published** (R. De Leo, `arXiv:1711.01709`, *Asian J. Math.* 2019) | Proved | [README.md](77-micro/README.md) |
+| [openness](openness) | Smooth local openness of Euclidean metric operator ($q > s_n$) | **Published** (R. De Leo, `arXiv:1711.01709`, *Asian J. Math.* 2019) | Proved | [README.md](openness/README.md) |
 | [77-multiplicity](77-multiplicity) | Bending derivative density & multiplicity cubes ($q > s_n$) | **Open in literature** | Proved | [README.md](77-multiplicity/README.md) |
 | [78-metrics](78-metrics) | Equal induced metrics ($C^0$-dense tuples & obstructions) | **Open in literature** | Partial | [README.md](78-metrics/README.md) |
 | [42-curved](42-curved) | Curved-target infinitesimal inversion (analytic / algebraic / smooth) | **Open in literature** (De Leo 2019 treats Euclidean targets only) | Proved (analytic/algebraic + $n \le 9$) | [README.md](42-curved/README.md) |
 | [42-nonlinear](42-nonlinear) | Nonlinear curved-target openness & lifting ($10 \to 56$, $12 \to 80$, $16 \to 139$) | **Open in literature** ($11 \to 67$ remains open) | Partial | [README.md](42-nonlinear/README.md) |
+| [higher-pde](higher-pde) | Gromov 73–74 ($\Psi_2$), Differential Waring (G13–15, G53) & smooth Monge–Ampère / von Kármán | **Open questions** (Gromov 2017; smooth all-points von Kármán extension) | Proved | [README.md](higher-pde/README.md) |
+| [local](local) | Regular flat germs, $T^3 \to \mathbb{R}^7$ perturbation obstruction, sharp conformal threshold & Gromov 75 | **Mixed** (4D $\mathbb{R}^{10,1}$ published by Long `2611.10598`; $T^3 \to \mathbb{R}^7$ & G75 open) | Proved / partial | [README.md](local/README.md) |
+| [lorentz](lorentz) | Global split-signature $\mathbb{R}^{q,q}$ embeddings & Lorentzian lifting / Cartan rigidity | **Mixed** (algebraic $\mathbb{R}^{q,q}$ Gromov p. 38; indefinite extensions) | Proved | [README.md](lorentz/README.md) |
+| [coloring](coloring) | Kaul–Mudrock Question 7 · DP color eventual polynomiality (`arXiv:1904.07697`) | **Open in literature** (bipartite proved in `2608.02335`) | Computer-assisted disproof | [README.md](coloring/README.md) |
+| [spectral](spectral) | 13 Duhamel–Cazenave spectral graph inequalities (`arXiv:2611.03879`) | **Open corpus items** (13 inequalities via one shared cycle theorem + 18 controls) | Paper + Lean trace core | [README.md](spectral/README.md) |
 
 ## De Leo free maps & tori
 

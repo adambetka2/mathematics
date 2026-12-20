@@ -62,7 +62,7 @@ roots = ["gromov.freedom"]
 
 [[lean_lib]]
 name = "Openness"
-srcDir = "openness/lean"
+srcDir = "conjectures/openness/lean"
 roots = [
   "gromov.advance", "gromov.balance", "gromov.colors", "gromov.control",
   "gromov.cut", "gromov.exact_result", "gromov.frequency", "gromov.gauge",
@@ -89,7 +89,7 @@ roots = ["gromov.curved_nonlinear"]
 
 [[lean_lib]]
 name = "LorentzianLifting"
-srcDir = "lorentz/lean"
+srcDir = "conjectures/lorentz/lean"
 roots = ["gromov.lorentz"]
 
 [[lean_lib]]
@@ -104,12 +104,12 @@ roots = ["gromov.physics"]
 
 [[lean_lib]]
 name = "LocalDecomp"
-srcDir = "local/lean"
+srcDir = "conjectures/local/lean"
 roots = ["gromov.local_decomp"]
 
 [[lean_lib]]
 name = "HigherOrderPDE"
-srcDir = "higher-pde/lean"
+srcDir = "conjectures/higher-pde/lean"
 roots = ["higher_order_pde"]
 
 [[lean_lib]]
@@ -177,7 +177,7 @@ globs = [
 
 [[lean_lib]]
 name = "DPColoring"
-srcDir = "coloring/lean"
+srcDir = "conjectures/coloring/lean"
 roots = ["dpcoloring"]
 
 [[lean_lib]]

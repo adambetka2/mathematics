@@ -2,15 +2,15 @@
 
 [Definitions](lean/higher_order_pde/defs.lean) · [Statement audit](lean/statement_audit.lean) · [Audited roots](lean/audit.lean) · [Shared engine](lean/higher_order_pde/engine/bridge.lean)
 
-This folder extends the formal-adjoint multiplier, algebraic skip, Kähler-chain rigidity, and compactly supported Nash–Moser machinery from [`77-micro`](../conjectures/77-micro/README.md), [`76-rigidity`](../conjectures/76-rigidity/README.md), [`42-curved`](../conjectures/42-curved/README.md), [`openness`](../openness/README.md), and [`methods`](../methods/README.md) to three higher-order / higher-degree nonlinear differential operators on $\mathbb{R}^n$.
+This folder extends the formal-adjoint multiplier, algebraic skip, Kähler-chain rigidity, and compactly supported Nash–Moser machinery from [`77-micro`](../77-micro/README.md), [`76-rigidity`](../76-rigidity/README.md), [`42-curved`](../42-curved/README.md), [`openness`](../openness/README.md), and [`methods`](../../methods/README.md) to three higher-order / higher-degree nonlinear differential operators on $\mathbb{R}^n$.
 
 Write $s_{n,p} = \binom{n+p-1}{p}$ for the dimension of symmetric $p$-tensors on $\mathbb{R}^n$.
 
 ## Scope of the local results
 
-For the second-order metric operator we now prove [simultaneous openness at all points](../docs/geometry/pde/axis.md). The [moving-frame argument](lean/higher_order_pde/higher_isometric/all_dimensions/theorem_result.lean) and [coordinate-axis argument](lean/higher_order_pde/higher_isometric/axis/conclusion.lean) give the same quantifiers. The original [low-dimensional proof](lean/higher_order_pde/higher_isometric/all_points.lean) supplies ingredients for the latter. The lower bounds concern differential right inverses.
+For the second-order metric operator we now prove [simultaneous openness at all points](../../docs/geometry/pde/axis.md). The [moving-frame argument](lean/higher_order_pde/higher_isometric/all_dimensions/theorem_result.lean) and [coordinate-axis argument](lean/higher_order_pde/higher_isometric/axis/conclusion.lean) give the same quantifiers. The original [low-dimensional proof](lean/higher_order_pde/higher_isometric/all_points.lean) supplies ingredients for the latter. The lower bounds concern differential right inverses.
 
-The local Waring openness result below fixes a point first, while the smooth Monge–Ampère / von Kármán openness theorem is also upgraded to simultaneous all-points openness on compact pairs $K \subseteq \operatorname{int} L$ in [`monge_ampere/all_points.lean`](lean/higher_order_pde/monge_ampere/all_points.lean) (audited in [`conjectures/strain_correction/audit.lean`](../conjectures/strain_correction/audit.lean)). For odd-degree Waring forms we also have two universal constructions, [affine](../docs/geometry/pde/exact.md) and [nonlinear](../docs/geometry/pde/cone.md), with [bounds on the number of components](../docs/geometry/pde/bounds.md).
+The local Waring openness result below fixes a point first, while the smooth Monge–Ampère / von Kármán openness theorem is also upgraded to simultaneous all-points openness on compact pairs $K \subseteq \operatorname{int} L$ in [`monge_ampere/all_points.lean`](lean/higher_order_pde/monge_ampere/all_points.lean) (audited in [`conjectures/strain_correction/audit.lean`](../strain_correction/audit.lean)). For odd-degree Waring forms we also have two universal constructions, [affine](../../docs/geometry/pde/exact.md) and [nonlinear](../../docs/geometry/pde/cone.md), with [bounds on the number of components](../../docs/geometry/pde/bounds.md).
 
 ## Summary of proved results
 
@@ -32,8 +32,8 @@ The local Waring openness result below fixes a point first, while the smooth Mon
 
 ```sh
 LEAN_NUM_THREADS=1 lake build HigherOrderPDE
-lake env lean -DwarningAsError=true higher-pde/lean/statement_audit.lean
-lake env lean -DwarningAsError=true higher-pde/lean/audit.lean
+lake env lean --root=conjectures/higher-pde/lean -DwarningAsError=true conjectures/higher-pde/lean/statement_audit.lean
+lake env lean --root=conjectures/higher-pde/lean -DwarningAsError=true conjectures/higher-pde/lean/audit.lean
 ./verify.sh higher-pde
 ```
 

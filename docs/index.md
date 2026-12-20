@@ -24,12 +24,12 @@ lake build YMMain Conjectures DPColoring
 | Path | Contents |
 | --- | --- |
 | `ym/main/` | **Dead-end-free Yang–Mills proof hub:** [README.md](../ym/main/README.md), [local.lean](../ym/main/local.lean), [routes.lean](../ym/main/routes.lean), [wightman.md](../ym/main/wightman.md), standalone Clay spec [v2/final_v2.lean](../ym/main/v2/final_v2.lean) |
-| `conjectures/` | **Core Gromov libraries (`42-curved`, `42-nonlinear`, `76-rigidity`, `77-micro`, `77-multiplicity`, `78-metrics`) + 45 audited literature targets** (separating open conjectures such as De Leo $k \ge 7$, De Leo formal homotopy classes $n \ge 3$, cross-free $(2,3)/(3,3)$, Gromov G42/G55/G77/G78/Waring/$\Psi_2$ from published-paper formalizations and quantifier scope checks) — see [conjectures/README.md](../conjectures/README.md) |
-| `local/`, `lorentz/`, `openness/`, `methods/`, `higher-pde/` | Local & 4D Lorentzian $\mathbb{R}^{10,1}$ embeddings, conformal threshold, localized Nash–Moser, shared adjoint engines, $\Psi_2$, odd-degree Waring, Monge–Ampère/von Kármán |
-| `constraints/`, `coloring/` | Einstein augmented constraints, sharp shrinking-ball cost law, Borsuk–Ulam observation obstruction, Yang–Mills prolonged/weak Gauss law, DP coloring counterexample to Kaul–Mudrock Q7 |
+| `conjectures/` | **All proved/disproved/partial conjecture modules:** core Gromov (`42-curved`, `42-nonlinear`, `76-rigidity`, `77-micro`, `77-multiplicity`, `78-metrics`), `openness`, `higher-pde`, `local`, `lorentz`, `coloring` (Kaul–Mudrock Q7), `spectral` (13 Duhamel–Cazenave inequalities), plus 45 audited literature targets — see [conjectures/README.md](../conjectures/README.md) |
+| `methods/` | Shared formal-adjoint value recovery, rank variation, jet avoidance, and threshold unification engines |
+| `constraints/` | Einstein augmented constraints, sharp shrinking-ball cost law, Borsuk–Ulam observation obstruction, Yang–Mills prolonged/weak Gauss law |
 | `quantum/`, `ym/` | Quantum rigidity/flexibility, dynamical GTG (`quantum/lean/gromov/quantum/gtg/`), and all 4D Yang–Mills lattice/continuum Lean libraries (`ym/lean/ym_mass_gap/`, `ym/lean/wightman/`) |
 | `docs/` | **All research documentation:** `index.md`, `catalog.tsv`, `controls.md`, `ym/`, `quantum/`, `geometry/`, `constraints/`, `plan/`, `conjectures/` |
-| `checks/` | Verification scripts (`run.sh`, `openai_continuum.sh`, `targets.tsv`, `paper_claims.py`, `integration.lean`) |
+| `checks/` | Verification scripts (`run.sh`, `audit.py`, `openai_continuum.sh`, `targets.tsv`, `paper_claims.py`, `integration.lean`) |
 
 ---
 

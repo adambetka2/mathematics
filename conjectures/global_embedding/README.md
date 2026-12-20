@@ -31,7 +31,7 @@ of the full statement in those repositories or the checked OpenAI catalogue.
   If $b<1$, every chord retains at least the fraction $1-b$. Norms in the
   estimates use the project's finite product norm.
 * [Correction](proof.lean) combines this radius with the project's
-  [joint theorem](../../openness/lean/gromov/joint.lean). For $n>0$ and
+  [joint theorem](../openness/lean/gromov/joint.lean). For $n>0$ and
   $q>s_n$, every embedded member of a single open dense regular set admits a
   finite metric jet order and a positive error tolerance for each requested
   pair $a,b$. Under that tolerance the exact solution stays within the safe
