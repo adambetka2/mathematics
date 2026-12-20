@@ -43,7 +43,7 @@ Licensed under the **MIT License** ([license](license)). Third-party Apache-2.0 
   author       = {Adam Betka},
   title        = {mathematics: Formalized Differential Geometry, Nonlinear PDEs, and Yang--Mills Mass Gap},
   year         = {2026},
-  howpublished = {\url{https://github.com/adambetka2/gromov-conjectures}},
+  howpublished = {\url{https://github.com/adambetka2/mathematics}},
   note         = {Lean 4 formalizations and research notes}
 }
 ```
