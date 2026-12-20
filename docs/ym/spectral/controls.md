@@ -1,6 +1,6 @@
 # Spectral controls
 
-Use the notation of the [main note](README.md), with L the ordinary Laplacian, T=tr L=2m, μ and ν its two largest eigenvalues, and Δ the maximum degree. These 18 further corpus inequalities are controls, excluded from the GTG count. The table gives the exact normalized forms.
+Use the notation of the [main note](readme.md), with L the ordinary Laplacian, T=tr L=2m, μ and ν its two largest eigenvalues, and Δ the maximum degree. These 18 further corpus inequalities are controls, excluded from the GTG count. The table gives the exact normalized forms.
 
 | ID | Inequality |
 |---|---|

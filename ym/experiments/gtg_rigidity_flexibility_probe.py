@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 GTG Quantum Rigidity & Flexibility Probe (Module 21 companion)
 ==============================================================

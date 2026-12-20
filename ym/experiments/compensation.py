@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """How much of an excitation's electric cost can the vacuum cancel?
 
 Checks for ym/notes/compensation.md. Every section prints the two sides of an

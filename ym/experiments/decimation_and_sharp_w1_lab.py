@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Exact 4D Perfect-Plaquette-Hitting Independent-Set Decimation Lab
 & Full-S^3 Sharp-1/4 Falsification & O'Neill+FP Curvature Probe

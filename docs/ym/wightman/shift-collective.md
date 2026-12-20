@@ -95,4 +95,4 @@ for nonnegative charges. Already at $\beta\ge5$ this forces $6\beta\ell\ge 4.5$,
 
 ## Checks
 
-Run `python3 -B ym/experiments/collective_curvature.py` and `lake env lean -DwarningAsError=true ym/lean/ym_mass_gap/shift/collective.lean`. The latter checks centering, the staple discriminant, the signed arithmetic and the Hilbert-space event implication. The local geometric estimates and their use on the full Wilson measure are paper mathematics.
+Run `uv run python -B ym/experiments/collective_curvature.py` and `lake env lean -DwarningAsError=true ym/lean/ym_mass_gap/shift/collective.lean`. The latter checks centering, the staple discriminant, the signed arithmetic and the Hilbert-space event implication. The local geometric estimates and their use on the full Wilson measure are paper mathematics.

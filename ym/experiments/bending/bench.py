@@ -1,4 +1,4 @@
-"""Independent finite tests for the analytic reductions. Run with python3 -B."""
+"""Independent finite tests for the analytic reductions. Run with uv run python -B."""
 from fractions import Fraction as F
 from math import comb, exp, sqrt, prod
 import mpmath as mp

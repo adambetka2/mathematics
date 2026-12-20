@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Fast Exact Symbolic Solver for the Closed 3-Face SU(N) Bianchi Sphere
 Orientation-Rearrangement Ratio across:

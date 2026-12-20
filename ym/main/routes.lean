@@ -9,7 +9,7 @@ public import ym_mass_gap.multiscale_polymer
 public import ym_mass_gap.nonabelian_rigidity.su2_spectral_gap
 public import ym_mass_gap.nonabelian_rigidity.wilson_4d_gap
 public import ym_mass_gap.nonabelian_rigidity.multiscale_rg_bridge
-public import ym_mass_gap.rotation_shear.noncircular_bridge
+public import ym_mass_gap.rotation_shear
 public import ym_mass_gap.compensation
 public import ym_mass_gap.strings.confinement
 public import ym_mass_gap.strings.bridge

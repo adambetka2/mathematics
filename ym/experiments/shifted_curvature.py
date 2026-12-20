@@ -1,6 +1,6 @@
 """Exact coefficient checks for the two-link SU(2) estimate.
 
-Run as python3 -B ym/experiments/shifted_curvature.py. NumPy object arrays
+Run as uv run python -B ym/experiments/shifted_curvature.py. NumPy object arrays
 contain only Python integers. The check on the whole parameter rectangle
 uses the convexity of the circular cone.
 See ../notes/wightman/shift-curvature.md for the argument.

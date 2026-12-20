@@ -4,8 +4,8 @@ SymPy chooses low-degree inverse rows. The emitted Lean module verifies
 the polynomial identities independently. The coefficient extraction from the
 differential operator is still an external calculation.
 
-python3 -B constraints/experiments/projected_decode.py             # compare byte for byte
-python3 -B constraints/experiments/projected_decode.py --write     # regenerate Channels.lean
+uv run python -B constraints/experiments/projected_decode.py             # compare byte for byte
+uv run python -B constraints/experiments/projected_decode.py --write     # regenerate Channels.lean
 """
 from pathlib import Path
 import argparse

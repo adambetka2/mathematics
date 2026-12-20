@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Fast, high-precision Python acid-test shootout on three genuinely open human-written
 conjectures that connect directly to iterated multiscale non-perturbative RG stability:

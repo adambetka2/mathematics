@@ -156,9 +156,9 @@ From the math checkout with the pinned toolchain and SymPy installed, run
 
 ```sh
 ./verify.sh sharp-cost
-python3 -B constraints/experiments/vacuum_witness.py
-python3 -B constraints/experiments/constraint_cost.py
-python3 -B constraints/experiments/check_sharp_rows.py
+uv run python -B constraints/experiments/vacuum_witness.py
+uv run python -B constraints/experiments/constraint_cost.py
+uv run python -B constraints/experiments/check_sharp_rows.py
 ```
 
 The last script makes Lean compare all twenty selected row polynomials with the output of the external geometric calculation. It tests transcription. It does not derive the geometry in Lean.

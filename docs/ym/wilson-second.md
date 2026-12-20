@@ -105,7 +105,7 @@ Inserting (4) in (2)–(3) proves the lower bound $g_\pi q$ in the limit at zero
 
 ### How to reproduce the certificate
 
-Run `python3 ym/experiments/wilson_second.py` with NumPy, SciPy and python-flint. The [recorded run](../../ym/data/wilson-second.txt) used Python 3.13 and python-flint 0.9.0. No saved matrix, Monte Carlo estimate or sign of a floating-point eigenvalue is input to (4).
+Run `uv run python ym/experiments/wilson_second.py` with NumPy, SciPy and python-flint. The [recorded run](../../ym/data/wilson-second.txt) used Python 3.13 and python-flint 0.9.0. No saved matrix, Monte Carlo estimate or sign of a floating-point eigenvalue is input to (4).
 
 * A spanning tree on the 81 inner sites takes each non-root site toward coordinate one in the last available direction. The remaining gauge is pinned by a single spoke. The 351 free links give the columns of $a$. The incidence matrix of the spoke graph after removing the root column has a 215-row minor of determinant $\pm1$, checked over the integers. Removing these twists leaves 433 coordinates.
 * Put $d=260649984$. A proposed integer matrix $c$ is accepted only if $(a^\top a)c=dI$ exactly. The computed face, lift and phase arrays have scale $d$. All inputs to the dense determinant contractions are now integral. The diagonal test uses $24d(P_{pp}-7\mathbf1_{\rm star}/24)>24d/50$ for each face.
@@ -113,7 +113,7 @@ Run `python3 ym/experiments/wilson_second.py` with NumPy, SciPy and python-flint
 * For $q$ and $160(J_4-J_1)-q$ the script proposes a square integer matrix $B_0$ by rounding a scaled inverse Cholesky factor. FLINT verifies strict positive diagonal dominance of $B_0 H B_0^\top$ exactly. This proves positive definiteness by the elementary bound $2|uv|\le u^2+v^2$, and proves invertibility of $B_0$ at the same time.
 * In the signed 64-bit portion $|c_{ij}|\le5\cdot10^8$ is checked. Each incidence row uses at most four units. A phase uses at most two prefixes of a four-factor word, so linear combinations fit easily. The largest quadratic step before arbitrary-precision arithmetic has absolute value at most $4(5\cdot10^8)^2$. Contractions with two phase factors, as well as both congruences, use arbitrary-precision integers. Floating point only proposes witnesses.
 
-The [separate SU(2) check](../../ym/experiments/wilson_second_check.py) evaluates the log determinant in the compatible forest of §2. It solves the commuting stationary equations, differentiates the four quaternion factors directly and subtracts the star principal submatrix log determinant. On a seeded test direction its second difference agrees with (3)–(4) to $3.6\cdot10^{-8}$ at step $0.0125$. Run `python3 ym/experiments/wilson_second_check.py` for both checks. The final digits can depend on the choice of spanning tree made by numerical pivoting.
+The [separate SU(2) check](../../ym/experiments/wilson_second_check.py) evaluates the log determinant in the compatible forest of §2. It solves the commuting stationary equations, differentiates the four quaternion factors directly and subtracts the star principal submatrix log determinant. On a seeded test direction its second difference agrees with (3)–(4) to $3.6\cdot10^{-8}$ at step $0.0125$. Run `uv run python ym/experiments/wilson_second_check.py` for both checks. The final digits can depend on the choice of spanning tree made by numerical pivoting.
 
 ## 5. What can be tested on fluctuating exterior states?
 

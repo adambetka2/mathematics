@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Quick Quantitative Probe for:
   [1] Exact sharp-1/4 chordal-W1 direct proof search on S^3 (can we prove C_W1 <= 1/4

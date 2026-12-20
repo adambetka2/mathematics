@@ -1,6 +1,6 @@
 # An information bound for absolute changes of a Wilson bridge
 
-20 December 2026 · [Direct approach](../rigidity/gtg-direct.md) · [Bridge shortening](stress-shortening.md) · [Normalized stress state](gtg-marked-slab.md) · [Controls](../../experiments/gtg_marked_slab.py)
+20 December 2026 · [Direct approach](../rigidity/gtg-direct.md) · [Bridge shortening](stress-shortening.md) · [Normalized stress state](gtg-marked-slab.md) · [Controls](../../../ym/lean/ym_mass_gap/quantum_rigidity/gtg_marked_slab.lean)
 
 **Paper result.** For a positive, self-adjoint transfer the operator with kernel $|p_m-p_{m+2s}|$ can be bounded using the **logarithm** of a shorter trace. The absolute value is taken at each pair of endpoints, before taking the operator norm. This improves the cost of many simultaneous comparisons on short segments. Subject to the pressure inputs below it replaces the $D^\epsilon$ loss in the [nearly linear rate](stress-shortening.md#4-a-nearly-linear-rate-by-interpolation) by $O((\log D)^5)$, with $D$ links per physical unit. A sum of $D$ such error bounds still need not vanish.
 

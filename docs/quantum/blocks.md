@@ -45,7 +45,7 @@ For **changing cutoffs**, density inside each finite theory alone is insufficien
 
 ## A rejection test
 
-Run `python3 -B quantum/experiments/blocks.py` from `math`. The exact example has
+Run `uv run python -B quantum/experiments/blocks.py` from `math`. The exact example has
 
 $$
 T=\mathrm{diag}(1,1/2,1/4,1-\mu),\qquad 0<\mu\le1/2,

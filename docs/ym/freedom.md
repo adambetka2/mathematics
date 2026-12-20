@@ -143,8 +143,8 @@ The first statement is the natural next target. The [color uncertainty bound](be
 ## Reproduce
 
 ```sh
-python3 -B ym/experiments/freedom/laws.py
-(cd ym/experiments/freedom && xargs -P 5 -L 1 python3 -B axis.py < jobs.txt)
+uv run python -B ym/experiments/freedom/laws.py
+(cd ym/experiments/freedom && xargs -P 5 -L 1 uv run python -B axis.py < jobs.txt)
 ./verify.sh ym-freedom
 ```
 

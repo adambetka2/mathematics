@@ -176,26 +176,26 @@ lake build +gromov.quantum
 ./verify.sh gaussian-bridge
 ./verify.sh local-sweep
 sh checks/integration.sh
-python3 -B quantum/experiments/experiment.py
-python3 -B quantum/experiments/blocks.py
-python3 -B quantum/experiments/vacuum_jet.py
-python3 -B quantum/experiments/interactions.py
-python3 -B quantum/experiments/vacuum_balance.py
-python3 -B quantum/experiments/thermal_response.py
-python3 -B quantum/experiments/currents.py
-python3 -B quantum/experiments/wilson_slabs.py
-python3 -B quantum/experiments/cone.py
-python3 -B quantum/experiments/wrapping.py
-python3 -B quantum/experiments/slab_angle.py
-python3 -B quantum/experiments/zero_response.py
-python3 -B quantum/experiments/flux_pair.py
-python3 -B quantum/experiments/spatial_average.py
-python3 -B quantum/experiments/rapidity.py
-python3 -B quantum/experiments/gaussian_bridge.py
-python3 -B quantum/experiments/locality_check.py
-python3 -B quantum/experiments/star_response.py
-python3 -B quantum/experiments/slab_interior.py
-python3 -B quantum/experiments/neutral_purity.py
+uv run python -B quantum/experiments/experiment.py
+uv run python -B quantum/experiments/blocks.py
+uv run python -B quantum/experiments/vacuum_jet.py
+uv run python -B quantum/experiments/interactions.py
+uv run python -B quantum/experiments/vacuum_balance.py
+uv run python -B quantum/experiments/thermal_response.py
+uv run python -B quantum/experiments/currents.py
+uv run python -B quantum/experiments/wilson_slabs.py
+uv run python -B quantum/experiments/cone.py
+uv run python -B quantum/experiments/wrapping.py
+uv run python -B quantum/experiments/slab_angle.py
+uv run python -B quantum/experiments/zero_response.py
+uv run python -B quantum/experiments/flux_pair.py
+uv run python -B quantum/experiments/spatial_average.py
+uv run python -B quantum/experiments/rapidity.py
+uv run python -B quantum/experiments/gaussian_bridge.py
+uv run python -B quantum/experiments/locality_check.py
+uv run python -B quantum/experiments/star_response.py
+uv run python -B quantum/experiments/slab_interior.py
+uv run python -B quantum/experiments/neutral_purity.py
 ```
 
 The [interaction statements](../../quantum/lean/gromov/quantum/interactions/statement_audit.lean) include the static gap equivalence. The [vacuum calculation](vacuum-balance.md#checks-and-scope) separates the variational results from the gauge field calculation. The [flux hypotheses](../../quantum/lean/gromov/quantum/flux_pair/statement_audit.lean) are distinct from their Wilson application. Reflection and Gibbs-state arguments for spatial averages, along with the integral and continuum arguments for rapidity, remain on paper.

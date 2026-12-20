@@ -2,7 +2,7 @@
 
 No group sampling. A coupled-spin calculation is checked against Haar moments
 in three trace coordinates. The score is not used to fit the vacuum response.
-Run with python3 -B ym/experiments/locality/faces.py from math/.
+Run with uv run python -B ym/experiments/locality/faces.py from math/.
 """
 import os
 for key in ('OPENBLAS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'OMP_NUM_THREADS'):

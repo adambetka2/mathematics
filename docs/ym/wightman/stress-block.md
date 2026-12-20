@@ -109,7 +109,7 @@ From the repository root run
 
 ~~~sh
 CHECK_SHIFT=block sh checks/openai_continuum.sh
-python3 -B ym/experiments/stress_block.py
+uv run python -B ym/experiments/stress_block.py
 ~~~
 
 The block mode checks four theorem roots against the pinned interfaces. It assumes the upstream realization data. The paper calculations and the Gaussian quadrature are separate from that kernel check.

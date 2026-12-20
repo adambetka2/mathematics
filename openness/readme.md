@@ -11,6 +11,6 @@ We use the strong Whitney smooth topology. Given a small enough change of the me
 
 ## Lean proof
 
-We begin with $\Phi(X+Y)=\Phi(X)+L_XY+\Phi(Y)$. We [smooth the corrections](lean/gromov/smoothing.lean) to control the derivative loss, [prove convergence](lean/gromov/exact_result.lean), then [combine the local changes](lean/gromov/rounds.lean) over the manifold. [`Gromov.Targets.joint`](lean/gromov/joint.lean#L40) gives inversion and openness together. [The statement audit](../77-micro/lean/statement_audit.lean#L316-L367) relates the neighborhood formulation to openness of the map.
+We begin with $\Phi(X+Y)=\Phi(X)+L_XY+\Phi(Y)$. We [smooth the corrections](lean/gromov/smoothing.lean) to control the derivative loss, [prove convergence](lean/gromov/exact_result.lean), then [combine the local changes](lean/gromov/rounds.lean) over the manifold. [`Gromov.Targets.joint`](lean/gromov/joint.lean#L40) gives inversion and openness together. [The statement audit](../conjectures/77-micro/lean/statement_audit.lean#L316-L367) relates the neighborhood formulation to openness of the map.
 
-At $q=s$ the [differential inverse fails](../77-micro/lean/gromov/lower.lean#L59). Openness by itself remains undecided here. This local result also leaves the question of global realization of a prescribed metric open.
+At $q=s$ the [differential inverse fails](../conjectures/77-micro/lean/gromov/lower.lean#L59). Openness by itself remains undecided here. This local result also leaves the question of global realization of a prescribed metric open.

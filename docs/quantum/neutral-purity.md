@@ -124,4 +124,4 @@ At fixed volume both $\epsilon$ and $W/Z_0^0$ are of order $\beta^{-3/2}/(1+\log
 
 Thus in the range $V=o(\log\beta)$ the flux cost vanishes but the neutral cost diverges. A successful weak-coupling seed must leave that regime. The factors $e^{CV}$ prevent use of these estimates at fixed physical size in asymptotically free refinement. Extending the bounds there, or deriving (1) without the extra twist measurement, remains open.
 
-Run `python3 -B quantum/experiments/neutral_purity.py` from `math` to check the signs, the cylinder example, the quaternion representatives of flat twists and the triangular coordinates on 81 rectangles. The finite checks do not prove the integration estimates.
+Run `uv run python -B quantum/experiments/neutral_purity.py` from `math` to check the signs, the cylinder example, the quaternion representatives of flat twists and the triangular coordinates on 81 rectangles. The finite checks do not prove the integration estimates.

@@ -127,4 +127,4 @@ A measurement of the outer trace alongside the two elementary traces can therefo
 
 [Python](../../quantum/experiments/vacuum_balance.py) checks the fractions using exact Haar moments. It separately integrates the fixed trial by angular quadrature and compares it with a degree 6 and 8 polynomial variational calculation of the free vacuum. At $s=t=0.05$ the estimated fraction is $0.974981$. At $s=t=1$ the same trial gives about $0.963864$. These [finite numerical values](../../quantum/data/vacuum-balance.txt) are checks, with no rigorous truncation bounds.
 
-Run `./verify.sh vacuum-balance` and `python3 -B quantum/experiments/vacuum_balance.py` from `math`. The calculation does not establish a continuum mass gap, the absolute energy of empty space or a dynamical mechanism for equilibration.
+Run `./verify.sh vacuum-balance` and `uv run python -B quantum/experiments/vacuum_balance.py` from `math`. The calculation does not establish a continuum mass gap, the absolute energy of empty space or a dynamical mechanism for equilibration.

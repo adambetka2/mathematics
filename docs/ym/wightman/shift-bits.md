@@ -118,7 +118,7 @@ The asymptotic follows by rescaling $\theta=z/\sqrt n$ and bounding the rescaled
 Run from the repository root. The [control script](../../../ym/experiments/shift_bits.py) checks the finite counts, the generator on all eight-site states and the scaled correlations. The Lean checks audit the conditional theorems against the pinned interfaces. The spin experiment is checked independently. The upstream existence proof is outside these checks. The finite Wilson results assume no uniform rate of decay.
 
 ```sh
-python3 ym/experiments/shift_bits.py
+uv run python ym/experiments/shift_bits.py
 ./verify.sh detector-bit
 ./verify.sh ym-wilson-pins
 ./verify.sh ym-wilson-detector

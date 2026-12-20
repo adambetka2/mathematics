@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Phase 3 Python Verification: Exact 1-Step 4D Asymptotic-Freedom Gaussian Fluctuation
 Determinant & Paramagnetic Anti-Screening Shift on Literal 4D SU(2) vs 4D U(1)!

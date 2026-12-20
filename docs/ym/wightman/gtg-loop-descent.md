@@ -1,6 +1,6 @@
 # A direct Wilson bound at every dyadic radius
 
-20 December 2026 · [Direct approach](../rigidity/gtg-direct.md) · [Marked slab](gtg-marked-slab.md) · [Numerical GTG clause](../../../ym/lean/ym_mass_gap/quantum_rigidity/gtg_projected_scale.lean#L323) · [Finite checks](../../experiments/gtg_marked_slab.py)
+20 December 2026 · [Direct approach](../rigidity/gtg-direct.md) · [Marked slab](gtg-marked-slab.md) · [Numerical GTG clause](../../../ym/lean/ym_mass_gap/quantum_rigidity/gtg_projected_scale.lean#L323) · [Finite checks](../../../ym/lean/ym_mass_gap/quantum_rigidity/gtg_marked_slab.lean)
 
 **Paper theorem.** On the original four-dimensional Wilson torus two thin square loops in a normalized positive-time state obey
 $$

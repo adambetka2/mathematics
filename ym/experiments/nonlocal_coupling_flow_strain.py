@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Nonlocal & Stage-2 Coupling-Flow Strain Diagnostic (4D SU(2) vs 4D U(1))
 ========================================================================

@@ -1,4 +1,4 @@
-"""Checks for VacuumBalance.md. Run from math with python3 -B quantum/experiments/vacuum_balance.py."""
+"""Checks for VacuumBalance.md. Run from math with uv run python -B quantum/experiments/vacuum_balance.py."""
 from fractions import Fraction as Q
 from math import comb
 

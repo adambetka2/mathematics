@@ -55,4 +55,4 @@ The [one-component trial](bending/trial.md) captures 67.34% in a particular free
 4. [Unique radius and calibration](bending/radius.md) proves strict monotonicity even though individual plane waves fail that test. The proof covers every fixed polynomial degree.
 5. [Checks and the Wilson window](bending/results.md) gives the free-field derivation, the hidden-mode test and the bare Wilson asymptotic.
 
-Run `python3 -B experiment.py` and `python3 -B projection.py` here with NumPy, SciPy and SymPy installed. [Recorded results](../../ym/data/bending/results.txt) include direct algebraic and numerical checks. The [new tests](../../ym/data/bending/bench.txt) and [formal coverage map](bending/three.md) separate proved analytic statements from proposed physical realizations.
+Run `uv run python -B experiment.py` and `uv run python -B projection.py` here with NumPy, SciPy and SymPy installed. [Recorded results](../../ym/data/bending/results.txt) include direct algebraic and numerical checks. The [new tests](../../ym/data/bending/bench.txt) and [formal coverage map](bending/three.md) separate proved analytic statements from proposed physical realizations.

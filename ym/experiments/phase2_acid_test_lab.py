@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Phase 2 Theory-Building Lab — Ruthless Falsification & Discovery on the Acid Test:
   2D O(3) (S^2, curved, gapped) vs 2D O(2) (S^1, flat, massless BKT)

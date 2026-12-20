@@ -51,7 +51,7 @@ Run from the math directory.
 
 ```sh
 ./verify.sh descent
-python3 ym/experiments/descent/checks.py
+uv run python ym/experiments/descent/checks.py
 ```
 
 The [statement audit](../../ym/lean/ym_mass_gap/descent/statement_audit.lean) restates the key implications. The [axiom audit](../../ym/lean/ym_mass_gap/descent/audit.lean) enumerates the proof roots. [Finite checks](../../ym/data/descent/checks.txt) cover a massless control, a hidden light mode, the constants and time filtering. An accepted proof of an implication leaves its physical hypotheses open.

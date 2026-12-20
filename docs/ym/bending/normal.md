@@ -4,7 +4,7 @@
 
 ## 1. Recover just the source we need
 
-The metric-inducing operator sends an immersion $X$ to its pullback metric. Write $L_X$ for [its first variation](../../../77-micro/lean/gromov/jet_rule.lean#L94). At an immersion into a flat space, split a variation into a tangent vector field and normal components,
+The metric-inducing operator sends an immersion $X$ to its pullback metric. Write $L_X$ for [its first variation](../../../conjectures/77-micro/lean/gromov/jet_rule.lean#L94). At an immersion into a flat space, split a variation into a tangent vector field and normal components,
 $$
 V=dX(v)+\sum_a w_a n_a,\qquad
 (L_X V)_{ij}=\nabla_i v_j+\nabla_j v_i-2\sum_a w_a\,\mathrm{II}^a_{ij}.

@@ -17,7 +17,7 @@ The [second check](../../../checks/openai_continuum.sh) concerns the [external i
 
 ## Calculations and recorded outputs
 
-Run a script from the repository root, for example `python3 -B ym/experiments/quantum_rigidity_verify.py`. The files below record symbolic calculations, numerical residuals and finite-volume simulations. Statistical errors, finite-size effects and model choices matter when interpreting them. Even agreement at machine precision tests only the selected inputs.
+Run a script from the repository root, for example `uv run python -B ym/experiments/quantum_rigidity_verify.py`. The files below record symbolic calculations, numerical residuals and finite-volume simulations. Statistical errors, finite-size effects and model choices matter when interpreting them. Even agreement at machine precision tests only the selected inputs.
 
 | Script | Output | Measurement |
 |---|---|---|

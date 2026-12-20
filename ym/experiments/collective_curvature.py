@@ -1,5 +1,5 @@
 """Rational SU(2) certificate for the collective estimate at beta <= 0.51.
-Run python3 -B ym/experiments/collective_curvature.py without -O.
+Run uv run python -B ym/experiments/collective_curvature.py without -O.
 Reuses the original series, incidence enumeration and Bernstein transforms.
 """
 

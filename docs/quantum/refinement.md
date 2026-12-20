@@ -62,8 +62,8 @@ Run from `math/`.
 ```sh
 ./verify.sh refinement
 sh checks/integration.sh
-python3 -B quantum/experiments/currents.py
-python3 -B quantum/experiments/wilson_slabs.py
+uv run python -B quantum/experiments/currents.py
+uv run python -B quantum/experiments/wilson_slabs.py
 ```
 
 

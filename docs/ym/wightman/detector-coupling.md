@@ -94,7 +94,7 @@ so exponential tails dominate every needed polynomial moment. The trial quotient
 ## Replay from the repository root
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python3 -B ym/experiments/detector_coupling.py
+OPENBLAS_NUM_THREADS=1 uv run python -B ym/experiments/detector_coupling.py
 lake env lean -DwarningAsError=true ym/lean/ym_mass_gap/quantum_rigidity/detector_coupling.lean
 ./verify.sh detector-pins
 ./verify.sh ym-wilson-order

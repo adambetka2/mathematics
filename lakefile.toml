@@ -43,21 +43,21 @@ path = ".lake/downstream/mathlib4"
 [[lean_lib]]
 name = "Gromov"
 roots = ["gromov"]
-srcDir = "77-micro/lean"
+srcDir = "conjectures/77-micro/lean"
 
 [[lean_lib]]
 name = "Curved"
-srcDir = "42-curved/lean"
+srcDir = "conjectures/42-curved/lean"
 roots = ["gromov.curved"]
 
 [[lean_lib]]
 name = "Rigidity"
-srcDir = "76-rigidity/lean"
+srcDir = "conjectures/76-rigidity/lean"
 roots = ["gromov.rigidity"]
 
 [[lean_lib]]
 name = "Multiplicity"
-srcDir = "77-multiplicity/lean"
+srcDir = "conjectures/77-multiplicity/lean"
 roots = ["gromov.freedom"]
 
 [[lean_lib]]
@@ -84,7 +84,7 @@ roots = [
 
 [[lean_lib]]
 name = "CurvedNonlinear"
-srcDir = "42-nonlinear/lean"
+srcDir = "conjectures/42-nonlinear/lean"
 roots = ["gromov.curved_nonlinear"]
 
 [[lean_lib]]
@@ -94,7 +94,7 @@ roots = ["gromov.lorentz"]
 
 [[lean_lib]]
 name = "EqualMetrics"
-srcDir = "78-metrics/lean"
+srcDir = "conjectures/78-metrics/lean"
 roots = ["gromov.equal_metrics"]
 
 [[lean_lib]]
@@ -124,9 +124,56 @@ roots = ["gromov.quantum"]
 
 [[lean_lib]]
 name = "Conjectures"
-srcDir = "conjectures/lean"
-roots = ["wave3"]
-globs = ["wave3", "wave3.+"]
+srcDir = "conjectures"
+roots = ["all"]
+globs = [
+  "all",
+  "ambient_diffeomorphisms.+",
+  "analytic_immersions.+",
+  "analytic_targets.+",
+  "analyticity.+",
+  "area_quantifier.+",
+  "casimir_scaling.+",
+  "center_symmetry.+",
+  "confinement.+",
+  "continuum_quantifier.+",
+  "differential_powers.+",
+  "differential_waring.+",
+  "elliptic_surfaces.+",
+  "equal_metrics.+",
+  "exact_cubes.+",
+  "fibration.+",
+  "formal_realizations.+",
+  "free_surfaces.+",
+  "free_tori.+",
+  "gauss_extension.+",
+  "global_embedding.+",
+  "globalization.+",
+  "higher_freeness.+",
+  "homotopy_classes.+",
+  "jet_dimension.+",
+  "killing_data.+",
+  "local_embedding.+",
+  "local_realization.+",
+  "minimum_width.+",
+  "mixed_decomposition.+",
+  "mixed_hessian.+",
+  "multiplicity.+",
+  "nash_twist.+",
+  "null_dust.+",
+  "partial_freeness.+",
+  "periodic_metrics.+",
+  "quadrics.+",
+  "representation_topology.+",
+  "reverse_burnett.+",
+  "section_topology.+",
+  "smooth_targets.+",
+  "split_signature.+",
+  "stein_sources.+",
+  "strain_correction.+",
+  "weighted_powers.+",
+  "weighted_pullbacks.+",
+]
 
 [[lean_lib]]
 name = "DPColoring"

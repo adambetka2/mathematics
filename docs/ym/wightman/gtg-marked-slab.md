@@ -1,6 +1,6 @@
 # The commutator in the normalized stress state
 
-20 December 2026 · [Direct approach](../rigidity/gtg-direct.md) · [Local action](../rigidity/gtg-mixed-action.md) · [Signed response](gtg-noisy-pin.md) · [Finite controls](../../experiments/gtg_marked_slab.py)
+20 December 2026 · [Direct approach](../rigidity/gtg-direct.md) · [Local action](../rigidity/gtg-mixed-action.md) · [Signed response](gtg-noisy-pin.md) · [Finite controls](../../../ym/lean/ym_mass_gap/quantum_rigidity/gtg_marked_slab.lean)
 
 **Paper result.** At every fixed late placement on the realizing refinement the original spatial plaquette commutator has a positive leading price even after weighting by the squared two-pin stress prediction. Its leading constant is exactly the vacuum constant. There is also an exact mixed Schwinger–Dyson identity with the actual stress pair inserted. Under the additional pressure and native size inputs the positive prediction-weighted inverse reading recovers the bare parameter to additive $o(1)$. Thus the leading local response survives normalization, but its leading term cancels from a comparison with the vacuum. This does not prove a lower bound for the energy of the normalized state.
 

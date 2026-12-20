@@ -1,6 +1,6 @@
 """Check the adjoint Taylor coefficients used in SHARP_COST.md, with SymPy.
 
-Run with python3 constraints/experiments/constraint_cost.py, without -O. This checks only the
+Run with uv run python constraints/experiments/constraint_cost.py, without -O. This checks only the
 local polynomial test, outside Lean. Coordinates and signs follow the flat
 metric specialization of Gromov.Physics.Einstein.Defs.
 """

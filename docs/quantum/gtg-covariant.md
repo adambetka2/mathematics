@@ -126,4 +126,4 @@ Nearby orbits separate at rate two while smooth averages forget at rate one half
     ./verify.sh gtg-covariant
     ./verify.sh gtg-wilson
     ./verify.sh gtg-wilson-action
-    python3 quantum/experiments/gtg_covariant.py
+    uv run python quantum/experiments/gtg_covariant.py

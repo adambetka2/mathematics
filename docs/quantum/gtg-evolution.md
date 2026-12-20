@@ -94,6 +94,6 @@ On the two-valued $2^3$ slice, the eight-layer bound improves from 0.99999956 us
 ## Reproduction
 
     ./verify.sh gtg-evolution
-    python3 quantum/experiments/gtg_evolution.py
+    uv run python quantum/experiments/gtg_evolution.py
 
 The Lean target audits all public theorems in the thirteen modules. The NumPy checks illustrate the estimates on finite examples. The tent-map comparison uses exact rational arithmetic.

@@ -1,7 +1,7 @@
 """Finite checks for the paper estimates in ../notes/wightman/gtg-information.md.
 
 No Wilson ensemble samples or claims about its spectral gap are used.
-Run with python3 -B ym/experiments/gtg_information.py.
+Run with uv run python -B ym/experiments/gtg_information.py.
 """
 
 from itertools import product

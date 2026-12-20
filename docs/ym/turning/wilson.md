@@ -95,4 +95,4 @@ A useful falsification test is now concrete. For the same filtered scalar readin
 
 ## Check
 
-Run `python3 ym/experiments/turning/rotor.py` from `math` with NumPy. The second test uses one nonuniform link with weight proportional to $\exp(\beta a\cdot Rw)$, fixed unit $a,w$ and $v=a+lRw$. Haar gives a uniform cosine in $[-1,1]$. The score term integrates to $\beta\mathbb E[1-(a\cdot Rw)^2]$. It is essential for the identity. This checks signs and factors on an analytic family, independently of any simulation of the Wilson vacuum.
+Run `uv run python ym/experiments/turning/rotor.py` from `math` with NumPy. The second test uses one nonuniform link with weight proportional to $\exp(\beta a\cdot Rw)$, fixed unit $a,w$ and $v=a+lRw$. Haar gives a uniform cosine in $[-1,1]$. The score term integrates to $\beta\mathbb E[1-(a\cdot Rw)^2]$. It is essential for the identity. This checks signs and factors on an analytic family, independently of any simulation of the Wilson vacuum.

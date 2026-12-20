@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 4D Lattice Paramagnetic Blocking, Exact S^3 W_1/TV Dobrushin Contraction,
 and Giusti-Meyer Shifted-Boundary Ratio Laboratory

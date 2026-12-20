@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Multi-Scale Blocking Probe for Gauge Tensor Geometry (GTG) on Real 3D & 4D Wilson Lattices.
 

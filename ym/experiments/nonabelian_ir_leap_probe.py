@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 4D Non-Abelian IR Leap Probe: SU(2) vs U(1)
 ===========================================

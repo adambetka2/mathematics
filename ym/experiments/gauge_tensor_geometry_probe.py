@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Minimal Core of Gauge Tensor Geometry (GTG) & K-Interlocking Bianchi Frustration Probe.
 

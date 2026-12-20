@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """Verify the composition of the two independent Lean projects.
 
 Pass the directory containing QuantitativeRFLean and YMSpin.

@@ -27,8 +27,8 @@ for route in vacuum thermal torus; do
 done
 lake env lean -DwarningAsError=true ym/analysis/tail.lean
 lake env lean -DwarningAsError=true ym/analysis/transport.lean
-python3 ym/analysis/q8.py
-python3 ym/analysis/inventory.py
+uv run python ym/analysis/q8.py
+uv run python ym/analysis/inventory.py
 ```
 
 [Inventory](../../../ym/analysis/inventory.tsv) flags are 1 for a file in the corresponding syntactic local import closure, including the root. The script treats module paths below each subject's lean directory as local. It does not parse Lean syntax or follow dependencies between individual constants. Hashes refer to the working tree at scan time. Re-running the inventory replaces the table with the current snapshot.

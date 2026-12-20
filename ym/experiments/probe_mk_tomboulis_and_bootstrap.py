@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Follow-up ruthless shootout on the 3 surviving threads from next_gen_4d_shootout.py:
   1. High-precision 4D Migdal-Kadanoff (r=4, b=2) flow for SU(2) vs U(1) up to beta=32:

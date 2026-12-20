@@ -75,6 +75,6 @@ For $L,3L$ compare per-volume logs as above, separating the flat factor. The sam
 
 ## Checks and limitations
 
-Run `python3 -B ym/experiments/shifted_wilson.py`. The script checks the ranks of the cubical coboundaries at all shifts for sides 2 through 6, enumerates every distinct curvature on three short rectangular tori with rational weights, and verifies the normalization separately by integrating all vertical links. It tests the reflected-word calculation with three doublings. Long slabs use the projection off the invariant subspace before taking powers to avoid subtracting two almost equal rows. The displayed exponential bounds are evaluations of the paper bound, not simulations on the large boxes.
+Run `uv run python -B ym/experiments/shifted_wilson.py`. The script checks the ranks of the cubical coboundaries at all shifts for sides 2 through 6, enumerates every distinct curvature on three short rectangular tori with rational weights, and verifies the normalization separately by integrating all vertical links. It tests the reflected-word calculation with three doublings. Long slabs use the projection off the invariant subspace before taking powers to avoid subtracting two almost equal rows. The displayed exponential bounds are evaluations of the paper bound, not simulations on the large boxes.
 
 The step that uses a finite group is substantial. Typical small continuous plaquette deviations are present throughout a weakly coupled Lie-group configuration. A dilute expansion over the support of nonidentity plaquettes has no such starting point there.

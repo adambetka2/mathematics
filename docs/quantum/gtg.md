@@ -52,7 +52,7 @@ The [stress sequence proof](../../ym/lean/wightman/shift_gtg.lean) integrates re
     ./verify.sh gtg-dynamics
     ./verify.sh gtg-stress-dynamics
     CHECK_SHIFT=gtg sh checks/openai_continuum.sh
-    python3 quantum/experiments/gtg_dynamics.py
+    uv run python quantum/experiments/gtg_dynamics.py
 
 The NumPy experiment uses lazy symmetric walks on the quaternion group and cycles. For $P=T^2$ each unordered edge gives an antisymmetric word with values $\pm\sqrt{n/(2P_{ab})}$. Conditional means at the first endpoint give the source vectors. The code checks the full matrix identity $2J J^*=I-P$ in the column convention above. Duplicate probes leave the bound unchanged. Projecting out the response of one slow mode destroys its certificate while leaving other responses.
 

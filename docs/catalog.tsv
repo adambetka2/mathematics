@@ -1,65 +1,65 @@
 area	module	path	wired	status	purpose	verify
-geometry	gromov.rigidity	76-rigidity/lean/gromov/rigidity.lean	main	proved	Cartan local & connected rigidity for q < s	./verify.sh rigidity
-geometry	gromov.micro	77-micro/lean/gromov/micro.lean	main	proved	Infinitesimal right inverse (q > s), Spencer lower bound (q <= s), short parametric lifting	./verify.sh
-geometry	gromov.joint	openness/lean/gromov/joint.lean	main	proved	De Leo smooth local metric openness for q > s	./verify.sh openness
-geometry	gromov.freedom	77-multiplicity/lean/gromov/freedom.lean	main	proved	Asymptotic bending derivative density q - s & multiplicity cubes	./verify.sh multiplicity
-geometry	gromov.curved	42-curved/lean/gromov/curved.lean	main	proved	Gromov 42 analytic/algebraic targets & smooth targets through n <= 9	./verify.sh curved
-geometry	gromov.curved_nonlinear	42-nonlinear/lean/gromov/curved_nonlinear.lean	main	partial	Gromov 42 smooth targets n <= 10, 12->80, 16->139; 11->67 reduced to Dilation.Lift	./verify.sh eleven
-geometry	gromov.equal_metrics	78-metrics/lean/gromov/equal_metrics.lean	main	partial	Gromov 78 C^0-dense equal-metric m-tuples on R^n & T^n + sharp isotropic obstructions	./verify.sh equal-metrics
-geometry	gromov.local_decomp	local/lean/gromov/local_decomp.lean	main	proved	Local Riemannian & 4D Lorentzian R^{10,1} embeddings, conformal threshold q >= s, Gromov 75	./verify.sh local-embed
+geometry	gromov.rigidity	conjectures/76-rigidity/lean/gromov/rigidity.lean	main	proved	Cartan local & connected rigidity for q < s	./verify.sh rigidity
+geometry	gromov.micro	conjectures/77-micro/lean/gromov/micro.lean	main	proved	Infinitesimal right inverse (q > s), Spencer lower bound (q <= s), short parametric lifting	./verify.sh
+geometry	gromov.joint	openness/lean/gromov/joint.lean	main	proved	De Leo smooth local metric openness for q > s	lake build Openness
+geometry	gromov.freedom	conjectures/77-multiplicity/lean/gromov/freedom.lean	main	proved	Asymptotic bending derivative density q - s & multiplicity cubes	./verify.sh multiplicity
+geometry	gromov.curved	conjectures/42-curved/lean/gromov/curved.lean	main	proved	Gromov 42 analytic/algebraic targets & smooth targets through n <= 9	./verify.sh curved
+geometry	gromov.curved_nonlinear	conjectures/42-nonlinear/lean/gromov/curved_nonlinear.lean	main	partial	Gromov 42 smooth targets n <= 10, 12->80, 16->139; 11->67 reduced to Dilation.Lift	./verify.sh eleven
+geometry	gromov.equal_metrics	conjectures/78-metrics/lean/gromov/equal_metrics.lean	main	partial	Gromov 78 C^0-dense equal-metric m-tuples on R^n & T^n + sharp isotropic obstructions	./verify.sh metrics
+geometry	gromov.local_decomp	local/lean/gromov/local_decomp.lean	main	proved	Local Riemannian & 4D Lorentzian R^{10,1} embeddings, conformal threshold q >= s, Gromov 75	./verify.sh local
 geometry	gromov.lorentz	lorentz/lean/gromov/lorentz.lean	main	proved	4D Lorentzian lifting in R^{10,1} & global split-signature R^{11,11} embedding	./verify.sh lorentz
 geometry	gromov.methods	methods/lean/gromov/unification.lean	main	proved	Shared adjoint value recovery, rank variation, jet avoidance, threshold unification	./verify.sh unification
 pde	higher_order_pde	higher-pde/lean/higher_order_pde.lean	main	proved	All-points openness for Psi_2 (G73-74) & Monge-Ampere/von Karman; odd-degree Waring bounds	./verify.sh higher-pde
 coloring	dpcoloring	coloring/lean/dpcoloring.lean	main	disproof	DP coloring non-polynomiality counterexample to Kaul-Mudrock Q7 (symbolic rank<=3 table)	./verify.sh dp-coloring
-constraints	gromov.physics	constraints/lean/gromov/physics.lean	main	proved	Einstein augmented F_x^+ recovery, sharp shrinking-ball cost, Borsuk-Ulam obstruction, YM Gauss law	./verify.sh einstein
+constraints	gromov.physics	constraints/lean/gromov/physics.lean	main	proved	Einstein augmented F_x^+ recovery, sharp shrinking-ball cost, Borsuk-Ulam obstruction, YM Gauss law	./verify.sh constraints
 quantum	gromov.quantum	quantum/lean/gromov/quantum.lean	main	proved	Finite pulse control, minimax qubit error, OS transfer repair <-> gap, static sources	./verify.sh quantum
 quantum	gromov.quantum.gtg	quantum/lean/gromov/quantum/gtg.lean	ym_main	proved	Dynamical GTG core: nested depth-independent overlap, silent removal, orbit contraction	./verify.sh gtg-dynamics
 quantum	gromov.quantum.gtg.covariant	quantum/lean/gromov/quantum/gtg/covariant.lean	standalone	proved	Gauge-covariant dGTG evolution, constant YM flow, SU(2) compact transfer kernel	./verify.sh gtg-covariant
-conjectures	wave3.higher_freeness.conjecture	conjectures/lean/wave3/higher_freeness/conjecture.lean	Conjectures	proved	#26 De Leo, Conjecture 1 ($k$-free maps on $T^2$) — Proved for every $k \ge 2$	lake build Conjectures
-conjectures	wave3.homotopy_classes.proof	conjectures/lean/wave3/homotopy_classes/proof.lean	Conjectures	proved	#27 De Leo, formal homotopy classes of free maps on $T^n$ — Proved for every $n \ge 2$	lake build Conjectures
-conjectures	wave3.free_tori.proof	conjectures/lean/wave3/free_tori/proof.lean	Conjectures	proved	#25 G22, De Leo critical free maps on all tori — Proved + all cross dimensions classified	lake build Conjectures
-conjectures	wave3.mixed_hessian.proof	conjectures/lean/wave3/mixed_hessian/proof.lean	Conjectures	proved	#33 De Leo, cross-free maps with two odd factors — Proved (including $(2,3),(3,3)$)	lake build Conjectures
-conjectures	wave3.partial_freeness.proof	conjectures/lean/wave3/partial_freeness/proof.lean	Conjectures	proved	#31 De Leo, partial immersions to partially free maps — Proved	lake build Conjectures
-conjectures	wave3.free_surfaces.proof	conjectures/lean/wave3/free_surfaces/proof.lean	Conjectures	proved	#32 De Leo, free embeddings of closed surfaces in $\mathbb{R}^5$ — Partial (connected sums proved; surface classification external)	lake build Conjectures
-conjectures	wave3.differential_powers.proof	conjectures/lean/wave3/differential_powers/proof.lean	Conjectures	proved	#1 G45, entire differential powers — Proved (complex polynomials, all $p \ge 2$)	lake build Conjectures
-conjectures	wave3.nash_twist.proof	conjectures/lean/wave3/nash_twist/proof.lean	Conjectures	proved	#2 G60, entire Nash twist — Proved (polynomial twist, all $p \ge 2$)	lake build Conjectures
-conjectures	wave3.weighted_powers.proof	conjectures/lean/wave3/weighted_powers/proof.lean	Conjectures	proved	#3 G59, polynomial & entire weighted powers — Proved (complex & odd real classification + even obstruction)	lake build Conjectures
-conjectures	wave3.stein_sources.proof	conjectures/lean/wave3/stein_sources/proof.lean	Conjectures	proved	#4 G46, Stein sources — Proved (retract presentation; Docquier–Grauert external)	lake build Conjectures
-conjectures	wave3.differential_waring.proof	conjectures/lean/wave3/differential_waring/proof.lean	Conjectures	proved	#7 G13, differential Waring on manifolds — Proved ($(p+2)(S_p+n)$ compact, $2p(S_p+n)$ general)	lake build Conjectures
-conjectures	wave3.exact_cubes.proof	conjectures/lean/wave3/exact_cubes/proof.lean	Conjectures	proved	#8 G28, exact cubes — Proved ($5(S_3+n)$ compact, $6(S_3+n)$ general)	lake build Conjectures
-conjectures	wave3.representation_topology.proof	conjectures/lean/wave3/representation_topology/proof.lean	Conjectures	proved	#9 G15, topology of odd-power representations — Proved (stable null-homotopy)	lake build Conjectures
-conjectures	wave3.formal_realizations.proof	conjectures/lean/wave3/formal_realizations/proof.lean	Conjectures	proved	#10 G24, formal realizations — Proved (continuous manifold solutions at $S_p+n$)	lake build Conjectures
-conjectures	wave3.section_topology.proof	conjectures/lean/wave3/section_topology/proof.lean	Conjectures	proved	#11 G25, topology of formal section spaces — Proved (stable null-homotopy)	lake build Conjectures
-conjectures	wave3.minimum_width.general_quadratic	conjectures/lean/wave3/minimum_width/general_quadratic.lean	Conjectures	partial	#21 G44, minimum number of powers — Partial (null planes & quadratics excluded)	lake build Conjectures
-conjectures	wave3.local_realization.readme.md	conjectures/lean/wave3/local_realization/readme.md	Conjectures	public	#23 G53, higher-degree local realization — Already public	lake build Conjectures
-conjectures	wave3.globalization.proof	conjectures/lean/wave3/globalization/proof.lean	Conjectures	proved	#24 G54, globalization of odd-degree realization — Proved (compact realization; scaling open)	lake build Conjectures
-conjectures	wave3.elliptic_surfaces.bolza	conjectures/lean/wave3/elliptic_surfaces/bolza.lean	Conjectures	disproved	#30 G55, elliptic surface immersions — Disproved on the Bolza hyperbolic disk quotient	lake build Conjectures
-conjectures	wave3.analyticity.proof	conjectures/lean/wave3/analyticity/proof.lean	Conjectures	disproved	#14 G81A, automatic analyticity — Disproved on round spheres $S^n \to \mathbb{R}^q$ ($q \ge n+2$)	lake build Conjectures
-conjectures	wave3.multiplicity.proof	conjectures/lean/wave3/multiplicity/proof.lean	Conjectures	proved	#6 G77, global multiplicity — Proved (Hilbert cube $[0,1]^{\mathbb{N}}$ for $q > s_n$)	lake build Conjectures
-conjectures	wave3.ambient_diffeomorphisms.proof	conjectures/lean/wave3/ambient_diffeomorphisms/proof.lean	Conjectures	proved	#15 G33, ambient diffeomorphisms — Proved (local realization for compact embedded $M^n$)	lake build Conjectures
-conjectures	wave3.periodic_metrics.proof	conjectures/lean/wave3/periodic_metrics/proof.lean	Conjectures	proved	#16 G73, periodic higher metric maps $\Psi_2$ — Proved (all-points openness on $T^n$)	lake build Conjectures
-conjectures	wave3.analytic_targets.arbitrary	conjectures/lean/wave3/analytic_targets/arbitrary.lean	Conjectures	proved	#20 G42, cocompact locally analytic targets — Proved (arbitrary atlas, all $q > s_n$)	lake build Conjectures
-conjectures	wave3.split_signature.proof	conjectures/lean/wave3/split_signature/proof.lean	Conjectures	proved	#12 G38, universal split-signature formulas — Proved (order-zero bounds $q_- \ge s, q_+ \ge s+n$)	lake build Conjectures
-conjectures	wave3.quadrics.proof	conjectures/lean/wave3/quadrics/proof.lean	Conjectures	proved	#13 G39, other algebraic targets (quadrics) — Proved (horosphere example)	lake build Conjectures
-conjectures	wave3.jet_dimension.smooth	conjectures/lean/wave3/jet_dimension/smooth.lean	Conjectures	proved	#17 G74, minimum target dimension — Proved (jet lower bound $q \ge s + S_4$)	lake build Conjectures
-conjectures	wave3.mixed_decomposition.proof	conjectures/lean/wave3/mixed_decomposition/proof.lean	Conjectures	proved	#18 G58, mixed Nash decomposition — Proved (jet + Spencer inversion obstructions)	lake build Conjectures
-conjectures	wave3.weighted_pullbacks.smooth	conjectures/lean/wave3/weighted_pullbacks/smooth.lean	Conjectures	proved	#19 G75, weighted pullbacks — Proved (lower bound $\sum(q_i+1) \ge s$)	lake build Conjectures
-conjectures	wave3.equal_metrics.proof	conjectures/lean/wave3/equal_metrics/proof.lean	Conjectures	partial	#5 G78, equal metrics on surfaces — Partial (compact sources embedded in $\mathbb{R}^d$)	lake build Conjectures
-conjectures	wave3.smooth_targets.readme.md	conjectures/lean/wave3/smooth_targets/readme.md	Conjectures	pending	#22 G42, arbitrary smooth targets ($11 \to 67$) — Pending (Frobenius rigidity reduction WIP)	lake build Conjectures
-conjectures	wave3.analytic_immersions.proof	conjectures/lean/wave3/analytic_immersions/proof.lean	Conjectures	partial	#28 G2, real-analytic parallelizable manifolds — Partial (analytic warped tori)	lake build Conjectures
-conjectures	wave3.fibration.proof	conjectures/lean/wave3/fibration/proof.lean	Conjectures	partial	#29 G21, smooth fibration — Partial (circle transport)	lake build Conjectures
-conjectures	wave3.strain_correction.audit	conjectures/lean/wave3/strain_correction/audit.lean	Conjectures	partial	#36 Lewicka, Monge–Ampère / von Kármán flexibility — Already on `main`	lake build Conjectures
-conjectures	wave3.local_embedding.proof	conjectures/lean/wave3/local_embedding/proof.lean	Conjectures	partial	#40 Long, smooth local 4D embedding — Partial (Gram & quartic certificates)	lake build Conjectures
-conjectures	wave3.global_embedding.family	conjectures/lean/wave3/global_embedding/family.lean	Conjectures	partial	#41 Yang–Wang, global smooth embedding in $s+28$ — Partial (uniform correction estimates)	lake build Conjectures
-conjectures	wave3.center_symmetry.proof	conjectures/lean/wave3/center_symmetry/proof.lean	Conjectures	proved	#39 Chatterjee (`arXiv:2006.16229`), center symmetry $\Rightarrow$ confinement — Proved (fundamental 4D $SU(2)$, all $\beta$)	lake build Conjectures
-conjectures	wave3.area_quantifier.proof	conjectures/lean/wave3/area_quantifier/proof.lean	Conjectures	disproved	#34 Chatterjee 4.1, unrestricted area-law quantifier — Disproved ($SU(2) \hookrightarrow U(5)$ scope counterexample)	lake build Conjectures
-conjectures	wave3.continuum_quantifier.proof	conjectures/lean/wave3/continuum_quantifier/proof.lean	Conjectures	disproved	#35 Chatterjee 5.2, unrestricted continuum ansatz — Disproved ($SU(2) \hookrightarrow U(5)$ scope counterexample)	lake build Conjectures
-conjectures	wave3.gauss_extension.annulus	conjectures/lean/wave3/gauss_extension/annulus.lean	Conjectures	partial	#38 Oh–Tataru, YM excision & extension — Partial (4D critical $L^2$ covariant Hardy & annular extension)	lake build Conjectures
-conjectures	wave3.casimir_scaling.proof	conjectures/lean/wave3/casimir_scaling/proof.lean	Conjectures	partial	#42 Hong et al., scalar glueball Casimir scaling — Partial (exact spectral-limit equivalence)	lake build Conjectures
-conjectures	wave3.confinement.proof	conjectures/lean/wave3/confinement/proof.lean	Conjectures	partial	#45 Wilson confinement for fundamental $SU(2)$ — Partial (all-$\beta$ time decay + conditional area law)	lake build Conjectures
-conjectures	wave3.killing_data.proof	conjectures/lean/wave3/killing_data/proof.lean	Conjectures	partial	#37 Beig–Chruściel–Schoen, nongeneric KIDs — Partial (open dense formal vacuum 1-jet exclusion)	lake build Conjectures
-conjectures	wave3.null_dust.flat	conjectures/lean/wave3/null_dust/flat.lean	Conjectures	partial	#43 Touati, reverse Burnett for null dusts — Partial (2-term beam expansion & flat repair)	lake build Conjectures
-conjectures	wave3.reverse_burnett.interactions	conjectures/lean/wave3/reverse_burnett/interactions.lean	Conjectures	partial	#44 Huneau–Luk, reverse Burnett beyond $U(1)$ — Partial (combinatorial interaction avoidance)	lake build Conjectures
+conjectures	higher_freeness.conjecture	conjectures/higher_freeness/conjecture.lean	Conjectures	proved	#26 De Leo, Conjecture 1 ($k$-free maps on $T^2$) — Proved for every $k \ge 2$	lake build Conjectures
+conjectures	homotopy_classes.proof	conjectures/homotopy_classes/proof.lean	Conjectures	proved	#27 De Leo, formal homotopy classes of free maps on $T^n$ — Proved for every $n \ge 2$	lake build Conjectures
+conjectures	free_tori.proof	conjectures/free_tori/proof.lean	Conjectures	proved	#25 G22, De Leo critical free maps on all tori — Proved + all cross dimensions classified	lake build Conjectures
+conjectures	mixed_hessian.proof	conjectures/mixed_hessian/proof.lean	Conjectures	proved	#33 De Leo, cross-free maps with two odd factors — Proved (including $(2,3),(3,3)$)	lake build Conjectures
+conjectures	partial_freeness.proof	conjectures/partial_freeness/proof.lean	Conjectures	proved	#31 De Leo, partial immersions to partially free maps — Proved	lake build Conjectures
+conjectures	free_surfaces.proof	conjectures/free_surfaces/proof.lean	Conjectures	proved	#32 De Leo, free embeddings of closed surfaces in $\mathbb{R}^5$ — Partial (connected sums proved; surface classification external)	lake build Conjectures
+conjectures	differential_powers.proof	conjectures/differential_powers/proof.lean	Conjectures	proved	#1 G45, entire differential powers — Proved (complex polynomials, all $p \ge 2$)	lake build Conjectures
+conjectures	nash_twist.proof	conjectures/nash_twist/proof.lean	Conjectures	proved	#2 G60, entire Nash twist — Proved (polynomial twist, all $p \ge 2$)	lake build Conjectures
+conjectures	weighted_powers.proof	conjectures/weighted_powers/proof.lean	Conjectures	proved	#3 G59, polynomial & entire weighted powers — Proved (complex & odd real classification + even obstruction)	lake build Conjectures
+conjectures	stein_sources.proof	conjectures/stein_sources/proof.lean	Conjectures	proved	#4 G46, Stein sources — Proved (retract presentation; Docquier–Grauert external)	lake build Conjectures
+conjectures	differential_waring.proof	conjectures/differential_waring/proof.lean	Conjectures	proved	#7 G13, differential Waring on manifolds — Proved ($(p+2)(S_p+n)$ compact, $2p(S_p+n)$ general)	lake build Conjectures
+conjectures	exact_cubes.proof	conjectures/exact_cubes/proof.lean	Conjectures	proved	#8 G28, exact cubes — Proved ($5(S_3+n)$ compact, $6(S_3+n)$ general)	lake build Conjectures
+conjectures	representation_topology.proof	conjectures/representation_topology/proof.lean	Conjectures	proved	#9 G15, topology of odd-power representations — Proved (stable null-homotopy)	lake build Conjectures
+conjectures	formal_realizations.proof	conjectures/formal_realizations/proof.lean	Conjectures	proved	#10 G24, formal realizations — Proved (continuous manifold solutions at $S_p+n$)	lake build Conjectures
+conjectures	section_topology.proof	conjectures/section_topology/proof.lean	Conjectures	proved	#11 G25, topology of formal section spaces — Proved (stable null-homotopy)	lake build Conjectures
+conjectures	minimum_width.general_quadratic	conjectures/minimum_width/general_quadratic.lean	Conjectures	partial	#21 G44, minimum number of powers — Partial (null planes & quadratics excluded)	lake build Conjectures
+conjectures	local_realization.readme.md	conjectures/local_realization/readme.md	Conjectures	public	#23 G53, higher-degree local realization — Already public	lake build Conjectures
+conjectures	globalization.proof	conjectures/globalization/proof.lean	Conjectures	proved	#24 G54, globalization of odd-degree realization — Proved (compact realization; scaling open)	lake build Conjectures
+conjectures	elliptic_surfaces.bolza	conjectures/elliptic_surfaces/bolza.lean	Conjectures	disproved	#30 G55, elliptic surface immersions — Disproved on the Bolza hyperbolic disk quotient	lake build Conjectures
+conjectures	analyticity.proof	conjectures/analyticity/proof.lean	Conjectures	disproved	#14 G81A, automatic analyticity — Disproved on round spheres $S^n \to \mathbb{R}^q$ ($q \ge n+2$)	lake build Conjectures
+conjectures	multiplicity.proof	conjectures/multiplicity/proof.lean	Conjectures	proved	#6 G77, global multiplicity — Proved (Hilbert cube $[0,1]^{\mathbb{N}}$ for $q > s_n$)	lake build Conjectures
+conjectures	ambient_diffeomorphisms.proof	conjectures/ambient_diffeomorphisms/proof.lean	Conjectures	proved	#15 G33, ambient diffeomorphisms — Proved (local realization for compact embedded $M^n$)	lake build Conjectures
+conjectures	periodic_metrics.proof	conjectures/periodic_metrics/proof.lean	Conjectures	proved	#16 G73, periodic higher metric maps $\Psi_2$ — Proved (all-points openness on $T^n$)	lake build Conjectures
+conjectures	analytic_targets.arbitrary	conjectures/analytic_targets/arbitrary.lean	Conjectures	proved	#20 G42, cocompact locally analytic targets — Proved (arbitrary atlas, all $q > s_n$)	lake build Conjectures
+conjectures	split_signature.proof	conjectures/split_signature/proof.lean	Conjectures	proved	#12 G38, universal split-signature formulas — Proved (order-zero bounds $q_- \ge s, q_+ \ge s+n$)	lake build Conjectures
+conjectures	quadrics.proof	conjectures/quadrics/proof.lean	Conjectures	proved	#13 G39, other algebraic targets (quadrics) — Proved (horosphere example)	lake build Conjectures
+conjectures	jet_dimension.smooth	conjectures/jet_dimension/smooth.lean	Conjectures	proved	#17 G74, minimum target dimension — Proved (jet lower bound $q \ge s + S_4$)	lake build Conjectures
+conjectures	mixed_decomposition.proof	conjectures/mixed_decomposition/proof.lean	Conjectures	proved	#18 G58, mixed Nash decomposition — Proved (jet + Spencer inversion obstructions)	lake build Conjectures
+conjectures	weighted_pullbacks.smooth	conjectures/weighted_pullbacks/smooth.lean	Conjectures	proved	#19 G75, weighted pullbacks — Proved (lower bound $\sum(q_i+1) \ge s$)	lake build Conjectures
+conjectures	equal_metrics.proof	conjectures/equal_metrics/proof.lean	Conjectures	partial	#5 G78, equal metrics on surfaces — Partial (compact sources embedded in $\mathbb{R}^d$)	lake build Conjectures
+conjectures	smooth_targets.readme.md	conjectures/smooth_targets/readme.md	Conjectures	pending	#22 G42, arbitrary smooth targets ($11 \to 67$) — Pending (Frobenius rigidity reduction WIP)	lake build Conjectures
+conjectures	analytic_immersions.proof	conjectures/analytic_immersions/proof.lean	Conjectures	partial	#28 G2, real-analytic parallelizable manifolds — Partial (analytic warped tori)	lake build Conjectures
+conjectures	fibration.proof	conjectures/fibration/proof.lean	Conjectures	partial	#29 G21, smooth fibration — Partial (circle transport)	lake build Conjectures
+conjectures	strain_correction.audit	conjectures/strain_correction/audit.lean	Conjectures	partial	#36 Lewicka, Monge–Ampère / von Kármán flexibility — Already on `main`	lake build Conjectures
+conjectures	local_embedding.proof	conjectures/local_embedding/proof.lean	Conjectures	partial	#40 Long, smooth local 4D embedding — Partial (Gram & quartic certificates)	lake build Conjectures
+conjectures	global_embedding.family	conjectures/global_embedding/family.lean	Conjectures	partial	#41 Yang–Wang, global smooth embedding in $s+28$ — Partial (uniform correction estimates)	lake build Conjectures
+conjectures	center_symmetry.proof	conjectures/center_symmetry/proof.lean	Conjectures	proved	#39 Chatterjee (`arXiv:2006.16229`), center symmetry $\Rightarrow$ confinement — Proved (fundamental 4D $SU(2)$, all $\beta$)	lake build Conjectures
+conjectures	area_quantifier.proof	conjectures/area_quantifier/proof.lean	Conjectures	disproved	#34 Chatterjee 4.1, unrestricted area-law quantifier — Disproved ($SU(2) \hookrightarrow U(5)$ scope counterexample)	lake build Conjectures
+conjectures	continuum_quantifier.proof	conjectures/continuum_quantifier/proof.lean	Conjectures	disproved	#35 Chatterjee 5.2, unrestricted continuum ansatz — Disproved ($SU(2) \hookrightarrow U(5)$ scope counterexample)	lake build Conjectures
+conjectures	gauss_extension.annulus	conjectures/gauss_extension/annulus.lean	Conjectures	partial	#38 Oh–Tataru, YM excision & extension — Partial (4D critical $L^2$ covariant Hardy & annular extension)	lake build Conjectures
+conjectures	casimir_scaling.proof	conjectures/casimir_scaling/proof.lean	Conjectures	partial	#42 Hong et al., scalar glueball Casimir scaling — Partial (exact spectral-limit equivalence)	lake build Conjectures
+conjectures	confinement.proof	conjectures/confinement/proof.lean	Conjectures	partial	#45 Wilson confinement for fundamental $SU(2)$ — Partial (all-$\beta$ time decay + conditional area law)	lake build Conjectures
+conjectures	killing_data.proof	conjectures/killing_data/proof.lean	Conjectures	partial	#37 Beig–Chruściel–Schoen, nongeneric KIDs — Partial (open dense formal vacuum 1-jet exclusion)	lake build Conjectures
+conjectures	null_dust.flat	conjectures/null_dust/flat.lean	Conjectures	partial	#43 Touati, reverse Burnett for null dusts — Partial (2-term beam expansion & flat repair)	lake build Conjectures
+conjectures	reverse_burnett.interactions	conjectures/reverse_burnett/interactions.lean	Conjectures	partial	#44 Huneau–Luk, reverse Burnett beyond $U(1)$ — Partial (combinatorial interaction avoidance)	lake build Conjectures
 ym-main	ym.main.local	ym/main/local.lean	ym_main	open-wired	Constructive local Clay Problem tables facade (Final + scale_anomaly + clay_track + multiscale_polymer)	lake build YMMain
 ym-main	ym.main.routes	ym/main/routes.lean	ym_main	ym_main	Constructive facade surfacing all wired & standalone YM Lean packages	lake build YMMain
 ym-main	YangMills.FinalV2.Problem	ym/main/v2/final_v2.lean	standalone-spec	open-spec	Self-contained Lean 4.32.0 Clay specification (Mathlib only, 330 pinned spec modules)	cd ym/main/v2 && lake env lean final_v2.lean
@@ -145,7 +145,7 @@ ym	ym_mass_gap.axis	ym/lean/ym_mass_gap/axis.lean	standalone	proved/bridge	A con
 ym	ym_mass_gap.axis_continuum	ym/lean/ym_mass_gap/axis_continuum.lean	standalone	proved/bridge	One continuum theory throughout the dyadic test. These are implications.	./verify.sh axis-continuum
 ym	ym_mass_gap.bending	ym/lean/ym_mass_gap/bending.lean	standalone	proved/bridge	YM package bending	./verify.sh bending
 ym	ym_mass_gap.clay_track	ym/lean/ym_mass_gap/clay_track.lean	wired	proved/bridge	Universal Clay Track Package (`ym_mass_gap.clay_track`)	./verify.sh clay-track
-ym	ym_mass_gap.compensation	ym/lean/ym_mass_gap/compensation.lean	routes	proved/bridge	How much of an excitation's cost the vacuum can cancel.	./verify.sh ym-compensation
+ym	ym_mass_gap.compensation	ym/lean/ym_mass_gap/compensation.lean	ym_main	proved/bridge	Hellmann-Feynman split, bi-invariant Lie-group strain identity, covariant dilation, SU(2) Haar -Delta P=12P, weak-coupling Wilson-flow gap propagation	./verify.sh ym-compensation
 ym	ym_mass_gap.continuum_bridge	ym/lean/ym_mass_gap/continuum_bridge.lean	standalone	proved/bridge	Continuum & Periodic Torus Matching Bridges (`ym_mass_gap.continuum_bridge`)	./verify.sh continuum-bridge
 ym	ym_mass_gap.continuum_target	ym/lean/ym_mass_gap/continuum_target.lean	standalone	proved/bridge	YM package continuum_target	./verify.sh continuum-target
 ym	ym_mass_gap.crossing	ym/lean/ym_mass_gap/crossing.lean	standalone	proved/bridge	YM package crossing	./verify.sh crossing
@@ -174,7 +174,7 @@ ym	ym_mass_gap.plaquette_decay	ym/lean/ym_mass_gap/plaquette_decay.lean	routes	p
 ym	ym_mass_gap.quantum_rigidity	ym/lean/ym_mass_gap/quantum_rigidity.lean	routes	proved/bridge	Quantum rigidity and flexibility. For the assumptions of each route,	./verify.sh quantum-rigidity
 ym	ym_mass_gap.response	ym/lean/ym_mass_gap/response.lean	standalone	proved/bridge	YM package response	./verify.sh response
 ym	ym_mass_gap.rigidity_step	ym/lean/ym_mass_gap/rigidity_step.lean	standalone	proved/bridge	YM package rigidity_step	./verify.sh rigidity-step
-ym	ym_mass_gap.rotation_shear	ym/lean/ym_mass_gap/rotation_shear.lean	routes	proved/bridge	Quantum rigidity, flexibility, and rotation-shear contraction (`ym_mass_gap.rotation_shear`)	./verify.sh rotation-shear
+ym	ym_mass_gap.rotation_shear	ym/lean/ym_mass_gap/rotation_shear.lean	ym_main	proved/bridge	SO(4)/B4 rotation-shear contraction, 4D SU(2) lattice clover shear T_3k, strong-coupling SmallMean, KL sum rule, universal IR-CFT shear obstruction	./verify.sh rotation-shear
 ym	ym_mass_gap.scale_anomaly	ym/lean/ym_mass_gap/scale_anomaly.lean	wired	proved/bridge	Scale-Anomaly Heat-Capacity Shield, Bulk-Variance Cancellation, and Intensive Strain Compensation	lake build +ym_mass_gap.scale_anomaly
 ym	ym_mass_gap.self_rotor	ym/lean/ym_mass_gap/self_rotor.lean	standalone	proved/bridge	YM package self_rotor	./verify.sh selfrotor
 ym	ym_mass_gap.shift	ym/lean/ym_mass_gap/shift.lean	standalone	proved/bridge	Shifted Wilson gluing	./verify.sh ym-shift

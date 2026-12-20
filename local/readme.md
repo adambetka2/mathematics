@@ -1,6 +1,6 @@
 # Local Isometric Embeddings, Flat Torus Perturbations, Sharp Conformal Openness, and Gromov 75 Decompositions
 
-The local construction uses [microflexibility](../77-micro/readme.md) and [smooth openness](../openness/readme.md). Write $s_n = n(n+1)/2$.
+The local construction uses [microflexibility](../conjectures/77-micro/readme.md) and [smooth openness](../openness/readme.md). Write $s_n = n(n+1)/2$.
 
 ## Summary of Formalized Results
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """Deterministic symbolic & numerical checks for the 4D SU(N) Quantum Rigidity,
 Flexibility, Vacuum, and Thermal-Rigidity framework.
 

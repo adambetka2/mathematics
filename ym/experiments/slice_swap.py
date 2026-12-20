@@ -1,6 +1,6 @@
 """Finite cross-checks for the Wilson slice exchange calculation.
 
-Run from the root with OPENBLAS_NUM_THREADS=1 python3 -B ym/experiments/slice_swap.py
+Run from the root with OPENBLAS_NUM_THREADS=1 uv run python -B ym/experiments/slice_swap.py
 The cube integration and parity enumeration use exact arithmetic. The Fourier
 and open-projection checks use double precision and do not prove a limit.
 """

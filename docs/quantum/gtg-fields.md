@@ -97,6 +97,6 @@ The last entry contains the mass gap. Perturbative control stops when the coupli
 ## Reproduction
 
     ./verify.sh gtg-fields
-    python3 quantum/experiments/gtg_fields.py
+    uv run python quantum/experiments/gtg_fields.py
 
 The audit lists every theorem in the thirteen modules. The numerical checks are independent of Lean. The Yang–Mills energy identity is tested at random potentials without imposing the equations, which checks its signs.

@@ -129,14 +129,14 @@ For column $i$, take $s=\sqrt r$, $F=s^2\langle E e_i,f\rangle$, $b=8-d$, $q=2$ 
 Run from the math checkout with Python and SymPy.
 
 ```sh
-python3 -B constraints/experiments/projected_profile.py
-python3 -B constraints/experiments/projected_channels.py
-python3 -B constraints/experiments/projected_uniform.py
-python3 -B constraints/experiments/projected_decode.py
-python3 -B constraints/experiments/projected_lean_table.py
-python3 -B constraints/experiments/projected_fields.py
-python3 -B constraints/experiments/projected_cancel.py
-python3 -B constraints/experiments/projected_fixed.py
+uv run python -B constraints/experiments/projected_profile.py
+uv run python -B constraints/experiments/projected_channels.py
+uv run python -B constraints/experiments/projected_uniform.py
+uv run python -B constraints/experiments/projected_decode.py
+uv run python -B constraints/experiments/projected_lean_table.py
+uv run python -B constraints/experiments/projected_fields.py
+uv run python -B constraints/experiments/projected_cancel.py
+uv run python -B constraints/experiments/projected_fixed.py
 ./verify.sh projected
 ./verify.sh sensors
 ./verify.sh moments

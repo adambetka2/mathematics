@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Attack 2 (Upgraded, Zero-Pole Machine Precision):
 Exact Kogut-Susskind Hamiltonian Vacuum-Convexity, Orientation-Fiber & Bianchi Laboratory

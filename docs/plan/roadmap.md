@@ -13,8 +13,8 @@ We give each problem a test that can fail. The numbering groups the work by subj
 | # | Target | First decisive test |
 | --- | --- | --- |
 | 1 | **Recover only the value of an adjoint field.** Let $A$ send a jet of the field to the differentiated adjoint equations and $P$ extract the field value. Find a smooth $B$ of common finite order satisfying $BA=P$. | On a constant-rank patch, $\ker A\subseteq\ker P$ suffices. At a rank change this can fail to give smooth coefficients. Try adding differentiated rows. Test on 5 and the [higher-order pencil](../../higher-pde/lean/higher_order_pde/engine/poly_pencil.lean#L32). |
-| 2 | **Certify a regular Lorentzian germ in eleven dimensions.** Prove [`RegularPseudoFlatGerm 3 1 10 1`](../../local/lean/gromov/local_decomp/statement.lean#L127) for the [seven bends](../../../output/projected-gravity/quotient/Proof.md#3-a-flat-polynomial-witness). | Verify a rank-5364 minor at order 12 and a matching rank ceiling for nearby arbitrary map jets. Prove the 96 invisible directions have zero value. Build the [smooth inverse](../../openness/lean/gromov/machine.lean#L25) and check which estimates survive rescaling. |
-| 3 | **Extend Gromov 42 to arbitrary curved targets.** Start at $12\to80$. | The [moving component is excluded](../../42-nonlinear/lean/gromov/curved_nonlinear/moving_ten_fifty_six.lean#L116) there. Test the persistent obstruction against the $10\to56$ construction. At $11\to67$ the same inequality fails. A general theorem needs control of both alternatives. |
+| 2 | **Certify a regular Lorentzian germ in eleven dimensions.** Prove [`RegularPseudoFlatGerm 3 1 10 1`](../../local/lean/gromov/local_decomp/statement.lean#L127) for the seven bends (archived `output/projected-gravity/quotient/Proof.md`). | Verify a rank-5364 minor at order 12 and a matching rank ceiling for nearby arbitrary map jets. Prove the 96 invisible directions have zero value. Build the [smooth inverse](../../openness/lean/gromov/machine.lean#L25) and check which estimates survive rescaling. |
+| 3 | **Extend Gromov 42 to arbitrary curved targets.** Start at $12\to80$. | The [moving component is excluded](../../conjectures/42-nonlinear/lean/gromov/curved_nonlinear/moving_ten_fifty_six.lean#L116) there. Test the persistent obstruction against the $10\to56$ construction. At $11\to67$ the same inequality fails. A general theorem needs control of both alternatives. |
 | 4 | **Move from one point to a whole source for 73–74.** Try a surface in $\mathbb R^9$ first. | Three metric components and five quartic components leave one extra unknown. Construct a [finite codimension-three cover](../../higher-pde/lean/higher_order_pde/higher_isometric/skip_result.lean#L272) of the exceptional jets for a suitable multiplier. Pointwise genericity alone leaves a gap. |
 
 **Why regularity matters in 2.** [Long’s four-dimensional preprint, Theorem 1.1](https://arxiv.org/pdf/2611.10598#page=1) claims local Riemannian embedding into $\mathbb R^{10}$. If that result holds, choose a local coordinate $T$ with timelike differential and scale it so $g+dT\otimes dT$ is positive definite near the point. An embedding $F$ of that metric gives $(F,T)^*\eta=g$ in $\mathbb R^{10,1}$. This argument leaves open our specific need for one differential rule that works throughout a neighborhood of maps. The [Lean implication from a regular germ](../../local/lean/gromov/local_decomp/pseudo_embed.lean#L322) concludes local existence. We would separately track regularity of the resulting embeddings.
@@ -83,7 +83,7 @@ cr^{3/2}\le\left|\int_{B_r}(\alpha:h+\beta:k)\,dX\right|
 \left(\|\nabla^2 h\|_2+\|\nabla k\|_2\right).
 $$
 
-This yields the proposed lower bound. Run `python3 constraints/experiments/constraint_cost.py` and `python3 constraints/experiments/vacuum_witness.py` from `spacelab/math`. The scripts check the identities in SymPy. The norm argument above is a mathematical derivation.
+This yields the proposed lower bound. Run `uv run python constraints/experiments/constraint_cost.py` and `uv run python constraints/experiments/vacuum_witness.py` from `spacelab/math`. The scripts check the identities in SymPy. The norm argument above is a mathematical derivation.
 
 ### How to attack the upper bound
 
@@ -107,8 +107,8 @@ The following proposals predate the [spacetime germ](../../local/lean/gromov/loc
 
 | PR | What carries over | What still needs work |
 | --- | --- | --- |
-| [#1 · Curved targets](https://github.com/adambetka2/gromov-conjectures/pull/1) | [Two separate exclusions](../../42-nonlinear/lean/gromov/curved_nonlinear/ten_fifty_six_full.lean#L33) close $10\to56$. The [nonlinear argument](../../42-nonlinear/lean/gromov/curved_nonlinear/cases_result.lean#L45) accepts any proof of `Case42`, so each new dimension gets openness and short lifting too. | The moving-component argument already applies at $12\to80$. The persistent-component proof uses special algebra at $10\to56$. |
-| [#2 · Lifting and equal metrics](https://github.com/adambetka2/gromov-conjectures/pull/2) | Polarization turns an exact quadratic difference into a linear equation. [Split embeddings](../../lorentz/lean/gromov/lorentz/algebraic.lean#L100) and [equal-metric pairs](../../78-metrics/lean/gromov/equal_metrics/gromov78.lean#L2011) use this in different ways. | Pair approximation above $s=n(n+1)/2$ on tori and compact subsets of Euclidean space leaves simultaneous tuples on arbitrary sources. |
+| [#1 · Curved targets](https://github.com/adambetka2/gromov-conjectures/pull/1) | [Two separate exclusions](../../conjectures/42-nonlinear/lean/gromov/curved_nonlinear/ten_fifty_six_full.lean#L33) close $10\to56$. The [nonlinear argument](../../conjectures/42-nonlinear/lean/gromov/curved_nonlinear/cases_result.lean#L45) accepts any proof of `Case42`, so each new dimension gets openness and short lifting too. | The moving-component argument already applies at $12\to80$. The persistent-component proof uses special algebra at $10\to56$. |
+| [#2 · Lifting and equal metrics](https://github.com/adambetka2/gromov-conjectures/pull/2) | Polarization turns an exact quadratic difference into a linear equation. [Split embeddings](../../lorentz/lean/gromov/lorentz/algebraic.lean#L100) and [equal-metric pairs](../../conjectures/78-metrics/lean/gromov/equal_metrics/gromov78.lean#L2011) use this in different ways. | Pair approximation above $s=n(n+1)/2$ on tori and compact subsets of Euclidean space leaves simultaneous tuples on arbitrary sources. |
 | [#3 · Geometric constraints](https://github.com/adambetka2/gromov-conjectures/pull/3) | We prolong an adjoint equation to a connection, then use curvature to recover the unknown. The same calculation appears for [scalar curvature](../../constraints/lean/gromov/physics/scalar_curvature/inverse.lean#L360) and [Einstein constraints](../../constraints/lean/gromov/physics/einstein/inverse.lean#L971). | A symmetry obstructs arbitrary corrections. The positive Gram test is sufficient. There is a gap between those statements. |
 | [#4 · Embeddings and decomposition](https://github.com/adambetka2/gromov-conjectures/pull/4) | A regular flat germ, rescaling and local correction give [smooth local embeddings](../../local/lean/gromov/local_decomp/local_embed.lean#L472). For Riemannian metrics the same input gives [global weighted decompositions](../../local/lean/gromov/local_decomp/decomp75.lean#L417). | A generic immersion need not meet the prescribed flat fibre. The [conformal threshold](../../local/lean/gromov/local_decomp/conf_open.lean#L2109) allows a scalar factor. Fixing that factor changes the problem. |
 | [#5 · Higher-order PDEs](https://github.com/adambetka2/gromov-conjectures/pull/5) | [Rank variation](../../higher-pde/lean/higher_order_pde/engine/poly_pencil.lean#L32) tolerates missing rows, [multiplier powers](../../higher-pde/lean/higher_order_pde/engine/higher_multiplier.lean#L117) reach second derivatives, and [localized correction](../../higher-pde/lean/higher_order_pde/engine/generalized_nash.lean#L620) handles arbitrary finite order under explicit assumptions. | The generic class can depend on the chosen point. A [uniform cover of failures](../../higher-pde/lean/higher_order_pde/higher_isometric/skip_result.lean#L272) would let one class work everywhere. |
@@ -141,7 +141,7 @@ The two nonlinear libraries also overlap. [Physics](../../constraints/lean/gromo
 
 Our exact target is [`RegularPseudoFlatGerm 3 1 10 1`](../../local/lean/gromov/local_decomp/statement.lean#L127). The [conditional theorem](../../local/lean/gromov/local_decomp/pseudo_embed.lean#L322) would then give a smooth local isometric embedding of every smooth Lorentzian four-metric germ into $\mathbb R^{10,1}$.
 
-The [original construction](../../../output/projected-gravity/quotient/Proof.md#3-a-flat-polynomial-witness) starts with Minkowski space and appends one spatial coordinate seven times. For a null covector $\ell$ and $z=\ell(X)$ the replacement is
+The original construction (archived `output/projected-gravity/quotient/Proof.md`) starts with Minkowski space and appends one spatial coordinate seven times. For a null covector $\ell$ and $z=\ell(X)$ the replacement is
 
 $$
 X\longmapsto\left(X-\frac{z^3}{6}\ell^\sharp,\frac{z^2}{2}\right).
@@ -149,23 +149,23 @@ $$
 
 The first block loses $z^2\,dz^2$ in its metric and the last coordinate restores it. We can permute the original time-first convention to Lean's time-last convention.
 
-We reran both archived calculations. [Python](../../../output/projected-gravity/quotient/jets.py) modulo 1009 gives reduced rank 5364 of 5460 at order 12. [C++](../../../output/projected-gravity/quotient/audit.cpp) modulo 10007 gives nullity 96 in the unreduced system. Both first see a surviving coefficient at degree 11. At order 11 an invisible value still survives in the first calculation.
+We reran both archived calculations. Python (`output/projected-gravity/quotient/jets.py`) modulo 1009 gives reduced rank 5364 of 5460 at order 12. C++ (`output/projected-gravity/quotient/audit.cpp`) modulo 10007 gives nullity 96 in the unreduced system. Both first see a surviving coefficient at degree 11. At order 11 an invisible value still survives in the first calculation.
 
-**Decisive test.** Certify the rank lower bound, check the [matching upper bound](../../../output/projected-gravity/quotient/Proof.md#4-why-a-rank-defect-of-exactly-96-is-enough) on the required open jet domain and turn the recovered rows into a [smooth inverse rule](../../openness/lean/gromov/machine.lean#L25). We need that rule for nearby maps, including those outside the flat family. The modular results alone do not prove the real neighborhood statement.
+**Decisive test.** Certify the rank lower bound, check the matching upper bound (archived `output/projected-gravity/quotient/Proof.md`) on the required open jet domain and turn the recovered rows into a [smooth inverse rule](../../openness/lean/gromov/machine.lean#L25). We need that rule for nearby maps, including those outside the flat family. The modular results alone do not prove the real neighborhood statement.
 
 Keep three conclusions distinct. [PR #2](../../lorentz/lean/gromov/lorentz/statement.lean#L318) lifts short supported changes starting at a regular immersion. Its [global construction](../../lorentz/lean/gromov/lorentz/statement.lean#L209) uses 22 dimensions of split signature and assumes a proper starting embedding. The proposed 11-dimensional existence theorem is local. None chooses a gravitational action.
 
 ### 2. Two tests of the curved-target proof
 
-The first open pair here is $11\to67$. We should try $12\to80$ first. For $r=q-s$ the [moving-component exclusion](../../42-nonlinear/lean/gromov/curved_nonlinear/moving_ten_fifty_six.lean#L116) requires $n\ge10$ and $n\le2r+8$ with $r>0$.
+The first open pair here is $11\to67$. We should try $12\to80$ first. For $r=q-s$ the [moving-component exclusion](../../conjectures/42-nonlinear/lean/gromov/curved_nonlinear/moving_ten_fifty_six.lean#L116) requires $n\ge10$ and $n\le2r+8$ with $r>0$.
 
 | Pair | $r$ | Test | Work left |
 | --- | ---: | --- | --- |
-| $10\to56$ | 1 | $10\le10$ | [Persistent obstruction excluded too](../../42-nonlinear/lean/gromov/curved_nonlinear/persist_10_56.lean#L1612). |
+| $10\to56$ | 1 | $10\le10$ | [Persistent obstruction excluded too](../../conjectures/42-nonlinear/lean/gromov/curved_nonlinear/persist_10_56.lean#L1612). |
 | $11\to67$ | 1 | $11>10$ | Both branches need attention. |
 | $12\to80$ | 2 | $12\le12$ | Only persistence can still obstruct inversion. |
 
-We checked this last implication in Lean. Compare the dimensions of the surviving symbol kernels at $12\to80$ with the [explicit skew-matrix certificates](../../42-nonlinear/lean/gromov/curved_nonlinear/branch_pcert.lean) before attempting to reuse them. A different residual rank means the same minors may no longer suffice.
+We checked this last implication in Lean. Compare the dimensions of the surviving symbol kernels at $12\to80$ with the [explicit skew-matrix certificates](../../conjectures/42-nonlinear/lean/gromov/curved_nonlinear/branch_pcert.lean) before attempting to reuse them. A different residual rank means the same minors may no longer suffice.
 
 ### 3. A regular flat three-dimensional germ in seven dimensions
 

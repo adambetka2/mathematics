@@ -173,4 +173,4 @@ $$
 $$
 A prediction depending on all coordinates can have every individual one-coordinate projection zero. The order in (8) still recovers it. For the interacting Wilson law the change in the conditional distribution of the unobserved coordinates enters the same difference. A product-chain lower bound here would even give the wrong time scale.
 
-[Deterministic checks](../../../ym/experiments/gtg_signed_response.py) integrate the rotor polynomial with a degree-four exact spherical rule and check the two signs, the opposite-pin formula, the ordered sum and the time placement on small interacting cyclic transfer matrices. Run `python3 -B ym/experiments/gtg_signed_response.py`. Neither control is a simulation of four-dimensional Yang–Mills.
+[Deterministic checks](../../../ym/experiments/gtg_signed_response.py) integrate the rotor polynomial with a degree-four exact spherical rule and check the two signs, the opposite-pin formula, the ordered sum and the time placement on small interacting cyclic transfer matrices. Run `uv run python -B ym/experiments/gtg_signed_response.py`. Neither control is a simulation of four-dimensional Yang–Mills.

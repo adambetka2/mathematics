@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Multi-Scale Luescher + GTG Coupling-Flow Probe (4D U(1) vs. 4D SU(2))
 =====================================================================

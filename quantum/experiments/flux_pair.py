@@ -1,4 +1,4 @@
-"""Checks for FluxPair.md. Run from math with python3 -B quantum/experiments/flux_pair.py."""
+"""Checks for FluxPair.md. Run from math with uv run python -B quantum/experiments/flux_pair.py."""
 from itertools import permutations, product
 from math import exp, log, sqrt
 from random import Random

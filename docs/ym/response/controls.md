@@ -5,8 +5,8 @@
 From the `math` directory, with NumPy and SciPy installed, run
 
 ```sh
-python3 ym/experiments/response/rotor.py
-python3 ym/experiments/response/stress.py
+uv run python ym/experiments/response/rotor.py
+uv run python ym/experiments/response/stress.py
 ./verify.sh response
 ```
 

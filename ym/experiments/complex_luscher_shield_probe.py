@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Complex Luescher Contour Deformation (Flow-Screened Variance Shield) Probe
 ==========================================================================

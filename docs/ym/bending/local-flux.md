@@ -148,7 +148,7 @@ To reproduce from the math directory, run
 
 ```sh
 ./verify.sh local-flux
-python3 ym/experiments/bending/local_flux.py
+uv run python ym/experiments/bending/local_flux.py
 ```
 
 The Python checks use NumPy and SciPy. No stored simulation data or downloads are required.

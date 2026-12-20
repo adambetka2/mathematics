@@ -1,4 +1,4 @@
-"""Run python3 check.py [path/to/preuves_spectrales.zip]. Requires numpy and networkx."""
+"""Run uv run python check.py [path/to/preuves_spectrales.zip]. Requires numpy and networkx."""
 import csv
 import hashlib
 import io

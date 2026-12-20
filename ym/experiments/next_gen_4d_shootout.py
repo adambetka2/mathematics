@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Next-Gen 4D SU(2) vs U(1) Shootout:
   Probe 1: Exact Peter-Weyl / Spin-Network Schwinger-Dyson (Makeenko-Migdal) Contraction

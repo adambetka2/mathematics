@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Sharp Decimated 4D SU(2) Thresholds, Var_V(f) <= 1/4 Adversarial Falsification,
 and Full-Spectrum Attack 1A (O'Neill + Faddeev-Popov + Wilson Hessian)

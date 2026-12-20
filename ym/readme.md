@@ -24,7 +24,7 @@
 
 ## Find and verify
 
-- `python3 ym/lookup.py glued_half` shows the declaration and its source. Use `--uses` for callers or `--notes` for research notes.
+- `uv run python ym/lookup.py glued_half` shows the declaration and its source. Use `--uses` for callers or `--notes` for research notes.
 - `./verify.sh list` lists [verification targets](../checks/targets.tsv). Run from the repository root.
 - Run `CHECK_SHIFT=stress sh checks/openai_continuum.sh` for the single stress pair. Use `CHECK_SHIFT=mean` for the sparse transfer and `CHECK_WORD_DROPS=1 CHECK_SHIFT=full` for the exact word test with the same script. These checks use the pinned interfaces and leave the upstream existence proof as an input.
 - [Continuum checks](../docs/ym/wightman.md#replay) · [Experiments and outputs](../docs/ym/rigidity/checks.md) · [Proofs](lean/) · [Notes](../docs/ym/) · [Experiments](experiments/) · [Data](data/)

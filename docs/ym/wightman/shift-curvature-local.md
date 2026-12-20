@@ -231,5 +231,5 @@ $$
 The third entry is multiplied by $Xr\,2u/(1+u^2)$ so the target becomes the ordinary cone in three real coordinates. Clear a common power of $1+u^2$. Convert each variable to the Bernstein basis at a common degree $n$ along that axis. For $0\le k\le n$, the power $x^k$ has coefficients $\binom{i}{k}/\binom{n}{k}$ at index $i$. This follows by the binomial theorem. The code clears positive common denominators and uses Python integers for the tensor products. Every coefficient triple $(B_i,U_i,V_i)$ satisfies $B_i\ge0$ and $B_i^2\ge U_i^2+V_i^2$. The full triple at any point is a convex combination of these triples. This proves the inequalities including the ends and the degenerate cases. No parameter sampling is used in this verification.
 
 ```sh
-python3 -B ym/experiments/shifted_curvature.py
+uv run python -B ym/experiments/shifted_curvature.py
 ```

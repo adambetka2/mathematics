@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Deterministic numerical verification of the Scale-Anomaly Heat-Capacity Shield,
 4D Haar bulk-variance cancellation, soft-coupling falsification, and intensive strain

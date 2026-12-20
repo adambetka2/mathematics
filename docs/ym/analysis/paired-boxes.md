@@ -87,4 +87,4 @@ $$
 $$
 Thus even exact local blocking and vanishing comparison errors can coexist with failure at the chosen physical size. This does not imply gaplessness.
 
-Run `python3 ym/analysis/q8.py` for smaller starting lattices. The two-dimensional convolution is precisely the step that fails on a four-dimensional grid where a link belongs to six plaquettes. Any four-dimensional analogue must control the resulting interactions among several loops. The [wall calculation](../walls.md) is a place to try that estimate.
+Run `uv run python ym/analysis/q8.py` for smaller starting lattices. The two-dimensional convolution is precisely the step that fails on a four-dimensional grid where a link belongs to six plaquettes. Any four-dimensional analogue must control the resulting interactions among several loops. The [wall calculation](../walls.md) is a place to try that estimate.

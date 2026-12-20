@@ -212,7 +212,7 @@ The [remaining estimate](shift-laplace.md) justifies using this result under the
 ### Reproduction
 
 ```sh
-VECLIB_MAXIMUM_THREADS=1 python3 -B ym/experiments/shifted_logarithm.py
+VECLIB_MAXIMUM_THREADS=1 uv run python -B ym/experiments/shifted_logarithm.py
 ```
 
 The [calculation](../../../ym/data/shifted-logarithm.txt) uses unit quaternions, $C_A=8$, $b_\pi=3$. For $R=2,3,4$ the code independently differentiates the literal group products in an axial tree, using three symmetric finite differences of the half log determinant. It compares with the mode formula (4), and also checks (7) against the unsubtracted trace terms through side 8. For larger $R$ only the mode sum is used. The numerical slopes are checks of sign, normalization and approach to the limit. The limit in (2) follows from convergence of the three remainders.

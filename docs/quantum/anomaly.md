@@ -259,5 +259,5 @@ Reproduce from `math` with
 
 ```sh
 ./verify.sh anomaly
-python3 -B quantum/experiments/anomaly.py
+uv run python -B quantum/experiments/anomaly.py
 ```

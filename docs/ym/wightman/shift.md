@@ -102,8 +102,8 @@ CHECK_SHIFT=tube sh checks/openai_continuum.sh /path/to/OpenAI-YM-20261104/lean
 CHECK_SHIFT=wave sh checks/openai_continuum.sh /path/to/OpenAI-YM-20261104/lean
 CHECK_SHIFT=edge sh checks/openai_continuum.sh /path/to/OpenAI-YM-20261104/lean
 CHECK_SHIFT=mean sh checks/openai_continuum.sh /path/to/OpenAI-YM-20261104/lean
-python3 -B ym/experiments/shifted_tubes.py
-python3 -B ym/experiments/shifted_wilson.py
+uv run python -B ym/experiments/shifted_tubes.py
+uv run python -B ym/experiments/shifted_wilson.py
 ```
 
 Omitting the path fetches the pinned sources. Mode `1` uses the three untouched interfaces. Modes `edge`, `full`, `mean`, `wave` and `tube` add [fifteen files](../../../checks/shift-hierarchy.tsv) for `Realizes`. The script verifies their Git blob hashes and makes five identity scalar homomorphisms explicit in temporary copies for the local Mathlib. Mode `tube` also connects the complex criterion to the prescribed Wilson action. The check exports the conditional theorems for independent kernel replay. It does not rebuild the upstream existence proof. A separate [finite spectral calculation](../../../ym/lean/ym_mass_gap/shift/transfer.lean) proves a related estimate for finite sections. The direct continuous-kernel proof above avoids a simultaneous spectral basis.

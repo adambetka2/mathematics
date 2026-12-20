@@ -70,6 +70,6 @@ The [trace anomaly](feedback/controls.md#what-becomes-of-the-trace-anomaly) capt
 | [Sharper Wilson decay](feedback/lattice.md) | Separate Lean theorem. At fixed lattice spacing in the existing infinite-volume four-dimensional $SU(2)$ strong-coupling interval, the one-step norm bound improves from $18\beta$ to below $2\beta$. |
 | [Two-boundary criterion](feedback/lattice.md#what-must-survive-refinement) | Conditional result on the entire physical transfer space. Includes the scaling requirement for the continuum limit. |
 | [Finite controls](feedback/controls.md) | A noncommuting rotor, Gaussian modes and a family where a large transfer gap coexists with nearly predictable middles. |
-| [Verification targets](../../checks/targets.tsv) | Run `./verify.sh feedback` from the math directory and `python3 ym/experiments/feedback/checks.py` with NumPy. |
+| [Verification targets](../../checks/targets.tsv) | Run `./verify.sh feedback` from the math directory and `uv run python ym/experiments/feedback/checks.py` with NumPy. |
 
 We make no priority claim. Geometric approaches to vacuum measures and mass have a substantial history, including [Moncrief, Marini and Maitra](https://arxiv.org/abs/1809.06318). Here the quantity under test is the residual variance of a specified reading given both boundaries.

@@ -92,4 +92,4 @@ On a compact interval strong continuity gives a finite quadrature at any prescri
 
 The [numerical check](../../quantum/experiments/rapidity.py) integrates the original and shifted formulas independently. Adding a lightlike spectral weight of $10^{-30}$ to the example changes the normalized response at $n=8$ by less than $10^{-12}$. At $n=512$ it drops from $0.63176$ to $0.00389$. These are spectral illustrations. The Yang–Mills estimate on this response remains open.
 
-Run `./verify.sh rapidity` and `python3 -B quantum/experiments/rapidity.py` from `math`. The Lean scope is the rational density, scalar kernel and passage from positive moments to exclusion of spectral bands. The changes of variables, contour argument, spectral representation and cutoff discussion are on paper.
+Run `./verify.sh rapidity` and `uv run python -B quantum/experiments/rapidity.py` from `math`. The Lean scope is the rational density, scalar kernel and passage from positive moments to exclusion of spectral bands. The changes of variables, contour argument, spectral representation and cutoff discussion are on paper.

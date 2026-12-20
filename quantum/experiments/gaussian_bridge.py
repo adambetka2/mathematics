@@ -1,6 +1,6 @@
 """Deterministic checks for GaussianBridge.md using NumPy and SciPy.
 
-Run from math with python3 -B quantum/experiments/gaussian_bridge.py.  The Wilson example
+Run from math with uv run python -B quantum/experiments/gaussian_bridge.py.  The Wilson example
 uses one unprojected SU(2) link with Haar marginals and f(y) = 2 Re(y).
 All integrals below use quadrature. No sampled paths or external data.
 """

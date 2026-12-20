@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Real 4D Bare Wilson Lattice Monte Carlo Probe of the Weak-Coupling Frontier:
   1. Exact verification (to < 1e-11) of the Lie-frame SU(N) plaquette Hessian

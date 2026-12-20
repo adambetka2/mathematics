@@ -108,7 +108,7 @@ Run from the root of the local checkout.
 
 ~~~sh
 checks/run.sh ym_mass_gap.holonomy ym/lean/ym_mass_gap/holonomy
-python3 ym/experiments/holonomy.py
+uv run python ym/experiments/holonomy.py
 ~~~
 
 The [independent numerical check](../../ym/experiments/holonomy.py) computes binary incidence ranks and uses explicit $2\times2$ matrices for the four rotations. It tests the local construction. It samples no Wilson histories.

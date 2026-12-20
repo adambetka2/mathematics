@@ -165,7 +165,7 @@ $$
 $$
 If $L=3N$ and $b\to\infty$ grows at most polynomially in $N$, any prescribed inverse power error follows by choosing $r=A\log N$ with sufficiently large fixed $A$. The proof uses no continuum identification. No reflection positivity of the approximate action is needed to transfer a bound back to the original Wilson integrals. The magnitude of $\widehat D_N$ remains uncontrolled. In particular removing all original spatial plaquettes from the spectator action leaves interactions involving differences of the four staples and their histories.
 
-[Finite-spin checks](../../ym/experiments/strand.py) compare the integral of the exact derivative, the pinned maximum rule, and the directly multiplied trace on periodic chains with a nontrivial seam rotation. Run `python3 ym/experiments/strand.py`. The [18 cases](../../ym/data/strand.txt) use eight spin directions and three field patterns. They check the signs and the cost of the local replacement. They do not sample the four-dimensional Wilson measure.
+[Finite-spin checks](../../ym/experiments/strand.py) compare the integral of the exact derivative, the pinned maximum rule, and the directly multiplied trace on periodic chains with a nontrivial seam rotation. Run `uv run python ym/experiments/strand.py`. The [18 cases](../../ym/data/strand.txt) use eight spin directions and three field patterns. They check the signs and the cost of the local replacement. They do not sample the four-dimensional Wilson measure.
 
 ## 8. Verification boundary
 

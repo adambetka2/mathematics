@@ -1,6 +1,6 @@
 # A proposed undecidability consequence
 
-This is an additional theorem of the [construction](README.md), not another count toward the original ten conjectures. It bears on the request to determine the classes of graphs with eventual equality or strict inequality in [Dong and Yang, Problem 2](https://arxiv.org/pdf/2105.11081). It does not settle their Problem 1 asking if those two cases exhaust all graphs.
+This is an additional theorem of the [construction](readme.md), not another count toward the original ten conjectures. It bears on the request to determine the classes of graphs with eventual equality or strict inequality in [Dong and Yang, Problem 2](https://arxiv.org/pdf/2105.11081). It does not settle their Problem 1 asking if those two cases exhaust all graphs.
 
 **Claim.** There is no algorithm on arbitrary finite connected simple graphs deciding whether the DP color function is eventually a polynomial. Likewise no algorithm decides eventual equality with the chromatic polynomial or eventual strict inequality below it.
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 4D Time-Separated Dynamical GTG / Odd-Slab Stress Innovation Probe
 ==================================================================

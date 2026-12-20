@@ -5,7 +5,7 @@ matrices enter. Only the ten free affine/Killing coefficients at each power
 remain after radial integration of the Hessians. Output is symbolic evidence,
 not a Lean proof that these fields exhaust all distributional adjoint jets.
 
-Run python3 -B constraints/experiments/projected_jets.py from the math checkout.
+Run uv run python -B constraints/experiments/projected_jets.py from the math checkout.
 """
 
 import sympy as sp

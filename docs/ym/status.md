@@ -176,10 +176,10 @@ From the repository root, run
 ```sh
 CHECK_SHIFT=closure sh checks/openai_continuum.sh /path/to/OpenAI-YM-20261104/lean
 CHECK_SHIFT=stress sh checks/openai_continuum.sh /path/to/OpenAI-YM-20261104/lean
-python3 -B ym/experiments/stress_pair.py
-python3 -B ym/experiments/stress_invariant.py
-python3 -B ym/experiments/stress_physical_score.py
-python3 -B ym/experiments/stress_angular.py
+uv run python -B ym/experiments/stress_pair.py
+uv run python -B ym/experiments/stress_invariant.py
+uv run python -B ym/experiments/stress_physical_score.py
+uv run python -B ym/experiments/stress_angular.py
 ```
 
 The closure mode audits four end-to-end roots. The stress mode audits seven roots against the [pinned interfaces](wightman.md#replay). The proof of existence of a realizing run is outside this check. The free-field calculation is separate from Lean.

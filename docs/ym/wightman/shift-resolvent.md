@@ -151,4 +151,4 @@ The probability of any disagreement over $l$ enlargements is at most $l\arccos(\
 
 Run `./verify.sh ym-resolvent-angle` to check the Gaussian calculation.
 
-Run `CHECK_SHIFT=collar sh checks/openai_continuum.sh` from the repository root to rebuild against the pinned interface. Run `python3 ym/experiments/collar_resolvent.py` for the Gaussian controls. The kernel replay checks the six listed roots. It does not formalize the external construction, the analytic derivations or a uniform Wilson estimate.
+Run `CHECK_SHIFT=collar sh checks/openai_continuum.sh` from the repository root to rebuild against the pinned interface. Run `uv run python ym/experiments/collar_resolvent.py` for the Gaussian controls. The kernel replay checks the six listed roots. It does not formalize the external construction, the analytic derivations or a uniform Wilson estimate.

@@ -1,5 +1,4 @@
 #!/bin/sh
-# Use the monorepo whose toolchain is exactly the one named by this project.
 set -eu
 cd "$(dirname "$0")"
 down=.lake/downstream
@@ -18,12 +17,10 @@ if [ ! -e "$down" ]; then
 fi
 test "$(git -C "$down" rev-parse HEAD)" = "$rev"
 cmp lean-toolchain "$down/lean-toolchain"
-if git -C "$down" apply --reverse --check "$PWD/nightly.patch" 2>/dev/null; then
-  :
-else
+git -C "$down" apply --reverse --check "$PWD/nightly.patch" 2>/dev/null || {
   git -C "$down" apply --check "$PWD/nightly.patch"
   git -C "$down" apply "$PWD/nightly.patch"
-fi
+}
 lean --version
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-6}"
 lake build "$@"

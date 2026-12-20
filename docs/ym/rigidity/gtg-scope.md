@@ -51,8 +51,8 @@ From the repository root with the Yang–Mills dependencies built, run
 
 ```sh
 lake env lean -DwarningAsError=true ym/lean/ym_mass_gap/quantum_rigidity/gtg_scope.lean
-python3 -B ym/experiments/gtg_scope.py
-python3 -B ym/experiments/gtg_heat_kernel.py
+uv run python -B ym/experiments/gtg_scope.py
+uv run python -B ym/experiments/gtg_heat_kernel.py
 sh checks/gtg_direct.sh
 ```
 

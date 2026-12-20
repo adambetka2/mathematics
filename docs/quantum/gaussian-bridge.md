@@ -241,6 +241,6 @@ Uniform ordinary contact norms suffice for this last hypothesis. A bound on regr
 
 The [local resampling bound](local-sweep.md) uses the lift without assuming a global Poincaré inequality. Its remaining test is a uniform fractional change of physically normalized sources under local Wilson updates.
 
-Run `./verify.sh gaussian-bridge` and `python3 -B quantum/experiments/gaussian_bridge.py` from `math`. See the [statements](../../quantum/lean/gromov/quantum/gaussian_bridge/statement_audit.lean) for the exact inputs.
+Run `./verify.sh gaussian-bridge` and `uv run python -B quantum/experiments/gaussian_bridge.py` from `math`. See the [statements](../../quantum/lean/gromov/quantum/gaussian_bridge/statement_audit.lean) for the exact inputs.
 
 Lean checks the sampling, gradient contraction, stacking, current pullback, innovation algebra, reciprocal bound and weighted propagation from the indicated Hilbert or scalar hypotheses. The analytic bridge identity, Wilson conditional laws, derivative counts, physical identification and heat-bath estimates are paper arguments. The numerical checks use deterministic quadrature on a free unprojected $SU(2)$ link and an exactly soluble scalar Gaussian chain. They do not measure four-dimensional weak-coupling mixing.

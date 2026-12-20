@@ -1,4 +1,4 @@
-"""Finite Gibbs check. Run with python3 -B quantum/experiments/locality_check.py (NumPy)."""
+"""Finite Gibbs check. Run with uv run python -B quantum/experiments/locality_check.py (NumPy)."""
 from itertools import product
 from math import comb, isqrt
 

@@ -63,7 +63,7 @@ This construction is center-even. The softness does not rely on switching the si
 
 ## Independent numerical checks
 
-Run `python3 ym/experiments/crossing/rotor.py` from `math` with NumPy and SciPy. The script integrates in $\theta=\arccos z$, splitting the quadrature at every step boundary. It checks the unfiltered second moment via both the generator and the Hessian decomposition, compares 256 and 384 nodes per interval and tests the residual bound. The residual column is $\|T_b\nabla f\|_\rho/\|\nabla f\|_\rho$.
+Run `uv run python ym/experiments/crossing/rotor.py` from `math` with NumPy and SciPy. The script integrates in $\theta=\arccos z$, splitting the quadrature at every step boundary. It checks the unfiltered second moment via both the generator and the Hessian decomposition, compares 256 and 384 nodes per interval and tests the residual bound. The residual column is $\|T_b\nabla f\|_\rho/\|\nabla f\|_\rho$.
 
 | $b$ | Mean energy | Residual | Second moment divided by first |
 | ---: | ---: | ---: | ---: |

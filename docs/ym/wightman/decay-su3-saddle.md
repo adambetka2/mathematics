@@ -69,4 +69,4 @@ At the level of definitions the coupling replacement alone leaves all insertion 
 
 ## Reproduction
 
-Run `python3 ym/experiments/decay_su3_saddle.py` for the Gaussian coefficient checks. These compare direct four-dimensional Fourier inversion with analytic time summation and evaluate the reflected pair. They are not measurements of interacting finite-coupling integrals. Run `CHECK_SHIFT=decay sh checks/openai_continuum.sh` for the scale lemmas alongside the decay audit.
+Run `uv run python ym/experiments/decay_su3_saddle.py` for the Gaussian coefficient checks. These compare direct four-dimensional Fourier inversion with analytic time summation and evaluate the reflected pair. They are not measurements of interacting finite-coupling integrals. Run `CHECK_SHIFT=decay sh checks/openai_continuum.sh` for the scale lemmas alongside the decay audit.

@@ -128,7 +128,7 @@ Run from the root of this repository. The final command stages the pinned compar
 
 ```sh
 lake env lean --root=ym/lean -DwarningAsError=true ym/lean/ym_mass_gap/moment_twins.lean
-python3 -B ym/experiments/moment_twins.py
+uv run python -B ym/experiments/moment_twins.py
 CHECK_SHIFT=falsify sh checks/openai_continuum.sh
 ```
 

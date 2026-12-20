@@ -236,4 +236,4 @@ Here $d^2(1-\cos(\pi/d))$ increases with $d$ by monotonicity of $\sin u/u$ on $(
 
 ## Checks
 
-Run `python3 -B ym/experiments/gtg_circuits.py` with mpmath installed. The [checks](../../../ym/experiments/gtg_circuits.py) compare both Parseval identities on a synthetic positive density matrix, the three-dimensional nonbacktracking series with its closed form, and the tuning exponents before and after the adjacent-cube estimate. They do not measure an actual Wilson purity.
+Run `uv run python -B ym/experiments/gtg_circuits.py` with mpmath installed. The [checks](../../../ym/experiments/gtg_circuits.py) compare both Parseval identities on a synthetic positive density matrix, the three-dimensional nonbacktracking series with its closed form, and the tuning exponents before and after the adjacent-cube estimate. They do not measure an actual Wilson purity.

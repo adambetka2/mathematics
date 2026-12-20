@@ -166,7 +166,7 @@ Run from `math` with Lean, NumPy and SciPy installed.
 ```sh
 lake build +gromov.quantum
 ./verify.sh interactions
-python3 -B quantum/experiments/interactions.py
+uv run python -B quantum/experiments/interactions.py
 ```
 
 * [The audit](../../quantum/lean/gromov/quantum/interactions/audit.lean) lists 26 theorem roots. The [statement checks](../../quantum/lean/gromov/quantum/interactions/statement_audit.lean) expose the hypotheses.

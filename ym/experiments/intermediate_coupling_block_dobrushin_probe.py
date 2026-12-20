@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Step 4 Laboratory: Intermediate-Coupling Barrier, Exact SU(2) Character-Expansion
 Polymer Threshold, Sharp S^3 L^1/TV Dobrushin Bound, and 4D SU(2) vs. U(1)

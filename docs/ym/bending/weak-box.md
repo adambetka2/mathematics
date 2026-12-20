@@ -228,8 +228,8 @@ Run from `math/` with the project toolchain, Python, NumPy and SymPy. The two Py
 
 ```sh
 ./verify.sh gauss-cost
-python3 -B ym/experiments/bending/weak_bounds.py
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B ym/experiments/bending/weak_box.py
+uv run python -B ym/experiments/bending/weak_bounds.py
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run python -B ym/experiments/bending/weak_box.py
 ```
 
 ### Points for independent review

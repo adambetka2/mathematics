@@ -168,4 +168,4 @@ This optimization quantifies the best possible cancellation on a bounded interva
 
 ## Checks
 
-Run `python3 -B ym/experiments/gtg_circuits.py` from the repository root with mpmath installed. The checks use a discrete positive spectral law and the continuous comparison weight in §4. They compare finite sums, reflection matrices, both bounds in (3) before the radial step, and two independent calculations of the optimal residual. They also show the effect of adding a small low-energy component. These are algebra and sensitivity checks, not Wilson simulations or Lean verifications.
+Run `uv run python -B ym/experiments/gtg_circuits.py` from the repository root with mpmath installed. The checks use a discrete positive spectral law and the continuous comparison weight in §4. They compare finite sums, reflection matrices, both bounds in (3) before the radial step, and two independent calculations of the optimal residual. They also show the effect of adding a small low-energy component. These are algebra and sensitivity checks, not Wilson simulations or Lean verifications.

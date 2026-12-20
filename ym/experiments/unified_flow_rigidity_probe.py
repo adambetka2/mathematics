@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Unified Quantum Rigidity & Flexibility Probe (Module 20 companion)
 ==================================================================

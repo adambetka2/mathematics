@@ -1,13 +1,13 @@
 # Can one universal multiplier survive at a flat connection?
 
-[Equivalence](../../../42-curved/lean/gromov/curved/dilation/criterion.lean) · [The two residual cases](../../../42-curved/lean/gromov/curved/degeneration/joint.lean) · [Original statement](../../../42-curved/lean/gromov/curved/statement.lean)
+[Equivalence](../../../conjectures/42-curved/lean/gromov/curved/dilation/criterion.lean) · [The two residual cases](../../../conjectures/42-curved/lean/gromov/curved/degeneration/joint.lean) · [Original statement](../../../conjectures/42-curved/lean/gromov/curved/statement.lean)
 
-Let $R=\mathbb R[X,\gamma]$ be the jet ring and $I$ the [universal multiplier ideal](../../../42-curved/lean/gromov/curved/conormal_system.lean). Write $\pi:R\to\mathbb R[X]$ for setting every connection derivative to zero. A useful test is
+Let $R=\mathbb R[X,\gamma]$ be the jet ring and $I$ the [universal multiplier ideal](../../../conjectures/42-curved/lean/gromov/curved/conormal_system.lean). Write $\pi:R\to\mathbb R[X]$ for setting every connection derivative to zero. A useful test is
 $$
 \mathrm{Lift}(n,q)\quad\Longleftrightarrow\quad
 \exists f\in I,\quad\pi(f)\ne0.
 $$
-For $n>0$, $q>n(n+1)/2$ and $q\ge2n$, [persistent_iff and canonical](../../../42-curved/lean/gromov/curved/dilation/criterion.lean) prove
+For $n>0$, $q>n(n+1)/2$ and $q\ge2n$, [persistent_iff and canonical](../../../conjectures/42-curved/lean/gromov/curved/dilation/criterion.lean) prove
 $$
 \mathrm{Persistent}(n,q)
 \ \Longleftrightarrow\ I\subseteq\ker\pi
@@ -18,20 +18,20 @@ The order matters. In the Euclidean proof a nonzero multiplier exists for equati
 
 ## Mechanism
 
-For a real $c\ne0$ and an arbitrary translation $z$, [act](../../../42-curved/lean/gromov/curved/dilation/action.lean) sends
+For a real $c\ne0$ and an arbitrary translation $z$, [act](../../../conjectures/42-curved/lean/gromov/curved/dilation/action.lean) sends
 $$
 X^a_\alpha\mapsto c^{-1}X^a_\alpha+\mathbf 1_{\alpha=0}z^a,\qquad
 \gamma^a_{bc,\beta}\mapsto c^{|\beta|+1}\gamma^a_{bc,\beta}.
 $$
-The chain rule makes this substitution commute with every total source derivative. It multiplies each adjoint row by $c^{-1}$ and [preserves all multiplier identities](../../../42-curved/lean/gromov/curved/dilation/preserve.lean).
+The chain rule makes this substitution commute with every total source derivative. It multiplies each adjoint row by $c^{-1}$ and [preserves all multiplier identities](../../../conjectures/42-curved/lean/gromov/curved/dilation/preserve.lean).
 
-A stable prime with all sufficiently high map variables free has all positive map variables free. Vary them while translating the zero-order ones. For each fixed nonzero $c$, a multiplier at the scaled connection vanishes on a [product of infinite sets](../../../42-curved/lean/gromov/curved/dilation/grid.lean) of map values and derivatives. It vanishes identically as a polynomial in the map variables. Only nonnegative powers of $c$ remain in the scaled connection. [Interpolation in $c$](../../../42-curved/lean/gromov/curved/dilation/path.lean) now permits $c=0$.
+A stable prime with all sufficiently high map variables free has all positive map variables free. Vary them while translating the zero-order ones. For each fixed nonzero $c$, a multiplier at the scaled connection vanishes on a [product of infinite sets](../../../conjectures/42-curved/lean/gromov/curved/dilation/grid.lean) of map values and derivatives. It vanishes identically as a polynomial in the map variables. Only nonnegative powers of $c$ remain in the scaled connection. [Interpolation in $c$](../../../conjectures/42-curved/lean/gromov/curved/dilation/path.lean) now permits $c=0$.
 
-Conversely, $\ker\pi$ itself is a [stable prime with all map derivatives free](../../../42-curved/lean/gromov/curved/dilation/flat.lean). If it contains $I$, the graded characteristic argument at this prime produces the persistent obstruction.
+Conversely, $\ker\pi$ itself is a [stable prime with all map derivatives free](../../../conjectures/42-curved/lean/gromov/curved/dilation/flat.lean). If it contains $I$, the graded characteristic argument at this prime produces the persistent obstruction.
 
 ## What this buys
 
-A single surviving multiplier would remove the persistent branch at the given dimensions. A failure would then require [a jump](../../../42-curved/lean/gromov/curved/dilation/criterion.lean) in the kernel of the symbol at specialization. In particular
+A single surviving multiplier would remove the persistent branch at the given dimensions. A failure would then require [a jump](../../../conjectures/42-curved/lean/gromov/curved/dilation/criterion.lean) in the kernel of the symbol at specialization. In particular
 $$
 \neg\mathrm{Case42}(10,56)\ \Longrightarrow\
 \neg\mathrm{Lift}(10,56)\ \lor\ \mathrm{JumpAt}(10,56,2,1).

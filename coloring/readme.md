@@ -4,7 +4,7 @@
 
 **Result and verification boundary.** Lean proves non-polynomiality for the explicit Whitney expansion. Lean also proves gauge normalization and the general counting formula starting with proper color assignments. One finite bridge, [LowTable](lean/dpcoloring/correspondence.lean), is checked by [a symbolic Python enumeration](compile_cube.py) and the counting argument below. The direct theorem on raw assignments still takes this equality as a hypothesis. This is a computer-assisted disproof with a partially formalized graph correspondence.
 
-Run `./verify.sh dp-coloring` from the repository root. This checks the finite table, builds the modules, audits [13 roots](lean/dpcoloring/audit.lean) and replays the exported proof with the repository's kernel checks. Use `python3 -B coloring/compile_cube.py --write` only to regenerate the edge and word lists. The Python check uses the standard library with assertions enabled.
+Run `./verify.sh dp-coloring` from the repository root. This checks the finite table, builds the modules, audits [13 roots](lean/dpcoloring/audit.lean) and replays the exported proof with the repository's kernel checks. Use `uv run python -B coloring/compile_cube.py --write` only to regenerate the edge and word lists. The Python check uses the standard library with assertions enabled.
 
 ## The graph and the obstruction
 

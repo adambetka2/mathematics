@@ -298,5 +298,5 @@ Reproduce from `math` with
 
 ```sh
 ./verify.sh softening
-python3 -B quantum/experiments/softening.py
+uv run python -B quantum/experiments/softening.py
 ```

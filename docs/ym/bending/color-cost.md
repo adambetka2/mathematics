@@ -190,8 +190,8 @@ To reproduce from the math directory, run
 
 ```sh
 ./verify.sh color-cost
-python3 -B ym/experiments/bending/color_cost.py
-python3 -B ym/experiments/bending/packet_check.py
+uv run python -B ym/experiments/bending/color_cost.py
+uv run python -B ym/experiments/bending/packet_check.py
 ```
 
 The Python checks use NumPy, SciPy, SymPy and the local quaternion helper in [weak_box.py](../../../ym/experiments/bending/weak_box.py).

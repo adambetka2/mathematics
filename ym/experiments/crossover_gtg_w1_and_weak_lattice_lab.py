@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Master Lab for:
   (1) Exact S^3 (SU(2)) Chordal & Geodesic Wasserstein-W1 Dobrushin Contraction Constant

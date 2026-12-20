@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Step 1B / Pillar 2 Lab: GTG & Quantum Rigidity Crossover Simplification Verification.
 

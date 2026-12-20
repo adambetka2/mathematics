@@ -211,7 +211,7 @@ Run the following from the repository root with its pinned Lean toolchain and de
 
 ```sh
 lake env lean --root=ym/lean -DwarningAsError=true ym/lean/ym_mass_gap/slice_swap.lean
-OPENBLAS_NUM_THREADS=1 python3 -B ym/experiments/slice_swap.py
+OPENBLAS_NUM_THREADS=1 uv run python -B ym/experiments/slice_swap.py
 CHECK_SHIFT=falsify sh checks/openai_continuum.sh
 ```
 

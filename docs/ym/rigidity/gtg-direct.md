@@ -58,10 +58,10 @@ The nine Lean modules have 358 named theorem and lemma roots. The script checks 
 ```sh
 lake build +ym_mass_gap.quantum_rigidity.gtg_direct
 sh checks/gtg_direct.sh all
-python3 -B ym/experiments/gtg_heat_kernel.py
-python3 -B ym/experiments/gtg_signed_response.py
-python3 -B ym/experiments/gtg_temporal_plaquettes.py
-python3 -B ym/experiments/gtg_noisy_pin.py
+uv run python -B ym/experiments/gtg_heat_kernel.py
+uv run python -B ym/experiments/gtg_signed_response.py
+uv run python -B ym/experiments/gtg_temporal_plaquettes.py
+uv run python -B ym/experiments/gtg_noisy_pin.py
 ```
 
 The Python controls check finite examples, derivatives, integrals and limiting constants. They make no measurement of the Yang–Mills mass gap. The Lean results remain conditional wherever the inputs above are still analytic arguments.

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Exact Machine-Precision Probe of the Coupling-Flow Strain Identity,
 Gromov Divergence-Free Flow Optimization, and Thermodynamic Characteristics.

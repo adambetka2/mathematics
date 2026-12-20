@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 DEEP PROBE OF THE QUATERNIONIC CERTIFICATE MATRIX M(u) ON LITERAL 2D/3D/4D SU(2) BLOCKS!
 

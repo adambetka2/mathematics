@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Precision verification of our two newly discovered analytical mechanisms:
   1. Stress-test the literal 4D 8-link site-star K_{2,2,2,2} (24 plaquettes, exact conditional

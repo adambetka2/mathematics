@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Hard 4D SU(2) Analytical Attack & Falsification Lab
 ====================================================

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Bare 4D Wilson Lattice Monte Carlo Probe: SU(2), SU(3), SU(4) vs. Abelian U(1)
 ==============================================================================

@@ -107,7 +107,7 @@ At a fixed coupling the [interpolation between cubes](flux-phases.md#2-interpola
 
 For a prescribed continuum trajectory one needs (2) at bounded physical duration uniformly at the couplings **actually used**. To pass to local observables requires separated reflected moment bounds and a dense family of limiting states. With those bounds the [padded slab comparison](thermal.md#comparing-a-finite-temperature-insertion-to-the-vacuum) applies to the positive neutral trace. The [two transverse comparisons](twist-limit.md) transfer its clustering to periodic local correlations. Construction of a nontrivial interacting continuum theory and identification of that local Hilbert space remain separate. The [official problem](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) also requires every compact simple group.
 
-The standard-axiom Lean replay checks the finite Fourier identity and swap, recursion, conditional energy and trace bounds, the core phase inequalities, the scalar transition estimate and the spectral isolation inequalities. The Wilson realization, full graph case analysis, eight-sector assembly and limiting arguments are paper proofs for review. Run `./verify.sh flux-pair` and `python3 -B quantum/experiments/flux_pair.py` from `math`.
+The standard-axiom Lean replay checks the finite Fourier identity and swap, recursion, conditional energy and trace bounds, the core phase inequalities, the scalar transition estimate and the spectral isolation inequalities. The Wilson realization, full graph case analysis, eight-sector assembly and limiting arguments are paper proofs for review. Run `./verify.sh flux-pair` and `uv run python -B quantum/experiments/flux_pair.py` from `math`.
 
 ## Independent finite checks
 

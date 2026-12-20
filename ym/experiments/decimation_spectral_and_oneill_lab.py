@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 Deep Probe:
   [1] Exact spectral gap & Holley-Stroock / Bakry-Emery / Barta-Darboux bounds on decimated

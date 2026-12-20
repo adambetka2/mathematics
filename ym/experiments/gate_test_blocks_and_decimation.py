@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run python
 """
 MAKE-OR-BREAK GATE TEST FOR CONJECTURES #3 AND #2 IN LITERAL 3D & 4D GAUGE THEORY:
 

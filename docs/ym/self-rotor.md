@@ -16,4 +16,4 @@ A derivative of the Wilson magnetic energy supplies a rotating adjoint vector on
 
 The [three-time calculation](final/three-times.md) gives another way to test a return. It uses two successive differences to cancel a constant vacuum term. The time spacing must be common to a dense set of states, including superpositions. The continuous-time Hamiltonian and the Euclidean Wilson slab are separate regulators. Identifying either with the prescribed continuum observables is an open step.
 
-Run `./verify.sh selfrotor` from the math directory and `python3 ym/experiments/self-rotor/square.py` to repeat the checks. The simulations probe one square. The kernels verify the Lean implications. Neither establishes the physical matching or long-time estimate for four-dimensional Yang–Mills.
+Run `./verify.sh selfrotor` from the math directory and `uv run python ym/experiments/self-rotor/square.py` to repeat the checks. The simulations probe one square. The kernels verify the Lean implications. Neither establishes the physical matching or long-time estimate for four-dimensional Yang–Mills.
