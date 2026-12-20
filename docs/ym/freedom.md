@@ -121,7 +121,7 @@ The reason is local. Spread a fixed disturbance over a region of size $R$ and le
 | Seiberg–Witten, 4D | returns, carried by the scalar's color axis | returns | | no |
 | Yang–Mills with massless quarks | removed | removed | chiral rotation, hence pions | no |
 | Compact $U(1)$, strong coupling | removed by monopoles | removed | | yes |
-| $SU(2)$, 4D, strong coupling | removed | removed | | [yes](../../ym/readme.md) |
+| $SU(2)$, 4D, strong coupling | removed | removed | | [yes](../../ym/README.md) |
 | Pure $SU(2)$, 4D, continuum | removed at short distance | removed at short distance | none | **open** |
 
 Two rows guard against shortcuts. Massless quarks keep the commutator, the running and confinement, and the vacuum is still gapless. Compact $U(1)$ has $w=0$ everywhere and is gapped, because a photon needs the magnetic flux to be conserved as well.

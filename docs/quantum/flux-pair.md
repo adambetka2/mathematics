@@ -1,6 +1,6 @@
 # Can an almost degenerate flux multiplet hide a local gap?
 
-[Quantum framework](../../quantum/readme.md) · [Thermal recursion](thermal.md) · [Flux alternatives](flux-phases.md) · [Twist removal](twist-limit.md) · [Lean](../../quantum/lean/gromov/quantum/flux_pair.lean) · [Checks](../../quantum/experiments/flux_pair.py)
+[Quantum framework](../../quantum/README.md) · [Thermal recursion](thermal.md) · [Flux alternatives](flux-phases.md) · [Twist removal](twist-limit.md) · [Lean](../../quantum/lean/gromov/quantum/flux_pair.lean) · [Checks](../../quantum/experiments/flux_pair.py)
 
 **Conditional result for the four-dimensional periodic $SU(2)$ Wilson theory.** At one fixed spatial size measure the purity in the vacuum sector and one overlap between electric and magnetic sectors. A small sum of these two defects gives a gap in the vacuum sector on **every larger cube**. The test allows seven other sectors to have energies approaching zero. A second estimate isolates exactly one nearly stationary state in each of eight sectors across the full collection of twisted theories. Only one of the eight occurs in the local vacuum sector.
 

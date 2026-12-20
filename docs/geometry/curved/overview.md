@@ -1,6 +1,6 @@
 # The metric-inducing operator with a curved target
 
-[Nonlinear lifting](../../../conjectures/42-nonlinear/readme.md) · [Exact target](../../../conjectures/42-curved/lean/gromov/curved/statement.lean) · [Audited roots](../../../conjectures/42-curved/lean/gromov/curved/audit.lean) · [Necessary conditions for a failure](coisotropic.md) · [Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42)
+[Nonlinear lifting](../../../conjectures/42-nonlinear/README.md) · [Exact target](../../../conjectures/42-curved/lean/gromov/curved/statement.lean) · [Audited roots](../../../conjectures/42-curved/lean/gromov/curved/audit.lean) · [Necessary conditions for a failure](coisotropic.md) · [Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42)
 
 **We proved 42 for a substantial class of curved metrics in every dimension covered by the conjecture.** Write $s_n=n(n+1)/2$. For every $n\ge1$ and $q>s_n$, our [theorem](../../../methods/lean/gromov/unification/background.lean#L38) gives a single finite-order differential right inverse of the linearized metric operator on a Whitney-open dense family of maps, for targets satisfying our [chart criterion](background.md). We allow any metric signature.
 

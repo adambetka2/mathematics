@@ -1,6 +1,6 @@
 # A thermal test on two periodic boxes
 
-[Lean proof](../../quantum/lean/gromov/quantum/thermal.lean) · [Quantum framework](../../quantum/readme.md) · [Transfer bounds](../../quantum/lean/gromov/quantum/transfer.lean)
+[Lean proof](../../quantum/lean/gromov/quantum/thermal.lean) · [Quantum framework](../../quantum/README.md) · [Transfer bounds](../../quantum/lean/gromov/quantum/transfer.lean)
 
 Fix the action, all its couplings and the lattice spacing $a$. Let $Z(s,t)$ be the partition function on a four-torus with spatial sides $s=(b,c,d)$ and time period $t$, all counted in lattice steps. Write $n^3$ for the triple $(n,n,n)$. **The open estimate** is to find an integer $t\ge3$ of bounded physical duration for which
 

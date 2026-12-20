@@ -19,7 +19,7 @@ There is a single polynomial $b$ in derivatives of orders $1,\ldots,L$, and a fi
   are dense. They may depend on $X$. This is simultaneous avoidance on the whole domain. The rule and denominator were selected before $O,X,u$.
 * For $q\le s$, [`impossible_at_or_below`](../../../conjectures/77-micro/lean/gromov/lower.lean) rules out any finite list of smooth coefficients times partial derivatives representing such an inverse. Coordinate expressions of linear differential operators have precisely that form. This proves C. An identity initially required only on global tensors also holds on germs, by multiplication by a cutoff equal to one near the point.
 
-The [algebraic argument](../../../conjectures/77-micro/readme.md) explains the construction. The key distinction is that a nonzero polynomial alone would only prove avoidance at a chosen point. The additional codimension estimate is what permits the second bullet.
+The [algebraic argument](../../../conjectures/77-micro/README.md) explains the construction. The key distinction is that a nonzero polynomial alone would only prove avoidance at a chosen point. The additional codimension estimate is what permits the second bullet.
 
 ## 2. Finite orders and immersions
 

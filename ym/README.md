@@ -1,6 +1,6 @@
 # Yang–Mills mass gap
 
-**Open step.** For each compact simple group, prove a common positive decay rate on one continuum refinement of the [published Wilson construction](../docs/ym/wightman.md). The group may determine the rate. [Main proof hub](main/readme.md) · [Proof status and remaining inputs](../docs/ym/status.md) · [Published comparison and dead ends](../docs/controls.md) · [Clay statement, §4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6)
+**Open step.** For each compact simple group, prove a common positive decay rate on one continuum refinement of the [published Wilson construction](../docs/ym/wightman.md). The group may determine the rate. [Main proof hub](main/README.md) · [Proof status and remaining inputs](../docs/ym/status.md) · [Published comparison and dead ends](../docs/controls.md) · [Clay statement, §4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6)
 
 ## Shortest routes
 
@@ -20,7 +20,7 @@
 | Does the vacuum cancel the deformation cost? | [Signed response](../docs/ym/vacuum.md) · [finite time window](../docs/ym/endpoint.md) · [stress prediction](../docs/ym/status.md#what-the-vacuum-must-predict) | [vacuum](lean/ym_mass_gap/vacuum.lean) |
 | What does non-Abelian geometry force? | [Which freedoms make a disturbance cheap](../docs/ym/freedom.md) · [Rigidity and flexibility](../docs/ym/quantum-rigidity.md) · [gauge tensor geometry](../docs/ym/rigidity/gauge-tensor-geometry.md) · [crossover](../docs/ym/rigidity/crossover.md) | [GTG labels](lean/ym_mass_gap/quantum_rigidity/gtg_labels.lean) · [SU(2) descent](../docs/ym/rigidity/dobrushin-paramagnetic-shift.md) |
 | Can finite boxes certify decay? | [Thermal pressure](../docs/ym/wightman/thermal-calibration.md) · [physical scales, paper calculation](../docs/ym/wightman/shift-calendar-pressure.md) · [opposite slices](../docs/ym/wightman/opposite-bounds.md) · [complex coupling](../docs/ym/wightman/shift-complex.md) | [pressure to shift](lean/ym_mass_gap/shift/calibration.lean) · [Wilson tests](../docs/ym/boxes.md) |
-| Which results hold at a fixed cutoff? | [Stiffness on fluctuating walls](../docs/ym/wightman/shift-walls.md) · [Shifted tori up to exponential side](../docs/ym/wightman/shift-exponential.md) · [Low transfer levels](../docs/ym/wightman/shift-block-spectrum.md) · [Signed action response](../docs/ym/wightman/shift-heat.md) · [Periodic SU(2) through coupling 1/2](../docs/ym/wightman/shift-curvature.md) · [Wilson reports](../docs/ym/reports.md) · [lattice](../docs/ym/lattice.md) · [classical and 2D results](../docs/ym/overview.md) · [finite quantum models](../quantum/readme.md) | [base library](lean/ym_mass_gap.lean) |
+| Which results hold at a fixed cutoff? | [Stiffness on fluctuating walls](../docs/ym/wightman/shift-walls.md) · [Shifted tori up to exponential side](../docs/ym/wightman/shift-exponential.md) · [Low transfer levels](../docs/ym/wightman/shift-block-spectrum.md) · [Signed action response](../docs/ym/wightman/shift-heat.md) · [Periodic SU(2) through coupling 1/2](../docs/ym/wightman/shift-curvature.md) · [Wilson reports](../docs/ym/reports.md) · [lattice](../docs/ym/lattice.md) · [classical and 2D results](../docs/ym/overview.md) · [finite quantum models](../quantum/README.md) | [base library](lean/ym_mass_gap.lean) |
 
 ## Find and verify
 

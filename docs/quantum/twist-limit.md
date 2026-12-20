@@ -1,6 +1,6 @@
 # Removing center twists from local correlations
 
-[Periodic thermal test](thermal.md) · [Local observables](plaquettes.md) · [Quantum framework](../../quantum/readme.md)
+[Periodic thermal test](thermal.md) · [Local observables](plaquettes.md) · [Quantum framework](../../quantum/README.md)
 
 **Paper argument for review.** On four-dimensional $SU(2)$ Wilson tori at zero theta angle, suppose the average over the eight temporal twists clusters in Euclidean time on separated local products. Then the ordinary periodic measure has the **same limiting local correlations**, provided the separated moments specified below stay bounded. The averaging projects to zero electric flux. The comparison needs no lower bound on any single twisted partition function. It also works starting from the positive sum over all 64 twists. It cannot change a small-defect assumption on one ensemble into a small-defect assumption on another.
 

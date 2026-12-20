@@ -1,6 +1,6 @@
 # Quantum rigidity and flexibility
 
-Start with the [finite experiment](../docs/quantum/overview.md) and follow how the cost of a correction changes under refinement. The [Yang–Mills project](../ym/readme.md) treats the continuum gap separately, and [Quantum rigidity in 4D $SU(N)$ Yang–Mills](../docs/ym/quantum-rigidity.md) extends the vacuum–thermal rigidity–flexibility framework to all $SU(N)$ ($N \ge 2$, including $SU(4)$ vs. $U(1)$).
+Start with the [finite experiment](../docs/quantum/overview.md) and follow how the cost of a correction changes under refinement. The [Yang–Mills project](../ym/README.md) treats the continuum gap separately, and [Quantum rigidity in 4D $SU(N)$ Yang–Mills](../docs/ym/quantum-rigidity.md) extends the vacuum–thermal rigidity–flexibility framework to all $SU(N)$ ($N \ge 2$, including $SU(4)$ vs. $U(1)$).
 
 [Overview](../docs/quantum/overview.md) · [Dynamical GTG](../docs/quantum/gtg.md) · [PDEs, chaos and vacuum](../docs/quantum/gtg-evolution.md) · [Gauge symmetry and chaotic flows](../docs/quantum/gtg-covariant.md) · [Fields and non-Abelian color](../docs/quantum/gtg-fields.md) · [Proofs](lean/) · [Notes](../docs/quantum/) · [Experiments](experiments/) · [Data](data/)
 

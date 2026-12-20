@@ -1,7 +1,7 @@
 # A necessary condition on curved trajectories
 
 The question is Gromov 44 under the cubic interpretation in the
-[statement check](readme.md). The [additional propositions](general_defs.lean)
+[statement check](README.md). The [additional propositions](general_defs.lean)
 test a larger class than the reparametrized lines. In particular a
 quadratic parametrization of any vertical trajectory has velocity
 $E+2yF$ and acceleration $2F$. The identity in the slope forces the

@@ -4,7 +4,7 @@ Source — [G77, global multiplicity](https://www.ihes.fr/~gromov/wp-content/upl
 
 ## Target from the shortlist
 
-**Near.** Upgrade [arbitrary finite cubes](../77-multiplicity/readme.md) to a Hilbert cube of inequivalent realizations in any prescribed patch. See [proof note G](../../docs/plan/targets.md). The critical dimension is separate.
+**Near.** Upgrade [arbitrary finite cubes](../77-multiplicity/README.md) to a Hilbert cube of inequivalent realizations in any prescribed patch. See [proof note G](../../docs/plan/targets.md). The critical dimension is separate.
 
 ## Statement check
 

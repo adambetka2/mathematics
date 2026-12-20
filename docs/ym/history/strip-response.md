@@ -1,4 +1,4 @@
-> Historical integration record. Use the [current catalogue](../../../ym/readme.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
+> Historical integration record. Use the [current catalogue](../../../ym/README.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
 
 # strip-response: PR contract
 

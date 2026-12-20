@@ -1,6 +1,6 @@
 # Three tools for differential equations
 
-[Lean imports](../../../methods/lean/gromov/theory_result.lean) · [Audited roots](../../../methods/lean/gromov/theory_result/audit.lean) · [Worked example](../../../conjectures/76-rigidity/readme.md) · [Nonlinear applications](../../plan/pde.md)
+[Lean imports](../../../methods/lean/gromov/theory_result.lean) · [Audited roots](../../../methods/lean/gromov/theory_result/audit.lean) · [Worked example](../../../conjectures/76-rigidity/README.md) · [Nonlinear applications](../../plan/pde.md)
 
 The starting question is whether two unknown maps satisfying a differential relation can carry as many independently variable derivatives as one arbitrary map. The tools below apply to differential identities over fields of characteristic zero. The passage to ordinary smooth maps is a separate step.
 

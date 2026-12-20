@@ -1,6 +1,6 @@
 # Infinitesimal bending at the quantum vacuum
 
-16 December 2026 · [Gromov 77](../../conjectures/77-micro/readme.md) · [Quantum framework](../../quantum/readme.md) · [Hypothesis](../ym/rigidity.md) · [Lean proof](../../quantum/lean/gromov/quantum/vacuum_jet.lean) · [Experiment](../../quantum/experiments/vacuum_jet.py)
+16 December 2026 · [Gromov 77](../../conjectures/77-micro/README.md) · [Quantum framework](../../quantum/README.md) · [Hypothesis](../ym/rigidity.md) · [Lean proof](../../quantum/lean/gromov/quantum/vacuum_jet.lean) · [Experiment](../../quantum/experiments/vacuum_jet.py)
 
 **Can we change what a disturbance costs while keeping its distance from the vacuum fixed?** The first derivative of the energy at the vacuum gives no information. It vanishes in every direction. Gromov's prescription question becomes useful one order later, when the unknown is the direction itself.
 

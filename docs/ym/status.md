@@ -1,6 +1,6 @@
 # Which Yang–Mills estimates actually meet?
 
-20 December 2026 · [Overview](../../ym/readme.md) · [Continuum interface](wightman.md) · [Single stress pair](../../ym/lean/wightman/shift_stress.lean)
+20 December 2026 · [Overview](../../ym/README.md) · [Continuum interface](wightman.md) · [Single stress pair](../../ym/lean/wightman/shift_stress.lean)
 
 **The gap remains open.** Given the pinned continuum run, the energy-density argument and the finite Wilson insertion argument now meet. They reduce the required dynamical estimate to a comparison of two successive readings of one observable on ordinary periodic boxes. No estimate for other words, partition function ratio or phase uniqueness is needed on this route.
 

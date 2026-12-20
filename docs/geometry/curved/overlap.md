@@ -1,6 +1,6 @@
 # Why four normal rows beat three restrictions
 
-[Dimension theorem](../../../conjectures/42-curved/lean/gromov/curved/overlap/range.lean) · [Earlier selection argument](many.md) · [Exact item 42 statement](../../../conjectures/42-curved/lean/gromov/curved/statement.lean) · [Curved metrics](../../../conjectures/42-curved/readme.md)
+[Dimension theorem](../../../conjectures/42-curved/lean/gromov/curved/overlap/range.lean) · [Earlier selection argument](many.md) · [Exact item 42 statement](../../../conjectures/42-curved/lean/gromov/curved/statement.lean) · [Curved metrics](../../../conjectures/42-curved/README.md)
 
 Let $s=n(n+1)/2$ and $r=q-s>0$. [Overlap.range42](../../../conjectures/42-curved/lean/gromov/curved/overlap/range.lean) proves generic infinitesimal invertibility into every allowed smooth pseudo-Riemannian target when
 $$

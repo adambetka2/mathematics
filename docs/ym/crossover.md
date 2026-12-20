@@ -1,6 +1,6 @@
 # What the crossover assumption says
 
-We test the definitions in the [Yang–Mills module](../../ym/readme.md). Its Wilson lattice result for $0<\beta<1/72$ and its continuum transfer implication are separate theorems.
+We test the definitions in the [Yang–Mills module](../../ym/README.md). Its Wilson lattice result for $0<\beta<1/72$ and its continuum transfer implication are separate theorems.
 
 For positive $b,\mu,g,c$, put $\Delta=c\Lambda(b,\mu,g)$. For **any** `ContinuousOSSystem` $S$, the exact proposition in [crossover.lean](../../ym/lean/crossover/crossover.lean) is
 

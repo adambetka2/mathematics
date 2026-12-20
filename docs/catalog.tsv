@@ -31,7 +31,7 @@ conjectures	representation_topology.proof	conjectures/representation_topology/pr
 conjectures	formal_realizations.proof	conjectures/formal_realizations/proof.lean	Conjectures	proved	#10 G24, formal realizations — Proved (continuous manifold solutions at $S_p+n$)	lake build Conjectures
 conjectures	section_topology.proof	conjectures/section_topology/proof.lean	Conjectures	proved	#11 G25, topology of formal section spaces — Proved (stable null-homotopy)	lake build Conjectures
 conjectures	minimum_width.general_quadratic	conjectures/minimum_width/general_quadratic.lean	Conjectures	partial	#21 G44, minimum number of powers — Partial (null planes & quadratics excluded)	lake build Conjectures
-conjectures	local_realization.readme.md	conjectures/local_realization/readme.md	Conjectures	public	#23 G53, higher-degree local realization — Already public	lake build Conjectures
+conjectures	local_realization.README.md	conjectures/local_realization/README.md	Conjectures	public	#23 G53, higher-degree local realization — Already public	lake build Conjectures
 conjectures	globalization.proof	conjectures/globalization/proof.lean	Conjectures	proved	#24 G54, globalization of odd-degree realization — Proved (compact realization; scaling open)	lake build Conjectures
 conjectures	elliptic_surfaces.bolza	conjectures/elliptic_surfaces/bolza.lean	Conjectures	disproved	#30 G55, elliptic surface immersions — Disproved on the Bolza hyperbolic disk quotient	lake build Conjectures
 conjectures	analyticity.proof	conjectures/analyticity/proof.lean	Conjectures	negative-example	#14 G81A, automatic analyticity — Negative-range example on round spheres $S^n \to \mathbb{R}^q$ ($q \ge n+2$)	lake build Conjectures
@@ -45,7 +45,7 @@ conjectures	jet_dimension.smooth	conjectures/jet_dimension/smooth.lean	Conjectur
 conjectures	mixed_decomposition.proof	conjectures/mixed_decomposition/proof.lean	Conjectures	proved	#18 G58, mixed Nash decomposition — Proved (jet + Spencer inversion obstructions)	lake build Conjectures
 conjectures	weighted_pullbacks.smooth	conjectures/weighted_pullbacks/smooth.lean	Conjectures	proved	#19 G75, weighted pullbacks — Proved (lower bound $\sum(q_i+1) \ge s$)	lake build Conjectures
 conjectures	equal_metrics.proof	conjectures/equal_metrics/proof.lean	Conjectures	partial	#5 G78, equal metrics on surfaces — Partial (compact sources embedded in $\mathbb{R}^d$)	lake build Conjectures
-conjectures	smooth_targets.readme.md	conjectures/smooth_targets/readme.md	Conjectures	pending	#22 G42, arbitrary smooth targets ($11 \to 67$) — Pending (Frobenius rigidity reduction WIP)	lake build Conjectures
+conjectures	smooth_targets.README.md	conjectures/smooth_targets/README.md	Conjectures	pending	#22 G42, arbitrary smooth targets ($11 \to 67$) — Pending (Frobenius rigidity reduction WIP)	lake build Conjectures
 conjectures	analytic_immersions.proof	conjectures/analytic_immersions/proof.lean	Conjectures	partial	#28 G2, real-analytic parallelizable manifolds — Partial (analytic warped tori)	lake build Conjectures
 conjectures	fibration.proof	conjectures/fibration/proof.lean	Conjectures	partial	#29 G21, smooth fibration — Partial (circle transport)	lake build Conjectures
 conjectures	strain_correction.audit	conjectures/strain_correction/audit.lean	Conjectures	partial	#36 Lewicka, Monge–Ampère / von Kármán flexibility — Already on `main`	lake build Conjectures

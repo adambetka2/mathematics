@@ -1,6 +1,6 @@
 # Can a gauge field make its own rigidity?
 
-16 December 2026 · [Adam's hypothesis](../rigidity.md) · [Quantum framework](../../../quantum/readme.md) · [Earlier stress calculation](quantum-rigidity.md)
+16 December 2026 · [Adam's hypothesis](../rigidity.md) · [Quantum framework](../../../quantum/README.md) · [Earlier stress calculation](quantum-rigidity.md)
 
 **What survived the tests?** The gauge field can make a classically free direction costly through quantum fluctuations. In the full spatial lattice model, the vacuum determines how expensive it is to move along a measured direction and how much unobserved motions can reduce that cost. We found an example where these effects have opposite signs. The analysis is on paper. It has not been formally verified or externally reviewed.
 

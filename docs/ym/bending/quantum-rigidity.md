@@ -1,6 +1,6 @@
 # Can quantum rigidity hold a gauge field together?
 
-16 December 2026 · [Hypothesis](../rigidity.md) · [Rigidity and flexibility](../../plan/program.md) · [Quantum framework](../../../quantum/readme.md) · [Classical test](light-trap.md) · [Stress threshold](prior-art.md) · [Tests and counterexamples](quantum-tests.md)
+16 December 2026 · [Hypothesis](../rigidity.md) · [Rigidity and flexibility](../../plan/program.md) · [Quantum framework](../../../quantum/README.md) · [Classical test](light-trap.md) · [Stress threshold](prior-art.md) · [Tests and counterexamples](quantum-tests.md)
 
 **Paper derivation.** The variation of a metric couples to stress. Follow the state made by one such variation as Euclidean time suppresses high energies. The part of its velocity invisible to the original measurement accounts *exactly* for the energy it loses. Stress conservation then gives a second description of that loss in terms of the response to a change of scale and to shear.
 

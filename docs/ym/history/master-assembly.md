@@ -1,9 +1,9 @@
-> Historical integration record. Use the [current catalogue](../../../ym/readme.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
+> Historical integration record. Use the [current catalogue](../../../ym/README.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
 
 # PR Integration Playbook — 7-Agent Yang–Mills Mass Gap Campaign
 
 Base commit: `2ff9a74` (`gromov-conjectures`, `origin/main`).
-All 7 agents operate in pairwise-disjoint directories with **zero edits** to shared files (`checks/targets.tsv`, `lakefile.toml`, `readme.md`, `ym/readme.md`, `ym/lean/ym_mass_gap/final.lean`) during the overnight run.
+All 7 agents operate in pairwise-disjoint directories with **zero edits** to shared files (`checks/targets.tsv`, `lakefile.toml`, `README.md`, `ym/README.md`, `ym/lean/ym_mass_gap/final.lean`) during the overnight run.
 
 ---
 
@@ -30,7 +30,7 @@ All 7 agents operate in pairwise-disjoint directories with **zero edits** to sha
 ## 2. Pre-Merge Hygiene Gate (Run on EVERY Incoming PR Before Merging)
 
 1. **Disjoint-path audit** (`git diff --name-only 2ff9a74...PR_HEAD`):
-   - Reject or strip any accidental edits to `checks/targets.tsv`, `lakefile.toml`, `readme.md`, `ym/readme.md`, `final.lean`, or another agent's directory.
+   - Reject or strip any accidental edits to `checks/targets.tsv`, `lakefile.toml`, `README.md`, `ym/README.md`, `final.lean`, or another agent's directory.
 2. **Zero-escape grep** across the PR's new `.lean` files:
    ```sh
    grep -rnE '\b(sorry|admit|axiom|native_decide|unsafe)\b' <PR_DIR> <PR_ROOT_FILE>
@@ -92,7 +92,7 @@ Because **`master_clay_problem_of_three_routes`** is a per-group disjunction, ev
    - `symm_involution_flux_ratio_le_tanh_sq` and `birkhoff_eigenvalue_contraction` (`|lam| ≤ tanh(D/4) * l`).
 3. **Explicit All-`β` Wilson Contraction & Vortex Bounds (`wilson_slab.lean`, `wall_contraction.lean`)**:
    - `torus_kern_projDiam` (`6 * |V| * ΔE`, with spatial plaquettes and link/Higgs terms cancelling identically) → `torus_test_of_slab_projDiam`, `torus_test_of_subslab_projDiam`, `torus_strong_coupling_test` for every compact group `G`.
-   - **`wilson4D_vortexRatio_le_tanh_all_beta`**: `Strings.wilsonVortexRatio m M β ≤ Real.tanh (4 * m^2 * |β|) < 1` for **all `m, M ≥ 1` and all `β : ℝ`**, directly resolving the open remark in `ym/readme.md` for `strings/bridge.lean#L614` (`wilson4D_periodic_vs_neutral_explicit_all_beta`, `wilson4D_joint_explicit_all_beta`).
+   - **`wilson4D_vortexRatio_le_tanh_all_beta`**: `Strings.wilsonVortexRatio m M β ≤ Real.tanh (4 * m^2 * |β|) < 1` for **all `m, M ≥ 1` and all `β : ℝ`**, directly resolving the open remark in `ym/README.md` for `strings/bridge.lean#L614` (`wilson4D_periodic_vs_neutral_explicit_all_beta`, `wilson4D_joint_explicit_all_beta`).
    - **`wilson_all_beta_finite_box_transferGap` & `wilson_all_beta_finite_box_fluxSectorGap`**: unconditional all-`β > 0` finite-box `TransferGap` and `SelectedSectorGap` on genuine 4D `SU(2)` `VolumeGap.wilsonPhysTransfer a b c β` with mass rate `-log(tanh(3 a b c β)) / a_time > 0`.
    - **`wilsonKernel_centerTwist_flux_ratio`**: doubly-exponential-in-`M` decay of the `ℤ₂³` center-twist odd/even ratio at every `β : ℝ`.
    - **`measure_cross_ratio_to_marginal_ratio` & `measure_centered_corr_of_projDiam`**: lifts `walls.md` §7 to compact probability spaces.

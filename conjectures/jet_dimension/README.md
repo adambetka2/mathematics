@@ -4,7 +4,7 @@ Source — [G74, minimum target dimension](https://www.ihes.fr/~gromov/wp-conten
 
 ## Target from the shortlist
 
-**Direct lower bound for full-dimensional data classes.** Count $k$-jets of the two tensors against $(k+2)$-jets of maps. This forces $q\ge s+S_4$ for universal realization of an open jet class. [Differential inversion](../../higher-pde/readme.md) needs strict inequality. Equality for existence is undecided.
+**Direct lower bound for full-dimensional data classes.** Count $k$-jets of the two tensors against $(k+2)$-jets of maps. This forces $q\ge s+S_4$ for universal realization of an open jet class. [Differential inversion](../../higher-pde/README.md) needs strict inequality. Equality for existence is undecided.
 
 ## Statement check
 

@@ -1,6 +1,6 @@
 # Verification scope
 
-The [repository formalization](../../../coloring/readme.md) now checks the expanded cube count and the uniform minimization argument. The finite low-rank table remains a separate symbolic check. The original Comparison.lean below is a preliminary calculation.
+The [repository formalization](../../../coloring/README.md) now checks the expanded cube count and the uniform minimization argument. The finite low-rank table remains a separate symbolic check. The original Comparison.lean below is a preliminary calculation.
 
 ## Explicit sufficient threshold for the cube
 

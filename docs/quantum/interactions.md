@@ -1,6 +1,6 @@
 # How the vacuum responds, transmits interactions and sets an energy threshold
 
-16 December 2026 · [Quantum rigidity and flexibility](../../quantum/readme.md) · [Hypothesis](../ym/rigidity.md) · [Lean](../../quantum/lean/gromov/quantum/interactions.lean) · [Coefficients and tests](../../quantum/data/interactions.txt)
+16 December 2026 · [Quantum rigidity and flexibility](../../quantum/README.md) · [Hypothesis](../ym/rigidity.md) · [Lean](../../quantum/lean/gromov/quantum/interactions.lean) · [Coefficients and tests](../../quantum/data/interactions.txt)
 
 **Can two regions interact if every elementary reading between them stays fixed?** Yes, in the $SU(2)$ lattice model below. Two faces separated by one intervening face retain $2349/4909$ of their leading response when we hold **all** other plaquette means fixed. The rest of the vacuum still has room to rearrange. A prescription for the means leaves the joint distribution undetermined.
 

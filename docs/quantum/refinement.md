@@ -1,6 +1,6 @@
 # Local quantum corrections under refinement
 
-[Framework](../../quantum/readme.md) · [Lean imports](../../quantum/lean/gromov/quantum/refinement.lean) · [Statements](../../quantum/lean/gromov/quantum/refinement/statement_audit.lean) · [Proof roots](../../quantum/lean/gromov/quantum/refinement/audit.lean)
+[Framework](../../quantum/README.md) · [Lean imports](../../quantum/lean/gromov/quantum/refinement.lean) · [Statements](../../quantum/lean/gromov/quantum/refinement/statement_audit.lean) · [Proof roots](../../quantum/lean/gromov/quantum/refinement/audit.lean)
 
 **Result so far.** We can correct spatial differences of surviving states, and a restricted family of local Wilson sources. We can also certify a gap from time-odd measurements of states that survive refinement. We have not proved the needed estimate on those states. This leaves the [four-dimensional Yang–Mills problem](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) open. The local estimates focus on $SU(2)$. The two-mirror calculation also works for normalized real traces of compact matrix groups. The full problem includes every compact simple gauge group and the construction of the interacting continuum theory.
 

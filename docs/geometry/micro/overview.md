@@ -1,6 +1,6 @@
 # Generic inversion of the Euclidean metric operator
 
-[Exact statements](statement.md) · [Lean targets](../../../conjectures/77-micro/lean/gromov/targets.lean) · [Proof audit](../../../conjectures/77-micro/lean/audit.lean) · [Manifold argument](proof.md) · [Rigidity, lifting and curved targets](../../plan/extensions.md) · [The anchored motion test](../methods/unification.md) · [Counting local bendings](../../../conjectures/77-multiplicity/readme.md) · [Conjectures and prior work](../../plan/frontiers.md)
+[Exact statements](statement.md) · [Lean targets](../../../conjectures/77-micro/lean/gromov/targets.lean) · [Proof audit](../../../conjectures/77-micro/lean/audit.lean) · [Manifold argument](proof.md) · [Rigidity, lifting and curved targets](../../plan/extensions.md) · [The anchored motion test](../methods/unification.md) · [Counting local bendings](../../../conjectures/77-multiplicity/README.md) · [Conjectures and prior work](../../plan/frontiers.md)
 
 **[Theorem `Gromov.Targets.sharp_joint`](../../../conjectures/77-micro/lean/gromov/threshold.lean)** proves the following equivalence in Lean for $n>0$.
 
@@ -15,7 +15,7 @@ Here $\mathcal{P}(n,q)$ requires both generic differential inversion and local o
 * **Nonlinear openness.** Every sufficiently small smooth change of the induced metric is attained exactly by a nearby map in the same family. The [convergence proof](proof.md#5-correct-the-metric-exactly-on-a-compact-patch) is formalized, including derivative loss and the noncompact case.
 * **Sharpness.** At or below the bound even one smooth map on a nonempty open coordinate domain cannot have a finite differential right inverse. The argument leaves nonlinear openness alone at equality undecided.
 
-This is a formalization of the infinitesimal assertion in [Gromov's item 77](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) and the associated [local openness question](https://arxiv.org/pdf/1711.01709#page=2). See [the precise statements](statement.md) for all quantifiers. The [extensions](../../plan/extensions.md) prove [local Cartan rigidity](../../../conjectures/76-rigidity/readme.md) below the threshold, parametric short lifting for regular sections with common representatives and several curved-target cases. The full curved-target question remains open in this project. The translation from the published question to these definitions warrants independent mathematical review. No priority claim is made.
+This is a formalization of the infinitesimal assertion in [Gromov's item 77](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=69) and the associated [local openness question](https://arxiv.org/pdf/1711.01709#page=2). See [the precise statements](statement.md) for all quantifiers. The [extensions](../../plan/extensions.md) prove [local Cartan rigidity](../../../conjectures/76-rigidity/README.md) below the threshold, parametric short lifting for regular sections with common representatives and several curved-target cases. The full curved-target question remains open in this project. The translation from the published question to these definitions warrants independent mathematical review. No priority claim is made.
 
 ## Why one extra dimension matters
 

@@ -1,6 +1,6 @@
 # The continuous-time limit of the SU(2) Wilson calculation
 
-16 December 2026 · [Wilson slabs](../../quantum/wilson-slabs.md) · [Volume-independent Hamiltonian estimate](hamiltonian.md) · [Quantum inverse](../../../quantum/readme.md)
+16 December 2026 · [Wilson slabs](../../quantum/wilson-slabs.md) · [Volume-independent Hamiltonian estimate](hamiltonian.md) · [Quantum inverse](../../../quantum/README.md)
 
 Use the transfer kernel in the parallel Wilson calculation with temporal spacing $h$, $\beta_t=1/h$ and $\beta_s=ch$, where $c\ge0$. Fix the spatial lattice and use its units for time. **The continuum time generator before vacuum subtraction is $H_c=-2\Delta-cW$**, up to a scalar normalization. For $0\le c\le 2b_*=0.05885979\ldots$ the resulting physical rate exceeds $16/5$ for every finite periodic cubic spatial lattice of side $N\ge5$. The constants here are for half-traces, a unit quaternion dot product in the kernel, and radius-two SU(2) in the differential operator.
 

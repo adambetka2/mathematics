@@ -6,7 +6,7 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Paper-to-Lean Upgrades & Audits for `ym/readme.md` `[Infrared proposals]`
+# Paper-to-Lean Upgrades & Audits for `ym/README.md` `[Infrared proposals]`
 
 Replaces the paper-only analytic steps in `ym/lean/ym_mass_gap/infrared/{regulated_vacuum,greensite,cornwall}.lean`
 with genuine machine-checked proofs in Lean 4, and formalizes every geometric restriction, sharpening,

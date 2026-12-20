@@ -1,6 +1,6 @@
 # A sharp threshold for successive quantum measurements
 
-16 December 2026 · [Quantum framework](../../../quantum/readme.md) · [Stress and quantum rigidity](quantum-rigidity.md) · [Finite tests and their limits](quantum-tests.md) · [Total charge argument](prior-art.md)
+16 December 2026 · [Quantum framework](../../../quantum/README.md) · [Stress and quantum rigidity](quantum-rigidity.md) · [Finite tests and their limits](quantum-tests.md) · [Total charge argument](prior-art.md)
 
 Take the energy-density deformation of the main note and repeat one fixed Euclidean time step. Each new vector can partly be predicted from earlier ones. Orthogonally remove everything already measured and record the length still left, starting each step from the last **normalized** new direction.
 
@@ -113,7 +113,7 @@ The elementary mean proof works independently of the quoted theorem when a defic
 
 ## 5. The inverse test reduces to a prescribed sequence from one source
 
-The [quantum framework, §5](../../../quantum/readme.md) asks for uniform approximate solutions of the transfer equation on the vacuum complement. Write $\Delta=I-Q$. Here the total-charge argument lets us reduce the sufficiency test to one particular sequence. This does not require the stress to be cyclic for the entire field theory.
+The [quantum framework, §5](../../../quantum/README.md) asks for uniform approximate solutions of the transfer equation on the vacuum complement. Write $\Delta=I-Q$. Here the total-charge argument lets us reduce the sufficiency test to one particular sequence. This does not require the stress to be cyclic for the entire field theory.
 
 Put $h_n=s_+/\sqrt{n+1}$ with $s_+$ from §3. Since
 

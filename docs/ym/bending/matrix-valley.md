@@ -129,7 +129,7 @@ $$
 
 At fixed $g$ even the true gap of this truncation tends to zero as $L$ grows. One cannot fix that by improving the decimal in (3). Allowing the four-dimensional coupling to run would require a controlled derivation of the effective Hamiltonian. The constant-field ansatz is a different quantum system from the full torus, and its eigenvalues alone give neither upper nor lower bounds on the full excitation gap.
 
-In the language of the [quantum inverse](../../../quantum/readme.md), at a fixed physical step $\tau$ this model has inverse cost $(1-e^{-\tau\Delta_{\rm matrices}})^{-1}$, growing linearly in $L$ at fixed coupling. So the transverse mechanism is real in the model and fails the required uniform test. The next question is how spatially varying fluctuations react to changes along the commuting family. The [vacuum calculation](vacuum-geometry.md) retains them.
+In the language of the [quantum inverse](../../../quantum/README.md), at a fixed physical step $\tau$ this model has inverse cost $(1-e^{-\tau\Delta_{\rm matrices}})^{-1}$, growing linearly in $L$ at fixed coupling. So the transverse mechanism is real in the model and fails the required uniform test. The next question is how spatially varying fluctuations react to changes along the commuting family. The [vacuum calculation](vacuum-geometry.md) retains them.
 
 ## 6. Reproducible Airy enclosures
 

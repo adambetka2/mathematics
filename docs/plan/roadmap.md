@@ -1,6 +1,6 @@
 # From local geometry to gravitational collapse
 
-15 December 2026 · [Lean results](../../readme.md) · [Methods](roadmap.md) · [Vacuum family](../constraints/vacuum.md)
+15 December 2026 · [Lean results](../../README.md) · [Methods](roadmap.md) · [Vacuum family](../constraints/vacuum.md)
 
 **Start with 1, 5 and 6.** How much does it cost to fix the Einstein constraints inside a ball as that ball shrinks? We have an exact family on which one rank test fails and a stronger one succeeds. We can now ask whether we have also identified the correct cost of the repair.
 

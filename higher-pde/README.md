@@ -2,7 +2,7 @@
 
 [Definitions](lean/higher_order_pde/defs.lean) · [Statement audit](lean/statement_audit.lean) · [Audited roots](lean/audit.lean) · [Shared engine](lean/higher_order_pde/engine/bridge.lean)
 
-This folder extends the formal-adjoint multiplier, algebraic skip, Kähler-chain rigidity, and compactly supported Nash–Moser machinery from [`77-micro`](../conjectures/77-micro/readme.md), [`76-rigidity`](../conjectures/76-rigidity/readme.md), [`42-curved`](../conjectures/42-curved/readme.md), [`openness`](../openness/readme.md), and [`methods`](../methods/readme.md) to three higher-order / higher-degree nonlinear differential operators on $\mathbb{R}^n$.
+This folder extends the formal-adjoint multiplier, algebraic skip, Kähler-chain rigidity, and compactly supported Nash–Moser machinery from [`77-micro`](../conjectures/77-micro/README.md), [`76-rigidity`](../conjectures/76-rigidity/README.md), [`42-curved`](../conjectures/42-curved/README.md), [`openness`](../openness/README.md), and [`methods`](../methods/README.md) to three higher-order / higher-degree nonlinear differential operators on $\mathbb{R}^n$.
 
 Write $s_{n,p} = \binom{n+p-1}{p}$ for the dimension of symmetric $p$-tensors on $\mathbb{R}^n$.
 

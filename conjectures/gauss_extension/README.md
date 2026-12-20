@@ -4,7 +4,7 @@ Source — [Oh–Tataru, Yang–Mills excision and extension](https://arxiv.org/
 
 ## Target from the shortlist
 
-**Paper.** Formalize the annular Gauss correction under the paper's smallness and support assumptions. [Our ball calculation](../../constraints/readme.md) supplies a model, with the charge obstruction explicit.
+**Paper.** Formalize the annular Gauss correction under the paper's smallness and support assumptions. [Our ball calculation](../../constraints/README.md) supplies a model, with the charge obstruction explicit.
 
 ## Scope and source validation
 

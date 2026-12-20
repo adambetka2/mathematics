@@ -1,6 +1,6 @@
 # Item 42 for surfaces
 
-[Theorem](../../../conjectures/42-curved/lean/gromov/curved/surface_manifold.lean) · [Local solver](../../../conjectures/42-curved/lean/gromov/curved/surface_solver.lean) · [Statement of item 42](../../../conjectures/42-curved/lean/gromov/curved/statement.lean) · [Dimension ranges](../../../conjectures/42-curved/readme.md)
+[Theorem](../../../conjectures/42-curved/lean/gromov/curved/surface_manifold.lean) · [Local solver](../../../conjectures/42-curved/lean/gromov/curved/surface_solver.lean) · [Statement of item 42](../../../conjectures/42-curved/lean/gromov/curved/statement.lean) · [Dimension ranges](../../../conjectures/42-curved/README.md)
 
 For a smooth surface $M$ and a smooth manifold $N$ of dimension $q\ge4$ with **any fixed smooth nondegenerate symmetric metric** $h$, the formal result is
 

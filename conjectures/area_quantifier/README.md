@@ -18,7 +18,7 @@ twice that coupling in the normalized-trace project model.
 
 The [statement](statement.lean) asks for the bound even just on periodic
 weak limits in that example. The intended fundamental-representation
-question remains separate at [45](../confinement/readme.md).
+question remains separate at [45](../confinement/README.md).
 A public search for Chatterjee 4.1 and trivial summands in Lean found no
 matching proof on 20 December 2026. This is a scope check only.
 

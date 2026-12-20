@@ -1,6 +1,6 @@
 # A volume-independent gap from the curvature of the lattice vacuum
 
-16 December 2026 · [Vacuum geometry](vacuum-geometry.md) · [Local and collective response](plaquette-motion.md) · [Wilson time limit](wilson-time-limit.md) · [Quantum inverse](../../../quantum/readme.md)
+16 December 2026 · [Vacuum geometry](vacuum-geometry.md) · [Local and collective response](plaquette-motion.md) · [Wilson time limit](wilson-time-limit.md) · [Quantum inverse](../../../quantum/README.md)
 
 **Paper result for continuous time and fixed spatial spacing.** On every periodic three-dimensional cubic lattice of side $N\ge5$, consider
 $H=\kappa(-\Delta-bW)$ with $\kappa>0$, $W=\sum_p\operatorname{Tr}(U_p)/2$ and the link metric for which $i\sigma_j/2$ are orthonormal. The sum uses each unoriented elementary face once. Put
@@ -180,7 +180,7 @@ e^{-4\kappa e^{4\pi G_*}t}\le\frac{C_N(t)}{C_N(0)}
 \le e^{-8\kappa t/5},\qquad G_*=\alpha U_*/2.} \tag{8}
 $$
 
-This gives both a genuine positive-time signal and a lower bound on the gap at fixed spatial spacing. It also bounds the physical [vacuum inverse](../../../quantum/readme.md) at time $\tau$ by $(1-e^{-8\tau\kappa/5})^{-1}$. See [the time limit](wilson-time-limit.md) for its interpretation in terms of actual transfer kernels.
+This gives both a genuine positive-time signal and a lower bound on the gap at fixed spatial spacing. It also bounds the physical [vacuum inverse](../../../quantum/README.md) at time $\tau$ by $(1-e^{-8\tau\kappa/5})^{-1}$. See [the time limit](wilson-time-limit.md) for its interpretation in terms of actual transfer kernels.
 
 ## 6. A configuration that breaks the pointwise argument
 

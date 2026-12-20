@@ -1,6 +1,6 @@
 # Can local corrections certify a time-block estimate?
 
-[Framework](../../quantum/readme.md) · [Lean transfer theorem](../../quantum/lean/gromov/quantum/transfer.lean) · [Exact matrix check](../../quantum/experiments/blocks.py) · [Earlier current test](../ym/bending/returns.md#one-averaged-current)
+[Framework](../../quantum/README.md) · [Lean transfer theorem](../../quantum/lean/gromov/quantum/transfer.lean) · [Exact matrix check](../../quantum/experiments/blocks.py) · [Earlier current test](../ym/bending/returns.md#one-averaged-current)
 
 This is a finite-dimensional derivation on paper from the Lean criterion, with a symbolic test. Its purpose is to say exactly which correlations would let us test a proposed local construction. It assumes an existing positive symmetric transfer block $T=T_\tau$, after the OS null quotient, with unit vacuum $\Omega$. Set $D=I-T$, $0<d\le1$ and $0\le\varepsilon<1$.
 

@@ -27,7 +27,7 @@ Strong continuity at zero and a nonzero excitation require separate proofs.
 `ym/lean/crossover/crossover.lean` proves that existence of this data for
 positive parameters is equivalent to the abstract decay estimate. Construction
 of a nontrivial four-dimensional continuum Yang–Mills theory remains open here.
-See `ym/readme.md` for the precise scope of each module.
+See `ym/README.md` for the precise scope of each module.
 -/
 
 end

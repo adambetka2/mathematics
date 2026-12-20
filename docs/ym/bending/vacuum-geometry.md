@@ -1,6 +1,6 @@
 # How does the vacuum change the geometry of the allowed motions?
 
-16 December 2026 · [Hypothesis](../rigidity.md) · [Homogeneous model](matrix-valley.md) · [Computed lattice response](plaquette-motion.md) · [Quantum inverse](../../../quantum/readme.md)
+16 December 2026 · [Hypothesis](../rigidity.md) · [Homogeneous model](matrix-valley.md) · [Computed lattice response](plaquette-motion.md) · [Quantum inverse](../../../quantum/README.md)
 
 **An exact calculation at finite spatial cutoff.** A field fluctuation changes a measured loop and can also rearrange the links while leaving that loop unchanged. These are precisely the two parts of our [right inverse and kernel projection](../../plan/program.md). The interacting vacuum tells us how much one type of motion can imitate the other. We can write the coupling between them as a conditional covariance, and calculate its first nonzero term.
 

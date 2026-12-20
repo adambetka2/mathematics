@@ -21,4 +21,4 @@ public import gromov.quantum.neutral_purity
 
 /-! Quantum rigidity and flexibility. The classical fibre construction, controlled
 expectation experiments, commutant motions and OS time blocks use different
-observables and state spaces. See quantum/readme.md for the precise scope. -/
+observables and state spaces. See quantum/README.md for the precise scope. -/

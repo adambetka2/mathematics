@@ -1,6 +1,6 @@
 # A Wilson transfer estimate without an angular cutoff
 
-[Framework](../../quantum/readme.md) · [One-slice derivatives](zero-response.md) · [Local stars](star-response.md) · [Currents](currents.md) · [Lean proof](../../quantum/lean/gromov/quantum/gaussian_bridge.lean) · [Checks](../../quantum/experiments/gaussian_bridge.py)
+[Framework](../../quantum/README.md) · [One-slice derivatives](zero-response.md) · [Local stars](star-response.md) · [Currents](currents.md) · [Lean proof](../../quantum/lean/gromov/quantum/gaussian_bridge.lean) · [Checks](../../quantum/experiments/gaussian_bridge.py)
 
 **Result.** For the four-dimensional Wilson transfer, a state $f$ that loses little norm in one step admits a smooth representative $g$ on two neighboring slices. Its entire squared spatial gradient costs at most $\beta_t/2$ times the squared norm loss. Its conditional mean on the first slice is **exactly** the propagated state. The estimate includes collective variations, all angular degrees and zero spatial momentum.
 

@@ -31,7 +31,7 @@ $SU(2)$ Wilson models (`Strings.wilsonVortexRatio`, `VolumeGap.wilsonKernel`):
      at sufficiently small plaquette oscillation `ΔE`.
 
 2. **All-$\beta$ Explicit Strict Bound on `Strings.wilsonVortexRatio m M β < 1`**:
-   Directly addresses the open remark in `ym/readme.md` (*"No bound on `r` is proved for `β ≠ 0`"*):
+   Directly addresses the open remark in `ym/README.md` (*"No bound on `r` is proved for `β ≠ 0`"*):
    - `wilson4D_single_twist_ge_exp_mul`: For ALL `m, M ≥ 1` and ALL `β : ℝ`,
      `Real.exp (-(8 * m^2 * |β|)) * Z_∅ ≤ Z_{03}`.
    - `wilson4D_vortexRatio_le_tanh_all_beta`: `wilsonVortexRatio m M β ≤ Real.tanh (4 * m^2 * |β|) < 1`
@@ -284,7 +284,7 @@ theorem wilson4D_single_twist_ge_exp_mul (m M : ℕ) [NeZero (2 * m)] [NeZero (2
 /-- **Explicit All-$\beta$ Strict Upper Bound on `Strings.wilsonVortexRatio m M β`**:
 For ALL `m, M ≥ 1` and ALL `β : ℝ`:
 `Strings.wilsonVortexRatio m M β ≤ Real.tanh (4 * m^2 * |β|)` AND `Strings.wilsonVortexRatio m M β < 1`!
-Directly resolves the open remark in `ym/readme.md` (*"No bound on `r` is proved for `β ≠ 0`"*). -/
+Directly resolves the open remark in `ym/README.md` (*"No bound on `r` is proved for `β ≠ 0`"*). -/
 theorem wilson4D_vortexRatio_le_tanh_all_beta (m M : ℕ) (hm : 1 ≤ m) (hM : 1 ≤ M)
     [NeZero (2 * m)] [NeZero (2 * M)] (β : ℝ) :
     Strings.wilsonVortexRatio m M β ≤ Real.tanh (4 * (m : ℝ) ^ 2 * |β|) ∧

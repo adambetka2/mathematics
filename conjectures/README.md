@@ -11,12 +11,12 @@ Build the 45-target bundle: `lake build Conjectures`. Independent 4-kernel repla
 
 | Folder | Topic | Literature status | Lean status | Entry |
 | --- | --- | --- | --- | --- |
-| [76-rigidity](76-rigidity) | Infinitesimal & local Cartan rigidity ($q < s_n$) | **Published** (Hanyu Liu, `hexagon:2612.00183v1`, Dec 2026) | Proved | [readme.md](76-rigidity/readme.md) |
-| [77-micro](77-micro) | Infinitesimal inversion & microflexibility ($q > s_n$) | **Published** (R. De Leo, `arXiv:1711.01709`, *Asian J. Math.* 2019) | Proved | [readme.md](77-micro/readme.md) |
-| [77-multiplicity](77-multiplicity) | Bending derivative density & multiplicity cubes ($q > s_n$) | **Open in literature** | Proved | [readme.md](77-multiplicity/readme.md) |
-| [78-metrics](78-metrics) | Equal induced metrics ($C^0$-dense tuples & obstructions) | **Open in literature** | Partial | [readme.md](78-metrics/readme.md) |
-| [42-curved](42-curved) | Curved-target infinitesimal inversion (analytic / algebraic / smooth) | **Open in literature** (De Leo 2019 treats Euclidean targets only) | Proved (analytic/algebraic + $n \le 9$) | [readme.md](42-curved/readme.md) |
-| [42-nonlinear](42-nonlinear) | Nonlinear curved-target openness & lifting ($10 \to 56$, $12 \to 80$, $16 \to 139$) | **Open in literature** ($11 \to 67$ remains open) | Partial | [readme.md](42-nonlinear/readme.md) |
+| [76-rigidity](76-rigidity) | Infinitesimal & local Cartan rigidity ($q < s_n$) | **Published** (Hanyu Liu, `hexagon:2612.00183v1`, Dec 2026) | Proved | [README.md](76-rigidity/README.md) |
+| [77-micro](77-micro) | Infinitesimal inversion & microflexibility ($q > s_n$) | **Published** (R. De Leo, `arXiv:1711.01709`, *Asian J. Math.* 2019) | Proved | [README.md](77-micro/README.md) |
+| [77-multiplicity](77-multiplicity) | Bending derivative density & multiplicity cubes ($q > s_n$) | **Open in literature** | Proved | [README.md](77-multiplicity/README.md) |
+| [78-metrics](78-metrics) | Equal induced metrics ($C^0$-dense tuples & obstructions) | **Open in literature** | Partial | [README.md](78-metrics/README.md) |
+| [42-curved](42-curved) | Curved-target infinitesimal inversion (analytic / algebraic / smooth) | **Open in literature** (De Leo 2019 treats Euclidean targets only) | Proved (analytic/algebraic + $n \le 9$) | [README.md](42-curved/README.md) |
+| [42-nonlinear](42-nonlinear) | Nonlinear curved-target openness & lifting ($10 \to 56$, $12 \to 80$, $16 \to 139$) | **Open in literature** ($11 \to 67$ remains open) | Partial | [README.md](42-nonlinear/README.md) |
 
 ## De Leo free maps & tori
 
@@ -43,7 +43,7 @@ Build the 45-target bundle: `lake build Conjectures`. Independent 4-kernel repla
 | 10 | G24, formal realizations | **Open question** (Gromov 2017 p. 34) | **Proved** (continuous manifold solutions at $S_p+n$) | [formal_realizations/proof.lean](formal_realizations/proof.lean) |
 | 11 | G25, topology of formal section spaces | **Open question** (Gromov 2017 p. 34) | **Proved** (stable null-homotopy) | [section_topology/proof.lean](section_topology/proof.lean) |
 | 21 | G44, minimum number of powers | **Open question** (Gromov 2017 p. 43) | **Partial** (null planes & quadratics excluded; $5 \le l \le 6$ at $p=3$ open) | [minimum_width/general_quadratic.lean](minimum_width/general_quadratic.lean) |
-| 23 | G53, higher-degree local realization | **Already in repo** (`higher-pde`) | Already on `main` | [local_realization/readme.md](local_realization/readme.md) |
+| 23 | G53, higher-degree local realization | **Already in repo** (`higher-pde`) | Already on `main` | [local_realization/README.md](local_realization/README.md) |
 | 24 | G54, globalization of odd-degree realization | **Open question** (Gromov 2017 p. 48) | **Partial** (compact realization proved; scaling open) | [globalization/proof.lean](globalization/proof.lean) |
 
 ## Gromov isometric immersions, curved targets & PDEs
@@ -62,7 +62,7 @@ Build the 45-target bundle: `lake build Conjectures`. Independent 4-kernel repla
 | 18 | G58, mixed Nash decomposition | **Open question** (Gromov 2017 p. 50) | **Partial** (jet + Spencer inversion obstructions; existence at equality open) | [mixed_decomposition/proof.lean](mixed_decomposition/proof.lean) |
 | 19 | G75, weighted pullbacks | **Open question** (Gromov 2017 p. 68) | **Partial** (lower bound $\sum(q_i+1) \ge s$; positive conformally flat open) | [weighted_pullbacks/smooth.lean](weighted_pullbacks/smooth.lean) |
 | 5 | G78, equal metrics on surfaces | **Open question** (Gromov 2017 p. 69) | **Partial** (compact sources embedded in $\mathbb{R}^d$) | [equal_metrics/proof.lean](equal_metrics/proof.lean) |
-| 22 | G42, arbitrary smooth targets ($11 \to 67$) | **Open question** (Gromov 2017 p. 42) | Pending (Frobenius rigidity reduction WIP) | [smooth_targets/readme.md](smooth_targets/readme.md) |
+| 22 | G42, arbitrary smooth targets ($11 \to 67$) | **Open question** (Gromov 2017 p. 42) | Pending (Frobenius rigidity reduction WIP) | [smooth_targets/README.md](smooth_targets/README.md) |
 | 28 | G2, real-analytic parallelizable manifolds | **Open question** (Gromov 2017 p. 4) | **Partial** (analytic warped tori) | [analytic_immersions/proof.lean](analytic_immersions/proof.lean) |
 | 29 | G21, smooth fibration | **Open question** (Gromov 2017 p. 16) | **Partial** (circle transport) | [fibration/proof.lean](fibration/proof.lean) |
 | 36 | Smooth all-points von Kármán flexibility (cf. Lewicka `arXiv:2210.04363`) | **Already in repo** (`higher-pde`; Lewicka studies weak $C^{1,\alpha}$ solutions) | Already on `main` | [strain_correction/audit.lean](strain_correction/audit.lean) |

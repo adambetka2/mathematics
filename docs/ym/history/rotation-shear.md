@@ -1,4 +1,4 @@
-> Historical integration record. Use the [current catalogue](../../../ym/readme.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
+> Historical integration record. Use the [current catalogue](../../../ym/README.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
 
 # PR Contract — `ym_mass_gap.rotation_shear` (Independent Attack Route 2: Quantum Rigidity, Flexibility & Lattice Generalization)
 

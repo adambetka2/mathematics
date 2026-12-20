@@ -1,6 +1,6 @@
 # Quantum rigidity in four-dimensional Yang–Mills
 
-[Yang–Mills](../../ym/readme.md) · [What GTG detects](rigidity/gtg-scope.md) · [Definitions and constants](rigidity/measurements.md) · [Lean and experiments](rigidity/checks.md)
+[Yang–Mills](../../ym/README.md) · [What GTG detects](rigidity/gtg-scope.md) · [Definitions and constants](rigidity/measurements.md) · [Lean and experiments](rigidity/checks.md)
 
 Can a non-Abelian vacuum cancel **all** the energy cost of a deformation? Along Euclidean cooling the mean energy $M$ decreases. For any excited spectral detector and $u\ge T$ beyond its cutoff, Lean proves
 

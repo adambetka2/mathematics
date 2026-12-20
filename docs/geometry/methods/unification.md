@@ -1,6 +1,6 @@
 # One experiment on both sides of the threshold
 
-[Lean imports](../../../methods/lean/gromov/unification.lean) · [Audit](../../../methods/lean/gromov/unification/audit.lean) · [Rigidity](../../../conjectures/76-rigidity/readme.md) · [Short lifting](../micro/lifting.md) · [Curved metrics](../curved/conormal.md)
+[Lean imports](../../../methods/lean/gromov/unification.lean) · [Audit](../../../methods/lean/gromov/unification/audit.lean) · [Rigidity](../../../conjectures/76-rigidity/README.md) · [Short lifting](../micro/lifting.md) · [Curved metrics](../curved/conormal.md)
 
 Take a connected source, mark two distinct points, and freeze the map on a neighborhood of the first. Can you move the second without changing any intrinsic distances?
 
@@ -13,7 +13,7 @@ Take a connected source, mark two distinct points, and freeze the map on a neigh
 
 The second assertion prescribes $Y_t=X+tv$ on a smaller open neighborhood for all sufficiently small $t\ge0$. Every spatial derivative varies jointly continuously. Time differentiability elsewhere is unnecessary. For four source dimensions the test fixes the whole map at $q=4,\ldots,9$ and permits local motion at $q\ge11$. It gives no answer at $q=10$.
 
-[The dimension law and multiplicity theorem](../../../conjectures/77-multiplicity/readme.md) extend the experiment. The same inverse counts the derivatives of localized bendings, and the same lift moves any finite number of marked patches independently while preserving the metric. Squared chords distinguish the resulting maps up to all ambient rigid motions.
+[The dimension law and multiplicity theorem](../../../conjectures/77-multiplicity/README.md) extend the experiment. The same inverse counts the derivatives of localized bendings, and the same lift moves any finite number of marked patches independently while preserving the metric. Squared chords distinguish the resulting maps up to all ambient rigid motions.
 
 ## How the results meet
 

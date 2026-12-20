@@ -11,7 +11,7 @@ Source — [G28, exact cubes](https://www.ihes.fr/~gromov/wp-content/uploads/201
 [Gromov question 28](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=35)
 asks for a minimum for symmetric cubic tensors using exact one-forms.
 This target asks for smooth upper bounds, including on noncompact sources.
-The same model of smooth manifolds as in [#7](../differential_waring/readme.md)
+The same model of smooth manifolds as in [#7](../differential_waring/README.md)
 is used. Searches for a public Lean proof of these manifold bounds found
 no match. The general minimum and the low regularity question are separate.
 

@@ -13,7 +13,7 @@ assume invariance under the center transform of **every** Gibbs law in
 a slab of some fixed positive thickness N, with arbitrary boundary.
 The conclusion is a uniform bound exp(−V(R)T), where V tends to infinity
 and 1 ≤ R ≤ T. It does not imply a positive linear lower bound on V.
-The latter is needed in [problem 45](../confinement/readme.md).
+The latter is needed in [problem 45](../confinement/README.md).
 No matching public Lean proof was found under Chatterjee's theorem,
 center symmetry, or slab confinement.
 

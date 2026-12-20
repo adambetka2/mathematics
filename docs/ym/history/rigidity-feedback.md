@@ -1,10 +1,10 @@
-> Historical integration record. Use the [current catalogue](../../../ym/readme.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
+> Historical integration record. Use the [current catalogue](../../../ym/README.md) and [check registry](../../../checks/targets.tsv) for active paths and commands.
 
 # PR Contract — `gromov.quantum.rigidity_feedback` (Agent 6 / Cloud Neon #5)
 
 - **Branch**: `codex/neon-rigidity-feedback`
 - **Base commit**: `2ff9a74b2937d5c0d9568afd03dc26e5ec6252b1` (`origin/main`)
-- **Ownership**: Exclusively `quantum/lean/gromov/quantum/rigidity_feedback.lean` and files inside `quantum/lean/gromov/quantum/rigidity_feedback/`. Zero edits to `checks/targets.tsv`, `lakefile.toml`, `readme.md`, `ym/readme.md`, or any existing file outside this directory.
+- **Ownership**: Exclusively `quantum/lean/gromov/quantum/rigidity_feedback.lean` and files inside `quantum/lean/gromov/quantum/rigidity_feedback/`. Zero edits to `checks/targets.tsv`, `lakefile.toml`, `README.md`, `ym/README.md`, or any existing file outside this directory.
 - **Public hub import**: `import gromov.quantum.rigidity_feedback`
 
 ## Suggested `checks/targets.tsv` Entry (NOT edited in this branch)

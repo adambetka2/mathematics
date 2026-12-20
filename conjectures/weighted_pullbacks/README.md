@@ -4,7 +4,7 @@ Source — [G75, weighted pullbacks](https://www.ihes.fr/~gromov/wp-content/uplo
 
 ## Target from the shortlist
 
-**Direct lower bound.** For variable scalar weights, $\sum_i(q_i+1)\ge s$ is necessary for arbitrary metrics by the same count. Use [the existing upper bounds](../../local/readme.md) for comparison. The conformally flat positive-summand question is stronger.
+**Direct lower bound.** For variable scalar weights, $\sum_i(q_i+1)\ge s$ is necessary for arbitrary metrics by the same count. Use [the existing upper bounds](../../local/README.md) for comparison. The conformally flat positive-summand question is stronger.
 
 ## Statement check
 

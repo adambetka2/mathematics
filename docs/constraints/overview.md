@@ -9,7 +9,7 @@ Lean 4 formalization of compactly supported local right-invertibility, exact non
 - [Prescribing a curvature projection](observation.md) gives an infinite-dimensional family of solutions and an exact limitation on finite continuous observations.
 - [Second covariant derivatives of curvature](../../constraints/lean/gromov/physics/yang_mills/prolonged.lean) extend the Gauss-law rank criterion. The enlarged Gram matrix has determinant $10656$ at the origin of the cubic example where the earlier determinant vanishes. Nonzero curvature by itself still permits a reducible counterexample.
 - [Weak Gauss law on the unit three-ball](../../constraints/lean/gromov/physics/yang_mills/weak_gauss/statement.lean) has exactly three constant color obstructions at the flat $SU(2)$ connection. For $A=(0,\varepsilon x_0 e_1,\varepsilon x_0 e_2)$ with independent axes, the infimum of the $H^1_0$ norm for a fixed source with nonzero total charge is of order $1/\lvert\varepsilon\rvert$ as $\varepsilon\to0$. Zero-charge sources have a uniformly bounded solver.
-- The [Yang–Mills library](../../ym/readme.md) separates classical Gauss-law results from quantum transfer estimates.
+- The [Yang–Mills library](../../ym/README.md) separates classical Gauss-law results from quantum transfer estimates.
 
 ## Module Structure
 

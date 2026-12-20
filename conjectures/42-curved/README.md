@@ -1,6 +1,6 @@
 # Curved targets
 
-Compare the [known ranges](../../docs/geometry/curved/overview.md#proofs-by-case) with the [remaining obstruction](../../docs/geometry/curved/overview.md#what-remains). The nonlinear conclusions live in [42-nonlinear](../42-nonlinear/readme.md).
+Compare the [known ranges](../../docs/geometry/curved/overview.md#proofs-by-case) with the [remaining obstruction](../../docs/geometry/curved/overview.md#what-remains). The nonlinear conclusions live in [42-nonlinear](../42-nonlinear/README.md).
 
 [Overview](../../docs/geometry/curved/overview.md) · [Proofs](lean/) · [Notes](../../docs/geometry/curved/)
 

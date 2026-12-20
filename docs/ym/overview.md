@@ -1,6 +1,6 @@
 # Yang–Mills geometry and transfer estimates
 
-This note covers the classical, two-dimensional and fixed-lattice results in [ym_mass_gap](../../ym/lean/ym_mass_gap.lean). See the [project catalogue](../../ym/readme.md) for the continuum construction, the gap criteria and their open inputs.
+This note covers the classical, two-dimensional and fixed-lattice results in [ym_mass_gap](../../ym/lean/ym_mass_gap.lean). See the [project catalogue](../../ym/README.md) for the continuum construction, the gap criteria and their open inputs.
 
 We study how fast a centered observable loses its correlation with a time translate. The [four-dimensional Wilson theorem](../../ym/lean/ym_mass_gap/lattice/wilson4_d.lean) gives a bound in lattice units. The [Clay problem](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) asks for a nontrivial quantum field theory on $\mathbb R^4$ with the requisite axioms and a positive spectral gap for every compact simple gauge group. That problem remains open here.
 
