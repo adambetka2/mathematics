@@ -26,4 +26,4 @@ The conformal substitution in (B.1) gives scalar and vector equations with left 
 
 The constants can depend on the phases, amplitudes, coefficient fields, inverse phase energies and number of modes. The calculation takes smooth fixed coefficients and supplied oscillatory sources. It does not derive them from null dust data, justify a wavelength-uniform estimate for the actual coupled oscillating metric, eliminate the ten moments, or establish the nonlinear bounds for the Einstein operators. The weighted remainder problem (B.51), (B.54), (B.65) and subsequent evolution require separate estimates.
 
-Run `lake build +wave3.null_dust.audit` for the checks and axiom reports.
+Run `lake build +null_dust.audit` for the checks and axiom reports.

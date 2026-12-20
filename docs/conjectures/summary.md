@@ -1,18 +1,14 @@
-# Wave 3
+# Conjectures summary
 
-The numbering follows the supplied [research list](../plan/targets.md). Paper-only results are eligible. Each target requires a statement check against its source and a public Lean search before proof. A preliminary route does not count as a proof.
+The numbering follows the supplied [research list](../plan/targets.md). Paper-only results are eligible, so this summary includes **both** genuinely open questions and formalizations of already-published papers (separated explicitly in [conjectures/readme.md](../../conjectures/readme.md)). Each target requires a statement check against its source and a public Lean search before proof. A preliminary route does not count as a proof.
 
-**44 of 45 reviewed.** 25 shortlist results proved, 4 disproved, 13 partial
-and 2 previously public. Only #22 awaits review. Counts concern
-the precise targets in each folder, including bounds and special cases.
-Several broader problems remain open. The count includes formalizations
-of paper results and makes no claim of publication priority.
+**44 of 45 reviewed.** 25 shortlist targets proved (including published-paper formalizations), 4 negative/scope checks (1 genuine Bolza disproof of G55, 1 negative-range example for G81A, 2 quantifier scope checks for Chatterjee 4.1/5.2), 13 partial, and 2 already on `main`. Only #22 awaits review. Counts concern the precise targets in each folder, including bounds and special cases. Several broader problems remain open. No claim of publication priority is made.
 
-Run `lake build Wave3` from the repository root to check the library and
+Run `lake build Conjectures` from the repository root to check the library and
 the audits. For the independent kernel replays of De Leo's Conjecture 1
-run `sh wave3/higher_freeness/verify.sh`. For De Leo’s homotopy question run
-`sh wave3/homotopy_classes/verify.sh`. For G55 run
-`sh wave3/elliptic_surfaces/verify.sh`.
+run `sh conjectures/higher_freeness/verify.sh`. For De Leo's homotopy question run
+`sh conjectures/homotopy_classes/verify.sh`. For G55 run
+`sh conjectures/elliptic_surfaces/verify.sh`.
 
 | No. | Problem | Lean result |
 |---|---|---|
@@ -29,7 +25,7 @@ run `sh wave3/higher_freeness/verify.sh`. For De Leo’s homotopy question run
 | 11 | [G25, topology of formal solutions](../../conjectures/section_topology/readme.md) | [Stable homotopy proved](../../conjectures/section_topology/proof.lean) |
 | 12 | [G38, universal split-signature formulas](../../conjectures/split_signature/readme.md) | [Order-zero bounds proved](../../conjectures/split_signature/proof.lean), algebraic endpoint open |
 | 13 | [G39, other algebraic targets](../../conjectures/quadrics/readme.md) | [Example proved](../../conjectures/quadrics/proof.lean), general question open |
-| 14 | [G81A, automatic analyticity](../../conjectures/analyticity/readme.md) | [Disproved on spheres](../../conjectures/analyticity/proof.lean), classification open |
+| 14 | [G81A, automatic analyticity](../../conjectures/analyticity/readme.md) | [Negative-range example on spheres](../../conjectures/analyticity/proof.lean), classification open |
 | 15 | [G33, ambient diffeomorphisms](../../conjectures/ambient_diffeomorphisms/readme.md) | [Local ambient theorem proved](../../conjectures/ambient_diffeomorphisms/proof.lean) |
 | 16 | [G73, higher metric maps](../../conjectures/periodic_metrics/readme.md) | [Periodic openness proved](../../conjectures/periodic_metrics/proof.lean) |
 | 17 | [G74, minimum target dimension](../../conjectures/jet_dimension/readme.md) | [Lower bound proved](../../conjectures/jet_dimension/smooth.lean), minimum open |
@@ -49,8 +45,8 @@ run `sh wave3/higher_freeness/verify.sh`. For De Leo’s homotopy question run
 | 31 | [De Leo, partial immersions to partially free maps](../../conjectures/partial_freeness/readme.md) | [Proved](../../conjectures/partial_freeness/proof.lean) |
 | 32 | [De Leo, free embeddings of closed surfaces in five-space](../../conjectures/free_surfaces/readme.md) | [Connected sums and embeddings proved](../../conjectures/free_surfaces/proof.lean), surface classification external |
 | 33 | [De Leo, cross-free maps with two odd factors](../../conjectures/mixed_hessian/readme.md) | [Proved](../../conjectures/mixed_hessian/proof.lean) |
-| 34 | [Chatterjee 4.1, scope of the area law](../../conjectures/area_quantifier/readme.md) | [Disproved](../../conjectures/area_quantifier/proof.lean) |
-| 35 | [Chatterjee 5.2, scope of the continuum ansatz](../../conjectures/continuum_quantifier/readme.md) | [Disproved](../../conjectures/continuum_quantifier/proof.lean) |
+| 34 | [Chatterjee 4.1, scope of the area law](../../conjectures/area_quantifier/readme.md) | [Quantifier scope check](../../conjectures/area_quantifier/proof.lean) ($U(5)$ padding; fundamental rep open) |
+| 35 | [Chatterjee 5.2, scope of the continuum ansatz](../../conjectures/continuum_quantifier/readme.md) | [Quantifier scope check](../../conjectures/continuum_quantifier/proof.lean) ($U(5)$ padding) |
 | 36 | [Lewicka, Monge–Ampère and von Kármán flexibility](../../conjectures/strain_correction/readme.md) | [Already on origin/main](../../conjectures/strain_correction/audit.lean) |
 | 37 | [Beig–Chruściel–Schoen, nongeneric Killing initial data](../../conjectures/killing_data/readme.md) | [Covariant vacuum jet density proved](../../conjectures/killing_data/proof.lean), realization open |
 | 38 | [Oh–Tataru, Yang–Mills excision and extension](../../conjectures/gauss_extension/readme.md) | [Partial](../../conjectures/gauss_extension/annulus.lean), weak electric extension with collar |

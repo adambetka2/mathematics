@@ -1,6 +1,6 @@
 # Local Isometric Embeddings, Flat Torus Perturbations, Sharp Conformal Openness, and Gromov 75 Decompositions
 
-The local construction uses [microflexibility](../conjectures/77-micro/readme.md) and [smooth openness](../openness/readme.md). Write $s_n = n(n+1)/2$.
+The local construction uses [microflexibility](../conjectures/77-micro/readme.md) and [smooth openness](../openness/readme.md). Write $s_n = n(n+1)/2$. **Literature note:** local smooth isometric embeddings into $\mathbb{R}^{s_n+n}$ are classical (Nash/Greene), optimal $\mathbb{R}^{10}$ in $n=4$ (implying 4D Lorentzian $\mathbb{R}^{10,1}$) is proved by Zhouyu Long ([`arXiv:2611.10598`](https://arxiv.org/abs/2611.10598), Nov 2026), and optimal $\mathbb{R}^{s_n}$ / conformal $\mathbb{R}^{s_n-1}$ for $n \ge 5$ by Yang–Wang ([`hexagon:2610.00378`](https://hexagonmath.org/2610.00378v4), Oct 2026). The Lean theorems here formalize our regular-flat-germ neighborhood-inverse method alongside the flat-torus $T^3 \to \mathbb{R}^7$ obstruction, sharp conformal differential-inverse threshold, and Gromov 75 weighted decompositions.
 
 ## Summary of Formalized Results
 

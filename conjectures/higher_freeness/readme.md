@@ -42,7 +42,7 @@ indices written out. It reports only propext, Classical.choice and
 Quot.sound. The finite computations use kernel evaluation. The result
 uses neither the paper's examples nor an external numerical oracle.
 
-From the checkout root, run `sh wave3/higher_freeness/verify.sh` to
+From the checkout root, run `sh conjectures/higher_freeness/verify.sh` to
 build, check the audit and run the project's additional export replay.
 
 The full export rooted at `Wave3.HigherFreeness.deLeo` passed the

@@ -202,7 +202,7 @@ Applying section 2 proves the second half of (6). In particular even the differe
 ## 8. What survives falsification
 
 * The weak-coupling result applies to adjacent microscopic times on the Wilson trajectory. It does not estimate the overlap after a fixed positive **physical** time on that trajectory.
-* The [thermal counterexample](../holonomy.md#counting-stationary-sectors) involves an extra discrete factor. No such factor was used here. The shifted seam compares a translated copy at half a period. Neither this seam nor the [stress drop](../status.md#one-physical-measurement) is an exchange of the immediate successors of two independent starts.
+* The [thermal counterexample](../holonomy.md#two-ways-of-mistaking-a-vacuum-effect-for-mass) involves an extra discrete factor. No such factor was used here. The shifted seam compares a translated copy at half a period. Neither this seam nor the [stress drop](../status.md#one-physical-measurement) is an exchange of the immediate successors of two independent starts.
 * A counterexample to [the actual existential target](../../../ym/lean/wightman/physical_decay_obstruction.lean#L10), assuming existence, would require one simple group with positive spectral weight in every open strip $0<E<m$ on **every** realizing run and refinement. The overlap calculation supplies no such spectral weight. It also supplies no lower bound excluding it.
 
 ### Verification

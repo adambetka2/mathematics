@@ -33,7 +33,7 @@ Run from `math/`.
 
 ```sh
 LEAN_NUM_THREADS=2 lake build CurvedNonlinear
-LEAN_NUM_THREADS=2 lake env lean --root=42-nonlinear/lean 42-nonlinear/lean/gromov/curved_nonlinear/statement_audit.lean
-LEAN_NUM_THREADS=2 lake env lean --root=42-nonlinear/lean 42-nonlinear/lean/gromov/curved_nonlinear/audit.lean
+LEAN_NUM_THREADS=2 lake env lean --root=conjectures/42-nonlinear/lean conjectures/42-nonlinear/lean/gromov/curved_nonlinear/statement_audit.lean
+LEAN_NUM_THREADS=2 lake env lean --root=conjectures/42-nonlinear/lean conjectures/42-nonlinear/lean/gromov/curved_nonlinear/audit.lean
 ./verify.sh nonlinear
 ```

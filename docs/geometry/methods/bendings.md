@@ -65,7 +65,7 @@ In four source dimensions $s=10$. The Euclidean results give rigidity for $4\le 
 From the bootstrapped `math` directory run
 
 ```sh
-lake env lean --root=77-micro/lean -DwarningAsError=true 77-micro/lean/statement_audit.lean
+lake env lean --root=conjectures/77-micro/lean -DwarningAsError=true conjectures/77-micro/lean/statement_audit.lean
 ./verify.sh bendings
 ```
 

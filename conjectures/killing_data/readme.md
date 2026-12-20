@@ -70,7 +70,7 @@ is dense in that space and excludes every nonzero compatible state.
    would force the determinant along the path to vanish on an interval.
    The real analytic identity theorem contradicts its value at the start.
 
-Build with `lake build +wave3.killing_data.proof` and check
-`lake env lean -DwarningAsError=true wave3/killing_data/audit.lean`.
+Build with `lake build +killing_data.proof` and check
+`lake env lean --root=conjectures -DwarningAsError=true conjectures/killing_data/audit.lean`.
 The [audit](audit.lean) checks nonvacuity, the path and the final theorem
 using only the three standard Lean axioms.

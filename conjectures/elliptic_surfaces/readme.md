@@ -81,6 +81,6 @@ and Quot.sound. This excludes ellipticity. It is compatible with ordinary
 isometric immersion in four-space. No priority claim is made.
 
 For the independent kernel verification run
-`sh wave3/elliptic_surfaces/verify.sh` from the repository root.
+`sh conjectures/elliptic_surfaces/verify.sh` from the repository root.
 Lean paranoid, con-leche, con-ron and the default kernel all accepted
 the export rooted at `Wave3.Elliptic.bolza` (36,840 declarations).

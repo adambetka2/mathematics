@@ -25,7 +25,7 @@ Two hypotheses in the shortlist need distinguishing.
   $K$ and $2K$ to the exterior of $K$. Its repair vanishes inside $2K$.
   There is **no requirement that it vanish at infinity outside a larger ball**.
   This distinction allows a nonzero charge flux. The [project ball
-  theorem](../../constraints/notes/overview.md) concerns a different boundary
+  theorem](../../docs/constraints/overview.md) concerns a different boundary
   condition with a genuine charge obstruction.
 
 The [statement](statement.lean) isolates a four-dimensional exterior source
@@ -72,6 +72,6 @@ verified conclusions.
 ## Check
 
 ```sh
-lake build +wave3.gauss_extension.annulus
-lake env lean -DwarningAsError=true wave3/gauss_extension/audit.lean
+lake build +gauss_extension.annulus
+lake env lean --root=conjectures -DwarningAsError=true conjectures/gauss_extension/audit.lean
 ```

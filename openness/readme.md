@@ -1,6 +1,6 @@
 # Smooth local openness
 
-We follow [De Leo’s smooth conjecture](https://arxiv.org/pdf/1711.01709#page=2). Write $\Phi(X)=(dX)^\top dX$, $s=n(n+1)/2$, and take $n>0$, $q>s$. For the [same generic family](../docs/geometry/micro/statement.md) of Euclidean immersions on which we invert the linearization, we prove
+We follow [De Leo (`arXiv:1711.01709`, *Asian J. Math.* 2019)](https://arxiv.org/pdf/1711.01709#page=2), who proved Gromov's conjecture on infinitesimal invertibility and openness of the metric-inducing operator for $q>s$. Write $\Phi(X)=(dX)^\top dX$, $s=n(n+1)/2$, and take $n>0$, $q>s$. For the [same generic family](../docs/geometry/micro/statement.md) of Euclidean immersions on which we invert the linearization, we formalize in Lean 4:
 
 $$
 \forall X\in\mathcal U,\ \forall V\ni X,\ \exists W\ni\Phi(X),\qquad

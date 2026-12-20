@@ -62,8 +62,8 @@ characteristic polynomial.
   It selects 220 pivot columns of the 220 by 336 coefficient matrix.
   It is optional. The formal proof checks its witnesses independently.
 
-Build with `lake build +wave3.local_embedding.proof` and check
-`lake env lean -DwarningAsError=true wave3/local_embedding/audit.lean`.
+Build with `lake build +local_embedding.proof` and check
+`lake env lean --root=conjectures -DwarningAsError=true conjectures/local_embedding/audit.lean`.
 The [audit](audit.lean) reports only the three standard Lean axioms.
 
 This establishes the four-dimensional algebraic certificate. It leaves out

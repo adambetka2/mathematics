@@ -111,8 +111,8 @@ Use R ≥ √(n−1) by Bollobás–Erdős ([Cazenave, Corollary 5](https://arxi
 From the repository root, with the GTG module built, NumPy and NetworkX installed, run
 
 ```sh
-lake env lean ym/notes/gtg-spectral/Trace.lean
-uv run python ym/notes/gtg-spectral/check.py
+lake env lean docs/ym/spectral/trace.lean
+uv run python docs/ym/spectral/check.py
 ```
 
 The Python check also accepts a local copy of the ZIP as its first argument. It parses the source prefix formulas and tests all 995 connected graph atlas representatives of orders 2–7. It checks the stronger matching bound and the energy accounting independently. The numerical checks are regression tests only.

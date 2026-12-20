@@ -85,7 +85,7 @@ by precomposition of the original deformation with $x\mapsto Nx/2$.
 
 ### Verification
 
-Run `sh wave3/homotopy_classes/verify.sh` from the checkout root. The
+Run `sh conjectures/homotopy_classes/verify.sh` from the checkout root. The
 expanded audit checks that every symmetric list of derivative values is
 realized by a linear functional, independently of the homotopy endpoint
 test. All five audited results use only propext, Classical.choice and

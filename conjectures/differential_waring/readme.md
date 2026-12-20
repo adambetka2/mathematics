@@ -77,8 +77,8 @@ the positive $p$-th root of that constant.
 ## Verification
 
 ```sh
-lake build +wave3.differential_waring.proof
-lake env lean -DwarningAsError=true wave3/differential_waring/audit.lean
+lake build +differential_waring.proof
+lake env lean --root=conjectures -DwarningAsError=true conjectures/differential_waring/audit.lean
 ```
 
 Both passed. The spanning theorem and both bounds depend only on

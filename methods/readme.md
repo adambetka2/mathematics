@@ -2,7 +2,7 @@
 
 We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\Phi_h(f)$. An inverse $L_fR_f=1$ lets us correct metric errors. The complementary operator $1-R_fL_f$ creates infinitesimal motions that keep the metric fixed.
 
-[Research program](../docs/plan/program.md) · [Verification](../readme.md#verification) · [Extensions](../docs/plan/extensions.md) · [Open problems and prior work](../docs/plan/frontiers.md) · [Other nonlinear PDEs](../docs/plan/pde.md)
+[Research program](../docs/plan/program.md) · [Verification](../docs/index.md#fast-lookup-commands) · [Extensions](../docs/plan/extensions.md) · [Open problems and prior work](../docs/plan/frontiers.md) · [Other nonlinear PDEs](../docs/plan/pde.md)
 
 | Problem | Method | Where we use it |
 | --- | --- | --- |
@@ -15,4 +15,4 @@ We use the same local operator throughout. For $\Phi_h(f)=f^*h$ we write $L_f=d\
 
 ## Working with Lean
 
-The [build guide](../readme.md#verification) covers setup. Run `./verify.sh integration` to test the combined imports, including the two all-points formulations and their proof interchange. The [verification script](../checks/run.sh) gives the shared driver. The regional draft builds separately with `lake build +gromov.curved.region.program`.
+The [repository index](../docs/index.md#fast-lookup-commands) covers verification commands. Run `./verify.sh integration` to test the combined imports, including the two all-points formulations and their proof interchange. The [verification script](../checks/run.sh) gives the shared driver. The regional draft builds separately with `lake build +gromov.curved.region.program`.

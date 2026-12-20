@@ -80,8 +80,8 @@ and its realization by these charts are still needed to conclude
 ## Verification
 
 ```sh
-lake build +wave3.free_surfaces.immersion
-lake env lean -DwarningAsError=true wave3/free_surfaces/audit.lean
+lake build +free_surfaces.immersion
+lake env lean --root=conjectures -DwarningAsError=true conjectures/free_surfaces/audit.lean
 ```
 
 The [audit](audit.lean) checks both the connected-sum and embedding

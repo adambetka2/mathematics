@@ -70,6 +70,6 @@ first variation identity. All four theorems use only `propext`,
 `Classical.choice` and `Quot.sound`.
 
 ```sh
-lake build +wave3.analytic_targets.arbitrary
-lake env lean -DwarningAsError=true wave3/analytic_targets/audit.lean
+lake build +analytic_targets.arbitrary
+lake env lean --root=conjectures -DwarningAsError=true conjectures/analytic_targets/audit.lean
 ```

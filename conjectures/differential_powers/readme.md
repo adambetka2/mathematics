@@ -28,5 +28,5 @@ $d(yz)dz^{p-1}-dy\,d(z^2)dz^{p-2}/2$. [Vandermonde polarization](polarization.le
 expands both terms into powers, absorbing coefficients by complex roots.
 The primitives lie in the span of $y,z,yz,z^2$.
 
-Run `lake build wave3.differential_powers.proof` and
-`lake env lean -DwarningAsError=true wave3/differential_powers/audit.lean`.
+Run `lake build differential_powers.proof` and
+`lake env lean --root=conjectures -DwarningAsError=true conjectures/differential_powers/audit.lean`.

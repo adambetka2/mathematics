@@ -60,4 +60,4 @@ On a sufficiently small convex neighborhood the corresponding frame $A'$ of $Y$ 
 
 [Windows](lean/gromov/rigidity/windows.lean) checks that the Whitney approximation can be taken within immersions. [Manifold](lean/gromov/rigidity/manifold.lean) finishes the local assertion. [Continuation](../../methods/lean/gromov/unification/continuation.lean) strengthens the result to one motion on each connected open domain of comparison for the selected class in positive target dimension.
 
-For historical context see [Berger, Bryant and Griffiths, pp. 803–804](https://publications.ias.edu/sites/default/files/gausseq.pdf#page=2). The written quantifiers and historical priority merit independent review.
+For historical context see [Berger, Bryant and Griffiths, pp. 803–804](https://publications.ias.edu/sites/default/files/gausseq.pdf#page=2). **Published literature note:** Hanyu Liu ([`hexagon:2612.00183v1`](https://hexagonmath.org/2612.00183v1), 2 December 2026) proves global generic rigidity of smooth maps $M^n \to \mathbb{R}^q$ for $1 \le q < n(n+1)/2$.

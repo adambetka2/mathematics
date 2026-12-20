@@ -114,8 +114,8 @@ coordinate labels. The [audit](audit.lean) expands the periodicity and
 derivative requirements and lists the axioms of the main results.
 
 ```sh
-lake build +wave3.free_tori.proof +wave3.free_tori.classification
-lake env lean -DwarningAsError=true wave3/free_tori/audit.lean
+lake build +free_tori.proof +free_tori.classification
+lake env lean --root=conjectures -DwarningAsError=true conjectures/free_tori/audit.lean
 ```
 
 Both builds and the strict audit passed. The four audited theorems

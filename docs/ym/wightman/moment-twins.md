@@ -10,7 +10,7 @@ We distinguish three results. Lean checks the positive scalar spectra in section
 
 | Attempt | What survives | What prevents a disproof |
 |---|---|---|
-| A winding sign survives a large box | The [discrete gauge factor](../holonomy.md#counting-stationary-sectors) spoils an absolute thermal test | It can leave every original-field moment unchanged. Stationary weight is excluded from the target. |
+| A winding sign survives a large box | The [discrete gauge factor](../holonomy.md#two-ways-of-mistaking-a-vacuum-effect-for-mass) spoils an absolute thermal test | It can leave every original-field moment unchanged. Stationary weight is excluded from the target. |
 | Neighboring Wilson slices retain information | The [exchange test](slice-swap.md) defeats a one-step common-overlap argument even with vacuum weighting | At small fixed inverse coupling, the same model can retain that information and have a uniform lattice gap. |
 | A positive spectral tail reaches down to zero | Sections 1–4 preserve the entire short-distance expansion of a gapped two-point comparison and any chosen finite prefix of the stress test | A Gaussian completion fails the exact local charge identity in section 5. |
 | Attack the formal implication backwards | [The negation](../../../ym/lean/wightman/physical_decay_obstruction.lean) and [the joint obstruction](../../../ym/lean/wightman/physical_decay_joint.lean) check in Lean | No example here meets all realization, refinement and low-energy quantifiers. |

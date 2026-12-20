@@ -19,8 +19,8 @@ Here 84 allows all essential squares to have one fewer fixed color than the odd 
 Run from the root of the repository.
 
 ```sh
-uv run python -B ym/notes/gtg-dp/check.py
-lake env lean ym/notes/gtg-dp/Comparison.lean
+uv run python -B docs/ym/dp/check.py
+lake env lean docs/ym/dp/comparison.lean
 ```
 
 The Python scripts use only the standard library. The checker regenerates [cube.json](cube.json). The graph uses vertex IDs 0–7 for the corner pairs and 8–19 for the center pairs. A triple (i,j,t) gives an undirected edge with transport the t-th power of the chosen involution. Coefficients in the JSON file start at the constant term.

@@ -61,6 +61,6 @@ centers, or show that its errors beat the tolerances proved here.
 ## Check
 
 ```sh
-lake build +wave3.global_embedding.family
-lake env lean -DwarningAsError=true wave3/global_embedding/audit.lean
+lake build +global_embedding.family
+lake env lean --root=conjectures -DwarningAsError=true conjectures/global_embedding/audit.lean
 ```
