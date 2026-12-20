@@ -40,14 +40,4 @@ Unproven problems from the published literature only (formalizations of already-
 
 Licensed under the **MIT License** ([LICENSE](LICENSE)). Third-party Apache-2.0 specification modules under [ym/main/v2](ym/main/v2/) retain their original `LICENSE` and `NOTICE`.
 
-**Citation requirement:** If you reuse mathematical results, formalizations, frameworks, or theory building from this repository (including Gauge Tensor Geometry / dGTG, quantum rigidity & flexibility, coupling-flow strain, or formalized Gromov / De Leo / Yang–Mills proofs), cite this repository as:
-
-```bibtex
-@misc{betka2026mathematics,
-  author       = {Adam Betka},
-  title        = {mathematics: Formalized Differential Geometry, Nonlinear PDEs, and Yang--Mills Mass Gap},
-  year         = {2026},
-  howpublished = {\url{https://github.com/adambetka2/mathematics}},
-  note         = {Lean 4 formalizations and research notes}
-}
-```
+If you reuse mathematical results, formalizations, frameworks, or theory building from this repository (including dGTG, quantum rigidity & flexibility, coupling-flow strain, or formalized proofs), please credit **Adam Betka** ([adambetka.com](https://adambetka.com/) · [X @lowgmath](https://x.com/lowgmath)) and cite via [CITATION.cff](CITATION.cff) (or GitHub's **Cite this repository**).
