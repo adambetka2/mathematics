@@ -165,14 +165,12 @@ theorem kern_mass (pos : ∀ g, 0 ≤ A.E g) (plain : ∀ g, A.link g = 0) (x : 
       ∫ y, ∫ g, loose A s x y g ∂links ν V ∂links ν (V × Fin 3) := integral_mono (ci k₁) (ci k₂) h₁
   exact first.trans (swap.trans last).le
 
-/-- The vacuum level of a spatial grid with V sites is at most that of 3V
-independent plaquettes per link of time. -/
-theorem vacuum_le [ν.IsOpenPosMeasure] (pos : ∀ g, 0 ≤ A.E g) (plain : ∀ g, A.link g = 0)
-    (a b c : ℕ) {r : ℝ} (h : Line (table A ν a b c) r) :
-    r ≤ 2 * (3 * (2*a*(2*b)*(2*c) : ℕ) * log (weight A ν)) := by
+/-- Cutting a single temporal seam leaves three independent plaquette
+integrals per spatial site and remaining step. -/
+theorem cut_le [ν.IsOpenPosMeasure] (pos : ∀ g, 0 ≤ A.E g) (plain : ∀ g, A.link g = 0)
+    (a b c t : ℕ) (ht : 0 < t) :
+    table A ν a b c t ≤ (2*(t:ℝ)-1) * (3 * (2*a*(2*b)*(2*c) : ℕ) * log (weight A ν)) := by
   let J := weight A ν ^ (3 * Fintype.card (Cube (2*a) (2*b) (2*c)))
-  have w := weight_pos A (ν := ν)
-  have J0 : 0 < J := pow_pos w _
   have card : Fintype.card (Cube (2*a) (2*b) (2*c)) = 2*a*(2*b)*(2*c) := by
     simp [Cube, mul_assoc]
   have l : log J = 3 * (2*a*(2*b)*(2*c) : ℕ) * log (weight A ν) := by
@@ -180,8 +178,6 @@ theorem vacuum_le [ν.IsOpenPosMeasure] (pos : ∀ g, 0 ≤ A.E g) (plain : ∀ 
     rw [log_pow, card]
     push_cast
     ring
-  rw [← l]
-  refine level_le h (c := -log J) fun t ht => ?_
   have e : torus A ν (2*a) (2*b) (2*c) (2*t) ≤ J^(2*t-1) * 1 := by
     rw [torus_cyl, part_circle, show 2*t = (2*t-1)+1 by omega]
     refine circle_le (kern_cont A _) (fun x y => (kern_pos A _ x y).le) (fun x y => ?_)
@@ -202,9 +198,17 @@ theorem vacuum_le [ν.IsOpenPosMeasure] (pos : ∀ g, 0 ≤ A.E g) (plain : ∀ 
   rw [mul_one] at e
   have := log_le_log (torus_pos A (2*a) (2*b) (2*c) (2*t)) e
   rw [log_pow, Nat.cast_sub (by omega)] at this
-  change log (torus A ν (2*a) (2*b) (2*c) (2*t)) ≤ _
+  rw [l] at this
   push_cast at this ⊢
-  linarith only [this]
+  exact this
+
+/-- The vacuum level of a spatial grid with V sites is at most that of 3V
+independent plaquettes per link of time. -/
+theorem vacuum_le [ν.IsOpenPosMeasure] (pos : ∀ g, 0 ≤ A.E g) (plain : ∀ g, A.link g = 0)
+    (a b c : ℕ) {r : ℝ} (h : Line (table A ν a b c) r) :
+    r ≤ 2 * (3 * (2*a*(2*b)*(2*c) : ℕ) * log (weight A ν)) := by
+  refine level_le h (c := -(3 * (2*a*(2*b)*(2*c) : ℕ) * log (weight A ν))) fun t ht => ?_
+  linarith only [cut_le A (ν := ν) pos plain a b c t (by omega)]
 
 end Vacuum
 
@@ -324,21 +328,29 @@ theorem Sized.weight_le (H : Sized A ν) : ∃ K > 0, ∀ r > 0,
 
 variable [ν.IsMulLeftInvariant] [ν.IsMulRightInvariant] [ν.IsInvInvariant] [ν.IsOpenPosMeasure]
 
-/-- The two bounds at coupling ρ⁻⁴, with a constant independent of ρ. -/
-theorem Sized.excess_at (H : Sized A ν) {a b c t : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
-    (ht : 0 < t) : ∃ κ : ℝ, ∀ ρ, 0 < ρ → ρ ≤ H.r₀ → ∀ r,
-      Line (table (A.at (ρ^4)⁻¹) ν a b c) r →
-        κ - 2*(H.d*log ρ) ≤ table (A.at (ρ^4)⁻¹) ν a b c t - t*r := by
+/-- Four-volume in individual lattice sites. The table uses half lengths. -/
+def sites4 (a b c t : ℕ) : ℝ := ↑(2*a*(2*b*(2*c*(2*t))) : ℕ)
+
+/-- The entropy loss in both bounds is at most a constant per site.
+The four independent seam anchors give a surplus of half a group dimension
+times the log coupling above the common bulk term. -/
+theorem Sized.flat_bounds (H : Sized A ν) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {a b c t : ℕ}, 0 < a → 0 < b → 0 < c → 0 < t →
+      ∀ ρ, 0 < ρ → ρ ≤ H.r₀ → ∀ r, Line (table (A.at (ρ^4)⁻¹) ν a b c) r →
+      let V := sites4 a b c t
+      let z := H.d * log ρ
+      (6*V*z - 2*z - C*V ≤ table (A.at (ρ^4)⁻¹) ν a b c t) ∧
+      (t*r ≤ 6*V*z + C*V) ∧
+      (2*t*table (A.at (ρ^4)⁻¹) ν a b c t ≤ (2*(t:ℝ)-1)*(6*V*z+C*V)) := by
   obtain ⟨K,K0,hK⟩ := H.weight_le
+  let C := 4*|log H.c| + 8*H.β + |log H.C| + 3*|log K| + 1
+  have hb₀ := H.hβ
+  refine ⟨C, by unfold C; positivity, ?_⟩
+  intro a b c t ha hb hc ht ρ ρ0 hρ r line
   let n : ℕ := 2*a*(2*b*(2*c*(2*t)))
-  let L : ℕ := 2*a+2*b+2*c+2*t
   have n0 : 0 < n := by positivity
-  have L0 : (0:ℝ) < L := by exact_mod_cast (show 0 < L by omega)
   have hc₀ := H.hc
-  have hC₀ := H.hC
-  let C₁ := H.C * (2*L)^H.d
-  have C0 : 0 < C₁ := by positivity
-  refine ⟨4*n*log H.c - 8*n*H.β - (n-1)*log C₁ - 3*n*log K,fun ρ ρ0 hρ r line => ?_⟩
+  have C0 := H.hC
   let x := ρ^H.d
   have x0 : 0 < x := pow_pos ρ0 _
   have lx : log x = H.d*log ρ := log_pow _ _
@@ -362,10 +374,11 @@ theorem Sized.excess_at (H : Sized A ν) {a b c t : ℕ} (ha : 0 < a) (hb : 0 < 
     rw [H.plain, mul_zero, add_zero]
   -- lower bound for the partition function
   have card : Fintype.card (Sites (2*a) (2*b) (2*c) (2*t)) = n := by simp [Sites, n]
-  have low := (torusFrame (a := 2*a) (b := 2*b) (c := 2*c) (t := 2*t) (by omega) (by omega)
-    (by omega) (by omega)).part_ge (ν := ν) B Bl H.cont H.mul H.inv H.conj H.one (H.closed ρ)
-      (H.closed (ρ^2)) (H.mem _ (by positivity)) (r := ρ^2) (e := H.β) (by positivity)
-      (H.near _) H.hβ (fun p hp q hq v₁ h₁ v₂ h₂ v₃ h₃ v₄ h₄ => by
+  let F := torusFrame (a := 2*a) (b := 2*b) (c := 2*c) (t := 2*t) (by omega) (by omega)
+    (by omega) (by omega)
+  have low := F.part_ge_of_few (ν := ν) B Bl (H.closed ρ) (H.closed (ρ^2))
+    (H.mem _ (by positivity)) (F.tree_few (H.closed _)) H.hβ
+    (fun p hp q hq v₁ h₁ v₂ h₂ v₃ h₃ v₄ h₄ => by
         rw [BE]
         have := mul_le_mul_of_nonneg_left (H.square ρ ρ0 hρ p hp q hq v₁ h₁ v₂ h₂ v₃ h₃ v₄ h₄) i0.le
         refine this.trans_eq ?_
@@ -375,14 +388,14 @@ theorem Sized.excess_at (H : Sized A ν) {a b c t : ℕ} (ha : 0 < a) (hb : 0 < 
   have Q : H.c*x^2 ≤ ν.real (H.N (ρ^2)) := by
     have := H.lower (ρ^2) (by positivity) small
     rwa [← pow_mul, mul_comm 2, pow_mul] at this
-  have U : ν.real {y | H.δ y ≤ 2*L*ρ^2} ≤ C₁*x^2 := by
-    refine (H.upper (2*L*ρ^2) (by positivity)).trans_eq ?_
-    unfold C₁ x
-    rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm 2 H.d]
-    ring
+  have U : ν.real (H.N (ρ^2)) ≤ H.C*x^2 := by
+    have inc : H.N (ρ^2) ⊆ {y | H.δ y ≤ ρ^2} := fun y hy => H.near _ y hy
+    refine (measureReal_mono inc).trans ?_
+    have h := H.upper (ρ^2) (by positivity)
+    rwa [← pow_mul, mul_comm 2, pow_mul] at h
   have Z0 := torus_pos (ν := ν) B (2*a) (2*b) (2*c) (2*t)
   have low : (H.c*x)^4 * (H.c*x^2)^(n*4-4) * exp (-(n*4^2*H.β/2)) ≤
-      (C₁*x^2)^(n-1) * torus B ν (2*a) (2*b) (2*c) (2*t) := by
+      (H.C*x^2)^(n-1) * torus B ν (2*a) (2*b) (2*c) (2*t) := by
     refine le_trans ?_ (low.trans ?_)
     · refine mul_le_mul_of_nonneg_right ?_ (exp_pos _).le
       exact mul_le_mul (pow_le_pow_left₀ (by positivity) P _)
@@ -423,10 +436,41 @@ theorem Sized.excess_at (H : Sized A ν) {a b c t : ℕ} (ha : 0 < a) (hb : 0 < 
     refine (le_of_eq ?_).trans this
     rw [nr]
     ring
-  change _ ≤ log (torus B ν (2*a) (2*b) (2*c) (2*t)) - t*r
+  change 6*(n:ℝ)*(H.d*log ρ) - 2*(H.d*log ρ) - C*n ≤
+    log (torus B ν (2*a) (2*b) (2*c) (2*t)) ∧ t*r ≤ 6*(n:ℝ)*(H.d*log ρ) + C*n ∧
+    2*t*table B ν a b c t ≤ (2*(t:ℝ)-1)*(6*n*(H.d*log ρ)+C*n)
   rw [← lx]
   push_cast at logs
-  linarith only [logs,v]
+  have nn : (1:ℝ) ≤ n := by exact_mod_cast n0
+  have left : -(C*n) ≤ 4*n*log H.c - 8*n*H.β - (n-1)*log H.C := by
+    unfold C
+    linarith only [mul_le_mul_of_nonneg_left (neg_abs_le (log H.c)) (by positivity : 0 ≤ (n:ℝ)),
+      mul_le_mul_of_nonneg_left (le_abs_self (log H.C)) (sub_nonneg.mpr nn),
+      abs_nonneg (log H.C), mul_nonneg (abs_nonneg (log K)) (by positivity : 0 ≤ (n:ℝ)), nn]
+  have right : 3*log K ≤ C := by
+    unfold C
+    linarith only [le_abs_self (log K),abs_nonneg (log H.c),abs_nonneg (log H.C),hb₀]
+  have main : 3*(n:ℝ)*(log K + 2*log x) ≤ 6*n*log x + C*n := by
+    linarith only [mul_le_mul_of_nonneg_right right (by positivity : 0 ≤ (n:ℝ))]
+  refine ⟨by linarith only [logs,left],v.trans main,?_⟩
+  have t1 : (1:ℝ) ≤ t := by exact_mod_cast ht
+  have gap : 0 ≤ 2*(t:ℝ)-1 := by linarith
+  refine (mul_le_mul_of_nonneg_left (cut_le B (ν := ν) B0 Bl a b c t ht)
+    (by positivity : (0:ℝ) ≤ 2*t)).trans ?_
+  have hi := (mul_le_mul_of_nonneg_left lw (by positivity : (0:ℝ) ≤ 3*n)).trans main
+  refine (le_of_eq ?_).trans (mul_le_mul_of_nonneg_left hi gap)
+  rw [nr]
+  ring
+
+/-- The two bounds at coupling ρ⁻⁴, with a constant independent of ρ. -/
+theorem Sized.excess_at (H : Sized A ν) {a b c t : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (ht : 0 < t) : ∃ κ : ℝ, ∀ ρ, 0 < ρ → ρ ≤ H.r₀ → ∀ r,
+      Line (table (A.at (ρ^4)⁻¹) ν a b c) r →
+        κ - 2*(H.d*log ρ) ≤ table (A.at (ρ^4)⁻¹) ν a b c t - t*r := by
+  obtain ⟨C,_,h⟩ := H.flat_bounds
+  refine ⟨-2*C*sites4 a b c t, fun ρ hp hs r line => ?_⟩
+  obtain ⟨lo,hi,_⟩ := h ha hb hc ht ρ hp hs r line
+  linarith only [lo,hi]
 
 /-- **The thermal excess grows like the logarithm of the coupling.** Here d is
 the dimension of the group. The box is fixed. -/

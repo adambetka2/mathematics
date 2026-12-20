@@ -350,19 +350,79 @@ def torusFrame {a b c t : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (ht : 0 < 
     · obtain ⟨q,h₁,h₂,h₃⟩ := back x hx
       exact ⟨(q,y,z,s),0,h₁,congrArg (fun q => (q,y,z,s)) h₂,by dsimp only; omega⟩
 
+/-- Integrate a leaf of the tree last. Each site other than the base costs
+one independent Haar factor, regardless of its distance from the base. -/
+theorem Frame.tree_few (F : Frame u L) {P Q : Set G} (hQ : IsClosed Q)
+    (U : W × ι → G) :
+    links ν W {g | act u g U ∈ F.seeds P Q} ≤ ν Q ^ (Fintype.card W - 1) := by
+  let D (s : Finset W) : Set (W → G) := {g | ∀ q i, ¬ F.wrap (q,i) →
+    u i q ∈ s → F.level q < F.level (u i q) → act u g U (q,i) ∈ Q}
+  have closed (s : Finset W) : IsClosed (D s) := by
+    have e : D s = ⋂ q, ⋂ i, ⋂ (_ : ¬ F.wrap (q,i)), ⋂ (_ : u i q ∈ s),
+        ⋂ (_ : F.level q < F.level (u i q)), (fun g => act u g U (q,i)) ⁻¹' Q := by
+      ext g
+      simp [D]
+    rw [e]
+    refine isClosed_iInter fun q => isClosed_iInter fun i => isClosed_iInter fun _ =>
+      isClosed_iInter fun _ => isClosed_iInter fun _ => hQ.preimage ?_
+    unfold act
+    fun_prop
+  have bound (s : Finset W) (hs : F.base ∉ s) : links ν W (D s) ≤ ν Q ^ s.card := by
+    induction s using Finset.strongInductionOn with
+    | _ s ih =>
+      rcases s.eq_empty_or_nonempty with rfl|hne
+      · simp only [Finset.card_empty, pow_zero]; exact prob_le_one
+      obtain ⟨p,hp,top⟩ := Finset.exists_max_image s F.level hne
+      obtain ⟨q,i,off,eq,lt⟩ := F.step p (by rintro rfl; exact hs hp)
+      have ne : q ≠ p := fun e => lt.ne (congrArg F.level e)
+      let C : Finset W := {p}
+      let mix := fun v : (W → G) × (W → G) => C.piecewise v.2 v.1
+      have m : MeasurePreserving mix ((links ν W).prod (links ν W)) (links ν W) := by
+        convert (mixed (ν := ν) C).comp Measure.measurePreserving_swap
+        rfl
+      have sec (g : W → G) : links ν W (Prod.mk g ⁻¹' (mix ⁻¹' D s)) ≤
+          (D (s.erase p)).indicator (fun _ => ν Q) g := by
+        by_cases hg : g ∈ D (s.erase p)
+        · rw [indicator_of_mem hg]
+          let a := g q * U (q,i)
+          have sub : Prod.mk g ⁻¹' (mix ⁻¹' D s) ⊆
+              (fun h => a * (h p)⁻¹) ⁻¹' Q := by
+            intro h hh
+            have he := hh q i off (eq.symm ▸ hp) (by rwa [eq])
+            simpa [act,mix,C,Finset.piecewise,eq,ne,a] using he
+          refine (measure_mono sub).trans_eq ?_
+          exact ((measurePreserving_mul_left ν a).comp ((Measure.measurePreserving_inv ν).comp
+            (measurePreserving_eval _ p))).measure_preimage hQ.measurableSet.nullMeasurableSet
+        · rw [indicator_of_notMem hg]
+          refine (measure_mono_null (fun h hh => hg ?_) measure_empty).le
+          intro w j hw hj hl
+          obtain ⟨n,mj⟩ := Finset.mem_erase.mp hj
+          have nw : w ≠ p := fun e => (not_lt.mpr (top _ mj)) (e ▸ hl)
+          simpa [act,mix,C,Finset.piecewise,n,nw] using hh w j hw mj hl
+      rw [← m.measure_preimage (closed s).measurableSet.nullMeasurableSet,
+        Measure.prod_apply (m.measurable (closed s).measurableSet)]
+      refine (lintegral_mono sec).trans ?_
+      rw [lintegral_indicator (closed _).measurableSet, setLIntegral_const]
+      refine (mul_le_mul_right (ih _ (Finset.erase_ssubset hp)
+        (fun h => hs (Finset.mem_of_mem_erase h))) _).trans_eq ?_
+      rw [← pow_succ', Finset.card_erase_add_one hp]
+  refine (measure_mono (t := D (Finset.univ.erase F.base)) ?_).trans ?_
+  · intro g hg q i off _ _
+    have h := hg.2 (q,i)
+    simpa [Frame.anchor,off] using h
+  · simpa [Finset.card_erase_of_mem] using bound (Finset.univ.erase F.base) (by simp)
+
 /-- **Lower bound for the partition function.** Here P and Q are balls for the
 seam links and for all other links. A field among the seeds has all plaquette
 energies at most e. -/
-theorem Frame.part_ge (F : Frame u L) (A : Action G) (plain : ∀ g, A.link g = 0)
-    {δ : G → ℝ} (cont : Continuous δ)
-    (mul : ∀ g h, δ (g*h) ≤ δ g + δ h) (inv : ∀ g, δ g⁻¹ = δ g)
-    (conj : ∀ g h, δ (h*g*h⁻¹) = δ g) (one : δ 1 = 0) {P Q : Set G} (hP : IsClosed P)
-    (hQ : IsClosed Q) (one' : 1 ∈ Q) {r e : ℝ} (hr : 0 ≤ r) (near : ∀ g ∈ Q, δ g ≤ r)
+theorem Frame.part_ge_of_few (F : Frame u L) (A : Action G) (plain : ∀ g, A.link g = 0)
+    {P Q : Set G} (hP : IsClosed P) (hQ : IsClosed Q) (one' : 1 ∈ Q) {e : ℝ}
+    {B : Set G} (few : ∀ U, links ν W {g | act u g U ∈ F.seeds P Q} ≤ ν B ^ (Fintype.card W - 1))
     (e0 : 0 ≤ e) (square : ∀ a ∈ insert 1 P, ∀ b ∈ insert 1 P, ∀ v₁ ∈ Q, ∀ v₂ ∈ Q, ∀ v₃ ∈ Q,
       ∀ v₄ ∈ Q, A.E (a*v₁ * (b*v₂) * (a*v₃)⁻¹ * (b*v₄)⁻¹) ≤ e) :
     ν.real P ^ Fintype.card ι * ν.real Q ^ (Fintype.card (W × ι) - Fintype.card ι) *
         exp (-(Fintype.card W * (Fintype.card ι)^2 * e / 2)) ≤
-      ν.real {x | δ x ≤ 2*L*r} ^ (Fintype.card W - 1) * part A ν u := by
+      ν.real B ^ (Fintype.card W - 1) * part A ν u := by
   let S : Set (W × ι → G) := {U | ∀ p i j, A.E (hol u U p i j) ≤ e}
   have hS : IsClosed S := by
     have id : S = ⋂ p, ⋂ i, ⋂ j, {U | A.E (hol u U p i j) ≤ e} := by
@@ -400,7 +460,7 @@ theorem Frame.part_ge (F : Frame u L) (A : Action G) (plain : ∀ g, A.link g = 
     have := flat _ h p i j
     rwa [hol_act F.comm, A.cyc, ← mul_assoc, inv_mul_cancel, one_mul] at this
   have v := orbit_volume (ν := ν) (F.seeds_closed hP hQ) hS.measurableSet sub
-    (F.few cont mul inv conj one hr near)
+    few
   have v := ENNReal.toReal_mono (by finiteness) ((F.seeds_volume (ν := ν) hP hQ one').trans v)
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_pow,
     ENNReal.toReal_pow] at v
@@ -424,10 +484,25 @@ theorem Frame.part_ge (F : Frame u L) (A : Action G) (plain : ∀ g, A.link g = 
       _ = _ := by
         simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
-  have q0 : 0 ≤ ν.real {x | δ x ≤ 2*L*r} ^ (Fintype.card W - 1) := by positivity
+  have q0 : 0 ≤ ν.real B ^ (Fintype.card W - 1) := by positivity
   calc
     _ ≤ _ := mul_le_mul_of_nonneg_right v (exp_pos _).le
     _ = _ := mul_assoc _ _ _
     _ ≤ _ := mul_le_mul_of_nonneg_left low q0
+
+/-- **Lower bound for the partition function.** Here P and Q are balls for the
+seam links and for all other links. A field among the seeds has all plaquette
+energies at most e. -/
+theorem Frame.part_ge (F : Frame u L) (A : Action G) (plain : ∀ g, A.link g = 0)
+    {δ : G → ℝ} (cont : Continuous δ)
+    (mul : ∀ g h, δ (g*h) ≤ δ g + δ h) (inv : ∀ g, δ g⁻¹ = δ g)
+    (conj : ∀ g h, δ (h*g*h⁻¹) = δ g) (one : δ 1 = 0) {P Q : Set G} (hP : IsClosed P)
+    (hQ : IsClosed Q) (one' : 1 ∈ Q) {r e : ℝ} (hr : 0 ≤ r) (near : ∀ g ∈ Q, δ g ≤ r)
+    (e0 : 0 ≤ e) (square : ∀ a ∈ insert 1 P, ∀ b ∈ insert 1 P, ∀ v₁ ∈ Q, ∀ v₂ ∈ Q, ∀ v₃ ∈ Q,
+      ∀ v₄ ∈ Q, A.E (a*v₁ * (b*v₂) * (a*v₃)⁻¹ * (b*v₄)⁻¹) ≤ e) :
+    ν.real P ^ Fintype.card ι * ν.real Q ^ (Fintype.card (W × ι) - Fintype.card ι) *
+        exp (-(Fintype.card W * (Fintype.card ι)^2 * e / 2)) ≤
+      ν.real {x | δ x ≤ 2*L*r} ^ (Fintype.card W - 1) * part A ν u := by
+  exact F.part_ge_of_few A plain hP hQ one' (F.few cont mul inv conj one hr near) e0 square
 
 end YMMassGap.Torus
