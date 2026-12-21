@@ -4,6 +4,7 @@ public import ym_mass_gap.scale_anomaly.landau_shield
 public import ym_mass_gap.scale_anomaly.haar_zero_defect
 public import ym_mass_gap.scale_anomaly.strain_compensation
 public import ym_mass_gap.scale_anomaly.nonlocal_strain_revisit
+public import ym_mass_gap.scale_anomaly.iwf_obstructions_and_duality
 public import ym_mass_gap.clay_track
 public import ym_mass_gap.multiscale_polymer
 public import ym_mass_gap.nonabelian_rigidity.su2_spectral_gap

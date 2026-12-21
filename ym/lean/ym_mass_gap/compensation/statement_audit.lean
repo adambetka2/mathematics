@@ -304,3 +304,161 @@ example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {e₀ e₁ 
     (∀ s : ℝ, 0 < s →
       2 * Real.sqrt 3 ≤ mass (su2PlaqLower h₀ h₁ orth) (su2PlaqUpper h₀ h₁ orth) s) :=
   su2_one_plaquette_2level_exact h₀ h₁ orth
+
+/-! ## Generalized Diffeomorphism Strain & Stochastic Langevin-Semigroup Flow (`nonlocal_semigroup_flow.lean`) -/
+
+-- Generalized connection-independent covariant diffeomorphism horizontal strain.
+example {D : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (Ξ D_op : Fin D → V →ₗ[ℝ] V) (J : Fin D → Fin D → V →ₗ[ℝ] V)
+    (hD_anti : ∀ (ν : Fin D) (u w : V), ⟪D_op ν u, w⟫ = -⟪u, D_op ν w⟫)
+    (hΞ_symm : ∀ (ν : Fin D) (u w : V), ⟪Ξ ν u, w⟫ = ⟪u, Ξ ν w⟫)
+    (hJ_symm : ∀ (μ ν : Fin D) (u w : V), ⟪J μ ν u, w⟫ = ⟪u, J μ ν w⟫)
+    (hcomm : ∀ (μ ν : Fin D) (u : V), D_op μ (Ξ ν u) - Ξ ν (D_op μ u) = J μ ν u)
+    {a : Fin D → V} (hhoriz : ∑ μ : Fin D, D_op μ (a μ) = 0) :
+    ∑ μ : Fin D, ⟪a μ, ∑ ν : Fin D, Ξ ν (D_op ν (a μ) - D_op μ (a ν))⟫ =
+      (∑ μ : Fin D, ∑ ν : Fin D, (1 / 2 : ℝ) * (⟪a μ, J μ ν (a ν)⟫ + ⟪a μ, J ν μ (a ν)⟫)) -
+      (1 / 2 : ℝ) * (∑ μ : Fin D, ∑ ν : Fin D, ⟪a μ, J ν ν (a μ)⟫) :=
+  covariant_diffeo_horizontal_strain Ξ D_op J hD_anti hΞ_symm hJ_symm hcomm hhoriz
+
+-- Periodic-torus discrete divergence obstruction (zero mean dilation).
+example {D L : ℕ} [NeZero L] (ξ : Fin D → (Fin D → ZMod L) → ℝ) :
+    (∑ x : Fin D → ZMod L, ∑ μ : Fin D,
+      (ξ μ (Function.update x μ (x μ + 1)) - ξ μ x)) = 0 ∧
+    ∀ c : ℝ,
+      (∀ x : Fin D → ZMod L,
+        (∑ μ : Fin D, (ξ μ (Function.update x μ (x μ + 1)) - ξ μ x)) = c) →
+      c = 0 :=
+  periodic_torus_diffeo_zero_mean_dilation ξ
+
+-- Exact fourth-moment Dirichlet identities for any eigenmode C.H h = f • h.
+example {Link A : Type} [Fintype Link] [CommRing A] [Algebra ℝ A] {d : ℕ}
+    (C : YMMassGap.Vacuum.Magnetic.Core (YMMassGap.QuantumRigidity.LieAxis Link d) A)
+    {h : A} {f : ℝ} (heig : C.H h = f • h) :
+    C.avg ((h * h) * YMMassGap.Vacuum.Magnetic.grad C.X h h) = (f / 3) * C.avg (h * h * h * h) ∧
+    C.avg (YMMassGap.Vacuum.Magnetic.grad C.X (h * h) (h * h)) =
+      (4 * f / 3) * C.avg (h * h * h * h) :=
+  core_eigenmode_fourth_moment_dirichlet C heig
+
+-- Sharp half-compressed logarithmic mixing-time IR closure.
+example {f M₄ V_P ε : ℝ} (hf : 0 < f) (hM₄ : 0 < M₄) (hVP : 0 < V_P) (hε : 0 < ε) :
+    let T_star := (1 / f) * max (1 / 2) (Real.log (Real.sqrt (M₄ * V_P) / (2 * Real.sqrt 3 * ε)))
+    1 / (2 * f) ≤ T_star ∧
+    (1 / (2 * Real.sqrt 3)) * Real.sqrt (M₄ * V_P) * Real.exp (-f * T_star) ≤ ε ∧
+    ∀ {S_HF S_Lang : ℝ},
+      S_HF ≤ S_Lang + ((1 / (2 * Real.sqrt 3)) * Real.sqrt (M₄ * V_P) * Real.exp (-f * T_star)) * f →
+      S_HF ≤ S_Lang + ε * f :=
+  logarithmic_mixing_time_ir_closure_sharp hf hM₄ hVP hε
+
+-- End-to-end 4D SU(2) Langevin-semigroup bridge to HasContinuousGap & Axis.SmallMean.
+example {S : ContinuousOSSystem} {D : ℕ → DiscreteOSSystem} {a m β : ℕ → ℝ}
+    (hScale : Survival.Scaling S D a)
+    (hTransfer : ∀ k, HasTransferGap (osTransfer (D k)) (osVac (D k)) (m k))
+    {f S_HF S_Lang M₄ V_P ε : ℝ → ℝ} {q β₀ a₀ : ℝ}
+    (hβ₀_pos : 0 < β₀) (hβ₀_lt : β₀ < Real.sqrt 3 / 9) (ha₀ : 0 < a₀)
+    (hβ_ge : ∀ k, β₀ ≤ β k)
+    (hanchor : 3 * (1 - 3 * Real.sqrt 3 * β₀) ≤ f β₀)
+    (df : ∀ k, ∀ u ∈ Icc β₀ (β k), HasDerivAt f (-2 * S_HF u) u)
+    (hf_pos : ∀ k, ∀ u ∈ Icc β₀ (β k), 0 < f u)
+    (hM₄_pos : ∀ k, ∀ u ∈ Icc β₀ (β k), 0 < M₄ u)
+    (hVP_pos : ∀ k, ∀ u ∈ Icc β₀ (β k), 0 < V_P u)
+    (hε_pos : ∀ k, ∀ u ∈ Icc β₀ (β k), 0 < ε u)
+    (hsplit : ∀ k, ∀ u ∈ Icc β₀ (β k),
+      S_HF u ≤ S_Lang u +
+        ((1 / (2 * Real.sqrt 3)) * Real.sqrt (M₄ u * V_P u) *
+          Real.exp (-f u * langevinMixingTime (f u) (M₄ u) (V_P u) (ε u))) * f u)
+    (hlang_bd : ∀ k, ∀ u ∈ Icc β₀ (β k),
+      S_Lang u + ε u * f u ≤ (3 * Real.pi ^ 2 / 11 + q / (2 * u)) * f u)
+    (hTune : ∀ k, a k ≤ a₀ * (β₀ / β k) ^ (q / 2) *
+      Real.exp (-(3 * Real.pi ^ 2 / 11) * (β k - β₀)))
+    (hMass : ∀ k, Real.sqrt (f (β k)) ≤ m k) :
+    0 < Real.sqrt (3 * (1 - 3 * Real.sqrt 3 * β₀)) / a₀ ∧
+    HasContinuousGap (osContSemigroup S) (osContVac S)
+      (Real.sqrt (3 * (1 - 3 * Real.sqrt 3 * β₀)) / a₀) ∧
+    ∀ (S₀ : OSContHilbert S →L[ℝ] OSContHilbert S),
+      S₀ (osContVac S) = 0 → (∀ x, ⟪osContVac S, S₀ x⟫ = 0) →
+      Tendsto (fun L : ℝ => ‖paddedOpReal (osContSemigroup S) S₀ L‖) atTop (𝓝 0) ∧
+      ∀ L₀ : ℝ, 0 < L₀ →
+        Axis.SmallMean (fun j : ℕ => ‖paddedOpReal (osContSemigroup S) S₀ (L₀ * (2 : ℝ) ^ j)‖) :=
+  su2_langevin_semigroup_to_continuum_gap_and_shear hScale hTransfer hβ₀_pos hβ₀_lt ha₀ hβ_ge
+    hanchor df hf_pos hM₄_pos hVP_pos hε_pos hsplit hlang_bd hTune hMass
+
+-- All-beta-to-infinity O(1/beta^2) UV-defect absorption across all compact simple gauge groups.
+example (g : Gauge)
+    {f S_HF S_Lang M₄ V_P ε : ℝ → ℝ} {κ q β₀ f₀ a₀ C_UV : ℝ}
+    (hκ : 0 < κ) (hβ₀ : 0 < β₀) (hf₀ : 0 < f₀) (ha₀ : 0 < a₀) (hC : 0 ≤ C_UV)
+    (hanchor : f₀ ≤ f β₀)
+    (df : ∀ β ∈ Ici β₀, HasDerivAt f (-2 * S_HF β) β)
+    (hf_pos : ∀ β ∈ Ici β₀, 0 < f β)
+    (hM₄_pos : ∀ β ∈ Ici β₀, 0 < M₄ β)
+    (hVP_pos : ∀ β ∈ Ici β₀, 0 < V_P β)
+    (hε_pos : ∀ β ∈ Ici β₀, 0 < ε β)
+    (hsplit : ∀ β ∈ Ici β₀,
+      S_HF β ≤ S_Lang β +
+        ((1 / (2 * Real.sqrt 3)) * Real.sqrt (M₄ β * V_P β) *
+          Real.exp (-f β * langevinMixingTime (f β) (M₄ β) (V_P β) (ε β))) * f β)
+    (hlang_bd : ∀ β ∈ Ici β₀,
+      S_Lang β + ε β * f β ≤
+        (1 / (2 * κ * (11 * g.ca / (48 * Real.pi ^ 2))) + q / (2 * β) + C_UV / β ^ 2) * f β) :
+    ∀ β ∈ Ici β₀,
+      f₀ * Real.exp (-2 * (C_UV / β₀)) * (β₀ / β) ^ q *
+          Real.exp (-(β - β₀) / (κ * (11 * g.ca / (48 * Real.pi ^ 2)))) ≤ f β ∧
+      (Real.sqrt f₀ * Real.exp (-(C_UV / β₀)) / a₀) *
+          (a₀ * (β₀ / β) ^ (q / 2) *
+            Real.exp (-(β - β₀) / (2 * κ * (11 * g.ca / (48 * Real.pi ^ 2))))) ≤
+        Real.sqrt (f β) :=
+  all_beta_infinity_of_inv_sq_uv_defect g hκ hβ₀ hf₀ ha₀ hC hanchor df hf_pos hM₄_pos hVP_pos
+    hε_pos hsplit hlang_bd
+
+-- Non-Abelian Ricci-assisted strain margin (cA > 0 for SU(N) vs 0 for U(1)).
+example {Link A : Type} [Fintype Link] [CommRing A] [Algebra ℝ A] {d : ℕ}
+    {L : Gromov.Physics.YangMills.MetricLieAlg d} {cA : ℝ}
+    {C : YMMassGap.Vacuum.Magnetic.Core (YMMassGap.QuantumRigidity.LieAxis Link d) A}
+    (hF : YMMassGap.QuantumRigidity.LieFrame L C)
+    (hcas : YMMassGap.HasAdjointCasimir L cA)
+    {h P_c P_rem u_T : A} {f η C_crit : ℝ}
+    (hcA : 0 ≤ cA) (heig : C.H h = f • h) (hcont : C.H u_T = P_c - P_rem)
+    (hcorr : C.avg ((h * h - 1) * (P_c - P_rem)) ≤ -(η * f))
+    (hBM : (1 / 2 : ℝ) * (∑ i : YMMassGap.QuantumRigidity.LieAxis Link d,
+        ∑ j : YMMassGap.QuantumRigidity.LieAxis Link d,
+        C.avg (h * (C.X i (C.X j h) + C.X j (C.X i h)) *
+          (C.X i (C.X j u_T) + C.X j (C.X i u_T)))) -
+      2 * (∑ i : YMMassGap.QuantumRigidity.LieAxis Link d,
+        ∑ j : YMMassGap.QuantumRigidity.LieAxis Link d,
+        C.avg (h * (C.X i (C.X j C.ℓ) + C.X j (C.X i C.ℓ)) * (C.X i h * C.X j u_T))) ≤
+      (C_crit + (cA / 4) * η) * f) :
+    YMMassGap.QuantumRigidity.CouplingFlowStrain.strainForm C (fun i => C.X i u_T) h ≤
+      C_crit * f :=
+  nonabelian_ricci_assisted_strain_margin hF hcas hcA heig hcont hcorr hBM
+
+/-! ## Pythagorean Fiber-Poisson Two-Scale RG Lift (`two_scale_rg_lift.lean`) -/
+
+-- Pythagorean fiber-Poisson transport lift annihilates covariance error and sqrt loss.
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v_horiz v_vert g : E) (Cov_psi : ℝ)
+    (horth : ⟪v_horiz, v_vert⟫ = 0) (hcancel : Cov_psi = -⟪v_vert, g⟫) :
+    (⟪v_horiz, g⟫ + Cov_psi) ^ 2 ≤ (‖v_horiz‖ ^ 2 + ‖v_vert‖ ^ 2) * ‖g‖ ^ 2 :=
+  pythagorean_fiber_poisson_transport_lift.1 v_horiz v_vert g Cov_psi horth hcancel
+
+-- Infinite 4D step-scaling RG ladder to beta_k -> infinity wired into HasContinuousGap & Axis.SmallMean.
+example {S : ContinuousOSSystem} {D : ℕ → DiscreteOSSystem} {a m f κ : ℕ → ℝ}
+    (hScale : Survival.Scaling S D a)
+    (hTransfer : ∀ k, HasTransferGap (osTransfer (D k)) (osVac (D k)) (m k))
+    {C β₀ Δβ κ₀ a₀ : ℝ}
+    (hC : 0 ≤ C) (hβ₀ : 0 < β₀) (hΔβ : 0 < Δβ) (hκ₀ : 0 < κ₀) (ha₀ : 0 < a₀)
+    (hf_pos : ∀ k : ℕ, 0 < f k)
+    (hκ_ge : ∀ k : ℕ, κ₀ ≤ κ k)
+    (hrec : ∀ k : ℕ,
+      1 / f (k + 1) ≤ (4 * (1 + C / (β₀ + (k : ℝ) * Δβ) ^ 2)) / f k + 1 / κ k)
+    (hTune : ∀ k : ℕ, a k ≤ a₀ / (2 : ℝ) ^ k)
+    (hMass : ∀ k : ℕ, Real.sqrt (f k) ≤ m k) :
+    let B₁ := C * (1 / β₀ ^ 2 + 1 / (β₀ * Δβ))
+    let Δ := Real.exp (-B₁ / 2) / (a₀ * Real.sqrt (1 / f 0 + 1 / (3 * κ₀)))
+    0 < Δ ∧
+    HasContinuousGap (osContSemigroup S) (osContVac S) Δ ∧
+    ∀ (S₀ : OSContHilbert S →L[ℝ] OSContHilbert S),
+      S₀ (osContVac S) = 0 → (∀ x, ⟪osContVac S, S₀ x⟫ = 0) →
+      Tendsto (fun L : ℝ => ‖paddedOpReal (osContSemigroup S) S₀ L‖) atTop (𝓝 0) ∧
+      ∀ L₀ : ℝ, 0 < L₀ →
+        Axis.SmallMean (fun j : ℕ => ‖paddedOpReal (osContSemigroup S) S₀ (L₀ * (2 : ℝ) ^ j)‖) :=
+  two_scale_rg_ladder_to_continuum_gap_and_shear hScale hTransfer hC hβ₀ hΔβ hκ₀ ha₀ hf_pos hκ_ge
+    hrec hTune hMass

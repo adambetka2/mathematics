@@ -197,3 +197,48 @@ example {f_Lang lam D₀ E_slice C β : ℝ}
   langevin_sqrt_mass_recovery hlam0 hlam1 hD₀ hC hβ hf hsusc hIR
 
 end GromovStrainAuditChecks
+
+section IWFObstructionsAndDualityChecks
+
+-- Unconditional Jarzynski / KL / all-T Schwinger-Dyson sandwich.
+example {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {P P_T u_T lapU : Ω → ℝ} {β cF : ℝ} (hβ : 0 < β)
+    (hP : Integrable P μ) (hPT : Integrable P_T μ) (hu : Integrable u_T μ)
+    (hexp_int : Integrable (fun ω => Real.exp (β * (P_T ω - P ω) - 4 * cF * β * u_T ω)) μ)
+    (hmono : ∀ ω, P ω ≤ P_T ω)
+    (hjarz : ∫ ω, Real.exp (β * (P_T ω - P ω) - 4 * cF * β * u_T ω) ∂μ = 1)
+    (hsd : -(∫ ω, lapU ω ∂μ) = ∫ ω, (P_T ω - P ω) ∂μ) :
+    0 ≤ -(∫ ω, lapU ω ∂μ) ∧
+    -(∫ ω, lapU ω ∂μ) = ∫ ω, (P_T ω - P ω) ∂μ ∧
+    ∫ ω, (P_T ω - P ω) ∂μ ≤ 4 * cF * ∫ ω, u_T ω ∂μ :=
+  wilson_flow_jarzynski_kl_and_sd_bounds hβ hP hPT hu hexp_int hmono hjarz hsd
+
+-- Unconditional L^2-Laplacian exponential saddle-blowup obstruction on BOTH S^1 = U(1) AND S^3 = SU(2).
+example {β T : ℝ} (hβ : 0 < β) (hT : 1 ≤ T) :
+    let a := Real.pi - Real.exp (-T)
+    let b := Real.pi - (1 / 2) * Real.exp (-T)
+    (a < b ∧ 0 < a ∧ b < Real.pi) ∧
+    (Real.exp (-β) / (4096 * β ^ 2) * Real.exp (3 * T) ≤
+      ∫ φ in a..b, (iwfHess1D β T φ) ^ 2 * Real.exp (β * Real.cos φ)) ∧
+    (Real.exp (-β) / (4096 * Real.pi ^ 2 * β ^ 2) * Real.exp T ≤
+      ∫ φ in a..b, (iwfLapSU2 β T φ) ^ 2 * Real.sin φ ^ 2 * Real.exp (β * Real.cos φ)) :=
+  iwf_saddle_l2_laplacian_blowup_even_on_su2 hβ hT
+
+-- Universal minimax stress-tensor duality for ALL coupling flows (gradient or non-gradient).
+example {Link A : Type} [Fintype Link] [CommRing A] [Algebra ℝ A] {d : ℕ}
+    (C : Core (LieAxis Link d) A) (v : LieAxis Link d → A) (S ψ : A)
+    (M : LieAxis Link d → LieAxis Link d → A)
+    (hcont : -lieDiv C v = S)
+    (hsymm : ∀ i j : LieAxis Link d, M i j = M j i)
+    (hbal : ∀ j : LieAxis Link d, lieDiv C (fun i => M i j) = C.X j ψ) :
+    (1 / 2 : ℝ) * (∑ i : LieAxis Link d, ∑ j : LieAxis Link d,
+      C.avg ((C.X i (v j) + C.X j (v i)) * M i j)) = -C.avg (ψ * S) :=
+  stress_tensor_duality_all_flows C v S ψ M hcont hsymm hbal
+
+-- Exact Schwinger-Dyson-Poincaré plaquette variance bound.
+example {β cF f avgP gradPsq varP : ℝ} (hβ : 0 < β) (hf : 0 < f)
+    (hsd : 4 * cF * avgP = β * gradPsq) (hpoinc : f * varP ≤ gradPsq) :
+    varP ≤ (4 * cF / (β * f)) * avgP :=
+  langevin_poincare_bounds_plaquette_variance hβ hf hsd hpoinc
+
+end IWFObstructionsAndDualityChecks

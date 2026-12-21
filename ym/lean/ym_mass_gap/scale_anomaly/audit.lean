@@ -89,3 +89,19 @@ import ym_mass_gap.scale_anomaly
 #print axioms YMMassGap.ScaleAnomaly.integrated_wilson_flow_continuity_and_sd
 #print axioms YMMassGap.ScaleAnomaly.langevin_sqrt_mass_recovery
 #print axioms YMMassGap.ScaleAnomaly.su2_langevin_horizontal_headroom
+
+-- Module 8: Exact Liouville-IWF, Saddle-Blowup Obstructions, Morse Elevation & Minimax Duality
+#print axioms YMMassGap.ScaleAnomaly.wilson_flow_liouville_jacobian_exact
+#print axioms YMMassGap.ScaleAnomaly.wilson_flow_jarzynski_kl_and_sd_bounds
+#print axioms YMMassGap.ScaleAnomaly.generalized_time_dependent_iwf_continuity
+#print axioms YMMassGap.ScaleAnomaly.langevin_pullback_cancels_laplacian_iff
+#print axioms YMMassGap.ScaleAnomaly.damped_iwf_continuity_and_strain_split
+#print axioms YMMassGap.ScaleAnomaly.iterated_iwf_telescoping
+#print axioms YMMassGap.ScaleAnomaly.exact_circle_su2_iwf_closed_form_and_saddle_blowup
+#print axioms YMMassGap.ScaleAnomaly.iwf_saddle_l2_laplacian_blowup_even_on_su2
+#print axioms YMMassGap.ScaleAnomaly.damped_iwf_saddle_convergence_threshold
+#print axioms YMMassGap.ScaleAnomaly.suN_vs_u1_morse_index_elevation
+#print axioms YMMassGap.ScaleAnomaly.stress_tensor_duality_all_flows
+#print axioms YMMassGap.ScaleAnomaly.sublevel_set_coarea_flux_and_coexistence_explosion
+#print axioms YMMassGap.ScaleAnomaly.langevin_poincare_bounds_plaquette_variance
+#print axioms YMMassGap.ScaleAnomaly.langevin_semigroup_clay_and_shift_endpoints

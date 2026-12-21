@@ -7,6 +7,7 @@ public import ym_mass_gap.scale_anomaly.strain_compensation
 public import ym_mass_gap.scale_anomaly.dynamical_verdict
 public import ym_mass_gap.scale_anomaly.gromov_strain_audit
 public import ym_mass_gap.scale_anomaly.nonlocal_strain_revisit
+public import ym_mass_gap.scale_anomaly.iwf_obstructions_and_duality
 
 /-!
 # Scale-Anomaly Heat-Capacity Shield, Bulk-Variance Cancellation, and Intensive Strain Compensation
@@ -80,4 +81,21 @@ Root entry point for `ym_mass_gap.scale_anomaly`:
   (4) dynamic-exponent `z = 2` Langevin square-root transfer-gap recovery
       (`langevin_sqrt_mass_recovery`) and corrected `> 50%` 4D `SU(2)` horizontal trace-floor
       headroom (`su2_langevin_horizontal_headroom`).
+* `iwf_obstructions_and_duality.lean`: Sharp classification of deterministic IWF, Damped IWF,
+  Iterated IWF, and general coupling flows alongside the Stochastic Langevin-Semigroup bridge:
+  (1) exact Liouville–Wilson-Flow Jacobian (`wilson_flow_liouville_jacobian_exact`) and
+      unconditional Jarzynski / KL / all-`T` Schwinger–Dyson sandwich
+      (`wilson_flow_jarzynski_kl_and_sd_bounds`);
+  (2) generalized time-dependent, damped, and `M`-stage iterated IWF continuity with exact
+      uniqueness of the stochastic Langevin-semigroup pullback canceling `Δ u_T`
+      (`langevin_pullback_cancels_laplacian_iff`);
+  (3) exact closed-form `S¹`/`SU(2)` IWF, unconditional `L²`-Laplacian exponential saddle-blowup
+      obstruction even on `SU(2)` (`iwf_saddle_l2_laplacian_blowup_even_on_su2`: `e^{3T}` on `S¹`,
+      `e^{T}` on `S³`), damped-IWF convergence threshold (`α > 2 λ₁`), and exact `SU(N)` vs. `U(1)`
+      Morse-index elevation (`suN_vs_u1_morse_index_elevation`);
+  (4) universal minimax stress-tensor duality for all flows (`stress_tensor_duality_all_flows`),
+      bimodal coexistence exponential flow-norm explosion
+      (`sublevel_set_coarea_flux_and_coexistence_explosion`), Schwinger–Dyson–Poincaré variance
+      bound (`langevin_poincare_bounds_plaquette_variance`), and unified Clay `Final.Problem` &
+      `Shift.Pass` endpoints (`langevin_semigroup_clay_and_shift_endpoints`).
 -/

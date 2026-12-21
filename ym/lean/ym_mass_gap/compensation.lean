@@ -7,6 +7,8 @@ public import ym_mass_gap.compensation.strain
 public import ym_mass_gap.compensation.dilation
 public import ym_mass_gap.compensation.wilson_flow_gap
 public import ym_mass_gap.compensation.models
+public import ym_mass_gap.compensation.nonlocal_semigroup_flow
+public import ym_mass_gap.compensation.two_scale_rg_lift
 
 /-! How much of an excitation's cost the vacuum can cancel.
 
@@ -51,9 +53,27 @@ This package formalizes the complete program of `docs/ym/compensation.md`:
   character-basis one-plaquette model (strictly positive-definite SOS for all
   truncations `N`, plus non-commuting rotating-eigenvector 2-level `Branch`
   proving `magnetic > 0` for all `lam ≠ 0`).
+- `nonlocal_semigroup_flow.lean`: generalized connection-independent covariant
+  spacetime-diffeomorphism strain and periodic-torus zero-mean obstruction,
+  exact Stochastic Langevin-Semigroup (`u_T^Lang = ∫₀ᵀ e^{-t L_β} P_c dt`) and
+  `m`-fold iterated resolvent calculus with zero `Δ u_T` residual, universal
+  fourth-moment Dirichlet identity `⟨h² |∇h|²⟩ = (f/3) ⟨h⁴⟩`, multi-scale
+  dyadic RG-shell telescoping, exact non-Abelian polarized Bochner–strain
+  identity isolating `c_A`, sharp half-compressed logarithmic mixing-time IR
+  closure (`T_* ~ log(L) / f`), all-`β → ∞` continuation absorbing `O(1/β²)` UV
+  defects, two-scale crossover-to-infinity bridge, non-Abelian Ricci-assisted
+  strain margin, and end-to-end continuum OS mass-gap and rotation-shear bridges.
+- `two_scale_rg_lift.lean`: proves the naive Cauchy–Schwarz two-scale square-root
+  loss obstruction (`(1 + √ρ_cf)²`), introduces the orthogonal Pythagorean
+  Fiber-Poisson Transport Lift annihilating the covariance error and square-root
+  loss (`γ + ρ_fib`), establishes the exact 4D 2-to-1 lift factor `γ_lift(4) = 4`,
+  proves explicit `O(1/β²)` RG-ladder summability and infinite step-scaling
+  induction to `β_k → ∞, L_k = 2^k L₀ → ∞` wired directly into `HasContinuousGap`
+  and `Axis.SmallMean`, and verifies Gate 1/3 Abelian zero-drift collapse.
 
 The remaining open dynamical estimate for 4D continuum Yang–Mills is isolated
-cleanly: constructing a gauge-equivariant flow field of the 4D non-abelian
-Wilson measure whose average stretching along the lowest excited mode obeys
-`S(β) ≤ euclScalingStrain κ (afBetaSlope g) q β * f(β)` uniformly in the
-lattice volume across the weak-coupling crossover window. -/
+cleanly in two equivalent formulations: (a) bounding the integrated Stochastic
+Langevin-Semigroup Hessian strain along the weak-coupling ray `[β_cr, ∞)` up to
+an `O(1/β²)` UV defect, or (b) certifying a 1-loop-corrected covariant `2^4`
+fiber-Poisson transport lift with `ρ_fib(β) = O(1/β²)` and asymptotically free
+coarse drift `Δβ_RG = 2 κ b₀ log 2 + O(1/β)`. -/
