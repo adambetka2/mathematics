@@ -1,12 +1,26 @@
 # Results & literature formalizations (`results/`)
 
-57 folders in searchable `<author>-<topic>` layout covering Gromov, De Leo, Kaul–Mudrock, Duhamel–Cazenave, Chatterjee, Oh–Tataru, and General Relativity. The **Literature status** column separates genuinely open problems from formalizations of already-published papers and quantifier/scope checks.
+62+ folders in searchable `<author>-<topic>` layout covering ProofAtlas mathematical physics / spectral / probability conjectures, Gromov, De Leo, Kaul–Mudrock, Duhamel–Cazenave, Chatterjee, Oh–Tataru, and General Relativity. The **Literature status** column separates genuinely open problems from formalizations of already-published papers and quantifier/scope checks.
 
-Build the 45-target bundle: `lake build Results`. Independent 4-kernel replays:
+Build the 50-target bundle: `lake build Results`. Independent 4-kernel replays:
+- Haldane #056 (Spin-2 Large-$D$ $D \ge 7.8$, 4-Corner, Schur RG, 4D YM `(2t)³×t`): `sh results/haldane-full-conjecture/verify.sh` · `sh results/haldane-spin-2-chain/verify.sh`
+- Peres #455 (Vertex-transitive expander cutoff, 62 theorems): `sh results/vertex-transitive-expander-cutoff/verify.sh`
+- Plurality #396 ($q = 3$ zero-quadrature $\rho \le 0.45$ + gauge $\rho \le 0.738$): `sh results/plurality-is-stablest/verify.sh`
+- Lieb–Thirring #263 (sharp radial $d \ge 6$, 3D $\ell \ge 1$, anisotropy rigidity): `sh results/lieb-thirring-radial-sharp/verify.sh`
 - De Leo Conjecture 1 ($k \ge 7$): `sh results/de-leo-k-free-tori/verify.sh`
 - De Leo formal homotopy classes ($n \ge 3$): `sh results/de-leo-formal-homotopy-classes/verify.sh`
 - Gromov 55 on Bolza quotient: `sh results/gromov-55-elliptic-surfaces-bolza/verify.sh`
 - Kaul–Mudrock Question 7 (DP coloring): `./verify.sh dp-coloring`
+
+## ProofAtlas Open Problems Campaign (Mathematical Physics, Spectral Theory & Probability)
+
+| Folder | Topic | Literature status (Dec 2026) | Lean status (4-kernel verified) | Entry |
+| --- | --- | --- | --- | --- |
+| [haldane-full-conjecture](haldane-full-conjecture/) | ProofAtlas #056 · Full Haldane Conjecture ($\forall S \in \mathbb{Z}_{\ge 1}$) | **Open** (OpenAI Sept 2026 proved $S = 1$ only) | **Partial** (55 roots, `28,375` decls: Spin-2 Large-$D$ $D \ge 7.8$ at $L_0=12$, 80.4% exact $D=0$ $L=8$ gap via Schur RG, 4D YM `100×` & `8×`-smaller `(2t)³×t` upgrades, Spin-1/2 TB RP no-go) | [README.md](haldane-full-conjecture/README.md) |
+| [haldane-spin-2-chain](haldane-spin-2-chain/) | ProofAtlas #056 · Spin-2 post-squaring purity bootstrap & quantum strain | **Open** (Spin-2 $D = 0$ open) | **Partial** (29 roots, `41,426` decls: post-squaring `1/35` 4D YM & `1/9` 1+1D, quantum dressed strain, Spin-2 $D \ge 20$) | [README.md](haldane-spin-2-chain/README.md) |
+| [vertex-transitive-expander-cutoff](vertex-transitive-expander-cutoff/) | ProofAtlas #455 · Peres Vertex-Transitive Expander Cutoff | **Open** (beyond $\kappa \ge 0$, Salez / Pedrotti–Salez `2607.05345`) | **Partial** (62 roots, 8,556 LOC, `44,109` decls: all weakly symmetric & weighted-product expanders, universal time-Fisher $\le 1/t$, universal $H'' \le 0$, supermodular L–R surface, Local-KL Bihari, Jensen-gap cancellation, shift-Lipschitz & local-Poincaré no-go barriers) | [README.md](vertex-transitive-expander-cutoff/README.md) |
+| [plurality-is-stablest](plurality-is-stablest/) | ProofAtlas #396 · Plurality Is Stablest / Gaussian Simplex ($q \ge 3$) | **Open** (Heilman Aug 2026 `2608.00333`: $q = 3, \rho \le 0.40$) | **Partial / Record** (29 roots, 11,326 LOC, `52,209` decls: **100% zero-quadrature pure-Lean $q = 3, \rho \in (0, 0.45]$**, Lean algebra + quadrature $\rho \le 0.738$, Bellman & Riesz–Baernstein $\pi^2/12 < 1 < \pi^2/9$ no-go theorems) | [README.md](plurality-is-stablest/README.md) |
+| [lieb-thirring-radial-sharp](lieb-thirring-radial-sharp/) | ProofAtlas #263 · Sharp 3D Lieb–Thirring Conjecture ($L_{1,3} = \frac{1}{15\pi^2}$) | **Open** (Read–Schulz Sept 2026 `2609.10478`: $L_{1,d} \le \frac{2}{\sqrt{3}} L_{1,d}^{\mathrm{cl}}$) | **Partial** (25 roots, `47,902` decls: exact `1.000000 · L_cl` for radial $d \ge 6$, $SO(d_1)$-invariant $d_1 \ge 6$, 3D non-$s$-wave $\ell \ge 1$, anisotropic 3D states outside $(0.1494, 0.5625)$ beating $\frac{2}{\sqrt{3}}$ for all $\alpha \neq 1/3$, $d$-D Brenier quadratic collapse & $\mathrm{SL}_d$ obstruction) | [README.md](lieb-thirring-radial-sharp/README.md) |
 
 ## Core Gromov, PDE, embedding & graph-theory libraries
 

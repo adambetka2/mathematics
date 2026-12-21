@@ -401,3 +401,39 @@ name = "Res_weighted_pullbacks"
 srcDir = "results/gromov-75-weighted-pullbacks/lean"
 roots = ["weighted_pullbacks"]
 globs = ["weighted_pullbacks.+"]
+
+[[lean_lib]]
+name = "Res_radial_lt"
+srcDir = "results/lieb-thirring-radial-sharp/lean"
+roots = ["radial_lt"]
+globs = ["radial_lt.+"]
+
+[[lean_lib]]
+name = "Res_haldane_spin2"
+srcDir = "results/haldane-spin-2-chain/lean"
+roots = ["haldane_spin2"]
+globs = ["haldane_spin2", "haldane_spin2.+"]
+
+[[lean_lib]]
+name = "Res_expander_cutoff"
+srcDir = "results/vertex-transitive-expander-cutoff/lean"
+roots = ["expander_cutoff"]
+globs = ["expander_cutoff", "expander_cutoff.+"]
+
+[[lean_lib]]
+name = "Res_plurality_stablest"
+srcDir = "results/plurality-is-stablest/lean"
+roots = ["plurality_stablest"]
+globs = ["plurality_stablest", "plurality_stablest.+"]
+
+[[lean_lib]]
+name = "Res_su2_separation"
+srcDir = "results/su2-u1-separation-102/lean"
+roots = ["su2_separation"]
+globs = ["su2_separation", "su2_separation.+"]
+
+[[lean_lib]]
+name = "Res_haldane_full"
+srcDir = "results/haldane-full-conjecture/lean"
+roots = ["haldane_full"]
+globs = ["haldane_full", "haldane_full.+"]

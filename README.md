@@ -23,6 +23,8 @@ Unproven problems from the published literature only (formalizations of already-
 | [Gromov 77 · Hilbert-cube multiplicity (q > s)](results/gromov-77-multiplicity/) | ✅ | [Gromov 38, 39, 58, 75 · Split signature, quadrics & bounds](results/gromov-38-split-signature-formulas/) | 🟡 |
 | [Gromov 78 · Equal induced metrics on m-tuples](results/gromov-78-equal-metrics/) | 🟡 | [Chatterjee 5.1 · 4D SU(2) radial-limit refutation](ym/lean/ym_mass_gap/plaquette_decay/) | ✅ |
 | [Duhamel–Cazenave spectral corpus (13 inequalities)](results/duhamel-cazenave-spectral-graphs/) | 🟡 | [Gromov 44 & 54 · Minimum width & globalization](results/gromov-44-minimum-power-width/) | 🟡 |
+| [Haldane #056 · Spin-2 Large-D (D ≥ 7.8) & 4-Corner RG](results/haldane-full-conjecture/) | 🟡 | [Peres #455 · Weakly symmetric & product expander cutoff](results/vertex-transitive-expander-cutoff/) | 🟡 |
+| [Plurality #396 · q = 3 pure-Lean (ρ ≤ 0.45) & gauge (0.738)](results/plurality-is-stablest/) | 🟡 | [Lieb–Thirring #263 · Sharp radial d ≥ 6, 3D ℓ ≥ 1 & aniso](results/lieb-thirring-radial-sharp/) | 🟡 |
 
 ## Methods & Yang–Mills program
 

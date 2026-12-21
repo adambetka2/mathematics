@@ -7,6 +7,18 @@ public import ym_mass_gap.scale_anomaly.strain_compensation
 public import ym_mass_gap.scale_anomaly.dynamical_verdict
 public import ym_mass_gap.scale_anomaly.gromov_strain_audit
 public import ym_mass_gap.scale_anomaly.nonlocal_strain_revisit
+public import ym_mass_gap.scale_anomaly.nonabelian_swirl_flow
+public import ym_mass_gap.scale_anomaly.diffusive_iwf_bridge
+public import ym_mass_gap.scale_anomaly.diffusive_curvature_screening
+public import ym_mass_gap.scale_anomaly.deturck_soft_rg_bridge
+public import ym_mass_gap.scale_anomaly.infinity_uv_bridge
+public import ym_mass_gap.scale_anomaly.weitzenbock_deturck_bridge
+public import ym_mass_gap.scale_anomaly.chordal_ricci_nonlinear_bridge
+public import ym_mass_gap.scale_anomaly.quantum_greenkubo_bridge
+public import ym_mass_gap.scale_anomaly.sphere_liouville_shield
+public import ym_mass_gap.scale_anomaly.lr_commutation_bridge
+public import ym_mass_gap.scale_anomaly.post_squaring_torus_bridge
+public import ym_mass_gap.scale_anomaly.nonlocal_transport_rebalancing
 
 /-!
 # Scale-Anomaly Heat-Capacity Shield, Bulk-Variance Cancellation, and Intensive Strain Compensation
@@ -80,4 +92,75 @@ Root entry point for `ym_mass_gap.scale_anomaly`:
   (4) dynamic-exponent `z = 2` Langevin square-root transfer-gap recovery
       (`langevin_sqrt_mass_recovery`) and corrected `> 50%` 4D `SU(2)` horizontal trace-floor
       headroom (`su2_langevin_horizontal_headroom`).
+* `nonabelian_swirl_flow.lean`: Exact non-Abelian divergence-free linkwise bracket swirls
+  `w_f = [∇f, ∇P]_g` and antisymmetric bivector swirls (`swirlBracketField_abelian_zero`,
+  `swirlBracketField_haar_div_zero`, `swirlBracketField_lieDiv_zero`,
+  `swirlBracketField_preserves_continuity_and_strain`, `bivectorSwirl_lieDiv_zero`).
+* `diffusive_iwf_bridge.lean`: Diffusive Langevin semigroup bridge `u_diff = ∫₀ᵀ e^{-t L_β} P_c dt`,
+  eliminating the deterministic IWF pullback-Laplacian explosion defect identically
+  (`diffusive_iwf_continuity_and_strain`, `diffusive_vs_deterministic_iwf_defect`,
+  `heat_kernel_gap_free_smoothing_bound`).
+* `diffusive_curvature_screening.lean`: End-to-end diffusive screening-time → continuum OS mass gap
+  bridge (`diffusive_screening_time_yields_continuum_gap`), volume-uniform gapped vs. massless
+  `O(1/L²)` screening-time dichotomy (`diffusive_screening_time_dichotomy`), non-convex late-time
+  Polchinski curvature screening bound (`nonconvex_polchinski_diffusive_screening_time`), exact
+  two-scale conditional Langevin–Poincaré recursion (`two_scale_conditional_poincare_step`,
+  `multiscale_poincare_inv_gap_recursion`), and exact 4D asymptotic-freedom mass-gap recovery
+  (`multiscale_langevin_af_scaling_exact`, `multiscale_langevin_to_continuum_gap`).
+* `deturck_soft_rg_bridge.lean`: Zero-trig Levi-Civita parallel-transport isometry, Cartan–Schouten
+  vs. Levi-Civita spherical index contraction, 4D O'Neill transverse-polarization variance theorem,
+  exact straight-blocking `θ = 1/2` & general Jacobian `1/λ_min` Dirichlet bounds, soft block-spin
+  two-scale Poincaré step, and hybrid `DeTrkLC`-basin continuum bridge.
+* `infinity_uv_bridge.lean`: Exact infinite-volume 4D `n`-step APE hard-blocking formula
+  (`ape_4d_hard_blocking_exact_formula`, proving `APE2(0.30)` has `θ_hard = 625/162 < 4` all the way
+  to `β = ∞`), exact universal soft-pinning constant `θ_soft = 4` across all kernels and `λ > 0`
+  (`soft_block_spin_k0_variational_theta_four`), soft-convolution IR preservation & high-`λ` UV
+  precision control (`soft_convolution_ir_preservation_and_uv_distortion`), small-field conditional
+  Hessian linear growth (`small_field_conditional_hessian_linear_growth`), Peierls suppression vs.
+  polynomial island gap & `U(1)` exponential barrier dichotomy (`peierls_beats_polynomial_island_gap`,
+  `exponential_barrier_defeats_peierls`), and the master three-regime `[0, β_low] + [β_low, β_UV] +
+  [β_UV, ∞)` all-`β → ∞` continuum mass gap theorem (`three_regime_all_beta_to_infinity_continuum_gap`).
+* `weitzenbock_deturck_bridge.lean`: Exact 4D `ℤ⁴` Hodge–DeTurck cancellation of all 12
+  perpendicular plaquette links (`hodge_deturck_cancels_all_twelve_perpendicular_links`),
+  universal non-Abelian covariant Laplacian `L¹`-non-expansiveness across all compact groups
+  and all `β ≥ 0` (`covariant_laplacian_l1_nonexpansive`), bare Wilson `β < 1/12` vs.
+  Weitzenböck–DeTurck all-`β` small-field contraction
+  (`bare_wilson_vs_weitzenbock_deturck_contraction`), the multiscale polynomial-UV-gap miracle
+  showing even `1/β` worst-case island decay recovers an exact continuum OS mass gap with zero
+  exponent loss (`multiscale_linear_inv_gap_recursion`,
+  `multiscale_linear_inv_gap_to_continuum_gap`), and Swendsen–Creutz middle-window step bounds
+  (`mcrg_matched_middle_window_step_bound`).
+* `chordal_ricci_nonlinear_bridge.lean`: Exact `S³` chordal reflection eigenfunction
+  (`s3_chordal_reflection_eigenfunction_exact`, proving `4 ρ'' - 4 tan(r/2) ρ' = -3 ρ` with
+  50% lift past `β < 1/12` to `1/8` and 3× non-Abelian advantage over `U(1)`), non-Abelian
+  Ricci + commutator drop strictly below `θ_soft = 4` (`su2_ricci_pushes_theta_strictly_below_four`),
+  exact non-Gaussian change-of-variables coarse-Dirichlet bound (`nonlinear_soft_block_coarse_grad_bound`),
+  and summable non-Gaussian `θ_j ≤ 4 (1 + d_j)` continuum mass gap
+  (`multiscale_summable_theta_error_recursion`, `multiscale_summable_theta_error_to_continuum_gap`).
+* `quantum_greenkubo_bridge.lean`: Exact all-orders Hilbert-space quantum Green–Kubo
+  coarse-Dirichlet bound (`quantum_greenkubo_coarse_dirichlet_exact`, sharp equality at the
+  exact Poisson solution without classical `H_BE^{-2}` approximation!), exact asymptotic-freedom
+  coupling-ratio shrinkage `4 * (β_coarse / β_fine) < 4` (`af_coupling_rescaling_theta_strictly_below_four`),
+  and the exact `β_0`-matched coupling-weighted physical-metric continuum mass gap theorem
+  (`af_weighted_poincare_recursion`, `quantum_greenkubo_af_weighted_continuum_gap`) canceling
+  every factor of `β` identically into `√(1 / (β_0 * C_0)) ≤ m_0`!
+* `sphere_liouville_shield.lean`: Compact-sphere (`S^d` / `SU(2) ≅ S^3`) hyperbolic-foliation
+  Liouville positivity shield (`sphere_liouville_shield_iff`, `conformal_cancellation_at_quarter`,
+  `su2_witten_vs_u1_gate1_contrast`, `sphere_liouville_pointwise_identity`) transferred from
+  `results/lieb-thirring-radial-sharp/`.
+* `lr_commutation_bridge.lean`: Curvature-free twisted left–right carré du champ contraction
+  (`twisted_lr_carre_du_champ_contraction`), exact charge-conjugation even/odd parity cancellation
+  (`charge_conj_mixed_term_zero`, `charge_conj_pythagorean_split`, `charge_conj_dirichlet_swap`),
+  and Abelian `U(1)` Gate-1 vanishing (`abelian_lr_defect_vanishes`) transferred from
+  `results/vertex-transitive-expander-cutoff/`.
+* `post_squaring_torus_bridge.lean`: Exact sharp `Ψ < log 2` ceiling for 4D Yang–Mills purity
+  bootstrapping (`tori_universal_log2_threshold`, `tori_threshold_arbitrarily_close_to_log2`),
+  2-fold degenerate gapless counterexample at `Ψ = log 2` (`tori_log2_sharpness`), and universal
+  4D Casimir shift positivity (`tori_casimir_energy_superadditivity`) transferred and sharpened
+  from `results/haldane-spin-2-chain/`.
+* `nonlocal_transport_rebalancing.lean`: Skew-symmetric two-point curvature rebalancing
+  (`skew_transport_net_zero`, `nonlocal_curvature_rebalancing`,
+  `indefinite_curvature_rebalanced_positive`) and integral Doob ground-state spectral negativity
+  (`nonlocal_doob_dirichlet_eq`, `nonlocal_doob_dirichlet_nonpos`) transferred from
+  `results/plurality-is-stablest/`.
 -/

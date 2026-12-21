@@ -4,6 +4,8 @@ public import ym_mass_gap.multiscale_polymer.kotecky_preiss
 public import ym_mass_gap.multiscale_polymer.exact_blocking
 public import ym_mass_gap.multiscale_polymer.scale_step
 public import ym_mass_gap.multiscale_polymer.clay_blocking_bridge
+public import ym_mass_gap.multiscale_polymer.closed_surface_bridge
+public import ym_mass_gap.multiscale_polymer.middle_window_multiplaquette
 
 /-!
 # Multiscale Blocked Polymer RG & Exact Balaban Coarse-Graining (`ym_mass_gap.multiscale_polymer`)
@@ -38,4 +40,16 @@ Sp(N), G₂, F₄, E₆, E₇, E₈`, including centerless groups):
   direct `RigidityStep.Test` (`test_of_kp_mass_margin`), `Torus.Refinement`
   (`refinement_of_multiscale_kp`), Cauchy ladder response bound (`response_bound_of_kp_cauchy`),
   and the 4-channel Clay Millennium assembly `clay_problem_of_multiscale_polymer : Final.Problem tables`.
+- **`multiscale_polymer/closed_surface_bridge.lean`**:
+  Gauge-invariant closed-2-surface (`s_min = 6`) 3×–4.5× sharper 4D KP thresholds
+  (`one_scale_4d_closed_surface_kp`, `one_scale_4d_area_scaling_surface_kp`,
+  `closed_surface_threshold_strictly_sharper`), exact center-vortex twist ratio preservation
+  under normalized Balaban blocking (`exact_blocking_preserves_twist_ratio`,
+  `center_invariant_kernel_twist_commutes`), and the single-scale KP anchor into the
+  post-crossover weak-coupling shield (`weak_coupling_passes_of_single_scale_kp_anchor`).
+- **`multiscale_polymer/middle_window_multiplaquette.lean`**:
+  Multi-plaquette non-local stability & middle-window closed-surface KP budgets
+  (`kpMargin_of_nonlocal_perturbation`, `one_scale_4d_multiplaquette_middle_window_kp`,
+  `one_scale_4d_area_multiplaquette_kp`, `additive_multiplaquette_kp_stability`,
+  `multiplaquette_budget_numerical_slack`).
 -/

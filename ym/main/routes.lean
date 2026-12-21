@@ -4,6 +4,18 @@ public import ym_mass_gap.scale_anomaly.landau_shield
 public import ym_mass_gap.scale_anomaly.haar_zero_defect
 public import ym_mass_gap.scale_anomaly.strain_compensation
 public import ym_mass_gap.scale_anomaly.nonlocal_strain_revisit
+public import ym_mass_gap.scale_anomaly.nonabelian_swirl_flow
+public import ym_mass_gap.scale_anomaly.diffusive_iwf_bridge
+public import ym_mass_gap.scale_anomaly.diffusive_curvature_screening
+public import ym_mass_gap.scale_anomaly.deturck_soft_rg_bridge
+public import ym_mass_gap.scale_anomaly.infinity_uv_bridge
+public import ym_mass_gap.scale_anomaly.weitzenbock_deturck_bridge
+public import ym_mass_gap.scale_anomaly.chordal_ricci_nonlinear_bridge
+public import ym_mass_gap.scale_anomaly.quantum_greenkubo_bridge
+public import ym_mass_gap.scale_anomaly.sphere_liouville_shield
+public import ym_mass_gap.scale_anomaly.lr_commutation_bridge
+public import ym_mass_gap.scale_anomaly.post_squaring_torus_bridge
+public import ym_mass_gap.scale_anomaly.nonlocal_transport_rebalancing
 public import ym_mass_gap.clay_track
 public import ym_mass_gap.multiscale_polymer
 public import ym_mass_gap.nonabelian_rigidity.su2_spectral_gap
@@ -19,6 +31,7 @@ public import ym_mass_gap.plaquette_decay.all_beta_positivity
 public import ym_mass_gap.quantum_rigidity.unified_flow_rigidity
 public import ym_mass_gap.quantum_rigidity.gtg_dynamics
 public import ym_mass_gap.quantum_rigidity.stress_odd_slab_revisit
+public import ym_mass_gap.quantum_rigidity.odd_slab_multichannel
 
 /-!
 # Constructive Yang–Mills Building Blocks
