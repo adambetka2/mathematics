@@ -11,6 +11,7 @@ public import ym_mass_gap.rotation_shear.falsification
 public import ym_mass_gap.rotation_shear.lattice_shear_reduction
 public import ym_mass_gap.rotation_shear.lattice_hypercubic_geometry
 public import ym_mass_gap.rotation_shear.lattice_bridge
+public import ym_mass_gap.rotation_shear.dgtg_clover_invariants
 
 /-!
 # Quantum rigidity, flexibility, and rotation-shear contraction (`ym_mass_gap.rotation_shear`)
