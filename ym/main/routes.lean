@@ -20,6 +20,8 @@ public import ym_mass_gap.quantum_rigidity.unified_flow_rigidity
 public import ym_mass_gap.quantum_rigidity.gtg_dynamics
 public import ym_mass_gap.quantum_rigidity.stress_odd_slab_revisit
 public import ym_mass_gap.quantum_rigidity.dgtg_bianchi_and_slab_bridge
+public import ym_mass_gap.quantum_rigidity.dgtg_orbit_stein
+public import ym_mass_gap.rotation_shear.dgtg_weitzenbock_4d
 
 /-!
 # Constructive Yang–Mills Building Blocks

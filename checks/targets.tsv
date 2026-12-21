@@ -242,3 +242,5 @@ gtg-wilson-action	gromov.quantum.gtg.wilson.action	quantum/lean/gromov/quantum/g
 ym-freedom	ym_mass_gap.freedom	ym/lean/ym_mass_gap/freedom	here
 dgtg-bianchi-bridge	ym_mass_gap.quantum_rigidity.dgtg_bianchi_and_slab_bridge	ym/lean/ym_mass_gap/quantum_rigidity/dgtg_bianchi_and_slab_bridge	here
 dgtg-clover-invariants	ym_mass_gap.rotation_shear.dgtg_clover_invariants	ym/lean/ym_mass_gap/rotation_shear/dgtg_clover_invariants	here
+dgtg-orbit-stein	ym_mass_gap.quantum_rigidity.dgtg_orbit_stein	ym/lean/ym_mass_gap/quantum_rigidity/dgtg_orbit_stein	here
+dgtg-weitzenbock-4d	ym_mass_gap.rotation_shear.dgtg_weitzenbock_4d	ym/lean/ym_mass_gap/rotation_shear/dgtg_weitzenbock_4d	here
