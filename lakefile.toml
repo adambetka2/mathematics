@@ -401,3 +401,15 @@ name = "Res_weighted_pullbacks"
 srcDir = "results/gromov-75-weighted-pullbacks/lean"
 roots = ["weighted_pullbacks"]
 globs = ["weighted_pullbacks.+"]
+
+[[lean_lib]]
+name = "Res_sample_compression"
+srcDir = "results/littlestone-warmuth-sample-compression/lean"
+roots = ["sample_compression"]
+globs = ["sample_compression.+"]
+
+[[lean_lib]]
+name = "Res_borsuk_r4"
+srcDir = "results/borsuk-r4-simplex-shaving/lean"
+roots = ["borsuk_r4"]
+globs = ["borsuk_r4.+"]

@@ -1,12 +1,14 @@
 # Results & literature formalizations (`results/`)
 
-57 folders in searchable `<author>-<topic>` layout covering Gromov, De Leo, Kaul–Mudrock, Duhamel–Cazenave, Chatterjee, Oh–Tataru, and General Relativity. The **Literature status** column separates genuinely open problems from formalizations of already-published papers and quantifier/scope checks.
+59 folders in searchable `<author>-<topic>` layout covering Gromov, De Leo, Kaul–Mudrock, Duhamel–Cazenave, Chatterjee, Oh–Tataru, General Relativity, and ProofAtlas partial results. The **Literature status** column separates genuinely open problems from formalizations of already-published papers and quantifier/scope checks.
 
-Build the 45-target bundle: `lake build Results`. Independent 4-kernel replays:
+Build the 47-target bundle: `lake build Results`. Independent 4-kernel replays:
 - De Leo Conjecture 1 ($k \ge 7$): `sh results/de-leo-k-free-tori/verify.sh`
 - De Leo formal homotopy classes ($n \ge 3$): `sh results/de-leo-formal-homotopy-classes/verify.sh`
 - Gromov 55 on Bolza quotient: `sh results/gromov-55-elliptic-surfaces-bolza/verify.sh`
 - Kaul–Mudrock Question 7 (DP coloring): `./verify.sh dp-coloring`
+- Sample Compression `#212` partial results: `sh results/littlestone-warmuth-sample-compression/verify.sh`
+- Borsuk $\mathbb{R}^4$ `#461` obstructions: `sh results/borsuk-r4-simplex-shaving/verify.sh`
 
 ## Core Gromov, PDE, embedding & graph-theory libraries
 
@@ -90,4 +92,11 @@ Build the 45-target bundle: `lake build Results`. Independent 4-kernel replays:
 | 43 | Touati, reverse Burnett for null dusts | **Published paper formalization** (`arXiv:2402.17530`, 2024) | **Partial** (2-term beam expansion & flat repair) | [null_dust/flat.lean](touati-reverse-burnett-null-dust/lean/null_dust/flat.lean) |
 | 44 | Huneau–Luk, reverse Burnett beyond $U(1)$ | **Open problem** (beyond `arXiv:2506.21779`) | **Partial** (combinatorial interaction avoidance) | [reverse_burnett/interactions.lean](huneau-luk-reverse-burnett/lean/reverse_burnett/interactions.lean) |
 
-See [docs/results/priority.md](../docs/results/priority.md) and [docs/plan/targets.md](../docs/plan/targets.md) for full scope notes.
+## ProofAtlas combinatorics, learning theory & discrete geometry (partial results)
+
+| Folder | Topic | Literature status | Lean status | Entry |
+| --- | --- | --- | --- | --- |
+| [littlestone-warmuth-sample-compression](littlestone-warmuth-sample-compression/) | ProofAtlas `#212` · Sample Compression ($O(d)$): unordered-multiset Hedge lemma & VC-3 product-class constant-slack obstruction | **Open conjecture** (cf. `arXiv:2611.25011v1`, `arXiv:2612.23478v1`) | **Partial** (paper proof + 7 Lean theorems, 4-kernel verified) | [README.md](littlestone-warmuth-sample-compression/README.md) · [proof.lean](littlestone-warmuth-sample-compression/lean/sample_compression/proof.lean) |
+| [borsuk-r4-simplex-shaving](borsuk-r4-simplex-shaving/) | ProofAtlas `#461` · Borsuk in $\mathbb{R}^4$: universal first-order $S^3$ simplex-Voronoi shaving rigidity & orthogonal-cylinder obstruction | **Open for $0.30922 < r < 0.36635$** (cf. `hexagon:2612.02070v1`) | **Partial** (paper proof + 9 Lean theorems, 4-kernel verified) | [README.md](borsuk-r4-simplex-shaving/README.md) · [proof.lean](borsuk-r4-simplex-shaving/lean/borsuk_r4/proof.lean) |
+
+See [docs/results/priority.md](../docs/results/priority.md), [docs/plan/targets.md](../docs/plan/targets.md), and [docs/proofatlas-2026-partial-results.md](../docs/proofatlas-2026-partial-results.md) for full scope notes.

@@ -44,3 +44,5 @@ public import fibration.proof
 public import gauss_extension.annulus
 public import reverse_burnett.interactions
 public import null_dust.flat
+public import sample_compression.proof
+public import borsuk_r4.proof
