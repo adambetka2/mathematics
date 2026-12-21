@@ -19,6 +19,7 @@ public import ym_mass_gap.plaquette_decay.all_beta_positivity
 public import ym_mass_gap.quantum_rigidity.unified_flow_rigidity
 public import ym_mass_gap.quantum_rigidity.gtg_dynamics
 public import ym_mass_gap.quantum_rigidity.stress_odd_slab_revisit
+public import ym_mass_gap.quantum_rigidity.dgtg_bianchi_and_slab_bridge
 
 /-!
 # Constructive Yang–Mills Building Blocks
