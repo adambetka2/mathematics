@@ -189,6 +189,38 @@ theorem packed_wilson (hp : StrictMono p) (fixed : FixedPointReturns C F)
     (stress_pos lim.reconstruction lim.trace ph (n+1))).trans_le
       (packed_ratios hp fixed lim v hv S data hlt hit n)
 
+/-- End-to-end continuum spectral edge from recurring multiscale Dirichlet-orthogonal
+two-slice additive `dGTG` slab innovations (depth-independent Gram budget `L`). -/
+theorem multiscale_dirichlet_wilson (hp : StrictMono p) (fixed : FixedPointReturns C F)
+    (lim : ContinuumLimit D F p T)
+    (v : Fin 1 → C.Token) (hv : (originPin (T:=T) (label T)).lifts v)
+    (S : ℕ → ℕ × ℕ → ℝ) (data : SlabData (stressPair T D hp v) S)
+    {ε : ℝ} (he : 0 < ε) (hlt : ε < 1)
+    (hit : ∃ᶠ n in atTop, ∃ᶠ i in iterated,
+      ∃ (H K : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℝ H)
+        (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℝ K)
+        (T_s : H →L[ℝ] H) (_ : ∀ x y, inner ℝ (T_s x) y = inner ℝ x (T_s y))
+        (E : Gromov.Quantum.Transfer.Edge (T_s.comp T_s) K) (_ : SlabReflect E)
+        (g : H) (_ : ‖T_s g‖ ≤ ‖g‖) (_ : ‖g‖ ^ 2 - ‖T_s g‖ ^ 2 ≤ S n i)
+        (V : ℕ → Submodule ℝ H) (_ : Monotone V)
+        (N m : ℕ) (z u : ℕ → Fin m → H)
+        (_ : ∀ k j, z k j ∈ V (k + 1)) (_ : ∀ k j, u k j ∈ V k)
+        (_ : ∀ k j, ∀ y ∈ V k, dirichlet T_s (z k j - u k j) y = 0)
+        (L : ℝ) (_ : 0 < L),
+        (∀ k < N, ∀ j : Fin m,
+          ∑ j' : Fin m, 2 * |dirichlet T_s (z k j - u k j) (z k j' - u k j')| ≤ L) ∧
+        ε * (stressPair T D hp v n).finite i ≤
+          2 * (∑ k : Fin N, ∑ j : Fin m, (dirichlet T_s (z k j - u k j) g) ^ 2) / L) :
+    Edge T (-log (1-ε)/4) ∧
+    ∀ γ < StressLimit.rate ε, ∀ n : ℕ, ∀ᶠ i in iterated,
+      exp γ * (stressPair T D hp v (n+1)).finite i < (stressPair T D hp v n).finite i := by
+  refine packed_wilson hp fixed lim v hv S data he hlt ?_
+  refine hit.mono fun n hn => hn.mono fun i hi => ?_
+  rcases hi with ⟨H, K, instH, instHI, instK, instKI, T_s, hsymm, E, R, g, hcontr, hS,
+    V, hnest, N, m, z, u, hloc, hmem, horth, L, hL, hrows, hcap⟩
+  exact Packed.of_multiscale_dirichlet hsymm E R hcontr hnest hloc hmem horth hL hS hrows hcap
+
 end YMMassGap.Shift.OpenAI.Ward
 
 #print axioms YMMassGap.Shift.OpenAI.Ward.packed_wilson
+#print axioms YMMassGap.Shift.OpenAI.Ward.multiscale_dirichlet_wilson
