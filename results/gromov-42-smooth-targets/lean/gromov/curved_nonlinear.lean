@@ -17,6 +17,11 @@ public import gromov.curved_nonlinear.moving_m2_r3
 public import gromov.curved_nonlinear.moving_m2
 public import gromov.curved_nonlinear.moving_ten_fifty_six
 public import gromov.curved_nonlinear.ten_fifty_six_full
+public import gromov.curved_nonlinear.frontier.reorder_4r4
+public import gromov.curved_nonlinear.frontier.loss5_saving
+public import gromov.curved_nonlinear.frontier.nullity_two_r2
+public import gromov.curved_nonlinear.frontier.noetherian_gabber
+public import gromov.curved_nonlinear.frontier.eleven_ambient_ne_bot
 
 @[expose] public section
 

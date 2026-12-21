@@ -1,4 +1,5 @@
 import equal_metrics.proof
+import equal_metrics.genus_surfaces
 open Gromov Gromov.Targets Gromov.EqualMetrics Wave3.Equal
 example (M : Type) [TopologicalSpace M] [ChartedSpace (R 2) M] [CompactSpace M]
     (e : M → R 3) (hi : Function.Injective e) (he : Immersion 2 e)
@@ -10,3 +11,4 @@ example (M : Type) [TopologicalSpace M] [ChartedSpace (R 2) M] [CompactSpace M]
   exact ⟨g,hi,fun i j c _ hx => hm i j c hx,hc⟩
 #print axioms Wave3.Equal.embedded
 #print axioms Wave3.Equal.gromov78_embedded_surfaces
+#print axioms Wave3.Equal.gromov78_surface_genus

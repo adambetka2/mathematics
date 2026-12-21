@@ -45,6 +45,28 @@ example {Vf Vc Γ : Type*} [Fintype Vf] [Fintype Vc] [DecidableEq Vf] [Decidable
     KPMargin (coarseSupp supp proj) (interBlock supp proj Λ) (renormActivity supp proj Λ w) c μ :=
   one_scale_4d_self_reproducing proj hM hΛ hfiber hscale hthresh
 
+example {Vf Vc Γ : Type*} [Fintype Vf] [Fintype Vc] [DecidableEq Vf] [DecidableEq Vc] [DecidableEq Γ]
+    {supp : Γ → Finset Vf} {U Λ : Finset Γ} {w : Γ → ℂ} {c μ : ℝ}
+    (proj : Vf → Vc) (hM : KPMargin supp U w c μ) (hΛ : Λ ⊆ U)
+    (hfiber : ∀ b : Vc, (Finset.univ.filter (fun x : Vf => proj x = b)).card ≤ 16)
+    (hscale : ∀ γ ∈ interBlock supp proj Λ, 2 * ((coarseSupp supp proj γ).card : ℝ) ≤ ((supp γ).card : ℝ))
+    (hclosed : ∀ γ ∈ interBlock supp proj Λ, 6 ≤ (supp γ).card)
+    (hthresh : c + Real.log 16 / 3 ≤ μ) :
+    KPMargin (coarseSupp supp proj) (interBlock supp proj Λ) (renormActivity supp proj Λ w) c μ :=
+  one_scale_4d_closed_surface_kp proj hM hΛ hfiber hscale hclosed hthresh
+
+example {Vf Vc Γ : Type*} [Fintype Vf] [Fintype Vc] [DecidableEq Vf] [DecidableEq Vc] [DecidableEq Γ]
+    {supp : Γ → Finset Vf} {U Λ : Finset Γ} {w_loc w_full : Γ → ℂ} {c μ₀ ε_nl : ℝ}
+    (proj : Vf → Vc) (hε : 0 ≤ ε_nl) (hM : KPMargin supp U w_loc c μ₀) (hΛ : Λ ⊆ U)
+    (hfiber : ∀ b : Vc, (Finset.univ.filter (fun x : Vf => proj x = b)).card ≤ 16)
+    (hscale : ∀ γ ∈ interBlock supp proj Λ, 2 * ((coarseSupp supp proj γ).card : ℝ) ≤ ((supp γ).card : ℝ))
+    (hclosed_U : ∀ γ ∈ U, 6 ≤ (supp γ).card)
+    (hpert : ∀ γ ∈ U, ‖w_full γ‖ ≤ (1 + ε_nl) * ‖w_loc γ‖)
+    (hthresh : c + Real.log 16 / 3 + Real.log (1 + ε_nl) / 6 ≤ μ₀) :
+    KPMargin (coarseSupp supp proj) (interBlock supp proj Λ)
+      (renormActivity supp proj Λ w_full) c (μ₀ - Real.log (1 + ε_nl) / 6) :=
+  one_scale_4d_multiplaquette_middle_window_kp proj hε hM hΛ hfiber hscale hclosed_U hpert hthresh
+
 example (g : Gauge) {M η : ℝ} (hM : 0 < M) (hη : 0 < η)
     {β : ℕ → ℝ} (hβ0 : 0 ≤ β 0) (hflow : ∀ k, β (k + 1) ≤ β k - η * (g.ca / 4)) :
     ∃ K : ℕ,

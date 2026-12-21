@@ -68,8 +68,11 @@ theorem local_loss {ι F : Type*} [Fintype ι] [Nonempty ι]
   apply ScoreLoss.vertex (fun i => r^3 • H i) S v (by positivity) hC (by linarith) hL
   · intro i
     have b := (div_le_iff₀ (by positivity : 0 < r^2)).mp (diag i)
-    nlinarith only [mul_le_mul_of_nonneg_right b hr.le, (abs_le.mp (e i i)).1,
-      large, mul_le_mul_of_nonneg_left one hC]
+    have hcr : c * r ≤ r^3 * M i i := by
+      calc c * r ≤ (M i i * r^2) * r := mul_le_mul_of_nonneg_right b hr.le
+      _ = r^3 * M i i := by ring
+    have h4C : 4 * C ≤ c * r := (le_mul_of_one_le_right (by linarith) one).trans large
+    linarith only [hcr, (abs_le.mp (e i i)).1, h4C, hC]
   · intro i j hij
     simpa [off i j hij] using e i j
   · simp_rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by positivity : 0 < r^3),mul_pow]

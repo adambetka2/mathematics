@@ -52,6 +52,31 @@ of the full statement in those repositories or the checked OpenAI catalogue.
   estimates give the same displacement and chord guarantees everywhere.
   This asserts pointwise existence without a continuous choice of solutions.
 
+* [Extensions](lean/global_embedding/extensions.lean) strengthen the global realizability
+  package in Yang–Wang's exact dimension $s_n + 28$:
+  - **Metric-cone scaling (`realizes_scale`, `controls_scale`, `realizable_open_cone`)**:
+    positive homotheties $g \mapsto \alpha g$ ($\alpha > 0$) preserve global realizability with
+    zero dimension increase, and every closed positive-dimensional manifold admits an entire
+    unbounded open cone of globally realizable Riemannian metrics in $\mathbb{R}^{s_n + 28}$ with
+    explicit scaled displacement and chord retention bounds.
+  - **Submanifold padding & open cones (`realizes_pad`, `open_cone_around_embedded`)**:
+    every smooth embedding $X : M \to \mathbb{R}^{q_0}$ with $q_0 \le s_n + 28$ embeds
+    isometrically into $\mathbb{R}^{s_n + 28}$ and admits an arbitrarily $C^1$-close regularized
+    center surrounded by an unbounded open cone of realizable metrics.
+  - **Orthogonal direct-sum composition (`realizes_add_pullback`, `realizes_add_pullback_yangWang`)**:
+    adding `metric X₂` for any smooth map $X_2 : M \to \mathbb{R}^{q_2}$ (no immersion or
+    injectivity assumption on $X_2$) to a realizable metric $g_1$ in $\mathbb{R}^{q_1}$ is
+    realized isometrically in $\mathbb{R}^{q_1 + q_2}$ (and in $\mathbb{R}^{s_n + 28}$ whenever
+    $q_1 + q_2 \le s_n + 28$).
+  - **Compact scaling-ray uniformity (`scalingRay_family`, `uniform_scaling_ray`)**:
+    every compact positive scaling ray $t \mapsto t \cdot Z$ ($t \in [r_1, r_2]$, $r_1 > 0$)
+    satisfies `Family n` and feeds into `uniform` to yield one single `(S, k, r)` covering the
+    entire ray.
+  - **Polynomial-rate convergence criterion (`ratio_of_polynomial_rate`)**:
+    explicitly discharges `ratio` whenever tolerances decay at most polynomially
+    $c_{\mathrm{tol}}(j+1)^{-\beta}$ and metric errors decay faster as $C_{\mathrm{err}}(j+1)^{-\alpha}$
+    ($\alpha > \beta$).
+
 The missing step is to reach an **arbitrary prescribed metric**. The tolerance
 is existential and can shrink with the center. The preprint uses scaled
 estimates over a high-frequency construction in Sections 6–7. Compactness
@@ -61,6 +86,6 @@ centers, or show that its errors beat the tolerances proved here.
 ## Check
 
 ```sh
-lake build +global_embedding.family
+lake build +global_embedding.family +global_embedding.extensions
 lake env lean --root=results/yang-wang-global-isometric-embedding/lean -DwarningAsError=true results/yang-wang-global-isometric-embedding/lean/global_embedding/audit.lean
 ```

@@ -20,20 +20,10 @@ and the Spencer obstruction found no matching theorem.
 
 ## Result
 
-[Proof](lean/mixed_decomposition/proof.lean) and [audit](lean/mixed_decomposition/audit.lean) give both shortlist obstructions.
+[Obstruction proof](lean/mixed_decomposition/proof.lean), [sharp sufficiency constructions](lean/mixed_decomposition/sufficiency.lean), and [audit](lean/mixed_decomposition/audit.lean) establish both the obstructions and sharp positive sufficiency theorems:
 
-- A sufficiently large rectangular jet image with nonempty interior
-  requires (2a+b ≥ s), both for unrestricted formal jets and for
-  actual smooth maps on an arbitrary open chart.
-- A finite-order smooth linear differential right inverse of the
-  linearized decomposition requires (2a+b > s). The theorem
-  `first_variation` differentiates the actual metric along the affine
-  family of variations. The proof uses the project's Spencer
-  `extra_copy_order` with a single potential translated by a constant.
-  Weight columns need not vanish on constants.
-- `strict_assignment` also allows groups of potentials sharing one
-  scalar weight. This gives the strict inversion obstruction for
-  arbitrary assignments of free scalar weights.
-
-These results leave the existence and sufficiency questions at equality
-and above the threshold unresolved.
+- **Jet-image lower bound (`count`, `smooth_count`):** A sufficiently large rectangular jet image with nonempty interior requires `2a + b ≥ s`, both for unrestricted formal jets and for actual smooth maps on an arbitrary open chart.
+- **Spencer differential-inversion obstruction (`gromov58`, `strict_assignment`):** A finite-order smooth linear differential right inverse of the linearized decomposition requires `2a + b > s` (also allowing groups of potentials sharing one scalar weight).
+- **Exact characterization in dimension `n = 2` (`gromov58_iff_dim2`):** For every `(a, b) : ℕ × ℕ`, a finite-order smooth linear differential right inverse `Inverse p (assign a b) w z` exists on some open chart `O ⊂ ℝ²` **if and only if** `3 < 2a + b` (`symDim 2 2 < 2a + b`). All three minimal boundary pairs `(2, 0)`, `(1, 2)`, and `(0, 4)` are realized explicitly on the open positive chart `{1 + x₀ x₁ > 0}` with strictly positive weights (`gromov58_inverse_dim2_a2_b0`, `gromov58_inverse_dim2_a1_b2`, `gromov58_inverse_dim2_a0_b4`).
+- **All-dimension sufficiency (`gromov58_exact_nonlinear_a_ge_s`, `gromov58_zero_order_a_ge_s`, `gromov58_inverse_s_minus_one`):** For every `n ≥ 1` and `a ≥ s`, every smooth symmetric 2-tensor is realized *nonlinearly* with fixed linear potentials and smooth weights and `Inverse` holds at differential order zero; for every `n ≥ 2` and `a ≥ s - 1`, `Inverse` holds strictly below `a = s` with strictly positive weights.
+- **Nonlinear realization at exact equality `n = 2, a = 1, b = 1` (`gromov58_nonlinear_equality_dim2_warped`):** Demonstrates that although `gromov58` rules out differential inversion at `2a + b = 3 = s`, smooth 2D warped / geodesic-normal metrics `u'(x₀)² dx₀² + w(x) dx₁²` are realized nonlinearly at `a = 1, b = 1`.

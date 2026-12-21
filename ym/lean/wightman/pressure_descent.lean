@@ -1,6 +1,7 @@
 import ShiftEdge
 import PhysicalDecayCheck
 import ym_mass_gap.strip_response.energy
+import ym_mass_gap.scale_anomaly.continuum_log2_wiring
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-! A finite sequence of pressure comparisons on the same Wilson family.
@@ -148,6 +149,11 @@ theorem activate (ht : 2000 ≤ t) (h : pressure Z t ≤ 3/100) :
   rw [show 444*t = 3*(148*t) by ring]
   exact symmetric_of_standard H (by omega) (symmetric_standard H ht h)
 
+include H in
+theorem activate_4corner (ht : 3 ≤ t) (h : pressure Z t ≤ 8/135) :
+    pressure Z (192*t) ≤ 1/2000 :=
+  (YMMassGap.ScaleAnomaly.ContinuumLog2Wiring.defect_and_pressure_of_pressure_eight_135 H ht h).2
+
 end Transfer
 
 /-- The measured loss when the two-link parameter is tripled.
@@ -231,6 +237,73 @@ theorem all_groups (input : ∀ g : GaugeGroup, g.IsSimple →
   obtain ⟨B,run,r,d⟩ := input g hg
   exact ⟨B,run,r,finish r d⟩
 
+/-- 4-Corner upgraded window with nearly `2×` wider entry threshold `8/135` (vs `3/100`)
+and `t ≥ 3` (no `2000 ≤ den` needed for `stop_4corner`). -/
+def Window4Corner (C : WilsonFamily g) (p N K : ℕ) (M δ E : ℝ) : Prop :=
+  P C p N 0 ≤ M ∧ ∃ err : ℕ → ℝ, (∑ k ∈ Finset.range K, err k) ≤ E ∧
+    ∀ k < K, 8/135 < P C p N k → δ ≤ loss C p N k + err k
+
+theorem stop_4corner {p N K : ℕ} {M δ E : ℝ} (ht : 3 ≤ den C N)
+    (win : Window4Corner C p N K M δ E) (budget : M + E ≤ K * δ + 8/135) :
+    pressure (boxes C p N) ((192 * 3^K) * den C N) ≤ 1/2000 := by
+  obtain ⟨H⟩ := exists_tori (ν:=C.haar) (action g (C.beta N p))
+  change Tori (boxes C p N) at H
+  obtain ⟨base,err,cap,step⟩ := win
+  have large (k : ℕ) : 3 ≤ 3^k * den C N :=
+    ht.trans (Nat.le_mul_of_pos_left _ (by positivity))
+  have aux (k : ℕ) (hk : k ≤ K) :
+      pressure (boxes C p N) (192 * (3^k * den C N)) ≤ 1/2000 ∨
+      P C p N k + k * δ ≤ M + ∑ j ∈ Finset.range k, err j := by
+    induction k with
+    | zero => right; simpa using base
+    | succ k ih =>
+      have advance : 192 * (3^(k+1) * den C N) = 3 * (192 * (3^k * den C N)) := by ring
+      have carry (h : pressure (boxes C p N) (192 * (3^k * den C N)) ≤ 1/2000) :
+          pressure (boxes C p N) (192 * (3^(k+1) * den C N)) ≤ 1/2000 := by
+        rw [advance]
+        exact reserve H (by have := large k; omega) (by linarith only [h])
+      rcases ih (by omega) with cold|warm
+      · exact Or.inl (carry cold)
+      by_cases good : P C p N k ≤ 8/135
+      · exact Or.inl (carry (activate_4corner H (large k) good))
+      have drop := step k hk (lt_of_not_ge good)
+      rw [loss_eq] at drop
+      right
+      rw [Finset.sum_range_succ,Nat.cast_succ]
+      linarith only [warm,drop]
+  rw [Nat.mul_assoc]
+  rcases aux K le_rfl with h|h
+  · exact h
+  · apply activate_4corner H (large K)
+    change P C p N K ≤ 8/135
+    linarith only [h,cap,budget]
+
+/-- 4-Corner upgraded finite-horizon descent (`8/135` entry threshold, `2.3125×` larger gap). -/
+def Descent4Corner (C : WilsonFamily g) : Prop :=
+  ∃ (K : ℕ) (M δ E : ℝ), M + E ≤ K * δ + 8/135 ∧
+    ∃ᶠ p in atTop, ∃ᶠ N in atTop, Window4Corner C p N K M δ E
+
+theorem finish_4corner (r : run.Realizes B) (d : Descent4Corner run.family) :
+    ∃ (p : ℕ → ℕ) (h : StrictMono p) (m : ℝ), 0 < m ∧
+      PhysicalDecayAt (run.refine p h).hierarchy m := by
+  obtain ⟨K,M,δ,E,budget,many⟩ := d
+  let L : ℕ := 192*3^K
+  have hl : 0 < L := by unfold L; positivity
+  have test : ∃ᶠ p in atTop, ∃ᶠ N in atTop,
+      pressure (boxes run.family p N) (L * den run.family N) ≤ 151/100000 := by
+    refine many.mono fun p hp => (hp.and_eventually (setup r).2.2.1).mono ?_
+    exact fun N hn => (stop_4corner (by have := hn.2; omega) hn.1 budget).trans (by norm_num)
+  obtain ⟨p,h,_,edge⟩ := pressure_edge r hl test
+  have hm : 0 < log (1900/96)/(2*(L:ℝ)) := div_pos (log_pos (by norm_num)) (by positivity)
+  exact ⟨p,h,_,hm,(physicalDecayAt_iff_edge r p h hm).mpr edge⟩
+
+theorem all_groups_4corner (input : ∀ g : GaugeGroup, g.IsSimple →
+    ∃ (B : Maxwell.Reference g) (run : Construction g), run.Realizes B ∧ Descent4Corner run.family) :
+    PositivePhysicalDecay := by
+  intro g hg
+  obtain ⟨B,run,r,d⟩ := input g hg
+  exact ⟨B,run,r,finish_4corner r d⟩
+
 end YMMassGap.PressureDescent
 #print axioms YMMassGap.PressureDescent.setup
 #print axioms YMMassGap.PressureDescent.initial
@@ -239,7 +312,11 @@ end YMMassGap.PressureDescent
 #print axioms YMMassGap.PressureDescent.gain_exact
 #print axioms YMMassGap.PressureDescent.growth
 #print axioms YMMassGap.PressureDescent.activate
+#print axioms YMMassGap.PressureDescent.activate_4corner
 #print axioms YMMassGap.PressureDescent.loss_eq
 #print axioms YMMassGap.PressureDescent.stop
+#print axioms YMMassGap.PressureDescent.stop_4corner
 #print axioms YMMassGap.PressureDescent.finish
+#print axioms YMMassGap.PressureDescent.finish_4corner
 #print axioms YMMassGap.PressureDescent.all_groups
+#print axioms YMMassGap.PressureDescent.all_groups_4corner

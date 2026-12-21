@@ -61,6 +61,75 @@ import ym_mass_gap.nonabelian_rigidity
 #print axioms YMMassGap.NonabelianRigidity.su2_3d_contraction_thresholds
 #print axioms YMMassGap.NonabelianRigidity.su2_threshold_hierarchy
 
+-- Pillar 3a': First-Principles All-Angle S^3 Chordal W_1 <= 1/4 Beckmann Lift (2/9, 2/(5+sqrt 10), 2/7)
+#print axioms YMMassGap.NonabelianRigidity.su2Z1_pos
+#print axioms YMMassGap.NonabelianRigidity.su2Z1_ge_pi_div_two
+#print axioms YMMassGap.NonabelianRigidity.su2CPerp_eq_meanCos_div
+#print axioms YMMassGap.NonabelianRigidity.su2_x_moment_ibp
+#print axioms YMMassGap.NonabelianRigidity.hasDerivAt_su2MeanCos
+#print axioms YMMassGap.NonabelianRigidity.su2MeanCos_zero
+#print axioms YMMassGap.NonabelianRigidity.continuousOn_su2MeanCos
+#print axioms YMMassGap.NonabelianRigidity.su2MeanCos_enclosure
+#print axioms YMMassGap.NonabelianRigidity.su2CPerp_lt_quarter
+#print axioms YMMassGap.NonabelianRigidity.su2Beckmann_div_free
+#print axioms YMMassGap.NonabelianRigidity.su2Beckmann_s3_normal_flux
+#print axioms YMMassGap.NonabelianRigidity.su2BeckmannField_norm_sq_le
+#print axioms YMMassGap.NonabelianRigidity.su2TildeA_enclosure
+#print axioms YMMassGap.NonabelianRigidity.su2Q_pointwise_lower_bound
+#print axioms YMMassGap.NonabelianRigidity.su2IFull_lt_su2CPerp
+#print axioms YMMassGap.NonabelianRigidity.su2_beckmann_cross_term_zero
+#print axioms YMMassGap.NonabelianRigidity.su2_b4_beckmann_all_angle_le_quarter
+#print axioms YMMassGap.NonabelianRigidity.su2_l2_vs_chordal_w1_separation
+#print axioms YMMassGap.NonabelianRigidity.GlauberW1System.glauber_w1_block_factorization
+#print axioms YMMassGap.NonabelianRigidity.GlauberW1System.glauber_w1_poincare_uniform
+#print axioms YMMassGap.NonabelianRigidity.GlauberW1System.glauber_w1_cov_profile
+#print axioms YMMassGap.NonabelianRigidity.su2ChordalCoeff_good_iff
+#print axioms YMMassGap.NonabelianRigidity.su2ChordalRate4D_gt_su2Rate4D
+#print axioms YMMassGap.NonabelianRigidity.su2_chordal_vs_u1_gate1
+#print axioms YMMassGap.NonabelianRigidity.periodic_temporal_axial_4d_su2_contraction
+#print axioms YMMassGap.NonabelianRigidity.temporal_gauge_4d_su2_chordal_contraction
+#print axioms YMMassGap.NonabelianRigidity.su2_chordal_threshold_hierarchy
+#print axioms YMMassGap.NonabelianRigidity.wilson4D_su2_chordal_poincare_uniform
+#print axioms YMMassGap.NonabelianRigidity.periodic_temporal_axial_4d_su2_poincare_uniform
+#print axioms YMMassGap.NonabelianRigidity.temporal_gauge_4d_su2_chordal_poincare_uniform
+#print axioms YMMassGap.NonabelianRigidity.wilson4D_su2_chordal_cov_decay
+
+-- Pillar 3a'': Pure-Analytic Multi-Link Parallel-Neighbor Block Lift (31/100 Isotropic, 73/200 Temporal Gauge)
+#print axioms YMMassGap.NonabelianRigidity.su2MeanCos_cubic_lower
+#print axioms YMMassGap.NonabelianRigidity.hasDerivAt_su2Psi
+#print axioms YMMassGap.NonabelianRigidity.hasDerivAt_su2Psi1
+#print axioms YMMassGap.NonabelianRigidity.hasDerivAt_su2Psi2
+#print axioms YMMassGap.NonabelianRigidity.su2Psi1_bounds
+#print axioms YMMassGap.NonabelianRigidity.su2Psi2_bounds
+#print axioms YMMassGap.NonabelianRigidity.su2Psi3_bounds
+#print axioms YMMassGap.NonabelianRigidity.abs_su2Psi3_le
+#print axioms YMMassGap.NonabelianRigidity.su2MeanCos_deriv_pos
+#print axioms YMMassGap.NonabelianRigidity.su2Psi1_add_two_mul_su2Psi2_bounds
+#print axioms YMMassGap.NonabelianRigidity.su2_opposite_sign_cancellation
+#print axioms YMMassGap.NonabelianRigidity.su2Psi_vmf_oscillation_bound
+#print axioms YMMassGap.NonabelianRigidity.su2_staple_norm_sq_diff_le
+#print axioms YMMassGap.NonabelianRigidity.su2_straight_chord_r1_bound
+#print axioms YMMassGap.NonabelianRigidity.su2_straight_chord_r2_bound
+#print axioms YMMassGap.NonabelianRigidity.su2_side_link_linear_bound
+#print axioms YMMassGap.NonabelianRigidity.holley_stroock_poincare_and_perturbed_w1_cov
+#print axioms YMMassGap.NonabelianRigidity.su2Block5Contraction_lt_one_at_73_200
+#print axioms YMMassGap.NonabelianRigidity.su2Block7Contraction_lt_one_at_31_100
+#print axioms YMMassGap.NonabelianRigidity.su2_parallel_block_threshold_hierarchy
+#print axioms YMMassGap.NonabelianRigidity.parallelSatellites6_pairwise_noninteracting
+#print axioms YMMassGap.NonabelianRigidity.parallelSatellites6_shared_and_ext_plaqs
+#print axioms YMMassGap.NonabelianRigidity.block7_exact_combinatorics
+#print axioms YMMassGap.NonabelianRigidity.block5_exact_temporal_gauge_combinatorics
+#print axioms YMMassGap.NonabelianRigidity.block7_boundary_disjoint_from_block
+#print axioms YMMassGap.NonabelianRigidity.block5_boundary_disjoint_from_block
+#print axioms YMMassGap.NonabelianRigidity.su2Block7Matrix_props
+#print axioms YMMassGap.NonabelianRigidity.su2Block5Matrix_props
+#print axioms YMMassGap.NonabelianRigidity.block_dlr_exponential_decay
+#print axioms YMMassGap.NonabelianRigidity.isotropic_4d_su2_block7_exponential_decay
+#print axioms YMMassGap.NonabelianRigidity.temporal_gauge_4d_su2_block5_exponential_decay
+#print axioms YMMassGap.NonabelianRigidity.isotropic_4d_su2_block7_concrete_decay
+#print axioms YMMassGap.NonabelianRigidity.temporal_gauge_4d_su2_block5_concrete_decay
+#print axioms YMMassGap.NonabelianRigidity.u1_parallel_block_breaks_well_below_coulomb
+
 -- Pillar 3b: Multiscale RG-to-Nonabelian-Basin Bridge & 4-Filter Physical Separation
 #print axioms YMMassGap.NonabelianRigidity.su2Rate4D_antitone
 #print axioms YMMassGap.NonabelianRigidity.dyadic_transfer_gap_descent

@@ -35,7 +35,7 @@ For every degree $p\ge2$ the proof gives a signed diagonal target with a fixed p
 
 ## Construction
 
-The idea came from reading [PR 6](https://github.com/adambetka2/gromov-conjectures/pull/6). Its cubic construction cancels the derivative of each variable coefficient by a Leibniz identity, then polarizes. It uses $28n^3+2n$ coordinates. We can make many terms share one correction and keep the number of powers per term linear in the degree.
+The idea came from reading [PR 6](https://github.com/adambetka2/mathematics/pull/6). Its cubic construction cancels the derivative of each variable coefficient by a Leibniz identity, then polarizes. It uses $28n^3+2n$ coordinates. We can make many terms share one correction and keep the number of powers per term linear in the degree.
 
 **Choose two bases.** The [Veronese spanning theorem](../../../results/gromov-higher-order-pde/lean/higher_order_pde/waring/algebra.lean) gives linear functions $\ell_j$ whose $p$-th differential powers form a basis, and linear functions $m_i$ for degree $p-1$. There are exactly $s_p$ and $s_{p-1}$ of them. Write
 

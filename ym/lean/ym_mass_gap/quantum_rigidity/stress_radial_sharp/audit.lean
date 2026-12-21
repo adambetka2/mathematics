@@ -1,0 +1,12 @@
+import ym_mass_gap.quantum_rigidity.stress_radial_sharp
+
+#print axioms YMMassGap.StressRadialSharp.w_pos
+#print axioms YMMassGap.StressRadialSharp.hasDerivAt_w
+#print axioms YMMassGap.StressRadialSharp.b_div_w_bounds
+#print axioms YMMassGap.StressRadialSharp.b_div_w_tendsto_zero
+#print axioms YMMassGap.StressRadialSharp.radial_rearrangement
+#print axioms YMMassGap.StressRadialSharp.pin_loss_difference
+#print axioms YMMassGap.StressRadialSharp.complex_gamma_laplace
+#print axioms YMMassGap.StressRadialSharp.sharpness_integral
+#print axioms YMMassGap.StressRadialSharp.sharpness_closed_form
+#print axioms YMMassGap.StressRadialSharp.sharpness_asymptotic

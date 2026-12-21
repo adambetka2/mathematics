@@ -36,4 +36,34 @@ Taking complex p-th roots absorbs all remaining constants, even for even p.
 The resulting list is finite and independent of the base point.
 
 The [audit](lean/stein_sources/audit.lean) unfolds the input and conclusion. The affine case
-needs no retraction data. Both declarations use only standard Lean axioms.
+needs no retraction data.
+
+## Unconditional Stein Models (No Docquier–Grauert Needed)
+
+[Unconditional Stein models](lean/stein_sources/models.lean) discharge `Retract I M`
+directly inside Lean — without invoking Docquier–Grauert or any external axiom — for
+broad geometric classes of Stein manifolds:
+
+- **Functoriality**: transitivity of holomorphic neighborhood retracts (`retract_trans`),
+  arbitrary nonempty open subsets of retracts (`retract_open_subset`), and finite products
+  (`retract_prod`, `induced_prod`).
+- **All open domains in $\mathbb{C}^n$** (`induced_openDomain`), including polydisks,
+  domains of holomorphy, hyperplane complements, and **complex tori $(\mathbb{C}^*)^n$**
+  (`induced_complexTorus`).
+- **Every smooth homogeneous complex affine hypersurface / Milnor fiber**
+  `LevelSet P = {z ∈ ℂ^{n+1} | P(z) = 1}` for any holomorphic $d$-homogeneous
+  function $P : \mathbb{C}^{n+1} \to \mathbb{C}$ ($d \ge 1$): Euler's homogeneous
+  function theorem yields automatic smoothness, the holomorphic inverse function theorem
+  builds an explicit complex-analytic $n$-manifold atlas (`homogChartedSpace`,
+  `homogIsManifold`), and the global holomorphic tubular retraction
+  $r(w) = \exp(-\tfrac{1}{d}\log P(w))\cdot w$ on $\{\operatorname{Re} P(w) > 0\}$ proves
+  `retract_homogLevelSet` and `induced_homogLevelSet`.
+- **Concrete Stein classics**:
+  - Every smooth affine Fermat Stein hypersurface $\sum_{i=0}^n z_i^d = 1$ ($d \ge 1$,
+    `induced_fermatHypersurface`), including every **complex $n$-sphere $S^n_{\mathbb{C}}$**
+    at $d = 2$ (`induced_complexSphere`).
+  - Every **complex special linear group $\mathrm{SL}(m, \mathbb{C})$** ($m \ge 1$,
+    `induced_SL`).
+
+All 14 audited declarations in `audit.lean` depend only on the standard Lean axioms
+`[propext, Classical.choice, Quot.sound]`.

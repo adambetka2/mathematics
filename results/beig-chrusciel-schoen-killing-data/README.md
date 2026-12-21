@@ -70,7 +70,28 @@ is dense in that space and excludes every nonzero compatible state.
    would force the determinant along the path to vanish on an interval.
    The real analytic identity theorem contradicts its value at the start.
 
-Build with `lake build +killing_data.proof` and check
-`lake env lean --root=results/beig-chrusciel-schoen-killing-data/lean -DwarningAsError=true results/beig-chrusciel-schoen-killing-data/lean/killing_data/audit.lean`.
-The [audit](lean/killing_data/audit.lean) checks nonvacuity, the path and the final theorem
-using only the three standard Lean axioms.
+Build with `lake build +killing_data.proof +killing_data.smooth_bridge` and check
+`lake env lean --root=results/beig-chrusciel-schoen-killing-data/lean -DwarningAsError=true results/beig-chrusciel-schoen-killing-data/lean/killing_data/audit.lean`
+and `smooth_audit.lean`.
+The audits ([audit.lean](lean/killing_data/audit.lean) and
+[smooth_audit.lean](lean/killing_data/smooth_audit.lean)) report only the three standard Lean
+axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+## Smooth chart-to-jet bridge & `C³` openness ([smooth_bridge.lean](lean/killing_data/smooth_bridge.lean))
+
+Extending the finite-jet proof above to genuine smooth manifold initial data on open neighborhoods
+of $0 \in \mathbb{R}^3$:
+- **Smooth chart-to-jet extraction (`extract_vacuum_jet`, `extract_vacuum_jet_of_on`, `smooth_kid_implies_jet_kid`)**:
+  extracts `(Ric(0), K(0), ∇Ric(0), ∇K(0), ∇²K(0))` directly from smooth normal-coordinate data
+  `(g, K)` satisfying the smooth Einstein vacuum constraints through first order, proving that any
+  smooth KID `(N, X)` solving the KID PDE system produces a compatible jet state `kidJetState N X`.
+- **Gronwall unique continuation (`smooth_kid_zero_of_jet_zero`, `smooth_no_kid_of_score_ne_zero`)**:
+  proves that vanishing 1-jet at $0$ forces $N \equiv 0, X \equiv 0$ on every preconnected open
+  neighborhood $O \ni 0$, so `score Λ (extractJet g K) ≠ 0` excludes all nonzero smooth KIDs.
+- **Globally smooth realization & `C³` openness (`exists_smooth_no_kid_data`, `smooth_vacuum_perturbation_no_kid`, `smooth_seed_perturbation_no_kid`)**:
+  constructs an explicit globally smooth positive-definite normal-coordinate datum
+  `(seedMetric Λ, seedK)` on $\mathbb{R}^3$ realizing `seed Λ` identically for every $\Lambda \in \mathbb{R}$,
+  and proves quantitative $C^3$ openness of the non-KID property around any datum with nonzero score.
+- **Direct bridge to exact smooth $\Lambda = 0$ vacuum family (`vacK3_no_smooth_kid`)**:
+  proves that the repository's genuine exact smooth vacuum solution `(vacMetric3, vacK3 t)` ($t \ne 0$)
+  and every sufficiently $C^3$-close smooth normal-coordinate perturbation admit no nonzero smooth KID.

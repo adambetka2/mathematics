@@ -17,9 +17,7 @@ no match. The general minimum and the low regularity question are separate.
 
 ## Result
 
-[Proof](lean/exact_cubes/proof.lean) and [expanded audit](lean/exact_cubes/audit.lean) specialize
-[#7](../gromov-13-differential-waring/lean/differential_waring/proof.lean) to degree three. The smooth
-potentials are globally defined, so the one-forms are exact. The
-number of potentials is 5 times the sum of the cubic fibre dimension
-and the manifold dimension in the compact case, and 6 times that sum
-in general. The two theorems use only standard Lean axioms.
+[Proof](lean/exact_cubes/proof.lean), [sharp noncompact upgrade](lean/exact_cubes/sharp_five.lean), and [expanded audit](lean/exact_cubes/audit.lean) establish:
+- `cubes_compact`: `5(S_3 + n)` global exact cubic potentials on every compact smooth `n`-manifold (`n ≥ 1`).
+- **`cubes_general_five` (NEW — using `Wave3.Width.five` from Gromov 44!):** **`5(S_3 + n)` global exact cubic potentials on EVERY second-countable Hausdorff smooth `n`-manifold (even noncompact!)**, strictly improving the previous noncompact bound `cubes_general` (`6(S_3 + n)`).
+All theorems use only standard Lean axioms `[propext, Classical.choice, Quot.sound]`.

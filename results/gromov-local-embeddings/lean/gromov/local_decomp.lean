@@ -22,3 +22,5 @@ public import gromov.local_decomp.conf_rule
 public import gromov.local_decomp.conf_open
 public import gromov.local_decomp.conf_goodset_sharp
 public import gromov.local_decomp.decomp75
+public import gromov.local_decomp.flat_germ_three
+public import gromov.local_decomp.torus_three_seven

@@ -62,10 +62,18 @@ characteristic polynomial.
   It selects 220 pivot columns of the 220 by 336 coefficient matrix.
   It is optional. The formal proof checks its witnesses independently.
 
-Build with `lake build +local_embedding.proof` and check
+Build with `lake build +local_embedding.proof +local_embedding.extensions` and check
 `lake env lean --root=results/long-4d-local-isometric-embedding/lean -DwarningAsError=true results/long-4d-local-isometric-embedding/lean/local_embedding/audit.lean`.
-The [audit](lean/local_embedding/audit.lean) reports only the three standard Lean axioms.
+The [audit](lean/local_embedding/audit.lean) reports only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) across all 7 exported theorems.
 
-This establishes the four-dimensional algebraic certificate. It leaves out
-the analytic construction of the smooth local embedding, as well as the
-higher-dimensional family of Gram lifts.
+## Verified extensions ([extensions.lean](lean/local_embedding/extensions.lean))
+
+* **Arbitrary 4D algebraic Riemann curvature realization (`every_curvature_realized_by_long_sff`)**:
+  For every prescribed 20-component algebraic Riemann curvature tensor $R \in \mathbb{R}^{20}$ (with no smallness or sign restriction), produces an explicit positive-definite $6 \times 6$ matrix $S = t M + W$ and a real codimension-6 second fundamental form $H \in \mathbb{R}^{6 \times 10}$ with $H^T H = B^T S B$, exact rank $6$, exact Gauss curvature equation `cast gauss *ᵥ packSym6 S = R`, exact annihilator `ker(H^T H) = im(quadrics^T)`, and regularity.
+* **Quantitative real principal type (`real_principal_type_sphere_lower_bound`)**:
+  Proves a uniform positive lower bound $c_0 \| \xi \|^3 \le \| d p_4(\xi) \|$ across all real covectors $\xi \in \mathbb{R}^4$, establishing uniform perturbation stability of real principal type on $S^3$.
+* **Infinite higher-dimensional Janet–Cartan optimal flat Gram lifts (`higher_dim_gram_certificate`, `liftedJacobian_det`)**:
+  For **every** dimension $n = 4 + m \ge 4$, constructs the explicit flat positive-semidefinite Gram lift `liftedGram m` (by pulling back Long's flat seed along the coordinate substitutions $\pi_0$, $\pi_1(a)$, $\pi_2(a, b)$) and the $4 + m$ lifted quadrics `liftedQuadrics m` ($q_0, \dots, q_3$ together with $u_a^2 - x_3 u_a$), proving exact 4-index flat symmetry, positive semidefiniteness, exact kernel equality $\ker(\text{liftedGram } m) = \operatorname{im}(\text{liftedQuadrics } m^T)$, exact Janet–Cartan optimal rank $(4 + m)(3 + m)/2 = s_n - n$, and the exact block-triangular characteristic determinant factorization
+  $$\det(\mathrm{liftedJacobian}_m(x)) = \det(\mathrm{jacobian}(x_{\mathrm{old}})) \prod_{a=0}^{m-1} (2 x_{4+a} - x_3).$$
+
+What remains outside the formalization is only the analytic real-principal-type PDE solver constructing the local smooth embedding from the algebraic 2-jet certificate.

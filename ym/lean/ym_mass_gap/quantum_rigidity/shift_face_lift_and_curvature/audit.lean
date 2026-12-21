@@ -1,0 +1,5 @@
+import ym_mass_gap.quantum_rigidity.shift_face_lift_and_curvature
+
+#print axioms YMMassGap.ShiftFaceLiftAndCurvature.face_lift_huber_contraction_and_stability
+#print axioms YMMassGap.ShiftFaceLiftAndCurvature.su2_curvature_vertex_and_time_weight
+#print axioms YMMassGap.ShiftFaceLiftAndCurvature.su2_curvature_local_sphere_and_quadratic

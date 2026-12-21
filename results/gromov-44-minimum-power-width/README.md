@@ -46,5 +46,49 @@ remain unresolved, so this is a partial result.
 and [audit](lean/minimum_width/general_audit.lean). Every five-row solution has nonzero vertical
 velocity. Its vertical velocity and acceleration cannot span a totally
 cubic-null space everywhere. In particular this rules out every quadratic
-trajectory D(x)+yE(x)+y²F(x) with arbitrary smooth coefficients. The
-unrestricted problem remains open.
+trajectory D(x)+yE(x)+y²F(x) with arbitrary smooth coefficients.
+
+## Complete resolution (`l = 5`)
+
+The unrestricted whole-plane problem at $p = 3$ is **resolved affirmatively**:
+there exists a globally smooth ($C^\infty$) five-component solution
+$H : \mathbb{R}^2 \to \mathbb{R}^5$ realizing $y\,(dx)^3$, so the exact minimum
+power width on $\mathbb{R}^2$ at $p = 3$ is **$l = 5$** (closing the gap
+$5 \le l \le 6$).
+
+### Proof architecture
+
+1. **Compactification to a bounded strip.** Set $s = y / \sqrt{1 + y^2} \in (-1, 1)$
+   and rescale the differential $dH = A\,dx + B\,dy$ via
+   $A(x,y) = (1+y^2)^{1/6}\widehat{A}(x,s)$ and
+   $B(x,y) = (1+y^2)^{-1/3}\widehat{B}(x,s)$. The four cubic identities become
+   $P(\widehat{A}) = s$, $T(\widehat{A},\widehat{A},\widehat{B}) = 0$,
+   $T(\widehat{A},\widehat{B},\widehat{B}) = 0$, $P(\widehat{B}) = 0$, and the
+   integrability condition $\partial_y A = \partial_x B$ becomes
+   $\partial_x \widehat{B} = (1 - s^2)\partial_s \widehat{A} + \frac{1}{3} s \widehat{A}$.
+2. **Real-analytic Cauchy–Kovalevskaya solution across $s = 0$ and $s = \pm 1$.**
+   Because the algebraic constraints have an apparent rank drop at $s = 0$
+   ($\operatorname{rank} M_4|_{s=0} = 3$), introducing the auxiliary variable
+   $q = T(\widehat{A},\widehat{A},\widehat{B}_s)$ and decomposing
+   $\widehat{A} = \widetilde{A} + \mu\,\widehat{B}$ (with $\mu$ independent of $s$)
+   removes the pole at $s = 0$ via a left-nullspace cancellation
+   ($\mu - \mu + 0\,\mu^2 = 0$), reducing the PDE to a nonsingular first-order
+   analytic system for $(\widetilde{A}, \widehat{B}, q)$ solved in Wiener–Banach
+   power-series spaces on $(-\varepsilon, \varepsilon) \times (-11/8, 11/8)$,
+   strictly containing $[-1, 1]$.
+3. **Poincaré integration and global pullback.** Uncompactifying produces $C^\infty$
+   fields $(A, B)$ with $\partial_y A = \partial_x B$ on $(-\varepsilon, \varepsilon) \times \mathbb{R}$,
+   integrated to $H_{\mathrm{strip}}$ on $(-\varepsilon, \varepsilon) \times \mathbb{R}$.
+   Pulling back along the global smooth diffeomorphism
+   $\Phi(x, y) = \bigl(\frac{\varepsilon}{2}\tanh x,\, (\frac{\varepsilon}{2})^{-3}(\cosh x)^6 y\bigr)$
+   yields a global $C^\infty$ map $H = H_{\mathrm{strip}} \circ \Phi : \mathbb{R}^2 \to \mathbb{R}^5$
+   with $\sum_{i=1}^5 (dH_i(x,y)(u,v))^3 = y u^3$ everywhere on $\mathbb{R}^2$.
+
+### Lean formalization
+
+- [wiener.lean](lean/minimum_width/wiener.lean): Wiener algebras on disks $|s| < \rho$ and Banach-algebra matrix inversion.
+- [biseries.lean](lean/minimum_width/biseries.lean): Bivariate power series, Banach-scale majorant calculus (`Bound2`/`Bound3`), and analytic evaluation (`ContDiffAt ℝ ∞`).
+- [vandermonde_init.lean](lean/minimum_width/vandermonde_init.lean): Explicit real-analytic Vandermonde initial data at $x = 0$ on $|s| \le 3/2$ with certified nonsingularity of $G_0$ and $K_0$.
+- [ck_solution.lean](lean/minimum_width/ck_solution.lean): 11-variable forward recurrence, Banach-scale convergence, 6-invariant algebraic preservation, and `Wave3.Width.CK.exists_ck_solution`.
+- [global_five.lean](lean/minimum_width/global_five.lean): Uncompactification, Poincaré primitive, global diffeomorphism pullback, `Wave3.Width.five`, and `Wave3.Width.minimum_whole_plane`.
+- [five_audit.lean](lean/minimum_width/five_audit.lean): Standalone audit of the directional cubic statement, `IsLeast ... 5`, and `#print axioms`.

@@ -148,4 +148,69 @@ theorem fin_post_fixed_point_le {ι : Type*} {T : (ι → ℝ) → (ι → ℝ)}
     ∀ n : ℕ, ∀ i : ι, T^[n] x₀ i ≤ x_star i :=
   post_fixed_point_le hT h0 hpost
 
+/-! ## 4. Comparison: The 4D `L = 3` Boundary Jump Graph `G_jump([0, 2]^4)` -/
+
+abbrev BoxVert3 := Fin 3 × Fin 3 × Fin 3 × Fin 3
+
+def isBdryCoord3 (c : Fin 3) : Bool := c == 0 || c == 2
+
+def bdryCount3 (v : BoxVert3) : ℕ :=
+  (if isBdryCoord3 v.1 then 1 else 0) +
+  (if isBdryCoord3 v.2.1 then 1 else 0) +
+  (if isBdryCoord3 v.2.2.1 then 1 else 0) +
+  (if isBdryCoord3 v.2.2.2 then 1 else 0)
+
+def inJumpGraph3 (v : BoxVert3) : Bool := 2 ≤ bdryCount3 v
+
+def isQ3Subcube3 (cf : Fin 4) (vf : Fin 3) (a0 a1 a2 : Fin 2) : Bool :=
+  let mkPt (d0 d1 d2 : Fin 2) : BoxVert3 :=
+    let c0 : Fin 3 := ⟨a0.val + d0.val, by omega⟩
+    let c1 : Fin 3 := ⟨a1.val + d1.val, by omega⟩
+    let c2 : Fin 3 := ⟨a2.val + d2.val, by omega⟩
+    match cf with
+    | ⟨0, _⟩ => (vf, c0, c1, c2)
+    | ⟨1, _⟩ => (c0, vf, c1, c2)
+    | ⟨2, _⟩ => (c0, c1, vf, c2)
+    | ⟨3, _⟩ => (c0, c1, c2, vf)
+  (List.finRange 2).all fun d0 =>
+    (List.finRange 2).all fun d1 =>
+      (List.finRange 2).all fun d2 =>
+        inJumpGraph3 (mkPt d0 d1 d2)
+
+def jumpDegree3 (v : BoxVert3) : ℕ :=
+  let stepAxis (c : Fin 3) (f : Fin 3 → BoxVert3) : ℕ :=
+    (if h : c.val > 0 then (if inJumpGraph3 (f ⟨c.val - 1, by omega⟩) then 1 else 0) else 0) +
+    (if h : c.val + 1 < 3 then (if inJumpGraph3 (f ⟨c.val + 1, by omega⟩) then 1 else 0) else 0)
+  stepAxis v.1 (fun c => (c, v.2.1, v.2.2.1, v.2.2.2)) +
+  stepAxis v.2.1 (fun c => (v.1, c, v.2.2.1, v.2.2.2)) +
+  stepAxis v.2.2.1 (fun c => (v.1, v.2.1, c, v.2.2.2)) +
+  stepAxis v.2.2.2 (fun c => (v.1, v.2.1, v.2.2.1, c))
+
+/-- Exact cardinality of `G_jump([0, 2]^4)`: `|V_jump| = 72`. -/
+theorem jump_graph_L3_card :
+    (Finset.univ.filter (fun v : BoxVert3 => inJumpGraph3 v = true)).card = 72 := by
+  have hsum :
+      (Finset.univ.filter (fun v : BoxVert3 => inJumpGraph3 v = true)).card =
+      ∑ x0 : Fin 3, ∑ x1 : Fin 3, ∑ x2 : Fin 3, ∑ x3 : Fin 3,
+        if inJumpGraph3 (x0, x1, x2, x3) = true then 1 else 0 := by
+    rw [Finset.card_filter]
+    simp_rw [Fintype.sum_prod_type]
+  rw [hsum]
+  decide
+
+/-- `G_jump([0, 2]^4)` is strictly `Q_3`-free. -/
+theorem jump_graph_L3_q3_free :
+    ∀ (cf : Fin 4) (vf : Fin 3) (a0 a1 a2 : Fin 2), isQ3Subcube3 cf vf a0 a1 a2 = false := by
+  decide
+
+/-- Every vertex of `G_jump([0, 2]^4)` has degree `≤ 5` (attained at `(1, 0, 0, 0)`), and every
+nearest-neighbor edge in `[0, 2]^4` changes `bdryCount3` parity (so there are zero `(3,3)` or
+`(2,2)` links, forcing each `K_3` to have `2 × K_4` neighbors and each `K_2` to have `4 × K_3`). -/
+theorem jump_graph_L3_degree_and_bipartite :
+    (∀ x0 x1 x2 x3 : Fin 3,
+      inJumpGraph3 (x0, x1, x2, x3) = true → jumpDegree3 (x0, x1, x2, x3) ≤ 5) ∧
+    jumpDegree3 ((1 : Fin 3), (0 : Fin 3), (0 : Fin 3), (0 : Fin 3)) = 5 ∧
+    (∀ a b : Fin 3, Int.natAbs ((a : ℤ) - (b : ℤ)) = 1 → isBdryCoord3 a ≠ isBdryCoord3 b) := by
+  decide
+
 end SU2Separation

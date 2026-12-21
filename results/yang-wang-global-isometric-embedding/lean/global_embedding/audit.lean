@@ -1,4 +1,5 @@
 import global_embedding.family
+import global_embedding.extensions
 open Gromov Gromov.Targets Wave3.GlobalEmbedding
 open scoped ContDiff Manifold
 
@@ -21,3 +22,13 @@ example : YangWang ↔
 #print axioms Wave3.GlobalEmbedding.neighborhood
 #print axioms Wave3.GlobalEmbedding.ratio
 #print axioms Wave3.GlobalEmbedding.uniform
+#print axioms Wave3.GlobalEmbedding.realizes_scale
+#print axioms Wave3.GlobalEmbedding.controls_scale
+#print axioms Wave3.GlobalEmbedding.realizable_open_cone
+#print axioms Wave3.GlobalEmbedding.realizes_pad
+#print axioms Wave3.GlobalEmbedding.open_cone_around_embedded
+#print axioms Wave3.GlobalEmbedding.realizes_add_pullback
+#print axioms Wave3.GlobalEmbedding.realizes_add_pullback_yangWang
+#print axioms Wave3.GlobalEmbedding.scalingRay_family
+#print axioms Wave3.GlobalEmbedding.uniform_scaling_ray
+#print axioms Wave3.GlobalEmbedding.ratio_of_polynomial_rate

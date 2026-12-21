@@ -1,0 +1,67 @@
+Optimal-flux one-loop coefficient on the flat 4D SU(2) block, independent recomputation.
+theta(beta) = 4 + c/beta + O(beta^-2); asymptotic freedom needs c < -1.030047.
+Script: ym/experiments/hodge_one_loop.py. Floating point, not a certificate. V_c = 1, straight
+two-link blocking, all coarse links of one direction moving together (zero coarse momentum).
+It says nothing about curved (rough) backgrounds V_c, other coarse momenta, or finite beta.
+
+Symmetry-reduced momentum sum:
+lam=   12.0 L=  2  theta0=4.00000000  c=-44.852679  lmin=0.5867
+lam=   12.0 L=  4  theta0=4.00000000  c=-4.242859  lmin=0.5867
+lam=   12.0 L=  6  theta0=4.00000000  c=-2.323538  lmin=0.5867
+lam=   12.0 L=  8  theta0=4.00000000  c=-2.118105  lmin=0.5867
+lam=   12.0 L= 12  theta0=4.00000000  c=-2.082757  lmin=0.5867
+lam=   12.0 L= 16  theta0=4.00000000  c=-2.081590  lmin=0.5867
+lam=   12.0 L= 20  theta0=4.00000000  c=-2.081542  lmin=0.5867
+lam=   12.0 L= 32  theta0=4.00000000  c=-2.081540  lmin=0.5867
+lam=   12.0 L= 40  theta0=4.00000000  c=-2.081540  lmin=0.5867
+lam=    0.5 L= 32  theta0=4.00000000  c=-2.317745  lmin=0.1083
+lam=    1.0 L= 32  theta0=4.00000000  c=-2.321845  lmin=0.1902
+lam=    2.0 L= 32  theta0=4.00000000  c=-2.259907  lmin=0.3042
+lam=    6.0 L= 32  theta0=4.00000000  c=-2.140426  lmin=0.4975
+lam=   24.0 L= 32  theta0=4.00000000  c=-2.041090  lmin=0.6427
+lam=  100.0 L= 32  theta0=4.00000000  c=-2.001770  lmin=0.6917
+lam= 1000.0 L= 32  theta0=4.00000000  c=-1.988619  lmin=0.7068
+
+Every momentum, no symmetry (must repeat the L=8 values):
+lam=   12.0 L=  8  theta0=4.00000000  c=-2.118105  lmin=0.5867
+lam=    1.0 L=  8  theta0=4.00000000  c=-3.138482  lmin=0.1902
+
+Compared with curved-hodge-dual-thomson-thermo-limit.txt, part 1B:
+  lam = 12: L = 4, 6, 8, 16, 20 agree to all printed digits (-4.2429 ... -2.0815).
+  lam = 2, 6: agree within 0.0003.  lam = 1: within 0.4%.  lam = 0.5: within 2.1%.
+The L = 2 value -44.85 is a finite-size effect. The large-volume value is -2.08.
+
+Constant commuting backgrounds V_mu = exp(a e_3), lam = 12, a = coarse angle (twice the fine-link
+angle used in uv-w2-dual-thomson-breakthrough.txt part 5):
+lam=   12.0 L=  2 a=0.00  theta0=4.00000000  c=-44.852679  lmin=0.5867
+lam=   12.0 L=  2 a=0.25  theta0=4.00000000  c=-25.494140  lmin=0.5867
+lam=   12.0 L=  2 a=0.50  theta0=4.00000000  c=-8.943336  lmin=0.5867
+lam=   12.0 L=  2 a=0.75  theta0=4.00000000  c=-1.839384  lmin=0.5867
+lam=   12.0 L=  2 a=1.00  theta0=4.00000000  c=+1.803746  lmin=0.5867
+lam=   12.0 L=  2 a=1.50  theta0=4.00000000  c=+4.572911  lmin=0.5867
+lam=   12.0 L=  4 a=0.00  theta0=4.00000000  c=-4.242859  lmin=0.5867
+lam=   12.0 L=  4 a=0.25  theta0=4.00000000  c=-2.895160  lmin=0.5867
+lam=   12.0 L=  4 a=0.50  theta0=4.00000000  c=-1.626731  lmin=0.5867
+lam=   12.0 L=  4 a=0.75  theta0=4.00000000  c=-1.187353  lmin=0.5867
+lam=   12.0 L=  4 a=1.00  theta0=4.00000000  c=-1.429223  lmin=0.5867
+lam=   12.0 L=  4 a=1.50  theta0=4.00000000  c=-4.082024  lmin=0.5867
+lam=   12.0 L=  6 a=0.00  theta0=4.00000000  c=-2.323538  lmin=0.5867
+lam=   12.0 L=  6 a=0.25  theta0=4.00000000  c=-2.093459  lmin=0.5867
+lam=   12.0 L=  6 a=0.50  theta0=4.00000000  c=-1.934459  lmin=0.5867
+lam=   12.0 L=  6 a=0.75  theta0=4.00000000  c=-2.044079  lmin=0.5867
+lam=   12.0 L=  6 a=1.00  theta0=4.00000000  c=-2.310626  lmin=0.5867
+lam=   12.0 L=  6 a=1.50  theta0=4.00000000  c=-1.944175  lmin=0.5867
+lam=   12.0 L=  8 a=0.00  theta0=4.00000000  c=-2.118105  lmin=0.5867
+lam=   12.0 L=  8 a=0.25  theta0=4.00000000  c=-2.069085  lmin=0.5867
+lam=   12.0 L=  8 a=0.50  theta0=4.00000000  c=-2.062564  lmin=0.5867
+lam=   12.0 L=  8 a=0.75  theta0=4.00000000  c=-2.116416  lmin=0.5867
+lam=   12.0 L=  8 a=1.00  theta0=4.00000000  c=-2.076999  lmin=0.5867
+lam=   12.0 L=  8 a=1.50  theta0=4.00000000  c=-2.111608  lmin=0.5867
+lam=   12.0 L= 12 a=0.25  theta0=4.00000000  c=-2.080428  lmin=0.5867
+lam=   12.0 L= 12 a=0.50  theta0=4.00000000  c=-2.082706  lmin=0.5867
+lam=   12.0 L= 12 a=1.00  theta0=4.00000000  c=-2.082560  lmin=0.5867
+lam=   12.0 L= 12 a=1.50  theta0=4.00000000  c=-2.082332  lmin=0.5867
+lam=   12.0 L= 16 a=1.50  theta0=4.00000000  c=-2.081561  lmin=0.5867
+The positive values at L = 2, a = 1.0 and 1.5 reproduce part 5 (+1.803, +4.571). They are finite-size
+effects: every background tested is within 0.04 of -2.08 at L = 8 and within 0.002 at L = 12.
+Backgrounds with curvature (rough V) are not covered.

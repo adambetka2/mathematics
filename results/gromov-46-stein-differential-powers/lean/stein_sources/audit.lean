@@ -1,4 +1,4 @@
-import stein_sources.proof
+import stein_sources.models
 open Wave3.Stein
 open scoped ContDiff Manifold
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
@@ -19,3 +19,15 @@ example (e : M → Space n) (r : Space n → M)
 
 #print axioms Wave3.Stein.gromov46
 #print axioms Wave3.Stein.affine
+#print axioms Wave3.Stein.retract_trans
+#print axioms Wave3.Stein.retract_open_subset
+#print axioms Wave3.Stein.induced_openDomain
+#print axioms Wave3.Stein.induced_complexTorus
+#print axioms Wave3.Stein.retract_prod
+#print axioms Wave3.Stein.induced_prod
+#print axioms Wave3.Stein.homogIsManifold
+#print axioms Wave3.Stein.retract_homogLevelSet
+#print axioms Wave3.Stein.induced_homogLevelSet
+#print axioms Wave3.Stein.induced_fermatHypersurface
+#print axioms Wave3.Stein.induced_complexSphere
+#print axioms Wave3.Stein.induced_SL

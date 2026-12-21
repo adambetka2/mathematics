@@ -35,6 +35,35 @@ genericity and analytic approximation.
 
 Consequently automatic analyticity fails on round spheres for all
 $n\ge2$ and $q\ge n+2$, in particular throughout $q>n(n+1)/2$.
-This answers the negative range in the shortlist. It gives no classification
-of sufficient conditions, no result for generic metrics, and no answer to
-81B or 81C. No priority claim is intended.
+
+## Sharp positive threshold (codimension 0 and codimension 1)
+
+[Rigidity and positive automatic analyticity](lean/analyticity/rigidity.lean)
+and [audit](lean/analyticity/audit.lean) establish the sharp complementary
+positive side right up to the dimension threshold $q = n+1$ (one dimension
+below the counterexample range $q \ge n+2$):
+
+1. **`euclidean_isometry_is_affine`**: Every $C^2$ local isometry $F : U \to \mathbb{R}^d$
+   on a connected open set $U \subseteq \mathbb{R}^d$ is an affine orthogonal
+   isometry $F(x) = Ax + b$ ($A \in O(d)$), hence real-analytic everywhere on $U$.
+2. **`automatic_codim_zero`**: In codimension $0$ (ambient maps $\mathbb{R}^{m+2} \to \mathbb{R}^{m+2}$,
+   one dimension below `bend`), every $C^2$ ambient isometry is automatically
+   real-analytic along every analytic arc.
+3. **`sphere_codim1_rigidity_and_analyticity`** (Beez–Killing + Gauss + Weingarten):
+   For every $n \ge 3$ and target dimension $q = n+1$, every $C^3$ intrinsic
+   isometric immersion $f : S^n \to \mathbb{R}^{n+1}$ is a global rigid motion
+   $f(p) = Ap + c_0$ with $A \in O(n+1)$, hence automatically real-analytic
+   along every analytic arc on $S^n$. The proof works via radial homogeneity
+   $F(x) = f(x/\|x\|)$, the second-order Gauss equation on orthonormal tangent
+   frames, the Beez–Killing rigidity lemma for $n \ge 3$, the global $C^1$
+   Laplace unit normal $N(p) = \frac{1}{n}\Delta F(p)$, the Weingarten equation
+   $dN + dF = 0$, and the radial Euclidean isometry extension $G(x) = \|x\|(F(x)-c_0)$.
+4. **`curve_analytic_of_analytic_curvature`**: Any smooth unit-speed plane curve
+   whose signed curvature $\kappa = f' g'' - g' f''$ is real-analytic at $0$ is
+   automatically real-analytic at $0$.
+
+Together with `counterexample` ($q \ge n+2$), this pins down the exact
+codimension threshold on round spheres $S^n$ ($n \ge 3$): automatic analyticity
+holds unconditionally at $q = n+1$ and fails for all $q \ge n+2$. All five
+audited theorems depend only on the standard Lean axioms
+`[propext, Classical.choice, Quot.sound]`. No priority claim is intended.

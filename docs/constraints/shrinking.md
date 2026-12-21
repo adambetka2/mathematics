@@ -47,7 +47,7 @@ solves $Lx=f$ and $d\|x\|\le2C_f$. Both local solutions preserve support. Applyi
 
 ## Reproduce locally
 
-The local modules use [PR 10 at 0259bfaa](https://github.com/adambetka2/gromov-conjectures/pull/10) with proof-term changes in `Nonlinear` and `Recovery` to reduce replay memory, and [PR 11 at 995bab5e](https://github.com/adambetka2/gromov-conjectures/pull/11). The theorem is about the rescaled linearized constraint system on one spatial slice. The equivalence of physical and rescaled norms is explained in the [scaling argument](sharp-cost.md#1-put-the-problem-on-the-unit-ball). The [nonlinear result](nonlinear.md) uses a separate quadratic estimate. No assertion about evolution or the origin of gravity follows.
+The local modules use [PR 10 at 0259bfaa](https://github.com/adambetka2/mathematics/pull/10) with proof-term changes in `Nonlinear` and `Recovery` to reduce replay memory, and [PR 11 at 995bab5e](https://github.com/adambetka2/mathematics/pull/11). The theorem is about the rescaled linearized constraint system on one spatial slice. The equivalence of physical and rescaled norms is explained in the [scaling argument](sharp-cost.md#1-put-the-problem-on-the-unit-ball). The [nonlinear result](nonlinear.md) uses a separate quadratic estimate. No assertion about evolution or the origin of gravity follows.
 
 ```sh
 ./verify.sh shrinking

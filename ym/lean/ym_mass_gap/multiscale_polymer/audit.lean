@@ -53,3 +53,18 @@ import ym_mass_gap.multiscale_polymer
 #print axioms YMMassGap.MultiscalePolymer.refinement_of_multiscale_kp
 #print axioms YMMassGap.MultiscalePolymer.response_bound_of_kp_cauchy
 #print axioms YMMassGap.MultiscalePolymer.clay_problem_of_multiscale_polymer
+
+-- Module 5: Closed-Surface 4D Polymer Basin, Center-Twist Blocking, & Weak-Coupling Anchor
+#print axioms YMMassGap.MultiscalePolymer.one_scale_4d_closed_surface_kp
+#print axioms YMMassGap.MultiscalePolymer.one_scale_4d_area_scaling_surface_kp
+#print axioms YMMassGap.MultiscalePolymer.closed_surface_threshold_strictly_sharper
+#print axioms YMMassGap.MultiscalePolymer.exact_blocking_preserves_twist_ratio
+#print axioms YMMassGap.MultiscalePolymer.center_invariant_kernel_twist_commutes
+#print axioms YMMassGap.MultiscalePolymer.weak_coupling_passes_of_single_scale_kp_anchor
+
+-- Module 6: Multi-Plaquette Non-Local Stability & Middle-Window Closed-Surface KP Budget
+#print axioms YMMassGap.MultiscalePolymer.kpMargin_of_nonlocal_perturbation
+#print axioms YMMassGap.MultiscalePolymer.one_scale_4d_multiplaquette_middle_window_kp
+#print axioms YMMassGap.MultiscalePolymer.one_scale_4d_area_multiplaquette_kp
+#print axioms YMMassGap.MultiscalePolymer.additive_multiplaquette_kp_stability
+#print axioms YMMassGap.MultiscalePolymer.multiplaquette_budget_numerical_slack

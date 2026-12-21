@@ -24,7 +24,7 @@ lake build YMMain Results DPColoring
 | Path | Contents |
 | --- | --- |
 | `ym/main/` | **Dead-end-free Yang–Mills proof hub:** [README.md](../ym/main/README.md), [local.lean](../ym/main/local.lean), [routes.lean](../ym/main/routes.lean), [wightman.md](../ym/main/wightman.md), standalone Clay spec [v2/final_v2.lean](../ym/main/v2/final_v2.lean) |
-| `results/` | **All proved/disproved/partial problem folders** in searchable `<author>-<topic>` layout (ProofAtlas #056 Haldane, #263 Lieb–Thirring, #396 Plurality, #455 Expander Cutoff; Gromov, De Leo, Kaul–Mudrock Q7, Duhamel–Cazenave, Chatterjee, Oh–Tataru, GR/Burnett) — see [results/README.md](../results/README.md) |
+| `results/` | **All proved/disproved problem folders** in searchable `<author>-<topic>` layout (Gromov, De Leo, Kaul–Mudrock, Duhamel–Cazenave, Dong–Yang, Chatterjee, Oh–Tataru, GR/Burnett); **all partial ProofAtlas open problems & reconstructed ProofAtlas500 attacks** live in [results/partial/](../results/partial/) — see [results/README.md](../results/README.md) |
 | `methods/` | Shared formal-adjoint value recovery, rank variation, jet avoidance, and threshold unification engines |
 | `constraints/` | Einstein augmented constraints, sharp shrinking-ball cost law, Borsuk–Ulam observation obstruction, Yang–Mills prolonged/weak Gauss law |
 | `quantum/`, `ym/` | Quantum rigidity/flexibility, dynamical GTG (`quantum/lean/gromov/quantum/gtg/`), and all 4D Yang–Mills lattice/continuum Lean libraries (`ym/lean/ym_mass_gap/`, `ym/lean/wightman/`) |

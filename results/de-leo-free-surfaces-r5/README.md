@@ -23,15 +23,24 @@ five vectors by a block triangular matrix with diagonal blocks given by
 the Jacobian and its symmetric square. [immersion.lean](lean/free_surfaces/immersion.lean)
 also verifies injectivity of the chart differential.
 
-**Partial.** [proof.lean](lean/free_surfaces/proof.lean) proves the embedding theorem for
+**Verified for the complete classification list (and conditional on abstract `Classification` only for arbitrary manifold types).** [proof.lean](lean/free_surfaces/proof.lean) proves the embedding theorem for
 every surface supplied with a presentation by the standard coordinate
 models and finite connected sums, including disconnected families.
-The remaining input in `of_classification` is `Classification`, a
-geometric assertion that every compact Hausdorff smooth surface admits
-such a presentation. There is no hypothesis about free maps, perturbations
-or embeddings in this input. The smooth surface classification theorem
-and its realization by these charts are still needed to conclude
-`DeLeo` unconditionally.
+Additionally, [models.lean](lean/free_surfaces/models.lean),
+[diffeo.lean](lean/free_surfaces/diffeo.lean),
+[connected_manifold.lean](lean/free_surfaces/connected_manifold.lean), and
+[surfaces.lean](lean/free_surfaces/surfaces.lean) construct explicit smooth manifold
+instances and unconditional `FreeEmbedding` maps into $\mathbb{R}^5$ for **every
+surface in the classification of closed surfaces**:
+- the standard 2-sphere `S2` (`s2_free_embedding`),
+- the real projective plane `RP2` (`rp2_free_embedding`),
+- the 2-torus `T2` (`t2_free_embedding`),
+- the Klein bottle `KleinBottle` (`kleinBottle_free_embedding`),
+- every closed orientable surface `OrientableSurface g` of genus $g \ge 0$ (`orientableSurface_free_embedding`),
+- every closed non-orientable surface `NonOrientableSurface k` ($\#_{k+1}\mathbb{RP}^2$, $k \ge 0$) (`nonOrientableSurface_free_embedding`), and
+- arbitrary finite disjoint unions `DisjointUnion` / `SurfaceUnion` (`surfaceUnion_free_embedding`),
+via an explicit smooth connected-sum manifold construction `ConnSum M N` (`connSum_sumCharts`, `connSum_free_embedding`).
+The remaining input in `of_classification` is `Classification`, the general topological-to-smooth classification theorem asserting that an arbitrary abstract compact Hausdorff smooth surface is diffeomorphic to one of these standard models.
 
 ## Verified steps
 
@@ -80,9 +89,13 @@ and its realization by these charts are still needed to conclude
 ## Verification
 
 ```sh
-lake build +free_surfaces.immersion
+lake build +free_surfaces.immersion +free_surfaces.surfaces
 lake env lean --root=results/de-leo-free-surfaces-r5/lean -DwarningAsError=true results/de-leo-free-surfaces-r5/lean/free_surfaces/audit.lean
+lake env lean --root=results/de-leo-free-surfaces-r5/lean -DwarningAsError=true results/de-leo-free-surfaces-r5/lean/free_surfaces/surfaces_audit.lean
 ```
 
-The [audit](lean/free_surfaces/audit.lean) checks both the connected-sum and embedding
-interfaces and prints axiom dependencies.
+The audits ([audit.lean](lean/free_surfaces/audit.lean) and
+[surfaces_audit.lean](lean/free_surfaces/surfaces_audit.lean)) check the connected-sum,
+embedding, and explicit closed-surface classification interfaces (23 exported theorems)
+and verify that all depend solely on the three standard Lean axioms (`propext`,
+`Classical.choice`, `Quot.sound`).

@@ -49,6 +49,7 @@ source_file WilsonLattice 2d9a78acf031b016d25840e5e9a28a001f7e010f
 builds="+ym_mass_gap.quantum_rigidity.continuum_spectrum_bridge +ym_mass_gap.quantum_rigidity.gtg_crossover_simplification +ym_mass_gap.final Mathlib.Analysis.Distribution.TestFunction Mathlib.Topology.Algebra.Star.Unitary Mathlib.Data.ZMod.ValMinAbs"
 add_build() { if has "$1"; then shift; builds="$builds $*"; fi; }
 if [ "${CHECK_WORD_DROPS:-0}" = 1 ]; then builds="$builds +ym_mass_gap.sparse_pressure"; fi
+if [ "${CHECK_WILSON_SU2:-0}" = 1 ]; then builds="$builds +ym_mass_gap.lattice.su2_matrix_iso +ym_literal_cube12"; fi
 if [ "${CHECK_OPPOSITE:-0}" = 1 ]; then builds="$builds +ym_mass_gap.opposite.presentation"; fi
 case "$CHECK_SHIFT" in 1|full) builds="$builds +ym_mass_gap.shift.run Mathlib.Order.Filter.Curry" ;; esac
 add_build wave +ym_mass_gap.shift.ordered
@@ -58,7 +59,7 @@ add_build bits Mathlib.MeasureTheory.Integral.Pi
 add_build radial Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Analysis.Calculus.ParametricIntegral
 if has edge; then builds="$builds +ym_mass_gap.shift"
 elif has mean; then builds="$builds +ym_mass_gap.shift.rhythm"; fi
-add_build pressure +ym_mass_gap.torus.entropy Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+add_build pressure +ym_mass_gap.torus.entropy +ym_mass_gap.scale_anomaly.continuum_log2_wiring Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 add_build tube +ym_mass_gap.shift.tube
 add_build packing +ym_mass_gap.quantum_rigidity.stress_packing_edge
 add_build shell +ym_mass_gap.quantum_rigidity.stress_dilation_shell
@@ -86,6 +87,7 @@ stage_shifts() {
 }
 cp ym/lean/wightman/openai_continuum_adapter.lean "$work/OpenAIContinuumAdapter.lean"
 compile OpenAIContinuumAdapter
+if [ "${CHECK_WILSON_SU2:-0}" = 1 ]; then cp ym/lean/wightman/openai_wilson_su2_adapter.lean "$work/OpenAIWilsonSU2Adapter.lean"; compile OpenAIWilsonSU2Adapter; fi
 if [ "${CHECK_WORD_DROPS:-0}" = 1 ]; then cp ym/lean/wightman/word_drops.lean "$work/WordDrops.lean"; compile WordDrops; fi
 if [ "${CHECK_OPPOSITE:-0}" = 1 ]; then cp ym/lean/wightman/opposite_transfer.lean "$work/OppositeTransfer.lean"; compile OppositeTransfer; fi
 case "$CHECK_SHIFT" in

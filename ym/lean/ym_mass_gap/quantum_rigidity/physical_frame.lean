@@ -91,7 +91,8 @@ theorem transport (R : Mat) (ad : ∀ v, R * bracket v * Rᵀ = bracket (R *ᵥ 
     axis (R * L * Rᵀ) = R *ᵥ axis L := by
   have e : 2 • bracket (axis (R * L * Rᵀ)) = 2 • bracket (R *ᵥ axis L) := by
     rw [skew, ← ad, ← Matrix.smul_mul, ← Matrix.mul_smul, skew, Matrix.mul_sub,
-      Matrix.sub_mul, transpose_mul, transpose_transpose, transpose_mul, Matrix.mul_assoc]
+      Matrix.sub_mul, transpose_mul, transpose_transpose, transpose_mul, Matrix.mul_assoc,
+      Matrix.mul_assoc]
   have h (v : Vec) : axis (2 • bracket v) = 2 • v := by
     ext i
     fin_cases i <;> norm_num [axis,bracket,two_smul] <;> ring
@@ -117,8 +118,10 @@ theorem recover (A B DA DB : Matrix (Fin 3) ι ℝ) (R DR : Mat) (b : Vec)
       Matrix.one_mul, Matrix.mul_assoc _ B, c, Matrix.mul_one, transpose_mul,
       transpose_transpose, Matrix.mul_assoc _ R Rᵀ, orth, vel]
   rw [f, ← transport R ad]
+  generalize DA * (pinv A)ᵀ = L₁
+  generalize R * (DB * (pinv B)ᵀ) * Rᵀ = L₂
   ext i
-  fin_cases i <;> norm_num [axis, bracket] <;> ring
+  fin_cases i <;> simp [axis, bracket, Matrix.vecHead, Matrix.vecTail] <;> ring
 
 /-- Per-edge estimate in (5), using the same axis at every incidence of a vertex. -/
 theorem edge (A B DA DB : Matrix (Fin 3) ι ℝ) (R DR : Mat) (b : Vec)

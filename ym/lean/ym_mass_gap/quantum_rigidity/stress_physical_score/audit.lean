@@ -1,0 +1,19 @@
+import ym_mass_gap.quantum_rigidity.stress_physical_score
+
+#print axioms YMMassGap.StressPhysicalScore.markov_fisher_loss
+#print axioms YMMassGap.StressPhysicalScore.variance_norm_diff
+#print axioms YMMassGap.StressPhysicalScore.deriv_cauchy_schwarz
+#print axioms YMMassGap.StressPhysicalScore.inverse_weight_ratio_ge
+#print axioms YMMassGap.StressPhysicalScore.bessel_fisher_lower
+#print axioms YMMassGap.StressPhysicalScore.conflict_coloring_bound
+#print axioms YMMassGap.StressPhysicalScore.horizontal_cauchy_bound
+#print axioms YMMassGap.StressPhysicalScore.triple_det_plane_bound
+#print axioms YMMassGap.StressPhysicalScore.s3_slab_exponent_bound
+#print axioms YMMassGap.StressPhysicalScore.inverse_moment_from_tail
+#print axioms YMMassGap.StressPhysicalScore.holder_average_bound
+#print axioms YMMassGap.StressPhysicalScore.direct_finite_box_bound
+#print axioms YMMassGap.StressPhysicalScore.slice_test_pairing
+#print axioms YMMassGap.StressPhysicalScore.projection_norm_monotone
+#print axioms YMMassGap.StressPhysicalScore.projection_norm_tendsto
+#print axioms YMMassGap.StressPhysicalScore.finite_degree_bound
+#print axioms YMMassGap.StressPhysicalScore.su2_char_recurrence

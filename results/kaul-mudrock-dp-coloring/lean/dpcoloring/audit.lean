@@ -12,3 +12,7 @@ import dpcoloring
 #print axioms DP.Cube.ranked_count
 #print axioms DP.Cube.full_range
 #print axioms DP.Cube.raw_not_eventually_polynomial
+#print axioms DP.Cube.lowTable
+#print axioms DP.Cube.raw_not_eventually_polynomial_unconditional
+#print axioms DP.Cube.rawPartial_isLeast_iff
+#print axioms DP.Cube.raw_partial_not_eventually_polynomial_unconditional

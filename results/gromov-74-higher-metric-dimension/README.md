@@ -24,16 +24,12 @@ low regularity, equality or worldwide novelty.
 
 ## Result
 
-[Formal proof](lean/jet_dimension/proof.lean) gives a dense complement of attainable jets
-when q is below the bound and k > 2n(q+1). Every formal input factors
-through q(k+2)ⁿ real parameters. The map is differentiable and its range
-cannot contain any open set in the (s+S₄)kⁿ-dimensional output space.
+[Formal obstruction](lean/jet_dimension/proof.lean), [local smooth prolongation](lean/jet_dimension/smooth.lean),
+[sufficiency & exact dim-1 equality](lean/jet_dimension/sufficiency.lean), and [audit](lean/jet_dimension/audit.lean) establish:
 
-[Local smooth theorem](lean/jet_dimension/smooth.lean) identifies those formulas with actual
-iterated coordinate derivatives on arbitrary open charts. It uses
-the project's defect identity to show that the Leibniz product of two
-derivative families again consists of derivatives of the value. Thus
-even allowing every smooth map, without imposing immersion, does not
-evade the obstruction. The [audit](lean/jet_dimension/audit.lean) also checks n=2, q=7,
-k=33. This proves the shortlist lower bound. Gromov's full minimum
-question remains open here.
+1. **Necessary lower bound (`gromov74`, `smooth_bound`):** When `q < qThreshold n = s_{n,2} + s_{n,4}` and `k > 2n(q+1)`, the missing formal and smooth `k`-jets are dense (`interior (Set.range (actual p x k))` is empty), including the explicit check `n = 2, q = 7, k = 33`.
+2. **Universal smooth & formal jet openness above threshold (`gromov74_smooth_nonempty_interior_above_threshold`, `gromov74_observe_nonempty_interior_above_threshold`):** Direct converse to `smooth_bound` and `gromov74` for EVERY `n : ℕ`, EVERY `q > qThreshold n`, EVERY open chart `O`, EVERY `p, x : O`, and EVERY jet order `k : ℕ`: both `actual p x k` and `observe k` have **nonempty interior** in `Data n k` (bridging `HigherOrderPDE.HigherIsometric.higher_isometric_sharp_openness` via compactly supported bumped Taylor perturbations).
+3. **Resolution of the undecided equality case at `n = 1` (`gromov74_dim1_global_polar`, `gromov74_dim1_equality_jet_open`, `gromov74_dim1_equality_observe_open`, `gromov74_iff_dim1`):**
+   At `n = 1, q = 2 = qThreshold 1` (strictly below the differential-inversion threshold `q > 2`), every smooth pair `(G, K)` on `ℝ` with `G > 0` and `(G')² < 4 G K` is realized globally by a smooth planar curve `(f, g)` via polar hodograph integration. Consequently, both `actual p x k` and `observe k` have **nonempty interior** in `Data 1 k` for EVERY `k`, giving the exact characterization:
+   `(∀ k > 2(q+1), (interior (Set.range (actual p x k))).Nonempty) ↔ qThreshold 1 ≤ q`.
+4. **Decoupled `n`-dimensional curve-product realization (`gromov74_product_curves`):** Realizes arbitrary diagonal product data `(∑ G_i(x_i) dx_i², ∑ K_i(x_i) dx_i⁴)` with `G_i > 0` and `(G_i')² < 4 G_i K_i` globally in target dimension `2n`.

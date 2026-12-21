@@ -33,7 +33,4 @@ apply the Euclidean theorem on the compact image, then pull the metric
 equality back along the embedding. The chain rule gives injectivity for
 each differential separately.
 
-Taking $d=3$ gives $q=7$. The usual [compact orientable surface embedding
-theorem, p. 2](https://www.cse.lehigh.edu/~sxie/lecture_notes/diff_manifolds/lecture10.pdf#page=2)
-supplies the missing hypothesis on paper. Lean verifies the implication
-from the embedding and does not formalize that topological input.
+Taking $d=3$ gives $q=7$. In addition, [genus_surfaces.lean](lean/equal_metrics/genus_surfaces.lean) explicitly constructs a smooth compact connected orientable embedded genus-$g$ surface `Surface g ⊆ ℝ³` (with smooth atlas, injective immersion `surfaceEmbed g`, and smooth global unit normal `surfaceUnitNormal g`) for every $g \in \mathbb{N}$ and proves `gromov78_surface_genus (g : ℕ) : Density 2 (Surface g) 7` unconditionally for these concrete models. The general topological classification theorem (that every abstract closed orientable smooth surface is diffeomorphic to some `Surface g` / embeds in $\mathbb{R}^3$, e.g. [compact orientable surface embedding theorem, p. 2](https://www.cse.lehigh.edu/~sxie/lecture_notes/diff_manifolds/lecture10.pdf#page=2)) remains external.

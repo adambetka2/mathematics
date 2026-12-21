@@ -32,3 +32,28 @@ once around the last circle. [primitive](lean/analytic_immersions/primitive.lean
 analyticity of this integral by local power series. The positive metric
 identity gives injectivity of the differential. The construction allows
 multiple covering and does not settle general analytic metrics.
+
+## Extended Real-Analytic Torus Realizations (`general.lean`)
+
+[General real-analytic torus immersions](lean/analytic_immersions/general.lean) extend
+`warped` far beyond single-base warped products on arbitrary $n$-tori $T^n = \mathbb{R}^n/(2\pi\mathbb{Z})^n$:
+
+1. **`analytic_plane_waves`**: Every finite sum of $K$ real-analytic $2\pi$-periodic
+   plane-wave metrics $\sum_{\alpha=1}^K a_\alpha(\langle k_\alpha, x\rangle)^2 \langle k_\alpha, v\rangle^2$
+   along arbitrary integer covectors $k_\alpha \in \mathbb{Z}^n$ embeds real-analytically
+   and isometrically into $\mathbb{R}^{2K}$.
+2. **`analytic_twisted_warped_block` & `analytic_twisted_warped_sum`**: Arbitrary finite
+   sums of twisted warped blocks along arbitrary integer base and fiber covectors
+   $(k_\alpha, l_{\alpha,j}) \in \mathbb{Z}^n \times \mathbb{Z}^n$ (in particular, all
+   products of warped tori $T^{m_1+1}\times\cdots\times T^{m_r+1}$ in $\mathbb{R}^{2n}$ with
+   $2n \le n(n+1)/2 + 1$).
+3. **`analytic_arbitrary_flat_torus` & `analytic_flat_plus_waves`**: **Every** flat torus
+   $(T^n, Q)$ for an **arbitrary** positive-definite real symmetric $n\times n$ matrix $Q$
+   (including arbitrary irrational off-diagonal entries!) — and any perturbation of $Q$ by
+   finitely many positive real-analytic periodic plane waves — admits an explicit global
+   real-analytic isometric immersion on $T^n$ (into $\mathbb{R}^{n(n+3)}$ for $(T^n, Q)$),
+   proved via spectral decomposition, floor-scaled rational covector approximation, and
+   strict diagonal dominance.
+
+All 8 audited theorems in [audit.lean](lean/analytic_immersions/audit.lean) depend solely on
+`[propext, Classical.choice, Quot.sound]`.

@@ -1,4 +1,4 @@
-import analytic_immersions.proof
+import analytic_immersions.general
 open Wave3.Warp
 open scoped ContDiff
 example {m : ℕ} (a : Speed) (f : Fin m → Speed) :
@@ -9,3 +9,9 @@ example {m : ℕ} (a : Speed) (f : Fin m → Speed) :
 
 #print axioms Wave3.Warp.warped
 #print axioms Wave3.Warp.dimension
+#print axioms Wave3.Warp.realAnalyticTorusImmersion_add
+#print axioms Wave3.Warp.analytic_plane_waves
+#print axioms Wave3.Warp.analytic_twisted_warped_block
+#print axioms Wave3.Warp.analytic_twisted_warped_sum
+#print axioms Wave3.Warp.analytic_arbitrary_flat_torus
+#print axioms Wave3.Warp.analytic_flat_plus_waves

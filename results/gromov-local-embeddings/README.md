@@ -9,6 +9,7 @@ The local construction uses [microflexibility](../gromov-77-microflexibility/REA
 - **Regular flat germs avoiding $\{b(j^L f_0) = 0\}$**:
   - $n = 1$ in $\mathbb{R}^2 = \mathbb{R}^{s_1+1}$: [`Gromov.LocalDecomp.universalRegularFlatGerm_one`](lean/gromov/local_decomp/flat_germ_one.lean), [`Gromov.LocalDecomp.regularFlatGerm_one`](lean/gromov/local_decomp/flat_germ_one.lean).
   - $n = 2$ in $\mathbb{R}^4 = \mathbb{R}^{s_2+1}$: explicit order-5 multiplier [`hopfMultiplier24`](lean/gromov/local_decomp/multiplier24.lean) in `ideal 2 4`, verified nonvanishing on a flat Hopf surface in $S^3 \subset \mathbb{R}^4$, proving [`universalRegularFlatGerm_two`](lean/gromov/local_decomp/flat_germ_two.lean) and [`regularFlatGerm_two`](lean/gromov/local_decomp/flat_germ_two.lean).
+  - **$n = 3$ in $\mathbb{R}^7 = \mathbb{R}^{s_3+1}$ (UNCONDITIONAL!):** pure-kernel `ZMod 11` lifted to $\mathbb{R}$ (zero `native_decide`) in [`multiplier37.lean`](lean/gromov/local_decomp/multiplier37.lean), [`flat_germ_three_data.lean`](lean/gromov/local_decomp/flat_germ_three_data.lean), [`flat_germ_three_cert.lean`](lean/gromov/local_decomp/flat_germ_three_cert.lean), and [`flat_germ_three.lean`](lean/gromov/local_decomp/flat_germ_three.lean), proving [`universalRegularFlatGerm_three`](lean/gromov/local_decomp/flat_germ_three.lean), [`regularFlatGerm_three`](lean/gromov/local_decomp/flat_germ_three.lean), **`local_isometric_embedding_three`** (every smooth 3D Riemannian metric germ embeds locally isometrically $C^\infty$ into $\mathbb{R}^7$, with **no curvature nondegeneracy hypothesis**!), and **`decomp75_three`** (global 4-term Gromov 75 pullback decomposition into $\mathbb{R}^7$ on every smooth 3-manifold!).
   - General $n$ at the free dimension $\mathbb{R}^{s_n + n}$: [`regularFlatGerm_free`](lean/gromov/local_decomp/free_flat_germ.lean).
 - **Local $C^\infty$ Euclidean isometric embeddings** ([`local_embed.lean`](lean/gromov/local_decomp/local_embed.lean)):
   - [`local_isometric_embedding_of_flat_germ`](lean/gromov/local_decomp/local_embed.lean): given any `RegularFlatGerm n q`, spectral diagonalization + parabolic rescaling + `openness`'s `localized.lean` embeds every smooth Riemannian metric germ (including degenerate, vanishing, or sign-changing curvature) locally and smoothly into $\mathbb{R}^q$.
@@ -41,10 +42,14 @@ The local construction uses [microflexibility](../gromov-77-microflexibility/REA
   - [`decomp75_conformal_open`](lean/gromov/local_decomp/decomp75.lean) & [`decomp75_conformal_open_goodSet`](lean/gromov/local_decomp/decomp75.lean): 1-term global decompositions in $\mathbb{R}^{s_n}$ on strong Whitney open cones around generic conformal pullbacks for all $n \ge 1$.
   - [`local_decomp75_rank_one`](lean/gromov/local_decomp/decomp75.lean) & [`decomp75_rank_one`](lean/gromov/local_decomp/decomp75.lean): unconditional explicit rank-1 ($q_\nu = 1$) decompositions for all $n \ge 1$ ($n^2$ terms locally, $(n+1)n^2$ terms globally on any smooth $n$-manifold).
 
+- **Global $T^3 \to \mathbb{R}^7$ sharp obstructions & $S^1$-equivariant flat torus breakthrough** ([`torus_three_seven.lean`](lean/gromov/local_decomp/torus_three_seven.lean), [`audit_three_seven.lean`](lean/gromov/local_decomp/audit_three_seven.lean)):
+  - Sharp obstructions ruling out ALL split/product flat tori AND ALL $T^2$-equivariant flat tori $T^3 \to \mathbb{R}^7$;
+  - Explicit global $S^1$-equivariant flat torus immersion `coneTorus37 : Torus 3 → R 7` with zero smooth/periodic adjoint kernel and open-dense universal regularity (all 22 roots in `audit_three_seven.lean` depend solely on `[propext, Classical.choice, Quot.sound]`).
+
 ## Open Cases Left Here
 
-- Constructing a regular flat germ $(B^n, \delta) \to \mathbb{R}^{s_n+1}$ (or proving a flat Gauss obstruction) for $n \ge 3$, starting at $n = 3$ in $\mathbb{R}^7$.
-- Determining whether a regular flat smooth immersion $T^3 \to \mathbb{R}^7$ (and $T^n \to \mathbb{R}^{s_n+1}$ for $n \ge 3$) exists beyond the obstructed Clifford torus and all cylindrical bendings.
+- Constructing a regular flat germ $(B^n, \delta) \to \mathbb{R}^{s_n+1}$ (or proving a flat Gauss obstruction) for $n \ge 4$ ($n = 3$ in $\mathbb{R}^7$ is now completely solved above!).
+- Constructing a globally regular flat torus immersion $T^3 \to \mathbb{R}^7$ satisfying `TorusPerturbationProperty 3 7` (on `coneTorus37`, the second fundamental form rank drops from 4 to 3 along 1-dimensional $S^1$-invariant orbits, so `coneTorus37` achieves open-dense regularity rather than global regularity on all of $T^3$) and generalizing to $T^n \to \mathbb{R}^{s_n+1}$ for $n \ge 4$.
 
 ## Verification
 

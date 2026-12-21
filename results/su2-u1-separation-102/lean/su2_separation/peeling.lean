@@ -415,6 +415,349 @@ theorem p4State_t1_t2_ratios :
   rw [h10, h11, h12, h13, h14, h20, h21, h22, h23, h24]
   norm_num
 
+/-- Exact closed-form ratios `cExact t q k / cS3 (t + q - k)` for `k ∈ {0, 1, 2, 3, 4}` and
+`n = t + q - k ≥ 1`. -/
+lemma cExact_div_cS3_closed {t q k : ℕ} (ht : 1 ≤ t) (hkq : k ≤ q) :
+    let n := t + q - k
+    (k = 0 → cExact t q k / cS3 n = 1) ∧
+    (k = 1 → cExact t q k / cS3 n = -(n : ℚ) / (4 * ((n : ℚ) + 2))) ∧
+    (k = 2 → cExact t q k / cS3 n = ((n : ℚ) - 1) / (16 * ((n : ℚ) + 3))) ∧
+    (k = 3 → cExact t q k / cS3 n =
+      (-((n : ℚ) ^ 3) - 3 * (n : ℚ) ^ 2 + 4 * (n : ℚ) + 8) /
+        (64 * ((n : ℚ) + 2) * ((n : ℚ) + 3) * ((n : ℚ) + 4))) ∧
+    (k = 4 → cExact t q k / cS3 n =
+      ((n : ℚ) ^ 3 + 3 * (n : ℚ) ^ 2 - 10 * (n : ℚ) - 8) /
+        (256 * ((n : ℚ) + 2) * ((n : ℚ) + 4) * ((n : ℚ) + 5))) := by
+  intro n
+  have hn : 1 ≤ n := by omega
+  have hrew : ∀ j ≤ k, cS3 (t + q - j) / cS3 n =
+      (1 / 2 : ℚ) ^ (k - j) * ((n + 1).factorial : ℚ) / ((n + 1 + (k - j)).factorial : ℚ) := by
+    intro j hj
+    have hidx : t + q - j = n + (k - j) := by omega
+    rw [hidx]; unfold cS3
+    have h2 : (2 : ℚ) ^ (n + (k - j)) = (2 : ℚ) ^ n * (2 : ℚ) ^ (k - j) := pow_add 2 n (k - j)
+    have hidx2 : n + (k - j) + 1 = n + 1 + (k - j) := by omega
+    rw [h2, hidx2]
+    have hf1 : ((n + 1).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+    have hf2 : ((n + 1 + (k - j)).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+    have h2n : (2 : ℚ) ^ n ≠ 0 := by positivity
+    have h2k : (2 : ℚ) ^ (k - j) ≠ 0 := by positivity
+    have h12 : (1 / 2 : ℚ) ^ (k - j) = 1 / (2 : ℚ) ^ (k - j) := by rw [one_div_pow]
+    rw [h12]; field_simp
+  have hdiv : cExact t q k / cS3 n =
+      ∑ j ∈ Finset.range (k + 1),
+        (Nat.choose k j : ℚ) * (-1 / 4 : ℚ) ^ j * (cS3 (t + q - j) / cS3 n) := by
+    unfold cExact; rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun j _ => ?_; ring
+  have hf0 : ((n + 1).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+  have hf1 : ((n + 1 + 1).factorial : ℚ) = ((n + 2 : ℕ) : ℚ) * ((n + 1).factorial : ℚ) := by
+    rw [show n + 1 + 1 = (n + 1) + 1 by omega, Nat.factorial_succ]; push_cast; ring
+  have hf2 : ((n + 1 + 2).factorial : ℚ) =
+      ((n + 3 : ℕ) : ℚ) * ((n + 2 : ℕ) : ℚ) * ((n + 1).factorial : ℚ) := by
+    rw [show n + 1 + 2 = (n + 2) + 1 by omega, Nat.factorial_succ,
+        show n + 2 = (n + 1) + 1 by omega, Nat.factorial_succ]; push_cast; ring
+  have hf3 : ((n + 1 + 3).factorial : ℚ) =
+      ((n + 4 : ℕ) : ℚ) * ((n + 3 : ℕ) : ℚ) * ((n + 2 : ℕ) : ℚ) * ((n + 1).factorial : ℚ) := by
+    rw [show n + 1 + 3 = (n + 3) + 1 by omega, Nat.factorial_succ,
+        show n + 3 = (n + 2) + 1 by omega, Nat.factorial_succ,
+        show n + 2 = (n + 1) + 1 by omega, Nat.factorial_succ]; push_cast; ring
+  have hf4 : ((n + 1 + 4).factorial : ℚ) =
+      ((n + 5 : ℕ) : ℚ) * ((n + 4 : ℕ) : ℚ) * ((n + 3 : ℕ) : ℚ) * ((n + 2 : ℕ) : ℚ) * ((n + 1).factorial : ℚ) := by
+    rw [show n + 1 + 4 = (n + 4) + 1 by omega, Nat.factorial_succ,
+        show n + 4 = (n + 3) + 1 by omega, Nat.factorial_succ,
+        show n + 3 = (n + 2) + 1 by omega, Nat.factorial_succ,
+        show n + 2 = (n + 1) + 1 by omega, Nat.factorial_succ]; push_cast; ring
+  have hd2 : (0 : ℚ) < (n : ℚ) + 2 := by positivity
+  have hd3 : (0 : ℚ) < (n : ℚ) + 3 := by positivity
+  have hd4 : (0 : ℚ) < (n : ℚ) + 4 := by positivity
+  have hd5 : (0 : ℚ) < (n : ℚ) + 5 := by positivity
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro hk; subst hk; rw [hdiv]; simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    rw [hrew 0 (by omega)]; simp [hf0]
+  · intro hk; subst hk; rw [hdiv]; simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    rw [hrew 0 (by omega), hrew 1 (by omega)]
+    norm_num [Nat.choose]; rw [hf1]; push_cast; field_simp; ring
+  · intro hk; subst hk; rw [hdiv]; simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    rw [hrew 0 (by omega), hrew 1 (by omega), hrew 2 (by omega)]
+    norm_num [Nat.choose]; rw [hf1, hf2]; push_cast; field_simp; ring
+  · intro hk; subst hk; rw [hdiv]; simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    rw [hrew 0 (by omega), hrew 1 (by omega), hrew 2 (by omega), hrew 3 (by omega)]
+    norm_num [Nat.choose]; rw [hf1, hf2, hf3]; push_cast; field_simp; ring
+  · intro hk; subst hk; rw [hdiv]; simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    rw [hrew 0 (by omega), hrew 1 (by omega), hrew 2 (by omega), hrew 3 (by omega), hrew 4 (by omega)]
+    norm_num [Nat.choose]; rw [hf1, hf2, hf3, hf4]; push_cast; field_simp; ring
+
+set_option maxHeartbeats 1200000 in
+/-- Exact closed-form rational expressions for `p4State t q` (`q ∈ {1, 2, 3, 4}`, ALL `t ≥ 1`). -/
+theorem p4State_closed_forms {t : ℕ} (ht : 1 ≤ t) :
+    p4State t 0 = 1 ∧
+    p4State t 1 = (t : ℚ) * (85 * (t : ℚ) + 72) / (4 * ((t : ℚ) + 2) ^ 2) ∧
+    p4State t 2 =
+      (7225 * (t : ℚ) ^ 4 + 31334 * (t : ℚ) ^ 3 + 48261 * (t : ℚ) ^ 2 +
+        32252 * (t : ℚ) + 11236) /
+      (16 * ((t : ℚ) + 2) ^ 2 * ((t : ℚ) + 3) ^ 2) ∧
+    p4State t 3 =
+      (614125 * (t : ℚ) ^ 6 + 6100494 * (t : ℚ) ^ 5 + 24352381 * (t : ℚ) ^ 4 +
+        51020672 * (t : ℚ) ^ 3 + 60782584 * (t : ℚ) ^ 2 + 38651104 * (t : ℚ) + 9752464) /
+      (64 * ((t : ℚ) + 2) ^ 2 * ((t : ℚ) + 3) ^ 2 * ((t : ℚ) + 4) ^ 2) ∧
+    p4State t 4 =
+      (52200625 * (t : ℚ) ^ 8 + 915786552 * (t : ℚ) ^ 7 + 6824226394 * (t : ℚ) ^ 6 +
+        28411337924 * (t : ℚ) ^ 5 + 72867376201 * (t : ℚ) ^ 4 + 118151062108 * (t : ℚ) ^ 3 +
+        116847751348 * (t : ℚ) ^ 2 + 62187635040 * (t : ℚ) + 12771240768) /
+      (256 * ((t : ℚ) + 2) ^ 2 * ((t : ℚ) + 3) ^ 2 * ((t : ℚ) + 4) ^ 2 * ((t : ℚ) + 5) ^ 2) := by
+  have hc0 : ∀ q, cExact t q 0 / cS3 (t + q) = 1 := fun q =>
+    (cExact_div_cS3_closed ht (Nat.zero_le q)).1 rfl
+  have hc1 : ∀ q, 1 ≤ q →
+      cExact t q 1 / cS3 (t + q - 1) = -((t + q - 1 : ℕ) : ℚ) / (4 * (((t + q - 1 : ℕ) : ℚ) + 2)) :=
+    fun q hq => (cExact_div_cS3_closed ht hq).2.1 rfl
+  have hc2 : ∀ q, 2 ≤ q →
+      cExact t q 2 / cS3 (t + q - 2) = (((t + q - 2 : ℕ) : ℚ) - 1) / (16 * (((t + q - 2 : ℕ) : ℚ) + 3)) :=
+    fun q hq => (cExact_div_cS3_closed ht hq).2.2.1 rfl
+  have hc3 : ∀ q, 3 ≤ q →
+      cExact t q 3 / cS3 (t + q - 3) =
+        (-(((t + q - 3 : ℕ) : ℚ) ^ 3) - 3 * ((t + q - 3 : ℕ) : ℚ) ^ 2 + 4 * ((t + q - 3 : ℕ) : ℚ) + 8) /
+          (64 * (((t + q - 3 : ℕ) : ℚ) + 2) * (((t + q - 3 : ℕ) : ℚ) + 3) * (((t + q - 3 : ℕ) : ℚ) + 4)) :=
+    fun q hq => (cExact_div_cS3_closed ht hq).2.2.2.1 rfl
+  have hc4 : ∀ q, 4 ≤ q →
+      cExact t q 4 / cS3 (t + q - 4) =
+        (((t + q - 4 : ℕ) : ℚ) ^ 3 + 3 * ((t + q - 4 : ℕ) : ℚ) ^ 2 - 10 * ((t + q - 4 : ℕ) : ℚ) - 8) /
+          (256 * (((t + q - 4 : ℕ) : ℚ) + 2) * (((t + q - 4 : ℕ) : ℚ) + 4) * (((t + q - 4 : ℕ) : ℚ) + 5)) :=
+    fun q hq => (cExact_div_cS3_closed ht hq).2.2.2.2 rfl
+  have hd2 : (0 : ℚ) < (t : ℚ) + 2 := by positivity
+  have hd3 : (0 : ℚ) < (t : ℚ) + 3 := by positivity
+  have hd4 : (0 : ℚ) < (t : ℚ) + 4 := by positivity
+  have hd5 : (0 : ℚ) < (t : ℚ) + 5 := by positivity
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold p4State fNs
+    have h0 : cExact t 0 0 / cS3 t = 1 := by simpa using hc0 0
+    simp [h0]
+  · unfold p4State
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    norm_num [fNs, rFull, r1ns, r2ns, Nat.factorial, Finset.prod_range_succ, hc0 1]
+    have h1 : cExact t 1 1 / cS3 t = -(t : ℚ) / (4 * ((t : ℚ) + 2)) := by
+      simpa using hc1 1 (by omega)
+    rw [h1]; field_simp; ring
+  · unfold p4State
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    norm_num [fNs, rFull, r1ns, r2ns, Nat.factorial, Finset.prod_range_succ]
+    simp only [show t + 1 + 1 = t + 2 by omega]
+    have h0 := hc0 2
+    have h1 := hc1 2 (by omega)
+    have h2 := hc2 2 (by omega)
+    simp only [show t + 2 - 1 = t + 1 by omega, show t + 2 - 2 = t by omega] at h1 h2
+    rw [h0, h1, h2]
+    push_cast; field_simp; ring
+  · unfold p4State
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    norm_num [fNs, rFull, r1ns, r2ns, Nat.factorial, Finset.prod_range_succ]
+    simp only [show t + 2 + 1 = t + 3 by omega, show t + 1 + 1 = t + 2 by omega]
+    have h0 := hc0 3
+    have h1 := hc1 3 (by omega)
+    have h2 := hc2 3 (by omega)
+    have h3 := hc3 3 (by omega)
+    simp only [show t + 3 - 1 = t + 2 by omega, show t + 3 - 2 = t + 1 by omega, show t + 3 - 3 = t by omega] at h1 h2 h3
+    rw [h0, h1, h2, h3]
+    push_cast; field_simp; ring
+  · unfold p4State
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
+    norm_num [fNs, rFull, r1ns, r2ns, Nat.factorial, Finset.prod_range_succ]
+    simp only [show t + 3 + 1 = t + 4 by omega, show t + 2 + 1 = t + 3 by omega,
+               show t + 1 + 1 = t + 2 by omega]
+    have h0 := hc0 4
+    have h1 := hc1 4 (by omega)
+    have h2 := hc2 4 (by omega)
+    have h3 := hc3 4 (by omega)
+    have h4 := hc4 4 (by omega)
+    simp only [show t + 4 - 1 = t + 3 by omega, show t + 4 - 2 = t + 2 by omega,
+               show t + 4 - 3 = t + 1 by omega, show t + 4 - 4 = t by omega] at h1 h2 h3 h4
+    rw [h0, h1, h2, h3, h4]
+    push_cast; field_simp; ring
+
+set_option maxHeartbeats 1200000 in
+/-- **Universal Monotonicity of `p4State` (`p4State_mono`)**:
+For **all** `t ≥ 1` and `q ≤ 4`, `p4State t q ≤ p4State (t + 1) q`. -/
+theorem p4State_mono {t q : ℕ} (ht : 1 ≤ t) (hq : q ≤ 4) :
+    p4State t q ≤ p4State (t + 1) q := by
+  obtain ⟨u, rfl⟩ : ∃ u : ℕ, t = u + 1 := ⟨t - 1, by omega⟩
+  have h1 := p4State_closed_forms (t := u + 1) (by omega)
+  have h2 := p4State_closed_forms (t := u + 2) (by omega)
+  have hd3 : (0 : ℚ) < (u : ℚ) + 3 := by positivity
+  have hd4 : (0 : ℚ) < (u : ℚ) + 4 := by positivity
+  have hd5 : (0 : ℚ) < (u : ℚ) + 5 := by positivity
+  have hd6 : (0 : ℚ) < (u : ℚ) + 6 := by positivity
+  have hd7 : (0 : ℚ) < (u : ℚ) + 7 := by positivity
+  interval_cases q
+  · rw [h1.1, h2.1]
+  · rw [h1.2.1, h2.2.1, ← sub_nonneg]
+    have heq :
+        ((u + 2 : ℕ) : ℚ) * (85 * ((u + 2 : ℕ) : ℚ) + 72) / (4 * (((u + 2 : ℕ) : ℚ) + 2) ^ 2) -
+        ((u + 1 : ℕ) : ℚ) * (85 * ((u + 1 : ℕ) : ℚ) + 72) / (4 * (((u + 1 : ℕ) : ℚ) + 2) ^ 2) =
+        (268 * (u : ℚ) ^ 2 + 1484 * (u : ℚ) + 1844) /
+          (4 * ((u : ℚ) + 3) ^ 2 * ((u : ℚ) + 4) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+  · rw [h1.2.2.1, h2.2.2.1, ← sub_nonneg]
+    have heq :
+        (7225 * ((u + 2 : ℕ) : ℚ) ^ 4 + 31334 * ((u + 2 : ℕ) : ℚ) ^ 3 + 48261 * ((u + 2 : ℕ) : ℚ) ^ 2 +
+          32252 * ((u + 2 : ℕ) : ℚ) + 11236) /
+        (16 * (((u + 2 : ℕ) : ℚ) + 2) ^ 2 * (((u + 2 : ℕ) : ℚ) + 3) ^ 2) -
+        (7225 * ((u + 1 : ℕ) : ℚ) ^ 4 + 31334 * ((u + 1 : ℕ) : ℚ) ^ 3 + 48261 * ((u + 1 : ℕ) : ℚ) ^ 2 +
+          32252 * ((u + 1 : ℕ) : ℚ) + 11236) /
+        (16 * (((u + 1 : ℕ) : ℚ) + 2) ^ 2 * (((u + 1 : ℕ) : ℚ) + 3) ^ 2) =
+        (40916 * (u : ℚ) ^ 4 + 479044 * (u : ℚ) ^ 3 + 2029672 * (u : ℚ) ^ 2 +
+          3707892 * (u : ℚ) + 2457804) /
+        (16 * ((u : ℚ) + 3) ^ 2 * ((u : ℚ) + 4) ^ 2 * ((u : ℚ) + 5) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+  · rw [h1.2.2.2.1, h2.2.2.2.1, ← sub_nonneg]
+    have heq :
+        (614125 * ((u + 2 : ℕ) : ℚ) ^ 6 + 6100494 * ((u + 2 : ℕ) : ℚ) ^ 5 + 24352381 * ((u + 2 : ℕ) : ℚ) ^ 4 +
+          51020672 * ((u + 2 : ℕ) : ℚ) ^ 3 + 60782584 * ((u + 2 : ℕ) : ℚ) ^ 2 + 38651104 * ((u + 2 : ℕ) : ℚ) + 9752464) /
+        (64 * (((u + 2 : ℕ) : ℚ) + 2) ^ 2 * (((u + 2 : ℕ) : ℚ) + 3) ^ 2 * (((u + 2 : ℕ) : ℚ) + 4) ^ 2) -
+        (614125 * ((u + 1 : ℕ) : ℚ) ^ 6 + 6100494 * ((u + 1 : ℕ) : ℚ) ^ 5 + 24352381 * ((u + 1 : ℕ) : ℚ) ^ 4 +
+          51020672 * ((u + 1 : ℕ) : ℚ) ^ 3 + 60782584 * ((u + 1 : ℕ) : ℚ) ^ 2 + 38651104 * ((u + 1 : ℕ) : ℚ) + 9752464) /
+        (64 * (((u + 1 : ℕ) : ℚ) + 2) ^ 2 * (((u + 1 : ℕ) : ℚ) + 3) ^ 2 * (((u + 1 : ℕ) : ℚ) + 4) ^ 2) =
+        (4953756 * (u : ℚ) ^ 6 + 99791220 * (u : ℚ) ^ 5 + 818164080 * (u : ℚ) ^ 4 +
+          3504273876 * (u : ℚ) ^ 3 + 8303091660 * (u : ℚ) ^ 2 + 10377577632 * (u : ℚ) + 5376716928) /
+        (64 * ((u : ℚ) + 3) ^ 2 * ((u : ℚ) + 4) ^ 2 * ((u : ℚ) + 5) ^ 2 * ((u : ℚ) + 6) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+  · rw [h1.2.2.2.2, h2.2.2.2.2, ← sub_nonneg]
+    have heq :
+        (52200625 * ((u + 2 : ℕ) : ℚ) ^ 8 + 915786552 * ((u + 2 : ℕ) : ℚ) ^ 7 + 6824226394 * ((u + 2 : ℕ) : ℚ) ^ 6 +
+          28411337924 * ((u + 2 : ℕ) : ℚ) ^ 5 + 72867376201 * ((u + 2 : ℕ) : ℚ) ^ 4 + 118151062108 * ((u + 2 : ℕ) : ℚ) ^ 3 +
+          116847751348 * ((u + 2 : ℕ) : ℚ) ^ 2 + 62187635040 * ((u + 2 : ℕ) : ℚ) + 12771240768) /
+        (256 * (((u + 2 : ℕ) : ℚ) + 2) ^ 2 * (((u + 2 : ℕ) : ℚ) + 3) ^ 2 * (((u + 2 : ℕ) : ℚ) + 4) ^ 2 * (((u + 2 : ℕ) : ℚ) + 5) ^ 2) -
+        (52200625 * ((u + 1 : ℕ) : ℚ) ^ 8 + 915786552 * ((u + 1 : ℕ) : ℚ) ^ 7 + 6824226394 * ((u + 1 : ℕ) : ℚ) ^ 6 +
+          28411337924 * ((u + 1 : ℕ) : ℚ) ^ 5 + 72867376201 * ((u + 1 : ℕ) : ℚ) ^ 4 + 118151062108 * ((u + 1 : ℕ) : ℚ) ^ 3 +
+          116847751348 * ((u + 1 : ℕ) : ℚ) ^ 2 + 62187635040 * ((u + 1 : ℕ) : ℚ) + 12771240768) /
+        (256 * (((u + 1 : ℕ) : ℚ) + 2) ^ 2 * (((u + 1 : ℕ) : ℚ) + 3) ^ 2 * (((u + 1 : ℕ) : ℚ) + 4) ^ 2 * (((u + 1 : ℕ) : ℚ) + 5) ^ 2) =
+        (545830948 * (u : ℚ) ^ 8 + 16726691180 * (u : ℚ) ^ 7 + 220153219596 * (u : ℚ) ^ 6 +
+          1628073767176 * (u : ℚ) ^ 5 + 7415838724732 * (u : ℚ) ^ 4 + 21368128435372 * (u : ℚ) ^ 3 +
+          38166500662292 * (u : ℚ) ^ 2 + 38770449876448 * (u : ℚ) + 17196690132800) /
+        (256 * ((u : ℚ) + 3) ^ 2 * ((u : ℚ) + 4) ^ 2 * ((u : ℚ) + 5) ^ 2 * ((u : ℚ) + 6) ^ 2 * ((u : ℚ) + 7) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+
+set_option maxHeartbeats 1200000 in
+/-- **Universal Step-Ratio Bound for `t ≥ 2` (`p4State_step_ratio_t2`)**:
+For **all** `t ≥ 2` and `q ≤ 4`, `p4State (t + 1) q * p4State 2 q ≤ p4State 3 q * p4State t q`,
+i.e., `P(t + 1, q) / P(t, q) ≤ P(3, q) / P(2, q)` universally. -/
+theorem p4State_step_ratio_t2 {t q : ℕ} (ht : 2 ≤ t) (hq : q ≤ 4) :
+    p4State (t + 1) q * p4State 2 q ≤ p4State 3 q * p4State t q := by
+  obtain ⟨v, rfl⟩ : ∃ v : ℕ, t = v + 2 := ⟨t - 2, by omega⟩
+  have h2 := p4State_closed_forms (t := 2) (by omega)
+  have h3 := p4State_closed_forms (t := 3) (by omega)
+  have hv0 := p4State_closed_forms (t := v + 2) (by omega)
+  have hv1 := p4State_closed_forms (t := v + 3) (by omega)
+  have hd4 : (0 : ℚ) < (v : ℚ) + 4 := by positivity
+  have hd5 : (0 : ℚ) < (v : ℚ) + 5 := by positivity
+  have hd6 : (0 : ℚ) < (v : ℚ) + 6 := by positivity
+  have hd7 : (0 : ℚ) < (v : ℚ) + 7 := by positivity
+  have hd8 : (0 : ℚ) < (v : ℚ) + 8 := by positivity
+  interval_cases q
+  · rw [h2.1, h3.1, hv0.1, hv1.1]
+  · rw [h2.2.1, h3.2.1, hv0.2.1, hv1.2.1, ← sub_nonneg]
+    have heq :
+        ((3 : ℕ) : ℚ) * (85 * ((3 : ℕ) : ℚ) + 72) / (4 * (((3 : ℕ) : ℚ) + 2) ^ 2) *
+          (((v + 2 : ℕ) : ℚ) * (85 * ((v + 2 : ℕ) : ℚ) + 72) / (4 * (((v + 2 : ℕ) : ℚ) + 2) ^ 2)) -
+        ((v + 3 : ℕ) : ℚ) * (85 * ((v + 3 : ℕ) : ℚ) + 72) / (4 * (((v + 3 : ℕ) : ℚ) + 2) ^ 2) *
+          (((2 : ℕ) : ℚ) * (85 * ((2 : ℕ) : ℚ) + 72) / (4 * (((2 : ℕ) : ℚ) + 2) ^ 2)) =
+        (76415 * (v : ℚ) ^ 4 + 1134538 * (v : ℚ) ^ 3 + 5238671 * (v : ℚ) ^ 2 + 7500360 * (v : ℚ)) /
+          (1600 * ((v : ℚ) + 4) ^ 2 * ((v : ℚ) + 5) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+  · rw [h2.2.2.1, h3.2.2.1, hv0.2.2.1, hv1.2.2.1, ← sub_nonneg]
+    have heq :
+        (7225 * ((3 : ℕ) : ℚ) ^ 4 + 31334 * ((3 : ℕ) : ℚ) ^ 3 + 48261 * ((3 : ℕ) : ℚ) ^ 2 +
+          32252 * ((3 : ℕ) : ℚ) + 11236) /
+        (16 * (((3 : ℕ) : ℚ) + 2) ^ 2 * (((3 : ℕ) : ℚ) + 3) ^ 2) *
+        ((7225 * ((v + 2 : ℕ) : ℚ) ^ 4 + 31334 * ((v + 2 : ℕ) : ℚ) ^ 3 + 48261 * ((v + 2 : ℕ) : ℚ) ^ 2 +
+          32252 * ((v + 2 : ℕ) : ℚ) + 11236) /
+        (16 * (((v + 2 : ℕ) : ℚ) + 2) ^ 2 * (((v + 2 : ℕ) : ℚ) + 3) ^ 2)) -
+        (7225 * ((v + 3 : ℕ) : ℚ) ^ 4 + 31334 * ((v + 3 : ℕ) : ℚ) ^ 3 + 48261 * ((v + 3 : ℕ) : ℚ) ^ 2 +
+          32252 * ((v + 3 : ℕ) : ℚ) + 11236) /
+        (16 * (((v + 3 : ℕ) : ℚ) + 2) ^ 2 * (((v + 3 : ℕ) : ℚ) + 3) ^ 2) *
+        ((7225 * ((2 : ℕ) : ℚ) ^ 4 + 31334 * ((2 : ℕ) : ℚ) ^ 3 + 48261 * ((2 : ℕ) : ℚ) ^ 2 +
+          32252 * ((2 : ℕ) : ℚ) + 11236) /
+        (16 * (((2 : ℕ) : ℚ) + 2) ^ 2 * (((2 : ℕ) : ℚ) + 3) ^ 2)) =
+        (983878825 * (v : ℚ) ^ 6 + 23944546618 * (v : ℚ) ^ 5 + 222246624417 * (v : ℚ) ^ 4 +
+          990191822464 * (v : ℚ) ^ 3 + 2129120919088 * (v : ℚ) ^ 2 + 1772565527424 * (v : ℚ)) /
+        (57600 * ((v : ℚ) + 4) ^ 2 * ((v : ℚ) + 5) ^ 2 * ((v : ℚ) + 6) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+  · rw [h2.2.2.2.1, h3.2.2.2.1, hv0.2.2.2.1, hv1.2.2.2.1, ← sub_nonneg]
+    have heq :
+        (614125 * ((3 : ℕ) : ℚ) ^ 6 + 6100494 * ((3 : ℕ) : ℚ) ^ 5 + 24352381 * ((3 : ℕ) : ℚ) ^ 4 +
+          51020672 * ((3 : ℕ) : ℚ) ^ 3 + 60782584 * ((3 : ℕ) : ℚ) ^ 2 + 38651104 * ((3 : ℕ) : ℚ) + 9752464) /
+        (64 * (((3 : ℕ) : ℚ) + 2) ^ 2 * (((3 : ℕ) : ℚ) + 3) ^ 2 * (((3 : ℕ) : ℚ) + 4) ^ 2) *
+        ((614125 * ((v + 2 : ℕ) : ℚ) ^ 6 + 6100494 * ((v + 2 : ℕ) : ℚ) ^ 5 + 24352381 * ((v + 2 : ℕ) : ℚ) ^ 4 +
+          51020672 * ((v + 2 : ℕ) : ℚ) ^ 3 + 60782584 * ((v + 2 : ℕ) : ℚ) ^ 2 + 38651104 * ((v + 2 : ℕ) : ℚ) + 9752464) /
+        (64 * (((v + 2 : ℕ) : ℚ) + 2) ^ 2 * (((v + 2 : ℕ) : ℚ) + 3) ^ 2 * (((v + 2 : ℕ) : ℚ) + 4) ^ 2)) -
+        (614125 * ((v + 3 : ℕ) : ℚ) ^ 6 + 6100494 * ((v + 3 : ℕ) : ℚ) ^ 5 + 24352381 * ((v + 3 : ℕ) : ℚ) ^ 4 +
+          51020672 * ((v + 3 : ℕ) : ℚ) ^ 3 + 60782584 * ((v + 3 : ℕ) : ℚ) ^ 2 + 38651104 * ((v + 3 : ℕ) : ℚ) + 9752464) /
+        (64 * (((v + 3 : ℕ) : ℚ) + 2) ^ 2 * (((v + 3 : ℕ) : ℚ) + 3) ^ 2 * (((v + 3 : ℕ) : ℚ) + 4) ^ 2) *
+        ((614125 * ((2 : ℕ) : ℚ) ^ 6 + 6100494 * ((2 : ℕ) : ℚ) ^ 5 + 24352381 * ((2 : ℕ) : ℚ) ^ 4 +
+          51020672 * ((2 : ℕ) : ℚ) ^ 3 + 60782584 * ((2 : ℕ) : ℚ) ^ 2 + 38651104 * ((2 : ℕ) : ℚ) + 9752464) /
+        (64 * (((2 : ℕ) : ℚ) + 2) ^ 2 * (((2 : ℕ) : ℚ) + 3) ^ 2 * (((2 : ℕ) : ℚ) + 4) ^ 2)) =
+        (273329469226125 * (v : ℚ) ^ 8 + 9821721562447392 * (v : ℚ) ^ 7 + 146546928144156318 * (v : ℚ) ^ 6 +
+          1181868757989702792 * (v : ℚ) ^ 5 + 5584417137734214837 * (v : ℚ) ^ 4 + 15513905228351048280 * (v : ℚ) ^ 3 +
+          23546424584399610912 * (v : ℚ) ^ 2 + 15116200000810070400 * (v : ℚ)) /
+        (45158400 * ((v : ℚ) + 4) ^ 2 * ((v : ℚ) + 5) ^ 2 * ((v : ℚ) + 6) ^ 2 * ((v : ℚ) + 7) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+  · rw [h2.2.2.2.2, h3.2.2.2.2, hv0.2.2.2.2, hv1.2.2.2.2, ← sub_nonneg]
+    have heq :
+        (52200625 * ((3 : ℕ) : ℚ) ^ 8 + 915786552 * ((3 : ℕ) : ℚ) ^ 7 + 6824226394 * ((3 : ℕ) : ℚ) ^ 6 +
+          28411337924 * ((3 : ℕ) : ℚ) ^ 5 + 72867376201 * ((3 : ℕ) : ℚ) ^ 4 + 118151062108 * ((3 : ℕ) : ℚ) ^ 3 +
+          116847751348 * ((3 : ℕ) : ℚ) ^ 2 + 62187635040 * ((3 : ℕ) : ℚ) + 12771240768) /
+        (256 * (((3 : ℕ) : ℚ) + 2) ^ 2 * (((3 : ℕ) : ℚ) + 3) ^ 2 * (((3 : ℕ) : ℚ) + 4) ^ 2 * (((3 : ℕ) : ℚ) + 5) ^ 2) *
+        ((52200625 * ((v + 2 : ℕ) : ℚ) ^ 8 + 915786552 * ((v + 2 : ℕ) : ℚ) ^ 7 + 6824226394 * ((v + 2 : ℕ) : ℚ) ^ 6 +
+          28411337924 * ((v + 2 : ℕ) : ℚ) ^ 5 + 72867376201 * ((v + 2 : ℕ) : ℚ) ^ 4 + 118151062108 * ((v + 2 : ℕ) : ℚ) ^ 3 +
+          116847751348 * ((v + 2 : ℕ) : ℚ) ^ 2 + 62187635040 * ((v + 2 : ℕ) : ℚ) + 12771240768) /
+        (256 * (((v + 2 : ℕ) : ℚ) + 2) ^ 2 * (((v + 2 : ℕ) : ℚ) + 3) ^ 2 * (((v + 2 : ℕ) : ℚ) + 4) ^ 2 * (((v + 2 : ℕ) : ℚ) + 5) ^ 2)) -
+        (52200625 * ((v + 3 : ℕ) : ℚ) ^ 8 + 915786552 * ((v + 3 : ℕ) : ℚ) ^ 7 + 6824226394 * ((v + 3 : ℕ) : ℚ) ^ 6 +
+          28411337924 * ((v + 3 : ℕ) : ℚ) ^ 5 + 72867376201 * ((v + 3 : ℕ) : ℚ) ^ 4 + 118151062108 * ((v + 3 : ℕ) : ℚ) ^ 3 +
+          116847751348 * ((v + 3 : ℕ) : ℚ) ^ 2 + 62187635040 * ((v + 3 : ℕ) : ℚ) + 12771240768) /
+        (256 * (((v + 3 : ℕ) : ℚ) + 2) ^ 2 * (((v + 3 : ℕ) : ℚ) + 3) ^ 2 * (((v + 3 : ℕ) : ℚ) + 4) ^ 2 * (((v + 3 : ℕ) : ℚ) + 5) ^ 2) *
+        ((52200625 * ((2 : ℕ) : ℚ) ^ 8 + 915786552 * ((2 : ℕ) : ℚ) ^ 7 + 6824226394 * ((2 : ℕ) : ℚ) ^ 6 +
+          28411337924 * ((2 : ℕ) : ℚ) ^ 5 + 72867376201 * ((2 : ℕ) : ℚ) ^ 4 + 118151062108 * ((2 : ℕ) : ℚ) ^ 3 +
+          116847751348 * ((2 : ℕ) : ℚ) ^ 2 + 62187635040 * ((2 : ℕ) : ℚ) + 12771240768) /
+        (256 * (((2 : ℕ) : ℚ) + 2) ^ 2 * (((2 : ℕ) : ℚ) + 3) ^ 2 * (((2 : ℕ) : ℚ) + 4) ^ 2 * (((2 : ℕ) : ℚ) + 5) ^ 2)) =
+        (25444360127415955625 * (v : ℚ) ^ 10 + 1260605038214977297048 * (v : ℚ) ^ 9 +
+          27137841660463399775626 * (v : ℚ) ^ 8 + 333986077707458211392540 * (v : ℚ) ^ 7 +
+          2595417164656388994075681 * (v : ℚ) ^ 6 + 13236086654435925222341428 * (v : ℚ) ^ 5 +
+          44396968360471614639884276 * (v : ℚ) ^ 4 + 94662667024568235238009248 * (v : ℚ) ^ 3 +
+          116684788051988226714351680 * (v : ℚ) ^ 2 + 63484798350284562650993664 * (v : ℚ)) /
+        (11560550400 * ((v : ℚ) + 4) ^ 2 * ((v : ℚ) + 5) ^ 2 * ((v : ℚ) + 6) ^ 2 *
+          ((v : ℚ) + 7) ^ 2 * ((v : ℚ) + 8) ^ 2) := by
+      push_cast; field_simp; ring
+    rw [heq]; positivity
+
+/-- **Minkowski Box-Maximum Ratio Certificate (`minkowski_box_max_bound`)**:
+Justifies the universal inside-Hölder shift ratio `R_s1_box` for all `t ≥ 2`:
+if `0 ≤ a i ≤ A i` for all `i ∈ s`, and `∑ i ∈ s, A i * max 0 (c i - M) ≤ (M - 1) * W0`,
+then `W0 + ∑ i ∈ s, a i * c i ≤ M * (W0 + ∑ i ∈ s, a i)`. -/
+theorem minkowski_box_max_bound {ι : Type*} (s : Finset ι)
+    (a A c : ι → ℝ) (W0 M : ℝ)
+    (ha_nn : ∀ i ∈ s, 0 ≤ a i) (ha_le : ∀ i ∈ s, a i ≤ A i)
+    (hcert : ∑ i ∈ s, A i * max 0 (c i - M) ≤ (M - 1) * W0) :
+    W0 + ∑ i ∈ s, a i * c i ≤ M * (W0 + ∑ i ∈ s, a i) := by
+  have hterm : ∀ i ∈ s, a i * (c i - M) ≤ A i * max 0 (c i - M) := fun i hi => by
+    calc a i * (c i - M)
+        ≤ a i * max 0 (c i - M) := mul_le_mul_of_nonneg_left (le_max_right 0 (c i - M)) (ha_nn i hi)
+      _ ≤ A i * max 0 (c i - M) := mul_le_mul_of_nonneg_right (ha_le i hi) (le_max_left 0 (c i - M))
+  have hsum : ∑ i ∈ s, a i * (c i - M) ≤ (M - 1) * W0 :=
+    (Finset.sum_le_sum hterm).trans hcert
+  have hrew : (W0 + ∑ i ∈ s, a i * c i) - M * (W0 + ∑ i ∈ s, a i) =
+      (∑ i ∈ s, a i * (c i - M)) - (M - 1) * W0 := by
+    rw [mul_add, Finset.mul_sum]
+    have hsub : (∑ i ∈ s, a i * c i) - (∑ i ∈ s, M * a i) = ∑ i ∈ s, a i * (c i - M) := by
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun i _ => by ring
+    linarith
+  linarith
+
 /-! ## 3. Universal S³ Monomial Domination (for `C_P` Base Integrals) -/
 
 theorem s3_monomial_domination {ι : Type*} (s : Finset ι) (α : ι → ℝ) (hα : ∀ i ∈ s, 0 ≤ α i)

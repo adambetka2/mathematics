@@ -63,15 +63,30 @@ derivatives. The [error estimate](lean/gauss_extension/estimate.lean) and [exten
 apply the correction to the derivative of a rescaled cutoff times the input
 field.
 
-The argument does not construct an extension of the connection itself, preserve
-the entire original shell, give the paper's general negative Sobolev source
-bound, or prove smoothness or gauge equivariance of a chosen solution operator.
-The critical four-dimensional electric correction and collar version are the
-verified conclusions.
+## Canonical solver, dual-Hardy bound, gauge equivariance & pair extension ([gauge_and_connection.lean](lean/gauss_extension/gauge_and_connection.lean))
+
+Closing the remaining gaps noted above (all 19 exported theorems verified in
+[gauge_audit.lean](lean/gauss_extension/gauge_audit.lean) with standard axioms only):
+- **Canonical linear minimal-norm operator (`canonical_radial_solver`)**: constructs
+  `canonicalRadialOp` canonically (without Hahn–Banach choice) with operator norm $\le 1$, exact
+  Pythagorean optimality $\|d\|^2 = \|u\|^2 + \|d - u\|^2$, and strict uniqueness in
+  $\overline{\operatorname{range} D_A}$.
+- **Negative-Sobolev / dual-Hardy solver (`dual_source_solver`, `weighted_source_dual_bound`)**:
+  extends the minimal-norm solver linearly to any dual-Hardy source functional
+  $|\Lambda \varphi| \le C \|D_A \varphi\|_2$ and identifies weighted $L^2$ sources via `hardy`.
+- **Exact orthogonal gauge equivariance (`gaugeConn_skew`, `gaugeConn_locallySquare`, `covDeriv_gauge_equivariant`, `gaussOn_gauge_iff`, `hardy_gauge_invariant`, `canonical_solver_gauge_equivariant`, `canonical_electric_extension_gauge_equivariant`)**:
+  proves strict $L^2$ and a.e. gauge equivariance $E_{A^g}(g U) = g E_A(U)$ of both the canonical
+  radial solver and the annular electric extension operator.
+- **Simultaneous exterior connection + electric pair extension (`connExt_skew`, `connExt_locallySquareOn`, `connExt_contDiffOn`, `annular_pair_extension`)**:
+  extends both the connection $A$ (from `shell R` to `out R`, preserving skewness, local square
+  integrability, smoothness on `out R`, agreement on $R < |x| < 2R$, and vanishing for $|x| \ge \frac{7}{2}R$)
+  and the electric field $U$ simultaneously with universal bound $\|V\|_2 \le K \|U\|_2$ and
+  `GaussOn A_ext V (out R)`.
 
 ## Check
 
 ```sh
-lake build +gauss_extension.annulus
+lake build +gauss_extension.annulus +gauss_extension.gauge_and_connection
 lake env lean --root=results/oh-tataru-yang-mills-excision/lean -DwarningAsError=true results/oh-tataru-yang-mills-excision/lean/gauss_extension/audit.lean
+lake env lean --root=results/oh-tataru-yang-mills-excision/lean -DwarningAsError=true results/oh-tataru-yang-mills-excision/lean/gauss_extension/gauge_audit.lean
 ```

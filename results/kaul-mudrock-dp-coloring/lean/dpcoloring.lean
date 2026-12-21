@@ -1,1 +1,2 @@
 import dpcoloring.correspondence
+import dpcoloring.low_table

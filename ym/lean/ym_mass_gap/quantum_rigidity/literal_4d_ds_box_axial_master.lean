@@ -970,7 +970,7 @@ private lemma continuous_openTimeWilsonAction4 {L T : ℕ} [NeZero L] (β : ℝ)
       ((continuous_apply (x, (⟨t.1 + 1, by omega⟩ : Fin T), i)).comp continuous_fst).inv).mul
       ((continuous_apply (x, t)).comp continuous_snd).inv
 
-private lemma continuous_axialWilsonAction4 {L T : ℕ} [NeZero L] (β : ℝ) :
+lemma continuous_axialWilsonAction4 {L T : ℕ} [NeZero L] (β : ℝ) :
     Continuous (axialWilsonAction4 (L := L) (T := T) β) :=
   (continuous_openTimeWilsonAction4 β).comp (continuous_id.prodMk continuous_const)
 
@@ -1066,10 +1066,10 @@ theorem openTime_temporal_axial_gauge_exact_equivalence (L T : ℕ) [NeZero L] (
 def axialLinkDist {L T : ℕ} (e₁ e₂ : SpatialLink4 L T) : ℕ :=
   max (spatialDist3 e₁.1 e₂.1) ((e₁.2.1.1 - e₂.2.1.1) + (e₂.2.1.1 - e₁.2.1.1))
 
-private lemma axialLinkDist_self {L T : ℕ} (e : SpatialLink4 L T) : axialLinkDist e e = 0 := by
+lemma axialLinkDist_self {L T : ℕ} (e : SpatialLink4 L T) : axialLinkDist e e = 0 := by
   simp [axialLinkDist, spatialDist3, torusDist_self]
 
-private lemma axialLinkDist_triangle {L T : ℕ} (e₁ e₂ e₃ : SpatialLink4 L T) :
+lemma axialLinkDist_triangle {L T : ℕ} (e₁ e₂ e₃ : SpatialLink4 L T) :
     axialLinkDist e₁ e₃ ≤ axialLinkDist e₁ e₂ + axialLinkDist e₂ e₃ := by
   unfold axialLinkDist spatialDist3
   have h0 := torusDist_triangle e₁.1.1 e₂.1.1 e₃.1.1
@@ -1128,7 +1128,7 @@ def axialStapleMult {L T : ℕ} [NeZero L] (e e' : SpatialLink4 L T) : ℕ :=
   (if h : e.2.1.1 + 1 < T then (if e' = (e.1, ⟨e.2.1.1 + 1, h⟩, e.2.2) then 1 else 0) else 0) +
   (if h : 0 < e.2.1.1 then (if e' = (e.1, ⟨e.2.1.1 - 1, by omega⟩, e.2.2) then 1 else 0) else 0)
 
-private lemma axialStapleMult_sum_le_14 {L T : ℕ} [NeZero L] (e : SpatialLink4 L T) :
+lemma axialStapleMult_sum_le_14 {L T : ℕ} [NeZero L] (e : SpatialLink4 L T) :
     ∑ e' : SpatialLink4 L T, axialStapleMult e e' ≤ 14 := by
   unfold axialStapleMult
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
@@ -1161,7 +1161,7 @@ private lemma axialStapleMult_sum_le_14 {L T : ℕ} [NeZero L] (e : SpatialLink4
     by_cases h : 0 < e.2.1.1 <;> simp [h]
   omega
 
-private lemma axialLinkDist_le_one_of_mult_ne_zero {L T : ℕ} [NeZero L]
+lemma axialLinkDist_le_one_of_mult_ne_zero {L T : ℕ} [NeZero L]
     {e e' : SpatialLink4 L T} (h : axialStapleMult e e' ≠ 0) :
     axialLinkDist e e' ≤ 1 := by
   have hstep1 : ∀ (x : Site3 L) (i : Fin 3), spatialDist3 x (stepSite3 x i) ≤ 1 := fun x i => by
@@ -1223,7 +1223,7 @@ private lemma axialLinkDist_le_one_of_mult_ne_zero {L T : ℕ} [NeZero L]
       · simp [axialLinkDist, hback1]
       · simp [axialLinkDist, hdiag1 e.1 e.2.2 j hji]
 
-private lemma axialStapleSum_diff_le {L T : ℕ} [NeZero L]
+lemma axialStapleSum_diff_le {L T : ℕ} [NeZero L]
     (Us Vs : AxialConfig4 L T) (e e' : SpatialLink4 L T)
     (hUV : ∀ l, l ≠ e' → Us l = Vs l) :
     Real.sqrt (qnormSq (axialStapleSum Us e - axialStapleSum Vs e)) ≤
@@ -1738,7 +1738,7 @@ private lemma axialWilsonAction4_update_diff {L T : ℕ} [NeZero L]
   simp_rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
   split_ifs <;> ring
 
-private lemma singleLinkCond_axialWilsonAction4_eq_su2Expect {L T : ℕ} [NeZero L]
+lemma singleLinkCond_axialWilsonAction4_eq_su2Expect {L T : ℕ} [NeZero L]
     (hL : 2 ≤ L) (β : ℝ) (e : SpatialLink4 L T) (F : AxialConfig4 L T → ℝ) (Us : AxialConfig4 L T) :
     singleLinkCond (axialWilsonAction4 β) e F Us =
       su2Expect (fun k => β * axialStapleSum Us e k) (fun u => F (Function.update Us e u)) := by

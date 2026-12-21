@@ -1,6 +1,6 @@
 # Verification scope
 
-The [repository formalization](../../../results/kaul-mudrock-dp-coloring/README.md) now checks the expanded cube count and the uniform minimization argument. The finite low-rank table remains a separate symbolic check. The original Comparison.lean below is a preliminary calculation.
+The [repository formalization](../../../results/kaul-mudrock-dp-coloring/README.md) now verifies the full expanded cube count, the uniform minimization argument, the finite low-rank identity (`DP.Cube.lowTable`), and the unconditional disproof over both full and arbitrary partial DP-covers (`DP.Cube.raw_not_eventually_polynomial_unconditional`, `DP.Cube.raw_partial_not_eventually_polynomial_unconditional`) directly inside the Lean 4 kernel using only standard axioms (`[propext, Classical.choice, Quot.sound]`, zero `native_decide`). The Python scripts and original `comparison.lean` below remain only as historical/independent cross-checks.
 
 ## Explicit sufficient threshold for the cube
 

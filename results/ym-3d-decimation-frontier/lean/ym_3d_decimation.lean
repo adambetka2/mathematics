@@ -1,0 +1,6 @@
+module
+
+public import ym_3d_decimation.step0_odd_slice
+public import ym_3d_decimation.geometry_3d_halfopen
+public import ym_3d_decimation.layer2_convolution
+public import ym_3d_decimation.frontier_140_150

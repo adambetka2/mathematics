@@ -1,0 +1,12 @@
+import ym_mass_gap.quantum_rigidity.stress_capped_analytic
+
+#print axioms YMMassGap.StressCappedAnalytic.capped_test_zero_mean
+#print axioms YMMassGap.StressCappedAnalytic.barrier_radial_laplacian
+#print axioms YMMassGap.StressCappedAnalytic.barrier_uniform_lower
+#print axioms YMMassGap.StressCappedAnalytic.capped_centering_moment
+#print axioms YMMassGap.StressCappedAnalytic.exact_score_pairing
+#print axioms YMMassGap.StressCappedAnalytic.colored_covariance_bound
+#print axioms YMMassGap.StressCappedAnalytic.singular_subspace_codim
+#print axioms YMMassGap.StressCappedAnalytic.inverse_covariance_loewner
+#print axioms YMMassGap.StressCappedAnalytic.regularized_trace_bound
+#print axioms YMMassGap.StressCappedAnalytic.simultaneous_prescribed_support

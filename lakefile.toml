@@ -404,25 +404,25 @@ globs = ["weighted_pullbacks.+"]
 
 [[lean_lib]]
 name = "Res_radial_lt"
-srcDir = "results/lieb-thirring-radial-sharp/lean"
+srcDir = "results/partial/lieb-thirring-radial-sharp/lean"
 roots = ["radial_lt"]
 globs = ["radial_lt.+"]
 
 [[lean_lib]]
 name = "Res_haldane_spin2"
-srcDir = "results/haldane-spin-2-chain/lean"
+srcDir = "results/partial/haldane-spin-2-chain/lean"
 roots = ["haldane_spin2"]
 globs = ["haldane_spin2", "haldane_spin2.+"]
 
 [[lean_lib]]
 name = "Res_expander_cutoff"
-srcDir = "results/vertex-transitive-expander-cutoff/lean"
+srcDir = "results/partial/vertex-transitive-expander-cutoff/lean"
 roots = ["expander_cutoff"]
 globs = ["expander_cutoff", "expander_cutoff.+"]
 
 [[lean_lib]]
 name = "Res_plurality_stablest"
-srcDir = "results/plurality-is-stablest/lean"
+srcDir = "results/partial/plurality-is-stablest/lean"
 roots = ["plurality_stablest"]
 globs = ["plurality_stablest", "plurality_stablest.+"]
 
@@ -434,6 +434,144 @@ globs = ["su2_separation", "su2_separation.+"]
 
 [[lean_lib]]
 name = "Res_haldane_full"
-srcDir = "results/haldane-full-conjecture/lean"
+srcDir = "results/partial/haldane-full-conjecture/lean"
 roots = ["haldane_full"]
 globs = ["haldane_full", "haldane_full.+"]
+
+[[lean_lib]]
+name = "Res_dp_undecidability"
+srcDir = "results/dong-yang-dp-undecidability/lean"
+roots = ["dp_undecidability"]
+globs = ["dp_undecidability", "dp_undecidability.+"]
+
+[[lean_lib]]
+name = "Res_spectral_graphs"
+srcDir = "results/duhamel-cazenave-spectral-graphs/lean"
+roots = ["spectral_graphs"]
+globs = ["spectral_graphs", "spectral_graphs.+"]
+
+[[lean_lib]]
+name = "Res_frankl_union_closed"
+srcDir = "results/partial/frankl-union-closed-sets/lean"
+roots = ["frankl_union_closed"]
+globs = ["frankl_union_closed", "frankl_union_closed.+"]
+
+[[lean_lib]]
+name = "Res_hadamard_det"
+srcDir = "results/partial/hadamard-maximal-determinant/lean"
+roots = ["hadamard_det"]
+globs = ["hadamard_det", "hadamard_det.+"]
+
+[[lean_lib]]
+name = "Res_conway99"
+srcDir = "results/partial/conway-99-graph/lean"
+roots = ["conway99"]
+globs = ["conway99", "conway99.+"]
+
+[[lean_lib]]
+name = "Res_polya_eigenvalues"
+srcDir = "results/partial/polya-dirichlet-eigenvalues/lean"
+roots = ["polya_eigenvalues"]
+globs = ["polya_eigenvalues", "polya_eigenvalues.+"]
+
+[[lean_lib]]
+name = "Res_reed_bound"
+srcDir = "results/partial/reed-chromatic-bound/lean"
+roots = ["reed_bound"]
+globs = ["reed_bound", "reed_bound.statement", "reed_bound.brooks_and_small_deg"]
+
+[[lean_lib]]
+name = "Res_km_extremal"
+srcDir = "results/kaul-mudrock-extremal-covers/lean"
+roots = ["km_extremal"]
+globs = ["km_extremal", "km_extremal.+"]
+
+[[lean_lib]]
+name = "Res_dp_kfold"
+srcDir = "results/dp-kfold-color-functions/lean"
+roots = ["dp_kfold"]
+globs = ["dp_kfold", "dp_kfold.+"]
+
+[[lean_lib]]
+name = "Res_dp_hypergraph"
+srcDir = "results/dp-hypergraph-color-functions/lean"
+roots = ["dp_hypergraph"]
+globs = ["dp_hypergraph", "dp_hypergraph.+"]
+
+[[lean_lib]]
+name = "Res_dp_signed"
+srcDir = "results/dp-signed-graphs/lean"
+roots = ["dp_signed"]
+globs = ["dp_signed", "dp_signed.+"]
+
+[[lean_lib]]
+name = "Res_dp_threshold"
+srcDir = "results/dp-threshold-complexity/lean"
+roots = ["dp_threshold"]
+globs = ["dp_threshold", "dp_threshold.+"]
+
+[[lean_lib]]
+name = "Res_dp_threshold_bridge"
+srcDir = "results/dp-threshold-complexity/lean"
+roots = ["dp_threshold_bridge"]
+globs = ["dp_threshold_bridge", "dp_threshold_bridge.+"]
+
+[[lean_lib]]
+name = "Res_dp_gtg_ym"
+srcDir = "results/dp-gtg-holonomy-ym/lean"
+roots = ["dp_gtg_ym"]
+globs = ["dp_gtg_ym", "dp_gtg_ym.+"]
+
+[[lean_lib]]
+name = "Res_ym_su2_plaquette_dobrushin"
+srcDir = "results/ym-su2-plaquette-dobrushin/lean"
+roots = ["ym_su2_plaquette_dobrushin"]
+globs = ["ym_su2_plaquette_dobrushin"]
+
+[[lean_lib]]
+name = "Res_ym_su2_cube_dobrushin"
+srcDir = "results/ym-su2-cube-dobrushin/lean"
+roots = ["ym_su2_cube_dobrushin"]
+globs = ["ym_su2_cube_dobrushin"]
+
+[[lean_lib]]
+name = "Res_ym_dual_thomson_1loop_af"
+srcDir = "results/ym-dual-thomson-1loop-af/lean"
+roots = ["ym_dual_thomson_1loop_af"]
+globs = ["ym_dual_thomson_1loop_af"]
+
+[[lean_lib]]
+name = "Res_ym_smallfield_peierls_uv_gap"
+srcDir = "results/ym-smallfield-peierls-uv-gap/lean"
+roots = ["ym_smallfield_peierls_uv_gap"]
+globs = ["ym_smallfield_peierls_uv_gap"]
+
+[[lean_lib]]
+name = "Res_ym_literal_4d_su2_mass_gap"
+srcDir = "results/ym-literal-4d-su2-mass-gap/lean"
+roots = ["ym_literal_4d"]
+globs = ["ym_literal_4d", "ym_literal_4d.+"]
+
+[[lean_lib]]
+name = "Res_ym_frontier_push"
+srcDir = "results/ym-frontier-push/lean"
+roots = ["ym_frontier_push"]
+globs = ["ym_frontier_push", "ym_frontier_push.+"]
+
+[[lean_lib]]
+name = "Res_ym_balaban_rg_13_18"
+srcDir = "results/ym-balaban-rg-13-18/lean"
+roots = ["ym_balaban_rg"]
+globs = ["ym_balaban_rg", "ym_balaban_rg.+"]
+
+[[lean_lib]]
+name = "Res_ym_literal_cube12_mass_gap"
+srcDir = "results/ym-literal-cube12-mass-gap/lean"
+roots = ["ym_literal_cube12"]
+globs = ["ym_literal_cube12"]
+
+[[lean_lib]]
+name = "Res_ym_3d_decimation"
+srcDir = "results/ym-3d-decimation-frontier/lean"
+roots = ["ym_3d_decimation"]
+globs = ["ym_3d_decimation", "ym_3d_decimation.+"]

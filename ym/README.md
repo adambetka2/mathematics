@@ -24,6 +24,7 @@
 
 ## Find and verify
 
+- **Default compute & certification engine:** Use [`ymcore`](../ymcore/README.md) (`make -C ymcore -j8 test && make -C ymcore test-py`; `python3 -u ymcore/python/ymcore/beta_cert.py --beta 1.022 --mode cert-gpu`) for all 4D lattice Monte Carlo, APE/RG blocking, Levi–Civita Hessians, Floquet–Bloch dispersion, MPFR-128 intervals, exact GMP $6j^2$, and certified $B_4$ transfer-matrix runs (see [AGENTS.md](../AGENTS.md)).
 - `uv run python ym/lookup.py glued_half` shows the declaration and its source. Use `--uses` for callers or `--notes` for research notes.
 - `./verify.sh list` lists [verification targets](../checks/targets.tsv). Run from the repository root.
 - Run `CHECK_SHIFT=stress sh checks/openai_continuum.sh` for the single stress pair. Use `CHECK_SHIFT=mean` for the sparse transfer and `CHECK_WORD_DROPS=1 CHECK_SHIFT=full` for the exact word test with the same script. These checks use the pinned interfaces and leave the upstream existence proof as an input.

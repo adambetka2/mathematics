@@ -1,0 +1,352 @@
+{
+  "engine": "ymcore.Lattice4D + Schwinger-Dyson 2-operator inversion + K_lambda^{unit} conditional audit",
+  "kernel": "Balaban 2^4 canonical spanning-tree + 8-bridge unit-projected K_lambda^{unit} (constant Z_0(lam) = 2 I_1(lam)/lam)",
+  "certified_ir_basin_ref": "results/ym-frontier-push/rg_handoff_and_slack.json (beta_IR=1.00:+8.13%, 0.80:+102.52%, 0.50:+319.46%)",
+  "rg_flow_16_8_4": [
+    {
+      "beta": 1.3,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 0.1168,
+        "beta_11": 0.1171,
+        "beta_12": -0.0042,
+        "u1_beta_eff": 1.0829
+      },
+      "step2_4_4": {
+        "sd_1param": 0.0233,
+        "beta_11": 0.0234,
+        "beta_12": -0.0228,
+        "u1_beta_eff": 1.0212
+      },
+      "steps_to_certified_ir_basin": 1,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 1.5,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 0.175,
+        "beta_11": 0.1749,
+        "beta_12": 0.0011,
+        "u1_beta_eff": 1.173
+      },
+      "step2_4_4": {
+        "sd_1param": -0.0115,
+        "beta_11": -0.0116,
+        "beta_12": -0.0083,
+        "u1_beta_eff": 1.0431
+      },
+      "steps_to_certified_ir_basin": 1,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 1.8,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 0.3035,
+        "beta_11": 0.3031,
+        "beta_12": 0.0018,
+        "u1_beta_eff": 1.238
+      },
+      "step2_4_4": {
+        "sd_1param": 0.0007,
+        "beta_11": 0.0005,
+        "beta_12": 0.0315,
+        "u1_beta_eff": 1.1193
+      },
+      "steps_to_certified_ir_basin": 1,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 2.0,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 0.4966,
+        "beta_11": 0.5014,
+        "beta_12": -0.0126,
+        "u1_beta_eff": 1.3046
+      },
+      "step2_4_4": {
+        "sd_1param": 0.0017,
+        "beta_11": 0.0018,
+        "beta_12": -0.0174,
+        "u1_beta_eff": 1.1402
+      },
+      "steps_to_certified_ir_basin": 1,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 2.25,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 0.8829,
+        "beta_11": 0.8865,
+        "beta_12": -0.0046,
+        "u1_beta_eff": 1.3861
+      },
+      "step2_4_4": {
+        "sd_1param": 0.1743,
+        "beta_11": 0.1759,
+        "beta_12": -0.0134,
+        "u1_beta_eff": 1.1894
+      },
+      "steps_to_certified_ir_basin": 1,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 2.5,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 1.1495,
+        "beta_11": 1.1058,
+        "beta_12": 0.0354,
+        "u1_beta_eff": 1.4168
+      },
+      "step2_4_4": {
+        "sd_1param": 0.4885,
+        "beta_11": 0.4773,
+        "beta_12": 0.0265,
+        "u1_beta_eff": 1.1946
+      },
+      "steps_to_certified_ir_basin": 2,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 3.0,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 1.3549,
+        "beta_11": 1.2259,
+        "beta_12": 0.0823,
+        "u1_beta_eff": 1.5125
+      },
+      "step2_4_4": {
+        "sd_1param": 0.8819,
+        "beta_11": 0.8312,
+        "beta_12": 0.0554,
+        "u1_beta_eff": 1.2308
+      },
+      "steps_to_certified_ir_basin": 2,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 3.5,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 1.4784,
+        "beta_11": 1.2971,
+        "beta_12": 0.1057,
+        "u1_beta_eff": 1.5873
+      },
+      "step2_4_4": {
+        "sd_1param": 0.9718,
+        "beta_11": 0.865,
+        "beta_12": 0.0965,
+        "u1_beta_eff": 1.3141
+      },
+      "steps_to_certified_ir_basin": 2,
+      "gate1_u1_coulomb_pass": true
+    },
+    {
+      "beta": 4.0,
+      "lambda": 16.0,
+      "step1_8_4": {
+        "sd_1param": 1.5599,
+        "beta_11": 1.3142,
+        "beta_12": 0.1372,
+        "u1_beta_eff": 1.6535
+      },
+      "step2_4_4": {
+        "sd_1param": 1.0706,
+        "beta_11": 0.9475,
+        "beta_12": 0.0983,
+        "u1_beta_eff": 1.2835
+      },
+      "steps_to_certified_ir_basin": 2,
+      "gate1_u1_coulomb_pass": true
+    }
+  ],
+  "conditional_fluctuation_8_4": [
+    {
+      "acc": 0.626,
+      "r1_int": 0.0055,
+      "r2_int": -0.00112,
+      "chi_int": 0.905,
+      "r1_tr": 0.01013,
+      "r2_tr": 0.00446,
+      "chi_tr": 0.811,
+      "beta": 1.3,
+      "lambda": 16.0,
+      "V_mode": "cold"
+    },
+    {
+      "acc": 0.581,
+      "r1_int": -0.00112,
+      "r2_int": -0.0044,
+      "chi_int": 0.804,
+      "r1_tr": -0.01392,
+      "r2_tr": 0.00734,
+      "chi_tr": 0.772,
+      "beta": 1.3,
+      "lambda": 16.0,
+      "V_mode": "hot"
+    },
+    {
+      "acc": 0.589,
+      "r1_int": 0.00089,
+      "r2_int": 0.00694,
+      "chi_int": 1.041,
+      "r1_tr": 0.01058,
+      "r2_tr": 0.00319,
+      "chi_tr": 0.987,
+      "beta": 1.3,
+      "lambda": 16.0,
+      "V_mode": "piflux"
+    },
+    {
+      "acc": 0.682,
+      "r1_int": 0.01346,
+      "r2_int": 0.00582,
+      "chi_int": 1.161,
+      "r1_tr": 0.02848,
+      "r2_tr": -0.01386,
+      "chi_tr": 1.064,
+      "beta": 1.5,
+      "lambda": 16.0,
+      "V_mode": "cold"
+    },
+    {
+      "acc": 0.623,
+      "r1_int": -0.00113,
+      "r2_int": -0.00073,
+      "chi_int": 0.976,
+      "r1_tr": -0.00081,
+      "r2_tr": -0.00249,
+      "chi_tr": 1.533,
+      "beta": 1.5,
+      "lambda": 16.0,
+      "V_mode": "hot"
+    },
+    {
+      "acc": 0.63,
+      "r1_int": 0.01087,
+      "r2_int": -0.00589,
+      "chi_int": 0.733,
+      "r1_tr": -0.00287,
+      "r2_tr": 0.00658,
+      "chi_tr": 1.196,
+      "beta": 1.5,
+      "lambda": 16.0,
+      "V_mode": "piflux"
+    },
+    {
+      "acc": 0.778,
+      "r1_int": 0.02223,
+      "r2_int": -0.00592,
+      "chi_int": 1.355,
+      "r1_tr": 0.04696,
+      "r2_tr": -0.01045,
+      "chi_tr": 1.368,
+      "beta": 1.8,
+      "lambda": 16.0,
+      "V_mode": "cold"
+    },
+    {
+      "acc": 0.681,
+      "r1_int": 0.00466,
+      "r2_int": 0.00677,
+      "chi_int": 1.63,
+      "r1_tr": -0.00472,
+      "r2_tr": 0.00473,
+      "chi_tr": 1.59,
+      "beta": 1.8,
+      "lambda": 16.0,
+      "V_mode": "hot"
+    },
+    {
+      "acc": 0.686,
+      "r1_int": 0.00021,
+      "r2_int": 0.00027,
+      "chi_int": 1.009,
+      "r1_tr": 0.00597,
+      "r2_tr": -0.00865,
+      "chi_tr": 1.008,
+      "beta": 1.8,
+      "lambda": 16.0,
+      "V_mode": "piflux"
+    },
+    {
+      "acc": 0.822,
+      "r1_int": 0.0195,
+      "r2_int": -0.00852,
+      "chi_int": 1.056,
+      "r1_tr": 0.04112,
+      "r2_tr": -0.0023,
+      "chi_tr": 1.556,
+      "beta": 2.0,
+      "lambda": 16.0,
+      "V_mode": "cold"
+    },
+    {
+      "acc": 0.72,
+      "r1_int": 0.00579,
+      "r2_int": 0.01491,
+      "chi_int": 0.799,
+      "r1_tr": -0.00203,
+      "r2_tr": -0.00167,
+      "chi_tr": 0.829,
+      "beta": 2.0,
+      "lambda": 16.0,
+      "V_mode": "hot"
+    },
+    {
+      "acc": 0.717,
+      "r1_int": 0.0061,
+      "r2_int": -0.00691,
+      "chi_int": 1.163,
+      "r1_tr": 0.00952,
+      "r2_tr": -0.00978,
+      "chi_tr": 1.106,
+      "beta": 2.0,
+      "lambda": 16.0,
+      "V_mode": "piflux"
+    },
+    {
+      "acc": 0.851,
+      "r1_int": 0.01125,
+      "r2_int": 0.00091,
+      "chi_int": 1.163,
+      "r1_tr": 0.03131,
+      "r2_tr": -0.00092,
+      "chi_tr": 1.636,
+      "beta": 2.25,
+      "lambda": 16.0,
+      "V_mode": "cold"
+    },
+    {
+      "acc": 0.756,
+      "r1_int": 0.01317,
+      "r2_int": 0.00927,
+      "chi_int": 1.568,
+      "r1_tr": 0.00335,
+      "r2_tr": -0.00647,
+      "chi_tr": 0.763,
+      "beta": 2.25,
+      "lambda": 16.0,
+      "V_mode": "hot"
+    },
+    {
+      "acc": 0.751,
+      "r1_int": 0.00193,
+      "r2_int": 0.00159,
+      "chi_int": 1.269,
+      "r1_tr": 0.00912,
+      "r2_tr": 0.00119,
+      "chi_tr": 2.044,
+      "beta": 2.25,
+      "lambda": 16.0,
+      "V_mode": "piflux"
+    }
+  ],
+  "elapsed_sec": 104.48
+}

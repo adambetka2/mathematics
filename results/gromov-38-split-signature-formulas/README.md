@@ -24,13 +24,9 @@ family and only require two continuous derivatives.
 
 ## Result
 
-[Lean proof](lean/split_signature/proof.lean) and [audit](lean/split_signature/audit.lean) establish both bounds for
-positive-dimensional E. In fact the vertical differential is injective at
-**every** point. Testing ±u gives orthogonality and nullity. If a vertical
-direction lies in the kernel, differentiate orthogonality horizontally
-and interchange the two derivatives. The vertical derivative of the
-horizontal squared length then vanishes, forcing Q(v)u = 0 for every
-nonzero v. Separation gives u = 0. Projection of the vertical differential
-to the negative factor is therefore injective, and projection of the full
-differential to the positive factor is injective by positivity. This gives
-q₋ ≥ s and q₊ ≥ n+s. No constant-rank patch or integration is needed.
+[Lean proof](lean/split_signature/proof.lean), [sharp constructions](lean/split_signature/constructions.lean), and [audit](lean/split_signature/audit.lean) give a complete obstruction-plus-construction picture for positive-dimensional E:
+
+1. **Order-zero obstruction (`obstruction`):** The vertical differential is injective at **every** point. Testing ±u gives orthogonality and nullity; differentiating horizontally and interchanging derivatives yields `q₋ ≥ s` and `q₊ ≥ n + s`.
+2. **Finite-derivative universal split immersion beating the order-zero barrier (`finite_derivative_split_immersion`):** Using `Gromov.Targets.microflexibility` at `q = s + 1`, on every nonempty second-countable Hausdorff smooth `n`-manifold `M` (`n > 0`), there is a universal finite-order smooth linear differential rule taking *every* smooth symmetric 2-tensor `h` (positive, indefinite, or degenerate, with no smallness assumption) to a smooth split-signature immersion `(A, C) : M → ℝ^{s+1} × ℝ^{s+1}` with `metric A - metric C = h`, strictly beating the order-zero bound `q₊ ≥ s + n` for every `n ≥ 2`.
+3. **Order-zero positive-signature sharpness (`orderZero_poly_sharp_pos`, `poly_split_metric_eq`):** An explicit global quadratic polynomial order-zero rule `(A_poly, C_poly)` into `ℝ^{n+s, n+s}` satisfies `Rule` on the open cone of positive-definite metrics (realizing *every* symmetric 2-tensor globally) and achieves exact equality `q₊ = n + s` in every dimension `n ≥ 1`.
+4. **Order-zero negative-signature sharpness & exact `n = 1` tightness (`orderZero_lightCone_sharp_neg`, `orderZero_dim1_tight`):** An explicit real-analytic light-cone order-zero rule `(A_cone, C_cone)` into `ℝ^{2s, s}` on the open positive simplicial cone satisfies `Rule` and achieves exact equality `q₋ = s` in every dimension `n ≥ 1`, simultaneously achieving **both** `q₊ = 2 = n + s` and `q₋ = 1 = s` at `n = 1`.
