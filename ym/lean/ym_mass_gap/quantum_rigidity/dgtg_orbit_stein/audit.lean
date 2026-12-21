@@ -1,0 +1,11 @@
+import ym_mass_gap.quantum_rigidity.dgtg_orbit_stein
+
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.fisher_loss_pythagoras
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.orbit_stein_fisher_loss_single
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.orbit_stein_fisher_loss_packed
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.stress_drop_of_orbit_stein
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.orbit_class_stein_mean_zero
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.orbit_class_stein_ibp
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.su2_class_stein_fisher_loss
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.fisher_info_telescoping
+#print axioms YMMassGap.QuantumRigidity.DGTGOrbitStein.gaussian_markov_fisher_loss_exact
