@@ -1,0 +1,18 @@
+box 2^3, neighbour slices agree, share 0.8
+value per beta at a resting point = lowest stiffness of the box + share * sum of the unstable strengths
+  layers 1: 11 saddles in 12 searches, lowest value +19.07 with 3 unstable directions, numbers of unstable directions [3, 6, 6, 12, 12, 15, 283, 289, 293, 301, 302]   63s
+  layers 1 attack 0: value +0.446, unstable directions 0, left-over force 5e-07   51s
+  layers 1 attack 1: value +0.521, unstable directions 0, left-over force 4e-07   51s
+  layers 1 attack 2: value +0.423, unstable directions 0, left-over force 4e-07   51s
+  layers 1 worst surrounding (value +0.423) at beta 15.00: settling rate   +3.22
+  layers 1 worst surrounding (value +0.423) at beta  8.00: settling rate   +1.08
+  layers 1 worst surrounding (value +0.423) at beta  3.85: settling rate   -0.03
+  layers 2 attack 0: value +1.695, unstable directions 0, left-over force 1e-05   49s
+  layers 2 attack 1: value +1.667, unstable directions 0, left-over force 6e-07   49s
+  layers 2 attack 2: value +1.688, unstable directions 0, left-over force 2e-06   49s
+  layers 2 worst surrounding (value +1.667) at beta 15.00: settling rate  +23.53
+  layers 2 worst surrounding (value +1.667) at beta  8.00: settling rate  +11.17
+  layers 2 worst surrounding (value +1.667) at beta  3.85: settling rate   +3.52
+
+two layers: 16 saddles in 16 searches, lowest value +19.76 (stiffness +2.00, 3 unstable directions)
+  unstable directions and values: [(3, 19.8), (3, 20.1), (6, 37.5), (6, 38.4), (12, 58.0), (12, 71.7), (12, 73.8), (15, 89.7), (936, 2087.2), (943, 2111.4), (955, 2151.2), (957, 2200.6), (962, 2246.9), (971, 2273.1), (993, 2360.9), (999, 2384.7)] 123s

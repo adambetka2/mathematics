@@ -1,0 +1,9 @@
+where a frozen block comes to rest, side 4, flat coarse field, pin 12.0
+  rolling downhill from noise 0.8: energy 2243 at the start; 64 of 64 reach the flat field; others end at []   18s
+  rolling downhill from noise 1.5: energy 2138 at the start; 64 of 64 reach the flat field; others end at []   16s
+sign patterns: lowest stiffness plus 0.8 times the unstable part
+  flat: balance +0.587  (lowest stiffness +0.587, 0 unstable directions with total -0.00, energy 0)
+  one flipped link, worst: balance +11.895  (lowest stiffness -8.496, 3 unstable directions with total 25.49, energy 12)
+  search 0, lowest found: balance +12.014  (lowest stiffness -8.582, 3 unstable directions with total 25.74, energy 12)
+  search 1, lowest found: balance +114.177  (lowest stiffness -8.585, 18 unstable directions with total 153.45, energy 72)
+  search 2, lowest found: balance +175.381  (lowest stiffness -8.653, 42 unstable directions with total 230.04, energy 108)

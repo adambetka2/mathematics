@@ -1,4 +1,6 @@
 import MassGap.QuantumRigidity
+import MassGap.WeakCoupling.RoughSpots
+import MassGap.WeakCoupling.LoopActionGap
 
 #print axioms YMMassGap.QuantumRigidity.suNGen_orthonormal
 #print axioms YMMassGap.QuantumRigidity.suN_completeness
@@ -687,3 +689,12 @@ import MassGap.QuantumRigidity
 #print axioms YMMassGap.QuantumRigidity.QuaternionicBenignity4D.pinnedBridgeSU2_critical_const_im
 #print axioms YMMassGap.QuantumRigidity.QuaternionicBenignity4D.pinnedBridgeSU2_local_min_is_global_min
 #print axioms YMMassGap.QuantumRigidity.QuaternionicBenignity4D.pinnedBridgeSU2_long_geodesic_index_ge_2
+#print axioms YMMassGap.WeakCoupling.RoughSpots.mean_prod_le
+#print axioms YMMassGap.WeakCoupling.RoughSpots.mean_pathSum_le
+#print axioms YMMassGap.WeakCoupling.RoughSpots.influence_le_walks
+#print axioms YMMassGap.WeakCoupling.RoughSpots.mean_decay
+#print axioms YMMassGap.WeakCoupling.LoopAction.cond_isLip
+#print axioms YMMassGap.WeakCoupling.LoopAction.variance_le
+#print axioms YMMassGap.WeakCoupling.LoopAction.loop_linear
+#print axioms YMMassGap.WeakCoupling.LoopAction.loopAction_linear
+#print axioms YMMassGap.WeakCoupling.LoopAction.loop_variance_le

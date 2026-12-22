@@ -626,7 +626,9 @@ void surface_enumerate(int max_area, SurfaceTable &table) {
             std::unordered_set<Key, KeyHash> mine;
             for (int64_t i = lo; i < hi; ++i) {
                 const Cells s = cells_of(frontier[size_t(i)]);
-                for (const Cell &p : s) {
+                Cells seeds = s;
+                for (const Cell &p : chords_of(s)) seeds.push_back(p);
+                for (const Cell &p : seeds) {
                     const int a = kPlane[p.o][0], b = kPlane[p.o][1];
                     for (int r = 0; r < 4; ++r) {
                         if (r == a || r == b) continue;

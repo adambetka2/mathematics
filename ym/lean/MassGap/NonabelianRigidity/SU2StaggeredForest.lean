@@ -4072,11 +4072,13 @@ private lemma su2_cov_qdot_axis_diag {κ : ℝ} (hκ : 0 ≤ κ) (W D : Fin 4 �
       have hd : ∀ ψ ∈ uIcc (0 : ℝ) (2 * Real.pi), HasDerivAt (fun x => (1 / 4 : ℝ) * Real.sin (2 * x))
           ((1 / 2 : ℝ) * Real.cos (2 * ψ)) ψ := fun ψ _ => by
         have h1 : HasDerivAt (fun x : ℝ => 2 * x) 2 ψ := by simpa using (hasDerivAt_id ψ).const_mul 2
-        convert ((Real.hasDerivAt_sin (2 * ψ)).comp ψ h1).const_mul (1 / 4 : ℝ) using 1; ring
+        exact (((Real.hasDerivAt_sin (2 * ψ)).comp ψ h1).const_mul (1 / 4 : ℝ)).congr_deriv (by ring)
       rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
         ((by fun_prop : Continuous (fun ψ : ℝ => (1 / 2 : ℝ) * Real.cos (2 * ψ))).intervalIntegrable _ _)]
-      rw [show 2 * (2 * Real.pi) = 2 * (2 * Real.pi) by rfl, show 2 * (0 : ℝ) = 0 by norm_num]
-      simp [Real.sin_nat_mul_two_pi 2]
+      have h4 : Real.sin (2 * (2 * Real.pi)) = 0 := by
+        rw [show 2 * (2 * Real.pi) = ((4 : ℕ) : ℝ) * Real.pi by push_cast; ring]
+        exact Real.sin_nat_mul_pi 4
+      simp [h4]
     rw [h2]; ring
   have hint_sin2_2pi : ∫ ψ in (0 : ℝ)..(2 * Real.pi), Real.sin ψ ^ 2 = Real.pi := by
     have hpt : (fun ψ : ℝ => Real.sin ψ ^ 2) = fun ψ => 1 - Real.cos ψ ^ 2 := by

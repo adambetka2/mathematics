@@ -1,4 +1,5 @@
 import CubeGap
+import PlaquetteGap
 import StrongCouplingGap
 import SU2U1Separation
 import Decimation3D

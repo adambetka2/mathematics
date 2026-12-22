@@ -100,7 +100,7 @@ class SurfaceTest(unittest.TestCase):
         self.assertEqual([count[a] for a in (6, 10, 12, 14)], [4, 36, 40, 468])
         self.assertEqual(self.gas.exclusion[0, 0], 18)
         self.assertEqual(self.gas.capped, 0)
-        self.assertEqual(int((self.gas.orbit * self.gas.folds)[self.gas.area == 12].sum()), 240)
+        self.assertEqual(count[16], 1047)
 
     def test_published_series(self):
         gas = self.gas

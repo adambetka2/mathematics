@@ -1,0 +1,47 @@
+agreeing neighbour slices, collar 1, 18 surroundings of each kind
+  beta 15.00 collar 1 spread 0.00 outside random  : lowest   +24.41   middle   +25.08   negative in 0 of 18   59s
+  beta 15.00 collar 1 spread 0.00 outside signs   : lowest   +25.84   middle   +26.30   negative in 0 of 18   59s
+  beta  8.00 collar 1 spread 0.00 outside random  : lowest   +11.09   middle   +11.73   negative in 0 of 18   59s
+  beta  8.00 collar 1 spread 0.00 outside signs   : lowest   +11.84   middle   +12.16   negative in 0 of 18   68s
+  beta  3.85 collar 1 spread 0.00 outside random  : lowest    +3.25   middle    +3.53   negative in 0 of 18   83s
+
+agreeing neighbour slices, no collar
+  beta 15.00 collar 0 spread 0.00 outside random  : lowest    -0.55   middle    +4.19   negative in 1 of 6   8s
+  beta 15.00 collar 0 spread 0.00 outside signs   : lowest    +5.39   middle   +14.44   negative in 0 of 6   8s
+  beta 15.00 collar 0 spread 0.00 outside flipped : lowest   -22.67   middle   -22.67   negative in 1 of 1   1s
+  beta  8.00 collar 0 spread 0.00 outside random  : lowest    -3.69   middle    +0.05   negative in 2 of 6   8s
+  beta  8.00 collar 0 spread 0.00 outside signs   : lowest    -7.35   middle    +3.29   negative in 1 of 6   8s
+  beta  8.00 collar 0 spread 0.00 outside flipped : lowest   -12.32   middle   -12.32   negative in 1 of 1   1s
+  beta  3.85 collar 0 spread 0.00 outside random  : lowest    -6.58   middle    -2.48   negative in 6 of 6   8s
+  beta  3.85 collar 0 spread 0.00 outside signs   : lowest    -9.17   middle    -4.98   negative in 4 of 6   8s
+  beta  3.85 collar 0 spread 0.00 outside flipped : lowest    -7.56   middle    -7.56   negative in 1 of 1   1s
+
+disagreeing neighbour slices, collar 1
+  beta 15.00 collar 1 spread 0.20 outside random  : lowest   +19.99   middle   +20.77   negative in 0 of 4   13s
+  beta 15.00 collar 1 spread 0.40 outside random  : lowest   +10.04   middle   +10.83   negative in 0 of 4   13s
+  beta 15.00 collar 1 spread 0.70 outside random  : lowest   -44.55   middle   -12.23   negative in 4 of 4   13s
+  beta  8.00 collar 1 spread 0.20 outside random  : lowest    +8.94   middle    +9.53   negative in 0 of 4   13s
+  beta  8.00 collar 1 spread 0.40 outside random  : lowest    +3.74   middle    +4.47   negative in 0 of 4   13s
+  beta  8.00 collar 1 spread 0.70 outside random  : lowest   -23.68   middle   -13.24   negative in 4 of 4   13s
+  beta  3.85 collar 1 spread 0.20 outside random  : lowest    +2.26   middle    +2.63   negative in 0 of 4   13s
+  beta  3.85 collar 1 spread 0.40 outside random  : lowest    -0.13   middle    +0.16   negative in 1 of 4   13s
+  beta  3.85 collar 1 spread 0.70 outside random  : lowest   -10.73   middle    -8.63   negative in 4 of 4   13s
+
+lower beta, agreeing neighbour slices, collar 1
+  beta  3.00 collar 1 spread 0.00 outside random  : lowest    +1.45   middle    +1.69   negative in 0 of 4   14s
+  beta  3.00 collar 1 spread 0.00 outside flipped : lowest    +1.67   middle    +1.67   negative in 0 of 1   3s
+  beta  2.50 collar 1 spread 0.00 outside random  : lowest    +0.45   middle    +0.52   negative in 0 of 4   14s
+  beta  2.50 collar 1 spread 0.00 outside flipped : lowest    +0.53   middle    +0.53   negative in 0 of 1   3s
+  beta  2.00 collar 1 spread 0.00 outside random  : lowest    -0.97   middle    -0.50   negative in 4 of 4   14s
+  beta  2.00 collar 1 spread 0.00 outside flipped : lowest    -1.00   middle    -1.00   negative in 1 of 1   3s
+  beta  1.50 collar 1 spread 0.00 outside random  : lowest    -2.02   middle    -1.89   negative in 4 of 4   14s
+  beta  1.50 collar 1 spread 0.00 outside flipped : lowest    -1.86   middle    -1.86   negative in 1 of 1   3s
+
+disagreeing neighbour slices, two layers
+  beta 15.00 collar 2 spread 0.30 outside random  : lowest    +8.97   middle   +12.27   negative in 0 of 4   38s
+  beta 15.00 collar 2 spread 0.50 outside random  : lowest    -7.51   middle    -1.66   negative in 3 of 4   38s
+  beta 15.00 collar 2 spread 0.70 outside random  : lowest   -48.51   middle   -41.92   negative in 4 of 4   38s
+  beta  8.00 collar 2 spread 0.30 outside random  : lowest    +3.21   middle    +5.17   negative in 0 of 4   38s
+  beta  8.00 collar 2 spread 0.50 outside random  : lowest    -6.18   middle    -3.87   negative in 3 of 4   37s
+  beta  8.00 collar 2 spread 0.70 outside random  : lowest   -21.72   middle   -18.41   negative in 4 of 4   38s
+  beta  3.85 collar 2 spread 0.30 outside random  : lowest    -0.31   middle    +0.59   negative in 1 of 4   38s

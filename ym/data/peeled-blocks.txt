@@ -1,0 +1,72 @@
+Same-noise merging rates for 4D SU(2) with U(1) controls, 22 December 2026
+Engine: ymcore/python/ymcore/loop_langevin.py (Metal, single precision, second-order step, step bias in beta below 0.003)
+Scripts: ym/experiments/peeled_blocks.py, ym/experiments/block_landing.py
+All backgrounds are thermal. Rates are measurements, not bounds. Positive = two copies driven by the same noise merge.
+left = root mean square link difference that remains from a random start (0 = merged, about 1.4 = unrelated).
+
+A. Integrating out one direction at a time (8^4, 4 to 6 runs)
+   Links per 2^4 block: 64 = 15 gauge + 4 kept + 45 integrated (24 + 12 + 6 + 3).
+   level 1 odd time slices, level 2 odd z planes, level 3 odd y lines, level 4 last links. Later links held fixed.
+   Rates in units of the speed of the level being tested, speed ratio 1/8 between levels.
+   beta   level 1   level 2   level 3   level 4
+   1.70   +0.58     +0.64     +1.15     +1.67
+   1.80             +0.47     +0.87
+   1.90             +0.36     +0.27
+   2.00   +0.54     +0.37     +0.01     -1.84
+   2.10             +0.33     -0.03
+   2.30   +1.13     +0.67     +0.61     +0.39 +- 0.56
+   2.60   +1.89     +1.48     +1.65
+   Level 4 at speed ratio 1/4 gives negative rates at 1.8 to 2.0. The separation of speeds is then too small to trust it.
+
+B. Nothing held fixed: the full theory, peeled links moved faster (ratio 1/8 per level)
+   beta   ordinary   after 1   after 2   after 3
+   1.70   -0.31      -0.24     +0.28     +1.33     12^4 after 2: +0.26 +- 0.01
+   1.80                        -0.40
+   2.00   -0.66      -0.97     -1.52     -3.62
+   2.30   -0.44      -0.72     -1.37
+   U(1) 1.20 after 2: +0.03 +- 0.01, left 0.30
+
+C. Three-dimensional SU(2) theory alone (side 10): +0.92, +0.37, +0.10, -0.05, -0.14 at beta 1.5, 1.9, 2.1, 2.3, 2.5
+
+D. Couplings of the plain 2x coarser lattice left after all four levels (16^4 to 8^4)
+   order: plaquette, rectangle, chair, twist, adjoint, 2x2
+   start 1.40  0.054   sum over loops at one link 1.62 +- 0.23
+   start 1.50  0.069   2.04 +- 0.32
+   start 1.60  0.093   2.43 +- 0.27
+   start 1.70  0.123   3.23 +- 0.27
+   start 1.80  0.161   4.52 +- 0.30
+   start 2.00  0.275   start 2.30  0.462, other terms 149 percent (weighted)
+   sum = 18|plaquette| + 90|rectangle| + 360|chair| + 120|twist| + 84|2x2|. The theorem loop_variance_le needs less than 4.
+   The adjoint term (0.002 at 1.70) and longer loops are not covered.
+   Landed action alone: +2.56, +2.37, +1.39 for starts 1.7, 2.0, 2.3, same on 6^4 and 8^4.
+
+E. Smeared blocks held softly (one step APE 0.25, pin 12 beta)
+   start  lattice  fine links       error at 1, 2, 3, 4, 5 sites           lands   landed action alone
+   2.25   8^4      -0.18 +- 0.05    21.3% 10.0% 8.48%                       0.538   +1.24
+   2.35   8^4      +0.13 +- 0.09    18.2% 4.68% 2.61%                       0.564   +0.84
+   2.45   8^4      +0.45 +- 0.07    16.3% 2.91% 0.73%                       0.580   +0.62
+   2.60   12^4     +0.63 +- 0.09    15.3% 2.23% 0.41% 0.11% 0.03%           0.580   +0.44 (8^4)
+   U(1) 2.60 8^4   +1.93 +- 0.01    12.8% 1.09% 0.17%                       1.03    +0.17 +- 0.07 (6^4), -0.18 +- 0.18 (8^4), left 0.4
+   The other landed terms add up to 140 to 160 percent of the plaquette term (weighted).
+
+F. How often rough spots occur, and tighter blocks (22 December, night)
+   A site is rough when the mean square difference of its links between the copy with one changed coarse link and the unchanged copy is above 0.1 after merging.
+   Last column of the middle part: share of 3^4 blocks that contain a rough site.
+   start  lattice  block                  fine links       left    error at 3 sites   rough sites   blocks with one   lands   landed action alone
+   2.35   12^4     APE 0.25, pin 12       -0.03 +- 0.07    0.050   2.84%              5.03%         46.1%             0.564   +0.84 (8^4)
+   2.45   12^4     APE 0.25, pin 12       +0.03 +- 0.06    0.005   1.27%              0.027%        0.85%             0.580   +0.63 (8^4)
+   2.60   12^4     APE 0.25, pin 12       +0.63 +- 0.09    0.000   0.41%              0             0                 0.580   +0.44 (8^4)
+   2.25   8^4      APE 0.45, pin 24       +0.06 +- 0.03    0.036   3.16%              2.61%         38.9%             0.922   +0.34 (6^4)
+   2.35   8^4      APE 0.45, pin 24       +0.19 +- 0.02    0.004   1.09%              0.024%        0.88%             1.025   -0.08 (6^4)
+   2.45   8^4      APE 0.45, pin 24       +0.66 +- 0.11    0.000   0.49%              0             0                 1.129   -0.34 (6^4)
+   2.25   8^4      2 x APE 0.30, pin 20   +0.10 +- 0.05    0.027   2.84%              1.47%         23.2%             1.018   +0.15 (6^4)
+   2.35   8^4      2 x APE 0.30, pin 20   +0.35 +- 0.08    0.005   0.98%              0.16%         2.8%              1.133   -0.25 (6^4)
+   2.45   8^4      2 x APE 0.30, pin 20   +0.77 +- 0.19    0.000   0.42%              0             0                 1.253   -0.50 (6^4)
+   Tighter blocks settle the fine links from a lower start but land higher, and above about 1.0 the landed action no longer settles.
+
+G. Peeling that keeps whole x-y sheets, thinning t and z in turn (8^4, later links held fixed)
+   one sheet alone: +2.12, +1.59, +1.27, +1.10, +0.99, +0.93 at beta 2, 3, 4, 5, 6, 8
+   beta 2.00: t to every 2nd +0.58, z to every 2nd +0.30, t to every 4th -0.70 +- 0.11, z to every 4th -6.03 +- 0.26
+   beta 2.30: t to every 2nd +0.92, z to every 2nd +0.73
+
+Correction: rates quoted on 21 December came from a first-order step. It lowered beta by 0.04 (pinned runs) and 0.08 to 0.12 (free runs).

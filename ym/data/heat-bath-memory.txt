@@ -1,0 +1,10 @@
+Memory of a link under the SU(2) heat bath on 16^4: average over all links of (start link) . (link after n checkerboard sweeps), 6 stretches of 12 sweeps after 150 warm-up sweeps.
+Script ym/experiments/heat_bath_memory.py, Metal heat bath of ymcore, 22 December 2026. A positive rate is a measurement for one observable, not a bound on the spectral gap.
+beta 0.74 side 16 plaquette 0.1817 memory after 1, 2, 4, 8, 12 sweeps 0.1700 0.0290 0.0017 0.0001 -0.0003 | last reliable rate per sweep 1.710 [1s]
+beta 1.00 side 16 plaquette 0.2433 memory after 1, 2, 4, 8, 12 sweeps 0.2743 0.0785 0.0057 -0.0005 -0.0000 | last reliable rate per sweep 1.368 [1s]
+beta 1.30 side 16 plaquette 0.3141 memory after 1, 2, 4, 8, 12 sweeps 0.3948 0.1676 0.0310 0.0015 0.0003 | last reliable rate per sweep 0.963 [2s]
+beta 1.65 side 16 plaquette 0.4005 memory after 1, 2, 4, 8, 12 sweeps 0.5250 0.3055 0.1055 0.0121 0.0018 | last reliable rate per sweep 0.467 [2s]
+beta 2.00 side 16 plaquette 0.5013 memory after 1, 2, 4, 8, 12 sweeps 0.6379 0.4596 0.2479 0.0729 0.0216 | last reliable rate per sweep 0.304 [3s]
+beta 2.30 side 16 plaquette 0.6021 memory after 1, 2, 4, 8, 12 sweeps 0.7183 0.5831 0.3968 0.1888 0.0893 | last reliable rate per sweep 0.191 [4s]
+beta 2.60 side 16 plaquette 0.6698 memory after 1, 2, 4, 8, 12 sweeps 0.7666 0.6563 0.4910 0.2794 0.1596 | last reliable rate per sweep 0.141 [4s]
+beta 3.00 side 16 plaquette 0.7228 memory after 1, 2, 4, 8, 12 sweeps 0.8057 0.7130 0.5670 0.3617 0.2321 | last reliable rate per sweep 0.109 [5s]

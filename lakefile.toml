@@ -569,6 +569,12 @@ roots = ["CubeGap"]
 globs = ["CubeGap"]
 
 [[lean_lib]]
+name = "PlaquetteGap"
+srcDir = "results/ym-plaquette-gap/lean"
+roots = ["PlaquetteGap"]
+globs = ["PlaquetteGap"]
+
+[[lean_lib]]
 name = "Decimation3D"
 srcDir = "results/ym-3d-decimation/lean"
 roots = ["Decimation3D"]

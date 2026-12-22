@@ -92,6 +92,7 @@ public import StrongCouplingGap
 public import Beta10235
 public import BalabanBlocking
 public import CubeGap
+public import PlaquetteGap
 public import Decimation3D
 public import SampleCompression
 public import BorsukR4.SimplexShaving

@@ -1,0 +1,31 @@
+whole block step with the coarse field of a thermal field held fixed, pin 12.0, gauge term 2.0, share 0.8
+  beta 15.00 side 4 field 0: coarse plaquette defect mean 0.141 largest 0.46   rate by quarter [18.31  6.67  6.16  6.07]   11s
+  beta 15.00 side 4 field 1: coarse plaquette defect mean 0.178 largest 0.60   rate by quarter [18.22  6.38  6.1   6.09]   8s
+  beta 15.00 side 4 field 2: coarse plaquette defect mean 0.165 largest 0.59   rate by quarter [18.25  6.34  5.89  5.87]   8s
+  beta 15.00 side 6 field 0: coarse plaquette defect mean 0.139 largest 0.61   rate by quarter [20.97  7.27  6.71  6.44]   8s
+  beta 15.00 side 6 field 1: coarse plaquette defect mean 0.169 largest 0.69   rate by quarter [21.22  7.19  6.46  6.23]   8s
+  beta 15.00 side 6 field 2: coarse plaquette defect mean 0.147 largest 0.81   rate by quarter [21.18  6.53  6.16  6.17]   8s
+  beta  8.00 side 4 field 0: coarse plaquette defect mean 0.315 largest 1.10   rate by quarter [8.2  2.08 1.8  1.71]   9s
+  beta  8.00 side 4 field 1: coarse plaquette defect mean 0.354 largest 0.88   rate by quarter [8.2  1.96 1.81 1.69]   8s
+  beta  8.00 side 4 field 2: coarse plaquette defect mean 0.312 largest 0.95   rate by quarter [8.66 1.85 1.78 1.73]   8s
+  beta  8.00 side 6 field 0: coarse plaquette defect mean 0.282 largest 1.11   rate by quarter [9.76 2.34 1.97 1.98]   8s
+  beta  8.00 side 6 field 1: coarse plaquette defect mean 0.271 largest 1.17   rate by quarter [9.74 2.23 2.04 1.96]   8s
+  beta  8.00 side 6 field 2: coarse plaquette defect mean 0.307 largest 1.55   rate by quarter [9.71 2.33 2.02 1.95]   8s
+
+whole block step with the coarse field of a thermal field held fixed, pin 12.0, gauge term 2.0, share 0.8
+  beta 15.00 side 4 coarse field random 0: coarse plaquette defect mean 0.937 largest 1.88   rate by quarter [-7.47 -7.18 -4.28 -3.05]   16s
+  beta 15.00 side 4 coarse field random 1: coarse plaquette defect mean 0.984 largest 1.97   rate by quarter [-10.66  -2.69  -3.58  -1.91]   17s
+  beta 15.00 side 4 coarse field random 2: coarse plaquette defect mean 0.929 largest 1.79   rate by quarter [-9.38 -1.35 -0.72 -0.55]   16s
+  beta 15.00 side 4 coarse field one plane 0: coarse plaquette defect mean 0.333 largest 2.00   rate by quarter [-8.53 -1.72 -2.01 -2.03]   16s
+  beta 15.00 side 4 coarse field frustrated 0: coarse plaquette defect mean 2.000 largest 2.00   rate by quarter [-8.62 -3.   -3.04 -2.78]   16s
+  beta  8.00 side 4 coarse field random 0: coarse plaquette defect mean 0.937 largest 1.88   rate by quarter [-5.68 -2.64 -2.09 -2.08]   16s
+  beta  8.00 side 4 coarse field random 1: coarse plaquette defect mean 0.984 largest 1.97   rate by quarter [-6.11 -2.02 -2.4  -2.23]   16s
+  beta  8.00 side 4 coarse field random 2: coarse plaquette defect mean 0.929 largest 1.79   rate by quarter [-4.97 -2.62 -2.08 -2.05]   16s
+  beta  8.00 side 4 coarse field one plane 0: coarse plaquette defect mean 0.333 largest 2.00   rate by quarter [-3.1  -2.24 -1.96 -2.04]   16s
+  beta  8.00 side 4 coarse field frustrated 0: coarse plaquette defect mean 2.000 largest 2.00   rate by quarter [-5.94 -2.1  -2.29 -2.11]   16s
+
+whole block step with the coarse field of a thermal field held fixed, pin 12.0, gauge term 2.0, share 0.8
+  beta 15.00 side 8 field 0: coarse plaquette defect mean 0.162 largest 0.80   rate by quarter [22.56  7.18  6.31  6.22]   24s
+  beta 15.00 side 8 field 1: coarse plaquette defect mean 0.162 largest 0.89   rate by quarter [21.87  7.15  6.45  6.18]   24s
+  beta  8.00 side 8 field 0: coarse plaquette defect mean 0.301 largest 1.66   rate by quarter [10.35  2.71  2.15  2.02]   24s
+  beta  8.00 side 8 field 1: coarse plaquette defect mean 0.284 largest 1.58   rate by quarter [10.2   2.33  2.01  1.92]   24s
