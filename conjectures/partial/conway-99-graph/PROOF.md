@@ -6,7 +6,7 @@ Problem 2 of Conway's [Five \$1,000 Problems (Update 2017)](https://oeis.org/A24
 
 1. The adjacency matrix has spectrum $14^1,3^{54},(-4)^{44}$; these numbers satisfy the Krein conditions and the absolute bounds. $G$ has $693$ edges and $231$ triangles, the neighbourhood of every vertex is a perfect matching $7K_2$, and each of the $84$ non-neighbours of a vertex $u$ is adjacent to exactly two neighbours of $u$, which are not adjacent to each other.
 2. $G$ is not a Cayley graph of any group of order $99$.
-3. If $p$ is a prime dividing $|\mathrm{Aut}(G)|$, then $p\in\{2,3,5,7,11\}$. An automorphism of odd prime order $p$ fixes $0$, $1$, $3$ or $9$ vertices, and $p$ divides $99$ minus that number. For $p=11,7,5$ the number of fixed vertices is $0,1,9$ respectively, and for $p=3$ it is $0$, $3$ or $9$.
+3. If $p$ is a prime dividing $|\mathrm{Aut}(G)|$, then $p\in\{2,3,5,7,11\}$. An automorphism of odd prime order $p$ fixes $0$, $1$, $3$ or $9$ vertices, and $p$ divides $99$ minus that number. For $p=11,7,5$ the number of fixed vertices is $0,1,9$ respectively, and for $p=3$ it is $0$ or $3$; in the second case the three fixed vertices are pairwise adjacent.
 4. A graph on at most $99$ vertices in which adjacent vertices have one common neighbour and non-adjacent distinct vertices have two has $0$, $1$, $3$, $9$ or $99$ vertices; the case $9$ is realized by $K_3\square K_3$.
 
 **Open.** Whether an $\mathrm{srg}(99,14,1,2)$ exists.
@@ -29,7 +29,9 @@ $$
 
 **Step 6. Small $(1,2)$-graphs.** With $\lambda=1$ the degree is even. The parameter equation leaves $v\in\{1,3,9,19,33,51,73,99\}$ below $100$, and $19$, $33$, $51$, $73$ fail Step 1. The rook graph $K_3\square K_3$ is an $\mathrm{srg}(9,4,1,2)$. This proves part 4. (`no_srg_19_6_1_2`, `no_srg_33_8_1_2`, `no_srg_51_10_1_2`, `no_srg_73_12_1_2`, `card_of_lam1_mu2_le_99`, `rookGraph3_isSRG`, `exists_srg_9_4_1_2`)
 
-**Step 7. Automorphisms.** An automorphism $\sigma$ of odd prime order fixes both common neighbours of two fixed non-adjacent vertices, so the fixed subgraph is again a $(1,2)$-graph on fewer than $99$ vertices, and by Step 6 it has $0$, $1$, $3$ or $9$ vertices. Non-fixed vertices form orbits of size $p$. This gives the restrictions of part 3, and Cauchy's theorem excludes primes $p\ge13$. $\qquad\blacksquare$ (`fixed_subgraph_conway99`, `fixed_card_of_odd_prime_aut`, `prime_order_aut_mem`, `fixed_card_exact_of_prime_order`, `no_prime_dvd_aut_card_ge_13`)
+**Step 7. Automorphisms.** An automorphism $\sigma$ of odd prime order fixes both common neighbours of two fixed non-adjacent vertices, so the fixed subgraph is again a $(1,2)$-graph on fewer than $99$ vertices, and by Step 6 it has $0$, $1$, $3$ or $9$ vertices. Non-fixed vertices form orbits of size $p$. This gives the restrictions of part 3 for $p\ge5$, and Cauchy's theorem excludes primes $p\ge13$. (`fixed_subgraph_conway99`, `fixed_card_of_odd_prime_aut`, `prime_order_aut_mem`, `fixed_card_exact_of_prime_order`, `no_prime_dvd_aut_card_ge_13`)
+
+**Step 8. Order three.** Let $\sigma$ have order $3$ and fix a vertex $v$. The neighbours of $v$ that $\sigma$ moves are permuted in cycles of length $3$, so their number is divisible by $3$. If $\sigma$ fixed $9$ vertices, the fixed subgraph would be an $\mathrm{srg}(9,k,1,2)$ by Steps 5 and 7, and $k(k-2)=2(8-k)$ gives $k=4$; then $v$ would have $10$ moved neighbours. If $\sigma$ fixes $3$ vertices and two of them were non-adjacent, their two common neighbours would be fixed as well, giving a fourth fixed vertex. $\qquad\blacksquare$ (`three_dvd_card_movedNeighborFinset`, `fixed_card_of_order_three`, `fixed_adj_of_order_three`)
 
 ## Computations
 
@@ -48,4 +50,5 @@ The scripts in [experiments](experiments/) use floating point linear algebra and
 | [SrgSpectral.lean](lean/Conway99/SrgSpectral.lean) | Spectral theory of strongly regular graphs and the 99-graph |
 | [NoCayley.lean](lean/Conway99/NoCayley.lean) | Groups of order 99 and the Cayley case |
 | [Automorphisms.lean](lean/Conway99/Automorphisms.lean) | Automatic regularity, small $(1,2)$-graphs and automorphisms |
+| [OrderThree.lean](lean/Conway99/OrderThree.lean) | Fixed vertices of automorphisms of order three |
 | [Audit.lean](lean/Conway99/Audit.lean) | The statements in full, with axiom reports |

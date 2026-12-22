@@ -76,6 +76,24 @@ example {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRe
 example : ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), IsStronglyRegular G 9 4 1 2 :=
   exists_srg_9_4_1_2
 
+example {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+    (σ : SimpleGraph.Aut G) (hord : orderOf σ = 3) {v : V} (hv : σ v = v) :
+    3 ∣ ((G.neighborFinset v).filter (fun x => σ x ≠ x)).card :=
+  three_dvd_card_movedNeighborFinset σ hord hv
+
+example {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hG : IsConway99 G) (σ : SimpleGraph.Aut G) (hord : orderOf σ = 3) :
+    (Finset.univ.filter (fun v => σ v = v)).card = 0 ∨
+      (Finset.univ.filter (fun v => σ v = v)).card = 3 := by
+  have h := fixed_card_of_order_three hG σ hord
+  simpa [fixedFinset] using h
+
+example {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hG : IsConway99 G) (σ : SimpleGraph.Aut G) (hord : orderOf σ = 3)
+    (h3 : (Finset.univ.filter (fun v => σ v = v)).card = 3)
+    {u w : V} (hu : σ u = u) (hw : σ w = w) (hne : u ≠ w) : G.Adj u w :=
+  fixed_adj_of_order_three hG σ hord h3 hu hw hne
+
 end Conway99Audit
 
 #print axioms Conway99.IsStronglyRegular.iso_congr
@@ -114,3 +132,6 @@ end Conway99Audit
 #print axioms Conway99.no_prime_dvd_aut_card_ge_13
 #print axioms Conway99.rookGraph3_isSRG
 #print axioms Conway99.exists_srg_9_4_1_2
+#print axioms Conway99.three_dvd_card_movedNeighborFinset
+#print axioms Conway99.fixed_card_of_order_three
+#print axioms Conway99.fixed_adj_of_order_three
