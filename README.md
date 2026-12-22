@@ -21,26 +21,6 @@ Fully verified resolutions of previously open problems from the published litera
 | Yang–Mills · [4D SU(2) lattice gap, uniform in the volume, for β ≤ 0.34](yang-mills/proofs/cube-gap/) | ✅ | [Einstein shrinking-ball cost & Borsuk–Ulam obstruction](frameworks/constraints/) | ✅ |
 | [Formal-adjoint multiplier skip & Nash–Moser engine](frameworks/methods/) | ✅ | | |
 
-## Catalogue
-
-Every project folder has a `PROOF.md` that explains the result and a `lean` folder with the proof. `lake build Results` builds the libraries that [All.lean](lean/All.lean) imports, and folders with a `verify.sh` replay their kernel check with `sh <folder>/verify.sh`.
-
-| Proof | Folder |
-| --- | --- |
-| [A DP color function that is not eventually polynomial](conjectures/solved/kaul-mudrock-dp-coloring/PROOF.md) | [kaul-mudrock-dp-coloring](conjectures/solved/kaul-mudrock-dp-coloring/) |
-| [No elliptic immersion of the Bolza surface in four-space](conjectures/solved/gromov-55-elliptic-surfaces-bolza/PROOF.md) | [gromov-55-elliptic-surfaces-bolza](conjectures/solved/gromov-55-elliptic-surfaces-bolza/) |
-| [Critical k-free maps of the two-torus](conjectures/solved/de-leo-k-free-tori/PROOF.md) | [de-leo-k-free-tori](conjectures/solved/de-leo-k-free-tori/) |
-| [Entire differential powers](conjectures/solved/gromov-45-entire-differential-powers/PROOF.md) | [gromov-45-entire-differential-powers](conjectures/solved/gromov-45-entire-differential-powers/) |
-| [Formal homotopy classes of free maps on tori](conjectures/solved/de-leo-formal-homotopy-classes/PROOF.md) | [de-leo-formal-homotopy-classes](conjectures/solved/de-leo-formal-homotopy-classes/) |
-| [Strong-coupling mass gap for four-dimensional SU(2) lattice gauge theory](yang-mills/proofs/strong-coupling-gap/PROOF.md) | [strong-coupling-gap](yang-mills/proofs/strong-coupling-gap/) |
-| [Transfer matrix gap for SU(2) lattice gauge theory up to β = 0.34](yang-mills/proofs/cube-gap/PROOF.md) | [cube-gap](yang-mills/proofs/cube-gap/) |
-| [Entire Nash twists for diagonal forms](conjectures/solved/gromov-60-entire-nash-twist/PROOF.md) | [gromov-60-entire-nash-twist](conjectures/solved/gromov-60-entire-nash-twist/) |
-| [Multifold DP color functions](conjectures/solved/dp-kfold-color-functions/PROOF.md) | [dp-kfold-color-functions](conjectures/solved/dp-kfold-color-functions/) |
-| [DP color functions of uniform hypergraphs](conjectures/solved/dp-hypergraph-color-functions/PROOF.md) | [dp-hypergraph-color-functions](conjectures/solved/dp-hypergraph-color-functions/) |
-| [Smooth correction of von Kármán strains on compact regions](conjectures/solved/lewicka-von-karman-strain-flexibility/PROOF.md) | [lewicka-von-karman-strain-flexibility](conjectures/solved/lewicka-von-karman-strain-flexibility/) |
-| [Adjacency rank, Randić index and spectral radius](conjectures/solved/duhamel-cazenave-spectral-graphs/PROOF.md) | [duhamel-cazenave-spectral-graphs](conjectures/solved/duhamel-cazenave-spectral-graphs/) |
-| [Cross-free maps on two three-tori](conjectures/solved/de-leo-cross-free-odd-tori/PROOF.md) | [de-leo-cross-free-odd-tori](conjectures/solved/de-leo-cross-free-odd-tori/) |
-
 ---
 
 ## License & citation
