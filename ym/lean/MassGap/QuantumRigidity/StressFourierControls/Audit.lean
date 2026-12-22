@@ -1,9 +1,0 @@
-import MassGap.QuantumRigidity.StressFourierControls
-
-#print axioms YMMassGap.StressFourierControls.coord_moment_symmetries
-#print axioms YMMassGap.StressFourierControls.radial_moment_ratios
-#print axioms YMMassGap.StressFourierControls.norm_Z_sq_scaling
-#print axioms YMMassGap.StressFourierControls.massless_block_asymptotics
-#print axioms YMMassGap.StressFourierControls.massive_block_asymptotics
-#print axioms YMMassGap.StressFourierControls.fixed_radius_packing_massive
-#print axioms YMMassGap.StressFourierControls.fixed_radius_packing_massless

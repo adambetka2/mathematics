@@ -1,5 +1,0 @@
-import MassGap.QuantumRigidity.ShiftHeatSaddle
-
-#print axioms YMMassGap.ShiftHeatLaplaceSaddleWalls.heat_action_derivative_and_exponential_pressure
-#print axioms YMMassGap.ShiftHeatLaplaceSaddleWalls.laplace_saddle_walls_and_clean_strip
-#print axioms YMMassGap.ShiftHeatLaplaceSaddleWalls.logarithm_magnetic_and_volume_identities

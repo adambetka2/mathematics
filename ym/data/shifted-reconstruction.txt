@@ -1,6 +1,0 @@
-face error 5.8e-16, Jacobian discrepancy 8.7e-10, signed determinants -190.06, +133.75, rotation distance 1.524
-face error 7.8e-16, Jacobian discrepancy 7.9e-10, signed determinants -32.202, +177.42, rotation distance 4.037
-face error 5.6e-16, Jacobian discrepancy 8.3e-10, signed determinants -214.78, +528.57, rotation distance 5.438
-face error 1.1e-15, Jacobian discrepancy 8.2e-10, signed determinants +25.412, -50.549, rotation distance 1.447
-consistent singular values at bottom 0.79588, 3.2522e-16, adjoint reconstruction error 7.8e-16
-15 wrong combinations, smallest singular value 0.128306

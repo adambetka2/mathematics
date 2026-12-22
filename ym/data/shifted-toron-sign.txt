@@ -1,9 +1,0 @@
-Machin, shell tails and H(t) <= (11/10)(cosh(t)-1) verified
-side pi/1, 1 boxes, 4 children modulo permutations
-side pi/2, 4 boxes, 20 children modulo permutations
-side pi/4, 20 boxes, 120 children modulo permutations
-side pi/8, 120 boxes, 278 children modulo permutations
-side pi/16, 278 boxes, 142 children modulo permutations
-side pi/32, 142 boxes, 66 children modulo permutations
-side pi/64, 66 boxes, 0 children modulo permutations
-All boxes verified by integer inequalities

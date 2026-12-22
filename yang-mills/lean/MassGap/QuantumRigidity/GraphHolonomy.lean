@@ -1,0 +1,513 @@
+module
+
+public import MassGap.QuantumRigidity.LoopEquations
+public import MassGap.QuantumRigidity.GTGRigidityFlexibility
+public import MassGap.QuantumRigidity.ChordalDecay
+public import MassGap.QuantumRigidity.ComplexFlow
+public import MassGap.QuantumRigidity.GTGConvexityBridge
+public import MassGap.QuantumRigidity.MultiscaleRiccati
+public import MassGap.RouteAssembly.Contracts
+public import MassGap.RouteAssembly.SU2FaithfulCalibration
+public import MassGap.ContinuumBridge.OSInput
+public import MassGap.MultiscalePolymer.BlockingRoutes
+public import MassGap.QuantumRigidity.GTGLabels
+public import MassGap.QuantumRigidity.CommutatorLogDet
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+
+namespace YMMassGap.QuantumRigidity.GraphHolonomy
+
+open Real Filter Topology Matrix Set BigOperators
+open Gromov.Physics Gromov.Physics.YangMills
+open YMMassGap YMMassGap.ContinuumTarget YMMassGap.Torus YMMassGap.StripResponse
+open YMMassGap.MasterAssembly.SU2Faithful
+open YMMassGap.QuantumRigidity
+open YMMassGap.QuantumRigidity.GaugeTensorGeometry
+open YMMassGap.QuantumRigidity.GTGRigidityFlexibility
+open YMMassGap.QuantumRigidity.MultiscaleComplexRiccati
+open YMMassGap.QuantumRigidity.ContinuumGTGMaster
+open YMMassGap.QuantumRigidity.DobrushinParamagneticShift
+open YMMassGap.QuantumRigidity.Concrete4DWeakLattice
+open YMMassGap.QuantumRigidity.ChordalDecay
+open YMMassGap.QuantumRigidity.WassersteinSU2BesselPush
+open YMMassGap.QuantumRigidity.LoopEquations
+open scoped Matrix
+
+section DiscretePrincipalBundle
+
+structure DiscreteGaugeGraph (V E : Type*) where
+  src : E → V
+  dst : E → V
+
+def dirSrc {V E : Type*} (Γ : DiscreteGaugeGraph V E) (oe : E × Bool) : V :=
+  if oe.2 then Γ.src oe.1 else Γ.dst oe.1
+
+def dirDst {V E : Type*} (Γ : DiscreteGaugeGraph V E) (oe : E × Bool) : V :=
+  if oe.2 then Γ.dst oe.1 else Γ.src oe.1
+
+def gaugeAct {V E G : Type*} [Group G] (Γ : DiscreteGaugeGraph V E)
+    (g : V → G) (A : E → G) : E → G :=
+  fun e => g (Γ.src e) * A e * (g (Γ.dst e))⁻¹
+
+def edgeHol {E G : Type*} [Group G] (A : E → G) (oe : E × Bool) : G :=
+  if oe.2 then A oe.1 else (A oe.1)⁻¹
+
+def pathHol {E G : Type*} [Group G] (A : E → G) : List (E × Bool) → G
+  | [] => 1
+  | oe :: rest => edgeHol A oe * pathHol A rest
+
+inductive IsWalk {V E : Type*} (Γ : DiscreteGaugeGraph V E) : V → V → List (E × Bool) → Prop
+  | nil (v : V) : IsWalk Γ v v []
+  | cons {u w v : V} (oe : E × Bool) (rest : List (E × Bool))
+      (hsrc : dirSrc Γ oe = u) (hdst : dirDst Γ oe = w)
+      (hrest : IsWalk Γ w v rest) : IsWalk Γ u v (oe :: rest)
+
+theorem discrete_gauge_action_group_law {V E G : Type*} [Group G] (Γ : DiscreteGaugeGraph V E)
+    (g h : V → G) (A : E → G) :
+    gaugeAct Γ (fun _ => (1 : G)) A = A ∧
+    gaugeAct Γ (fun v => g v * h v) A = gaugeAct Γ g (gaugeAct Γ h A) := by
+  constructor
+  · funext e; simp [gaugeAct]
+  · funext e; simp only [gaugeAct, _root_.mul_inv_rev]; group
+
+theorem discrete_path_holonomy_gauge_covariant {V E G : Type*} [Group G]
+    (Γ : DiscreteGaugeGraph V E) (g : V → G) (A : E → G)
+    {u v : V} {walk : List (E × Bool)} (hw : IsWalk Γ u v walk) :
+    pathHol (gaugeAct Γ g A) walk = g u * pathHol A walk * (g v)⁻¹ := by
+  induction hw with
+  | nil v => simp [pathHol]
+  | cons oe rest hsrc hdst hrest ih =>
+    simp only [pathHol, ih]
+    have hedge : edgeHol (gaugeAct Γ g A) oe = g (dirSrc Γ oe) * edgeHol A oe * (g (dirDst Γ oe))⁻¹ := by
+      rcases oe with ⟨e, b⟩
+      cases b
+      · simp [edgeHol, gaugeAct, dirSrc, dirDst, _root_.mul_inv_rev]; group
+      · simp [edgeHol, gaugeAct, dirSrc, dirDst]
+    rw [hedge, hsrc, hdst]
+    group
+
+theorem discrete_gtg_commutator_gauge_invariant {V E G : Type*} [Group G]
+    (Γ : DiscreteGaugeGraph V E) (g : V → G) (A : E → G)
+    {v₀ : V} {loop : List (E × Bool)} (hloop : IsWalk Γ v₀ v₀ loop)
+    {χ : G → ℝ} (hχ : ∀ h x : G, χ (h * x * h⁻¹) = χ x) :
+    χ (pathHol (gaugeAct Γ g A) loop) = χ (pathHol A loop) ∧
+    ∀ {N : ℕ} (U F₁ F₂ : Matrix (Fin N) (Fin N) ℂ),
+      Uᴴ * U = 1 → U * Uᴴ = 1 →
+      let F₁' := U * F₁ * Uᴴ
+      let F₂' := U * F₂ * Uᴴ
+      matFrobSq (F₁' * F₂' - F₂' * F₁') = matFrobSq (F₁ * F₂ - F₂ * F₁) := by
+  refine ⟨?_, ?_⟩
+  · rw [discrete_path_holonomy_gauge_covariant Γ g A hloop, hχ]
+  · intro N U F₁ F₂ hU1 hU2 F₁' F₂'
+    have hcomm : F₁' * F₂' - F₂' * F₁' = U * (F₁ * F₂ - F₂ * F₁) * Uᴴ := by
+      dsimp only [F₁', F₂']
+      have h1 : (U * F₁ * Uᴴ) * (U * F₂ * Uᴴ) = U * (F₁ * F₂) * Uᴴ := by
+        calc (U * F₁ * Uᴴ) * (U * F₂ * Uᴴ)
+            = U * F₁ * (Uᴴ * U) * F₂ * Uᴴ := by simp only [Matrix.mul_assoc]
+          _ = U * (F₁ * F₂) * Uᴴ := by rw [hU1, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+      have h2 : (U * F₂ * Uᴴ) * (U * F₁ * Uᴴ) = U * (F₂ * F₁) * Uᴴ := by
+        calc (U * F₂ * Uᴴ) * (U * F₁ * Uᴴ)
+            = U * F₂ * (Uᴴ * U) * F₁ * Uᴴ := by simp only [Matrix.mul_assoc]
+          _ = U * (F₂ * F₁) * Uᴴ := by rw [hU1, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+      rw [h1, h2, Matrix.mul_sub, Matrix.sub_mul]
+    rw [hcomm]
+
+    have hfrob_tr : ∀ M : Matrix (Fin N) (Fin N) ℂ,
+        matFrobSq M = (Matrix.trace (Mᴴ * M)).re := fun M => by
+      unfold matFrobSq Matrix.trace Matrix.diag
+      simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      have hre : (M j i * star (M j i)).re = ‖M j i‖ ^ 2 := by
+        rw [Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+      rw [mul_comm, hre]
+    rw [hfrob_tr, hfrob_tr]
+    have hprod : (U * (F₁ * F₂ - F₂ * F₁) * Uᴴ)ᴴ * (U * (F₁ * F₂ - F₂ * F₁) * Uᴴ) =
+        U * ((F₁ * F₂ - F₂ * F₁)ᴴ * (F₁ * F₂ - F₂ * F₁)) * Uᴴ := by
+      simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+      calc U * ((F₁ * F₂ - F₂ * F₁)ᴴ * Uᴴ) * (U * (F₁ * F₂ - F₂ * F₁) * Uᴴ)
+          = U * ((F₁ * F₂ - F₂ * F₁)ᴴ * ((Uᴴ * U) * ((F₁ * F₂ - F₂ * F₁) * Uᴴ))) := by
+            simp only [Matrix.mul_assoc]
+        _ = U * ((F₁ * F₂ - F₂ * F₁)ᴴ * ((F₁ * F₂ - F₂ * F₁) * Uᴴ)) := by
+            rw [hU1, Matrix.one_mul]
+        _ = U * ((F₁ * F₂ - F₂ * F₁)ᴴ * (F₁ * F₂ - F₂ * F₁)) * Uᴴ := by
+            simp only [Matrix.mul_assoc]
+    rw [hprod, Matrix.trace_mul_cycle, hU1, Matrix.one_mul]
+
+theorem discrete_nonabelian_bianchi_tetrahedron {G : Type*} [Group G]
+    (e₀₁ e₀₂ e₀₃ e₁₂ e₁₃ e₂₃ : G) :
+    let F₀₁₂ := e₀₁ * e₁₂ * e₀₂⁻¹
+    let F₀₂₃ := e₀₂ * e₂₃ * e₀₃⁻¹
+    let F₀₃₁ := e₀₃ * e₁₃⁻¹ * e₀₁⁻¹
+    let F₁₂₃_conj := e₀₁ * (e₁₂ * e₂₃ * e₁₃⁻¹) * e₀₁⁻¹
+    F₀₁₂ * F₀₂₃ * F₀₃₁ = F₁₂₃_conj ∧
+    F₀₁₂ * F₀₂₃ * F₀₃₁ * F₁₂₃_conj⁻¹ = 1 := by
+  intro F₀₁₂ F₀₂₃ F₀₃₁ F₁₂₃_conj
+  have h1 : F₀₁₂ * F₀₂₃ * F₀₃₁ = F₁₂₃_conj := by
+    dsimp only [F₀₁₂, F₀₂₃, F₀₃₁, F₁₂₃_conj]; group
+  exact ⟨h1, by rw [h1, mul_inv_cancel]⟩
+
+end DiscretePrincipalBundle
+
+section OrbitSpaceONeillCurvature
+
+def finInner {ι : Type*} [Fintype ι] (x y : ι → ℝ) : ℝ := ∑ i : ι, x i * y i
+
+def finNormSq {ι : Type*} [Fintype ι] (x : ι → ℝ) : ℝ := finInner x x
+
+private lemma finNormSq_nonneg {ι : Type*} [Fintype ι] (x : ι → ℝ) : 0 ≤ finNormSq x :=
+  Finset.sum_nonneg fun i _ => mul_self_nonneg (x i)
+
+private lemma finInner_mulVec_transpose {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (A : Matrix ι κ ℝ) (u : ι → ℝ) (v : κ → ℝ) :
+    finInner u (A *ᵥ v) = finInner (Aᵀ *ᵥ u) v := by
+  unfold finInner
+  simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
+
+private lemma finInner_sq_le {ι : Type*} [Fintype ι] (x y : ι → ℝ) :
+    finInner x y ^ 2 ≤ finNormSq x * finNormSq y := by
+
+  have hq : ∀ t : ℝ, 0 ≤ finNormSq x + 2 * t * finInner x y + t ^ 2 * finNormSq y := fun t => by
+    have hnn : 0 ≤ finNormSq (fun i => x i + t * y i) := finNormSq_nonneg _
+    have hexp : finNormSq (fun i => x i + t * y i) =
+        finNormSq x + 2 * t * finInner x y + t ^ 2 * finNormSq y := by
+      unfold finNormSq finInner
+      have hpt : ∀ i : ι, (x i + t * y i) * (x i + t * y i) =
+          x i * x i + 2 * t * (x i * y i) + t ^ 2 * (y i * y i) := fun _ => by ring
+      simp_rw [hpt, Finset.sum_add_distrib, ← Finset.mul_sum]
+    linarith
+  by_cases hy : finNormSq y = 0
+  · have hy0 : ∀ i : ι, y i = 0 := fun i => by
+      have hle := Finset.single_le_sum (fun j _ => mul_self_nonneg (y j)) (Finset.mem_univ i)
+      have hsq : y i * y i = 0 := le_antisymm (hy ▸ hle) (mul_self_nonneg _)
+      exact mul_self_eq_zero.mp hsq
+    have hxy0 : finInner x y = 0 := by unfold finInner; simp [hy0]
+    rw [hxy0, hy]; norm_num
+  · have hy_pos : 0 < finNormSq y := lt_of_le_of_ne (finNormSq_nonneg y) (Ne.symm hy)
+    have hmin := hq (-(finInner x y / finNormSq y))
+    have hsimp : finNormSq x + 2 * (-(finInner x y / finNormSq y)) * finInner x y +
+        (-(finInner x y / finNormSq y)) ^ 2 * finNormSq y =
+        (finNormSq x * finNormSq y - finInner x y ^ 2) / finNormSq y := by
+      field_simp [hy_pos.ne']; ring
+    rw [hsimp, div_nonneg_iff] at hmin
+    rcases hmin with ⟨h1, _⟩ | ⟨_, h2⟩
+    · linarith
+    · linarith
+
+theorem inverse_gram_form_bounds {E_idx V_idx : Type*} [Fintype E_idx] [Fintype V_idx]
+    [DecidableEq V_idx]
+    (D_A : Matrix E_idx V_idx ℝ) (G_FP : Matrix V_idx V_idx ℝ)
+    (hinv : (D_Aᵀ * D_A) * G_FP = 1) (hG_sym : G_FPᵀ = G_FP) (w : V_idx → ℝ) :
+    let L_A := D_Aᵀ * D_A
+    let A_oneill := D_A *ᵥ (G_FP *ᵥ w)
+    (3 * finNormSq A_oneill = 3 * finInner w (G_FP *ᵥ w) ∧ 0 ≤ 3 * finInner w (G_FP *ᵥ w)) ∧
+    (∀ M : ℝ, 0 < M → (∀ v : E_idx → ℝ, finNormSq (D_Aᵀ *ᵥ v) ≤ M * finNormSq v) →
+      3 * finNormSq w / M ≤ 3 * finInner w (G_FP *ᵥ w)) ∧
+    (∀ lam_min : ℝ, 0 < lam_min → (∀ ξ : V_idx → ℝ, lam_min * finNormSq ξ ≤ finNormSq (D_A *ᵥ ξ)) →
+      3 * finInner w (G_FP *ᵥ w) ≤ 3 * finNormSq w / lam_min) ∧
+    (∀ lam : ℝ, 0 < lam → L_A *ᵥ w = lam • w →
+      3 * finInner w (G_FP *ᵥ w) = 3 * finNormSq w / lam) := by
+  intro L_A A_oneill
+  set u := G_FP *ᵥ w
+  have hLu : L_A *ᵥ u = w := by
+    dsimp only [L_A, u]
+    rw [Matrix.mulVec_mulVec, hinv, Matrix.one_mulVec]
+  have hnorm_eq : finNormSq A_oneill = finInner w u := by
+    dsimp only [A_oneill, finNormSq]
+    rw [finInner_mulVec_transpose D_A (D_A *ᵥ u) u, Matrix.mulVec_mulVec]
+    have : (D_Aᵀ * D_A) *ᵥ u = w := hLu
+    rw [this]
+  have hnn : 0 ≤ finInner w u := hnorm_eq ▸ finNormSq_nonneg A_oneill
+  refine ⟨⟨by linarith, by linarith⟩, ?_, ?_, ?_⟩
+  · intro M hM htop
+    have hDt : D_Aᵀ *ᵥ A_oneill = w := by
+      dsimp only [A_oneill]; rw [Matrix.mulVec_mulVec]; exact hLu
+    have hle := htop A_oneill
+    rw [hDt, hnorm_eq] at hle
+    rw [div_le_iff₀ hM]; linarith
+  · intro lam_min hlam hgap
+    have h1 : lam_min * finNormSq u ≤ finNormSq A_oneill := hgap u
+    rw [hnorm_eq] at h1
+    have hcs := finInner_sq_le w u
+
+    by_cases hu0 : finNormSq u = 0
+    · have hw0 : finInner w u = 0 := by
+        have hsq : finInner w u ^ 2 ≤ 0 := by rw [hu0, mul_zero] at hcs; exact hcs
+        exact sq_eq_zero_iff.mp (le_antisymm hsq (sq_nonneg _))
+      rw [hw0, mul_zero]; exact div_nonneg (by linarith [finNormSq_nonneg w]) hlam.le
+    · have hu_pos : 0 < finNormSq u := lt_of_le_of_ne (finNormSq_nonneg u) (Ne.symm hu0)
+      have hle_wu : lam_min * finInner w u ≤ finNormSq w := by
+        have hmul : lam_min * finInner w u * finNormSq u ≤ finNormSq w * finNormSq u := by
+          have : lam_min * finNormSq u ≤ finInner w u := by linarith
+          nlinarith [hcs, hnn]
+        exact le_of_mul_le_mul_right hmul hu_pos
+      rw [le_div_iff₀ hlam]; linarith
+  · intro lam hlam heig
+    have hGw : G_FP *ᵥ w = lam⁻¹ • w := by
+      have hL_inv : L_A *ᵥ (lam⁻¹ • w) = w := by
+        rw [Matrix.mulVec_smul, heig, smul_smul, inv_mul_cancel₀ hlam.ne', one_smul]
+      have hdiff : L_A *ᵥ (u - lam⁻¹ • w) = 0 := by
+        rw [Matrix.mulVec_sub, hLu, hL_inv, sub_self]
+
+      have hLA_sym : L_Aᵀ = L_A := by
+        dsimp only [L_A]; rw [Matrix.transpose_mul, Matrix.transpose_transpose]
+      have hG_inv : G_FP * L_A = 1 := by
+        have ht := congrArg Matrix.transpose hinv
+        rw [Matrix.transpose_mul, hG_sym, Matrix.transpose_one] at ht
+        simpa only [L_A, hLA_sym] using ht
+      have hzero : u - lam⁻¹ • w = 0 := by
+        calc u - lam⁻¹ • w = (1 : Matrix V_idx V_idx ℝ) *ᵥ (u - lam⁻¹ • w) := (Matrix.one_mulVec _).symm
+          _ = (G_FP * L_A) *ᵥ (u - lam⁻¹ • w) := by rw [hG_inv]
+          _ = G_FP *ᵥ (L_A *ᵥ (u - lam⁻¹ • w)) := (Matrix.mulVec_mulVec _ _ _).symm
+          _ = 0 := by rw [hdiff, Matrix.mulVec_zero]
+      exact sub_eq_zero.mp hzero
+    change 3 * finInner w u = 3 * finNormSq w / lam
+    have hu_eq : u = lam⁻¹ • w := hGw
+    rw [hu_eq]
+    have hsmul : finInner w (lam⁻¹ • w) = lam⁻¹ * finNormSq w := by
+      unfold finNormSq finInner
+      simp only [Pi.smul_apply, smul_eq_mul]
+      rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun _ _ => by ring
+    rw [hsmul, div_eq_mul_inv]; ring
+
+theorem inverse_gram_bracket_contrast {N : ℕ} (hN : 2 ≤ N)
+    {E_u1 E_su : Type*} [Fintype E_u1] [Fintype E_su]
+    (D_u1 : Matrix E_u1 (Fin 1) ℝ) (G_u1 : Matrix (Fin 1) (Fin 1) ℝ)
+    (D_su : Matrix E_su (Fin (N ^ 2 - 1)) ℝ) (G_su : Matrix (Fin (N ^ 2 - 1)) (Fin (N ^ 2 - 1)) ℝ)
+    (hinv_su : (D_suᵀ * D_su) * G_su = 1) (hG_su_sym : G_suᵀ = G_su)
+    {M : ℝ} (hM : 0 < M) (htop : ∀ v : E_su → ℝ, finNormSq (D_suᵀ *ᵥ v) ≤ M * finNormSq v) :
+    (∀ X Y : Vec 1,
+      3 * finNormSq (D_u1 *ᵥ (G_u1 *ᵥ u1Alg.bracket X Y)) = 0 ∧
+      3 * finInner (u1Alg.bracket X Y) (G_u1 *ᵥ u1Alg.bracket X Y) = 0) ∧
+    (∃ X Y : Vec (N ^ 2 - 1),
+      0 < 3 * finNormSq ((suN N hN).bracket X Y) / M ∧
+      3 * finNormSq ((suN N hN).bracket X Y) / M ≤
+        3 * finInner ((suN N hN).bracket X Y) (G_su *ᵥ (suN N hN).bracket X Y)) := by
+  constructor
+  · intro X Y
+    have hz : u1Alg.bracket X Y = 0 := rfl
+    rw [hz]; unfold finNormSq finInner; simp
+  ·
+    obtain ⟨Z, hlin, hwall⟩ := (exists_noncommuting_closed_triple N hN).1
+    refine ⟨Z 0, Z 1, ?_, ?_⟩
+    · have hbr_pos : 0 < vecSqNorm (bianchiObstruction (suN N hN) Z) := by
+        have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
+        have hcoef : (0 : ℝ) < 1 / (8 * (N : ℝ)) := by positivity
+        nlinarith
+      have heq_br : bianchiObstruction (suN N hN) Z = (suN N hN).bracket (Z 0) (Z 1) :=
+        bianchiObstruction_three_leg_eq_bracket (suN N hN) Z hlin
+      rw [heq_br] at hbr_pos
+      have hns : finNormSq ((suN N hN).bracket (Z 0) (Z 1)) =
+          vecSqNorm ((suN N hN).bracket (Z 0) (Z 1)) := rfl
+      rw [hns]
+      exact div_pos (by linarith) hM
+    · exact (inverse_gram_form_bounds D_su G_su hinv_su hG_su_sym ((suN N hN).bracket (Z 0) (Z 1))).2.1 M hM htop
+
+end OrbitSpaceONeillCurvature
+
+section BochnerWeitzenbockSpin1
+
+def spinAdMat {D d : ℕ} (L : MetricLieAlg d) (F : Fin D → Fin D → Vec d) :
+    Matrix (Fin D × Fin d) (Fin D × Fin d) ℝ :=
+  fun p q => 2 * (L.bracket (F p.1 q.1) (eVec q.2)) p.2
+
+theorem spin_matrix_trace_identities {D d : ℕ} {L : MetricLieAlg d} {cA : ℝ}
+    (hcas : HasAdjointCasimir L cA)
+    (F : Fin D → Fin D → Vec d) (hskew : ∀ μ ν, F ν μ = -F μ ν) :
+    let S := spinAdMat L F
+    Sᵀ = S ∧
+    Matrix.trace S = 0 ∧
+    Matrix.trace (S * S) = 4 * cA * ∑ μ : Fin D, ∑ ν : Fin D, euclInner (F μ ν) (F μ ν) := by
+  intro S
+
+  have hinner_eR : ∀ (v : Vec d) (a : Fin d), euclInner v (eVec a) = v a := fun v a => by
+    unfold euclInner eVec
+    simp [Pi.single_apply]
+  have hinner_eL : ∀ (a : Fin d) (v : Vec d), euclInner (eVec a) v = v a := fun a v => by
+    unfold euclInner eVec
+    simp [Pi.single_apply]
+
+  have hsym : Sᵀ = S := by
+    ext ⟨μ, a⟩ ⟨ν, b⟩
+    simp only [Matrix.transpose_apply, S, spinAdMat]
+    rw [hskew μ ν, L.bracket_neg_left, Pi.neg_apply]
+    have had := L.ad_invariant (F μ ν) (eVec a) (eVec b)
+    rw [hinner_eR, hinner_eL] at had
+    linarith
+
+  have hFdiag : ∀ μ : Fin D, F μ μ = 0 := fun μ => by
+    have h := hskew μ μ
+    funext c
+    have hc := congrFun h c
+    simp only [Pi.neg_apply, Pi.zero_apply] at hc ⊢
+    linarith
+  have htr : Matrix.trace S = 0 := by
+    unfold Matrix.trace Matrix.diag
+    refine Finset.sum_eq_zero fun ⟨μ, a⟩ _ => ?_
+    simp [S, spinAdMat, hFdiag μ, L.bracket_zero_left]
+
+  have htr2 : Matrix.trace (S * S) = 4 * cA * ∑ μ : Fin D, ∑ ν : Fin D, euclInner (F μ ν) (F μ ν) := by
+    have hblock : ∀ μ ν : Fin D,
+        ∑ a : Fin d, ∑ b : Fin d, (L.bracket (F μ ν) (eVec b) a) ^ 2 =
+          cA * euclInner (F μ ν) (F μ ν) := fun μ ν => by
+
+      have hc := CommutatorLogDet.adMat_frob_sq_eq_casimir L hcas (F μ ν)
+
+      have htr_ad : Matrix.trace ((L.adMat (F μ ν))ᵀ * L.adMat (F μ ν)) =
+          ∑ a : Fin d, ∑ b : Fin d, (L.bracket (F μ ν) (eVec b) a) ^ 2 := by
+        unfold Matrix.trace Matrix.diag
+        simp only [Matrix.mul_apply, Matrix.transpose_apply, MetricLieAlg.adMat]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+      rw [← htr_ad]; exact hc.1
+    have hss : Matrix.trace (S * S) =
+        ∑ p : Fin D × Fin d, ∑ q : Fin D × Fin d, S p q ^ 2 := by
+      unfold Matrix.trace Matrix.diag
+      simp only [Matrix.mul_apply]
+      refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
+      have hqp : S q p = S p q := by
+        have := congrFun (congrFun hsym p) q
+        simpa [Matrix.transpose_apply] using this
+      rw [hqp]; ring
+    rw [hss]
+    simp only [Fintype.sum_prod_type, S, spinAdMat]
+    have hpull : ∀ μ : Fin D,
+        ∑ a : Fin d, ∑ ν : Fin D, ∑ b : Fin d, (2 * L.bracket (F μ ν) (eVec b) a) ^ 2 =
+        4 * cA * ∑ ν : Fin D, euclInner (F μ ν) (F μ ν) := fun μ => by
+      rw [Finset.sum_comm]
+      have hinner_eq : ∀ ν : Fin D,
+          ∑ a : Fin d, ∑ b : Fin d, (2 * L.bracket (F μ ν) (eVec b) a) ^ 2 =
+          4 * (cA * euclInner (F μ ν) (F μ ν)) := fun ν => by
+        have h4 : ∀ a b : Fin d, (2 * L.bracket (F μ ν) (eVec b) a) ^ 2 =
+            4 * (L.bracket (F μ ν) (eVec b) a) ^ 2 := fun _ _ => by ring
+        simp_rw [h4, ← Finset.mul_sum, hblock μ ν]
+      simp_rw [hinner_eq, ← Finset.mul_sum]; ring
+    simp_rw [hpull, ← Finset.mul_sum]
+  exact ⟨hsym, htr, htr2⟩
+
+theorem symmetric_traceless_nonzero_has_negative_rayleigh {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (S : Matrix ι ι ℝ) (hsym : Sᵀ = S) (htr : Matrix.trace S = 0) (hpos : 0 < Matrix.trace (S * S)) :
+    ∃ v : ι → ℝ, 0 < finNormSq v ∧ finInner v (S *ᵥ v) < 0 := by
+  by_cases hneg_diag : ∃ i : ι, S i i < 0
+  · obtain ⟨i, hi⟩ := hneg_diag
+    refine ⟨Pi.single i (1 : ℝ), ?_, ?_⟩
+    · unfold finNormSq finInner; simp [Pi.single_apply]
+    · unfold finInner; simp [Matrix.mulVec, dotProduct, Pi.single_apply, hi]
+  · push Not at hneg_diag
+
+    have hdiag0 : ∀ i : ι, S i i = 0 := fun i => by
+      have hsum0 : ∑ j : ι, S j j = 0 := htr
+      exact (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => hneg_diag j)).mp hsum0 i (Finset.mem_univ i)
+
+    have hss : Matrix.trace (S * S) = ∑ i : ι, ∑ j : ι, (S i j) ^ 2 := by
+      unfold Matrix.trace Matrix.diag
+      simp only [Matrix.mul_apply]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      have hji : S j i = S i j := by
+        have := congrFun (congrFun hsym i) j
+        simpa [Matrix.transpose_apply] using this
+      rw [hji]; ring
+    have hex : ∃ i j : ι, S i j ≠ 0 := by
+      by_contra hall; push Not at hall
+      have hz : Matrix.trace (S * S) = 0 := by rw [hss]; simp [hall]
+      linarith
+    obtain ⟨i, j, hij⟩ := hex
+    have hne : i ≠ j := fun h => hij (h ▸ hdiag0 i)
+
+    let s : ℝ := if 0 < S i j then 1 else -1
+    have hs2 : s ^ 2 = 1 := by dsimp only [s]; split_ifs <;> norm_num
+    have hs_pos : 0 < s * S i j := by
+      dsimp only [s]; split_ifs with h
+      · linarith
+      · push Not at h; have : S i j < 0 := lt_of_le_of_ne h hij; linarith
+    let v : ι → ℝ := fun k => (if k = i then (1 : ℝ) else 0) - s * (if k = j then (1 : ℝ) else 0)
+    have hji : S j i = S i j := by
+      have := congrFun (congrFun hsym i) j
+      simpa [Matrix.transpose_apply] using this
+    refine ⟨v, ?_, ?_⟩
+    · have hv_norm : finNormSq v = 2 := by
+        unfold finNormSq finInner
+        have hpt : ∀ k : ι, v k * v k =
+            (if k = i then (1 : ℝ) else 0) + (if k = j then (1 : ℝ) else 0) := fun k => by
+          dsimp only [v]
+          by_cases hki : k = i <;> by_cases hkj : k = j
+          · subst hki; exact absurd hkj hne
+          · subst hki; simp [hne]
+          · subst hkj; simp [hne.symm]; nlinarith [hs2]
+          · simp [hki, hkj]
+        simp_rw [hpt, Finset.sum_add_distrib]
+        simp [Finset.sum_ite_eq']
+        norm_num
+      linarith
+    · have hv_ray : finInner v (S *ᵥ v) = -2 * (s * S i j) := by
+        unfold finInner
+        simp only [Matrix.mulVec, dotProduct]
+        have hSv : ∀ k : ι, (∑ l : ι, S k l * v l) = S k i - s * S k j := fun k => by
+          have hterm : ∀ l : ι, S k l * v l =
+              (if l = i then S k l else 0) - (if l = j then s * S k l else 0) := fun l => by
+            dsimp only [v]; split_ifs <;> ring
+          simp_rw [hterm, Finset.sum_sub_distrib]
+          simp [Finset.sum_ite_eq']
+        simp_rw [hSv]
+        have houter : ∀ k : ι, v k * (S k i - s * S k j) =
+            (if k = i then S k i - s * S k j else 0) -
+            (if k = j then s * (S k i - s * S k j) else 0) := fun k => by
+          dsimp only [v]; split_ifs <;> ring
+        simp_rw [houter, Finset.sum_sub_distrib]
+        simp [Finset.sum_ite_eq', hdiag0 i, hdiag0 j, hji]
+        ring
+      linarith
+
+theorem spin_matrix_suN_vs_u1 {D N : ℕ} (hN : 2 ≤ N)
+    (F_u1 : Fin D → Fin D → Vec 1)
+    (F_su : Fin D → Fin D → Vec (N ^ 2 - 1))
+    (hskew_su : ∀ μ ν, F_su ν μ = -F_su μ ν)
+    (hF_ne : ∃ μ ν : Fin D, F_su μ ν ≠ 0) :
+    spinAdMat u1Alg F_u1 = 0 ∧
+    (0 < Matrix.trace (spinAdMat (suN N hN) F_su * spinAdMat (suN N hN) F_su) ∧
+      ∃ v : Fin D × Fin (N ^ 2 - 1) → ℝ,
+        0 < finNormSq v ∧ finInner v (spinAdMat (suN N hN) F_su *ᵥ v) < 0) := by
+  refine ⟨?_, ?_⟩
+  · ext ⟨μ, a⟩ ⟨ν, b⟩; simp [spinAdMat, u1Alg]
+  · have hcas : HasAdjointCasimir (suN N hN) (N : ℝ) :=
+      suN_hasAdjointCasimir N hN
+    obtain ⟨hsym, htr, htr2⟩ := spin_matrix_trace_identities hcas F_su hskew_su
+    obtain ⟨μ₀, ν₀, hne⟩ := hF_ne
+    have hnorm_pos : 0 < euclInner (F_su μ₀ ν₀) (F_su μ₀ ν₀) := by
+      have hc : ∃ a : Fin (N ^ 2 - 1), F_su μ₀ ν₀ a ≠ 0 := by
+        by_contra hall; push Not at hall; exact hne (funext hall)
+      obtain ⟨a, ha⟩ := hc
+      unfold euclInner
+      exact lt_of_lt_of_le (mul_self_pos.mpr ha)
+        (Finset.single_le_sum (fun b _ => mul_self_nonneg (F_su μ₀ ν₀ b)) (Finset.mem_univ a))
+    have hsum_pos : 0 < ∑ μ : Fin D, ∑ ν : Fin D, euclInner (F_su μ ν) (F_su μ ν) := by
+      have hinner_nn : ∀ μ ν : Fin D, 0 ≤ euclInner (F_su μ ν) (F_su μ ν) := fun μ ν =>
+        Finset.sum_nonneg fun b _ => mul_self_nonneg _
+      have h1 : euclInner (F_su μ₀ ν₀) (F_su μ₀ ν₀) ≤ ∑ ν : Fin D, euclInner (F_su μ₀ ν) (F_su μ₀ ν) :=
+        Finset.single_le_sum (fun ν _ => hinner_nn μ₀ ν) (Finset.mem_univ ν₀)
+      have h2 : (∑ ν : Fin D, euclInner (F_su μ₀ ν) (F_su μ₀ ν)) ≤
+          ∑ μ : Fin D, ∑ ν : Fin D, euclInner (F_su μ ν) (F_su μ ν) :=
+        Finset.single_le_sum (fun μ _ => Finset.sum_nonneg fun ν _ => hinner_nn μ ν) (Finset.mem_univ μ₀)
+      linarith
+    have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
+    have htr2_pos : 0 < Matrix.trace (spinAdMat (suN N hN) F_su * spinAdMat (suN N hN) F_su) := by
+      rw [htr2]; positivity
+    exact ⟨htr2_pos, symmetric_traceless_nonzero_has_negative_rayleigh _ hsym htr htr2_pos⟩
+
+end BochnerWeitzenbockSpin1
+
+section MasterProofBridge
+
+attribute [local instance] ContinuumTarget.Gauge.group ContinuumTarget.Gauge.top
+  ContinuumTarget.Gauge.hausdorff ContinuumTarget.Gauge.compact ContinuumTarget.Gauge.connected
+  ContinuumTarget.Gauge.charts ContinuumTarget.Gauge.lie Torus.gauge_second Torus.gauge_group
+  Final.borelGauge Final.borelSpace
+
+end MasterProofBridge
+
+end YMMassGap.QuantumRigidity.GraphHolonomy

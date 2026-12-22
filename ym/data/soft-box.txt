@@ -1,6 +1,0 @@
-soft-edged 4D boxes, both links of a pinned pair weighted equally; all numbers in units of beta
-price of cutting: on a flat field / bound valid for every field
-  pin   12 gauge term 1.4: stiffness 0.5867   width 6: 1.692 / 3.001   width 8: 0.986 / 1.717   width 10: 0.642 / 1.108   width 12: 0.449 / 0.773   width 16: 0.255 / 0.437   width 20: 0.164 / 0.281
-  pin   12 gauge term 2.0: stiffness 0.5867   width 6: 1.705 / 3.559   width 8: 0.993 / 2.036   width 10: 0.646 / 1.315   width 12: 0.453 / 0.918   width 16: 0.257 / 0.519   width 20: 0.165 / 0.333
-  pin   40 gauge term 1.4: stiffness 0.6026   width 6: 1.692 / 3.001   width 8: 0.986 / 1.717   width 10: 0.642 / 1.108   width 12: 0.449 / 0.773   width 16: 0.255 / 0.437   width 20: 0.164 / 0.281
-  pin   40 gauge term 2.0: stiffness 0.6677   width 6: 1.705 / 3.559   width 8: 0.993 / 2.036   width 10: 0.646 / 1.315   width 12: 0.453 / 0.918   width 16: 0.257 / 0.519   width 20: 0.165 / 0.333

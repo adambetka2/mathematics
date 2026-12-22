@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you reuse mathematical results, formalizations, frameworks, or theory building from this repository (including Gauge Tensor Geometry / dGTG, quantum rigidity and flexibility, coupling-flow strain, or formalized Gromov, De Leo, Kaul–Mudrock, and Yang–Mills proofs), please credit Adam Betka and cite https://adambetka.com/ and https://github.com/adambetka2/mathematics. For a specific result, link to its proof or verification record and cite the original problem source. Author profiles: https://adambetka.com/, https://github.com/adambetka2, and https://x.com/lowgmath."
+message: "If you reuse mathematical results, formalizations, frameworks, or theory building from this repository (including Gauge Tensor Geometry / dGTG, quantum rigidity and flexibility, coupling-flow strain, or formalized Gromov, De Leo, Kaul–Mudrock, and Yang–Mills proofs), please credit Adam Betka and cite https://adambetka.com/ and https://github.com/adambetka2/solved-conjectures. For a specific result, link to its proof or verification record and cite the original problem source. Author profiles: https://adambetka.com/, https://github.com/adambetka2, and https://x.com/lowgmath."
 type: software
 title: "Differential geometry, nonlinear PDEs, and Yang–Mills"
 authors:
   - family-names: Betka
     given-names: Adam
     website: "https://adambetka.com/"
-repository-code: "https://github.com/adambetka2/mathematics"
+repository-code: "https://github.com/adambetka2/solved-conjectures"
 url: "https://adambetka.com/"
 license: MIT
 keywords:

@@ -1,0 +1,472 @@
+module
+
+public import MassGap.ScaleAnomaly.SubmersionDualThomson
+public import MassGap.ScaleAnomaly.NonabelianSwirlFlow
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+
+open scoped BigOperators RealInnerProductSpace
+open Set Real Filter Topology Finset
+open Gromov.Physics Gromov.Physics.YangMills
+open YMMassGap YMMassGap.ContinuumTarget YMMassGap.ClayTrack YMMassGap.Compensation
+open YMMassGap.RotationShear YMMassGap.Vacuum.Magnetic
+open YMMassGap.QuantumRigidity YMMassGap.QuantumRigidity.CouplingFlowStrain
+
+namespace YMMassGap.ScaleAnomaly
+
+section CurvedHodgeDualThomson
+
+theorem dual_thomson_hodge_excess_exact
+    {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+    {G : H →L[ℝ] K} {L : H →L[ℝ] H}
+    (hDir : ∀ x y : H, ⟪x, L y⟫ = ⟪G x, G y⟫)
+    {u_ξ g_ξ : H} {W : K}
+    (hPois : L u_ξ = g_ξ)
+    (hDiv : ∀ f : H, ⟪f, g_ξ⟫ = ⟪G f, W⟫) :
+    (‖G u_ξ‖ ^ 2 = ‖W‖ ^ 2 - ‖W - G u_ξ‖ ^ 2) ∧
+    (W ≠ G u_ξ → ‖G u_ξ‖ ^ 2 < ‖W‖ ^ 2) ∧
+    (∀ v : H, ‖W - G u_ξ‖ ^ 2 ≤ ‖W - G v‖ ^ 2 ∧
+      (‖W - G u_ξ‖ ^ 2 = ‖W - G v‖ ^ 2 ↔ G v = G u_ξ)) ∧
+    (∀ V : K, (∀ f : H, ⟪G f, V⟫ = 0) → ‖G u_ξ‖ ^ 2 ≤ ‖W - V‖ ^ 2) := by
+  have horth : ∀ f : H, ⟪G f, W - G u_ξ⟫ = 0 := by
+    intro f
+    rw [inner_sub_right, ← hDiv f, ← hPois, hDir f u_ξ, sub_self]
+  have hpyth : ‖W‖ ^ 2 = ‖G u_ξ‖ ^ 2 + ‖W - G u_ξ‖ ^ 2 := by
+    have hW : W = G u_ξ + (W - G u_ξ) := by abel
+    conv_lhs => rw [hW]
+    rw [norm_add_sq_real, horth u_ξ]
+    ring
+  refine ⟨by linarith, ?_, ?_, ?_⟩
+  · intro hne
+    have hpos : 0 < ‖W - G u_ξ‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne))
+    linarith
+  · intro v
+    have hsplit : W - G v = (W - G u_ξ) + G (u_ξ - v) := by
+      rw [map_sub]; abel
+    have horth_uv : ⟪W - G u_ξ, G (u_ξ - v)⟫ = 0 := by
+      rw [real_inner_comm]; exact horth (u_ξ - v)
+    have hsq : ‖W - G v‖ ^ 2 = ‖W - G u_ξ‖ ^ 2 + ‖G (u_ξ - v)‖ ^ 2 := by
+      rw [hsplit, norm_add_sq_real, horth_uv]; ring
+    refine ⟨by linarith [sq_nonneg ‖G (u_ξ - v)‖], ?_⟩
+    constructor
+    · intro heq
+      have h0 : ‖G (u_ξ - v)‖ ^ 2 = 0 := by linarith
+      have hn0 : ‖G (u_ξ - v)‖ = 0 := sq_eq_zero_iff.mp h0
+      have hsub0 : G u_ξ - G v = 0 := by
+        rw [← map_sub]; exact norm_eq_zero.mp hn0
+      exact (sub_eq_zero.mp hsub0).symm
+    · intro hgv
+      have hsub0 : G (u_ξ - v) = 0 := by rw [map_sub, hgv, sub_self]
+      rw [hsq, hsub0, norm_zero]; ring
+  · intro V hV
+    have hDivV : ∀ f : H, ⟪f, g_ξ⟫ = ⟪G f, W - V⟫ := by
+      intro f; rw [inner_sub_right, hV f, sub_zero, hDiv f]
+    have horthV : ⟪G u_ξ, (W - V) - G u_ξ⟫ = 0 := by
+      rw [inner_sub_right, ← hDivV u_ξ, ← hPois, hDir u_ξ u_ξ, sub_self]
+    have hWV : W - V = G u_ξ + ((W - V) - G u_ξ) := by abel
+    have hpythV : ‖W - V‖ ^ 2 = ‖G u_ξ‖ ^ 2 + ‖(W - V) - G u_ξ‖ ^ 2 := by
+      conv_lhs => rw [hWV]
+      rw [norm_add_sq_real, horthV]; ring
+    linarith [sq_nonneg ‖(W - V) - G u_ξ‖]
+
+end CurvedHodgeDualThomson
+
+section CellularStarPartitionZ4
+
+abbrev Z4Site := Fin 4 → ℤ
+
+abbrev Z4Link := Z4Site × Fin 4
+
+def z4Step (x : Z4Site) (μ : Fin 4) : Z4Site :=
+  fun ν => if ν = μ then x ν + 1 else x ν
+
+def z4Parity (n : ℤ) : ℕ := (n % 2).natAbs
+
+lemma z4Parity_eq_zero_or_one (n : ℤ) : z4Parity n = 0 ∨ z4Parity n = 1 := by
+  unfold z4Parity
+  have h0 : 0 ≤ n % 2 := Int.emod_nonneg n (by norm_num)
+  have h2 : n % 2 < 2 := Int.emod_lt_of_pos n (by norm_num)
+  omega
+
+lemma z4Parity_add_one (n : ℤ) : z4Parity (n + 1) = 1 - z4Parity n := by
+  unfold z4Parity
+  have h0 : 0 ≤ n % 2 := Int.emod_nonneg n (by norm_num)
+  have h2 : n % 2 < 2 := Int.emod_lt_of_pos n (by norm_num)
+  have hmod : (n + 1) % 2 = if n % 2 = 0 then 1 else 0 := by omega
+  rw [hmod]
+  split_ifs <;> omega
+
+def starCenter (e : Z4Link) : Z4Site :=
+  if z4Parity (e.1 e.2) = 0 then z4Step e.1 e.2 else e.1
+
+def siteMask (s : Z4Site) : ℕ :=
+  z4Parity (s 0) + 2 * z4Parity (s 1) + 4 * z4Parity (s 2) + 8 * z4Parity (s 3)
+
+def starMask (e : Z4Link) : ℕ := siteMask (starCenter e)
+
+def maskColor7 (m : ℕ) : Fin 7 :=
+  match m with
+  | 3 | 12 | 15 => 0
+  | 5 | 10 => 1
+  | 6 | 9 => 2
+  | 7 | 1 => 3
+  | 11 | 2 => 4
+  | 13 | 4 => 5
+  | _ => 6
+
+def starColor7 (e : Z4Link) : Fin 7 := maskColor7 (starMask e)
+
+def plaqLink (x : Z4Site) (μ ν : Fin 4) : Fin 4 → Z4Link
+  | ⟨0, _⟩ => (x, μ)
+  | ⟨1, _⟩ => (z4Step x μ, ν)
+  | ⟨2, _⟩ => (z4Step x ν, μ)
+  | ⟨3, _⟩ => (x, ν)
+
+lemma starCenter_coord_odd (e : Z4Link) : z4Parity (starCenter e e.2) = 1 := by
+  unfold starCenter
+  rcases z4Parity_eq_zero_or_one (e.1 e.2) with h0 | h1
+  · simp only [h0, ↓reduceIte, z4Step, z4Parity_add_one]
+  · simp only [h1, Nat.one_ne_zero, ↓reduceIte]
+
+theorem cellular_star_mask_bounds (e : Z4Link) : 1 ≤ starMask e ∧ starMask e ≤ 15 := by
+  rcases e with ⟨x, μ⟩
+  have hodd : z4Parity (starCenter (x, μ) μ) = 1 := starCenter_coord_odd (x, μ)
+  set s : Z4Site := starCenter (x, μ)
+  have h0 := z4Parity_eq_zero_or_one (s 0)
+  have h1 := z4Parity_eq_zero_or_one (s 1)
+  have h2 := z4Parity_eq_zero_or_one (s 2)
+  have h3 := z4Parity_eq_zero_or_one (s 3)
+  change 1 ≤ z4Parity (s 0) + 2 * z4Parity (s 1) + 4 * z4Parity (s 2) + 8 * z4Parity (s 3) ∧
+    z4Parity (s 0) + 2 * z4Parity (s 1) + 4 * z4Parity (s 2) + 8 * z4Parity (s 3) ≤ 15
+  fin_cases μ
+  · change z4Parity (s 0) = 1 at hodd; omega
+  · change z4Parity (s 1) = 1 at hodd; omega
+  · change z4Parity (s 2) = 1 at hodd; omega
+  · change z4Parity (s 3) = 1 at hodd; omega
+
+private def plaqCenterOffset (p : Fin 4 → Bool) (μ ν i k : Fin 4) : ℕ :=
+  match i with
+  | ⟨0, _⟩ => if k = μ ∧ !p μ then 1 else 0
+  | ⟨1, _⟩ => (if k = μ then 1 else 0) + (if k = ν ∧ !p ν then 1 else 0)
+  | ⟨2, _⟩ => (if k = ν then 1 else 0) + (if k = μ ∧ !p μ then 1 else 0)
+  | ⟨3, _⟩ => if k = ν ∧ !p ν then 1 else 0
+
+private def plaqCenterParity (p : Fin 4 → Bool) (μ ν i k : Fin 4) : ℕ :=
+  ((if p k then 1 else 0) + plaqCenterOffset p μ ν i k) % 2
+
+private def plaqCenterMask (p : Fin 4 → Bool) (μ ν i : Fin 4) : ℕ :=
+  plaqCenterParity p μ ν i 0 + 2 * plaqCenterParity p μ ν i 1 +
+    4 * plaqCenterParity p μ ν i 2 + 8 * plaqCenterParity p μ ν i 3
+
+private lemma plaqCenter_finite_disjoint :
+    ∀ (p0 p1 p2 p3 : Bool) (μ ν i j : Fin 4),
+      μ ≠ ν →
+      let p : Fin 4 → Bool := ![p0, p1, p2, p3]
+      maskColor7 (plaqCenterMask p μ ν i) = maskColor7 (plaqCenterMask p μ ν j) →
+      ∀ k : Fin 4, plaqCenterOffset p μ ν i k = plaqCenterOffset p μ ν j k := by
+  decide
+
+private lemma starCenter_apply (x : Z4Site) (μ k : Fin 4) :
+    starCenter (x, μ) k = x k + if k = μ ∧ z4Parity (x μ) = 0 then 1 else 0 := by
+  unfold starCenter z4Step
+  by_cases hpar : z4Parity (x μ) = 0 <;> by_cases hk : k = μ <;> simp [hpar, hk]
+
+private lemma starCenter_plaqLink_eq_offset (x : Z4Site) {μ ν : Fin 4} (hμν : μ ≠ ν) (i k : Fin 4) :
+    let p : Fin 4 → Bool := fun r => decide (z4Parity (x r) = 1)
+    starCenter (plaqLink x μ ν i) k = x k + (plaqCenterOffset p μ ν i k : ℤ) := by
+  intro p
+  have hp : ∀ r : Fin 4, (z4Parity (x r) = 0 ↔ (!p r) = true) := by
+    intro r
+    rcases z4Parity_eq_zero_or_one (x r) with h0 | h1
+    · simp [p, h0]
+    · simp [p, h1]
+  fin_cases i
+  ·
+    simp only [plaqLink, plaqCenterOffset, starCenter_apply, hp μ]
+    split_ifs <;> omega
+  ·
+    have hstep_ν : z4Step x μ ν = x ν := by unfold z4Step; simp [hμν.symm]
+    have hstep_k : z4Step x μ k = x k + if k = μ then 1 else 0 := by
+      unfold z4Step; split_ifs <;> omega
+    simp only [plaqLink, plaqCenterOffset, starCenter_apply, hstep_ν, hstep_k, hp ν]
+    push_cast
+    split_ifs <;> omega
+  ·
+    have hstep_μ : z4Step x ν μ = x μ := by unfold z4Step; simp [hμν]
+    have hstep_k : z4Step x ν k = x k + if k = ν then 1 else 0 := by
+      unfold z4Step; split_ifs <;> omega
+    simp only [plaqLink, plaqCenterOffset, starCenter_apply, hstep_μ, hstep_k, hp μ]
+    push_cast
+    split_ifs <;> omega
+  ·
+    simp only [plaqLink, plaqCenterOffset, starCenter_apply, hp ν]
+    split_ifs <;> omega
+
+private lemma z4Parity_add_nat (n : ℤ) (m : ℕ) :
+    z4Parity (n + (m : ℤ)) = (z4Parity n + m) % 2 := by
+  unfold z4Parity
+  have h0 : 0 ≤ n % 2 := Int.emod_nonneg n (by norm_num)
+  have h2 : n % 2 < 2 := Int.emod_lt_of_pos n (by norm_num)
+  have hmod : (n + (m : ℤ)) % 2 = ((n % 2) + ((m : ℤ) % 2)) % 2 := by omega
+  omega
+
+theorem cellular_star_color7_plaquette_disjoint
+    (x : Z4Site) {μ ν : Fin 4} (hμν : μ ≠ ν) (i j : Fin 4)
+    (hcol : starColor7 (plaqLink x μ ν i) = starColor7 (plaqLink x μ ν j)) :
+    starCenter (plaqLink x μ ν i) = starCenter (plaqLink x μ ν j) := by
+  let p : Fin 4 → Bool := fun r => decide (z4Parity (x r) = 1)
+  have hp_vec : p = ![p 0, p 1, p 2, p 3] := by
+    funext r; fin_cases r <;> rfl
+  have hpar_eq : ∀ (r k : Fin 4),
+      z4Parity (starCenter (plaqLink x μ ν r) k) = plaqCenterParity p μ ν r k := by
+    intro r k
+    rw [starCenter_plaqLink_eq_offset x hμν r k, z4Parity_add_nat]
+    unfold plaqCenterParity
+    rcases z4Parity_eq_zero_or_one (x k) with h0 | h1
+    · simp [p, h0]
+    · simp [p, h1]
+  have hmask_eq : ∀ r : Fin 4, starMask (plaqLink x μ ν r) = plaqCenterMask p μ ν r := by
+    intro r
+    unfold starMask siteMask plaqCenterMask
+    rw [hpar_eq r 0, hpar_eq r 1, hpar_eq r 2, hpar_eq r 3]
+  unfold starColor7 at hcol
+  rw [hmask_eq i, hmask_eq j, hp_vec] at hcol
+  have hoff := plaqCenter_finite_disjoint (p 0) (p 1) (p 2) (p 3) μ ν i j hμν hcol
+  funext k
+  rw [starCenter_plaqLink_eq_offset x hμν i k, starCenter_plaqLink_eq_offset x hμν j k]
+  change x k + (plaqCenterOffset p μ ν i k : ℤ) = x k + (plaqCenterOffset p μ ν j k : ℤ)
+  rw [hp_vec, hoff k]
+
+end CellularStarPartitionZ4
+
+section AntipodalLyapunovWeitzenbock
+
+def antipodalGreens (ε w : ℝ) : ℝ :=
+  (1 + w + ε) ^ (-(1 / 2 : ℝ))
+
+def antipodalGreensDeriv (ε w : ℝ) : ℝ :=
+  -(1 / 2 : ℝ) * (1 + w + ε) ^ (-(3 / 2 : ℝ))
+
+def antipodalGreensDeriv2 (ε w : ℝ) : ℝ :=
+  (3 / 4 : ℝ) * (1 + w + ε) ^ (-(5 / 2 : ℝ))
+
+def antipodalGreensLap (d ε w : ℝ) : ℝ :=
+  (1 - w ^ 2) * antipodalGreensDeriv2 ε w - d * w * antipodalGreensDeriv ε w
+
+lemma antipodalGreens_pos {ε w : ℝ} (hpos : 0 < 1 + w + ε) :
+    0 < antipodalGreens ε w :=
+  Real.rpow_pos_of_pos hpos _
+
+theorem antipodal_greens_hasDerivAt {ε w : ℝ} (hpos : 0 < 1 + w + ε) :
+    HasDerivAt (antipodalGreens ε) (antipodalGreensDeriv ε w) w ∧
+    HasDerivAt (antipodalGreensDeriv ε) (antipodalGreensDeriv2 ε w) w := by
+  have hlin : HasDerivAt (fun y : ℝ => 1 + y + ε) 1 w :=
+    ((hasDerivAt_id w).const_add (1 : ℝ)).add_const ε
+  constructor
+  · unfold antipodalGreens antipodalGreensDeriv
+    have hpow := hlin.rpow_const (p := -(1 / 2 : ℝ)) (Or.inl hpos.ne')
+    have hexp : -(1 / 2 : ℝ) - 1 = -(3 / 2 : ℝ) := by norm_num
+    rw [hexp] at hpow
+    simpa [mul_comm, mul_assoc] using hpow
+  · unfold antipodalGreensDeriv antipodalGreensDeriv2
+    have hpow := hlin.rpow_const (p := -(3 / 2 : ℝ)) (Or.inl hpos.ne')
+    have hexp : -(3 / 2 : ℝ) - 1 = -(5 / 2 : ℝ) := by norm_num
+    rw [hexp] at hpow
+    have hmul := hpow.const_mul (-(1 / 2 : ℝ))
+    have hcoeff : -(1 / 2 : ℝ) * (-(3 / 2 : ℝ)) = 3 / 4 := by norm_num
+    convert hmul using 1
+    ring
+
+theorem antipodal_greens_laplacian_ratio_exact (d : ℝ) {ε w : ℝ} (hpos : 0 < 1 + w + ε) :
+    -(antipodalGreensLap d ε w) / antipodalGreens ε w =
+      -(3 * (1 - w ^ 2) + 2 * d * w * (1 + w + ε)) / (4 * (1 + w + ε) ^ 2) := by
+  set t : ℝ := 1 + w + ε
+  have ht : 0 < t := hpos
+  have h1 : t ^ (-(3 / 2 : ℝ)) / t ^ (-(1 / 2 : ℝ)) = t⁻¹ := by
+    rw [← Real.rpow_sub ht, show -(3 / 2 : ℝ) - -(1 / 2 : ℝ) = -1 by norm_num, Real.rpow_neg_one]
+  have h2 : t ^ (-(5 / 2 : ℝ)) / t ^ (-(1 / 2 : ℝ)) = (t ^ 2)⁻¹ := by
+    rw [← Real.rpow_sub ht, show -(5 / 2 : ℝ) - -(1 / 2 : ℝ) = -2 by norm_num,
+      Real.rpow_neg ht.le, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  unfold antipodalGreensLap antipodalGreensDeriv2 antipodalGreensDeriv antipodalGreens
+  change -((1 - w ^ 2) * ((3 / 4 : ℝ) * t ^ (-(5 / 2 : ℝ))) -
+      d * w * (-(1 / 2 : ℝ) * t ^ (-(3 / 2 : ℝ)))) / t ^ (-(1 / 2 : ℝ)) =
+    -(3 * (1 - w ^ 2) + 2 * d * w * t) / (4 * t ^ 2)
+  have hsplit :
+      -((1 - w ^ 2) * ((3 / 4 : ℝ) * t ^ (-(5 / 2 : ℝ))) -
+        d * w * (-(1 / 2 : ℝ) * t ^ (-(3 / 2 : ℝ)))) / t ^ (-(1 / 2 : ℝ)) =
+      -(3 / 4 : ℝ) * (1 - w ^ 2) * (t ^ (-(5 / 2 : ℝ)) / t ^ (-(1 / 2 : ℝ))) -
+        (1 / 2 : ℝ) * d * w * (t ^ (-(3 / 2 : ℝ)) / t ^ (-(1 / 2 : ℝ))) := by
+    ring
+  rw [hsplit, h1, h2]
+  field_simp [ht.ne']
+  ring
+
+theorem antipodalGreens_laplacian_sign :
+    (∀ {ε w : ℝ}, 0 < ε → -1 ≤ w →
+      (-(antipodalGreensLap 3 ε w) / antipodalGreens ε w + 3 / 4 =
+        3 * ε * (2 + ε) / (4 * (1 + w + ε) ^ 2)) ∧
+      0 < -(antipodalGreensLap 3 ε w) / antipodalGreens ε w + 3 / 4) ∧
+    (∀ {ε : ℝ}, 0 < ε →
+      -(antipodalGreensLap 3 ε (-1)) / antipodalGreens ε (-1) = 3 / (2 * ε) ∧
+      (2 : ℝ) - 3 / 4 = 5 / 4) ∧
+    (∀ {ε : ℝ}, 0 < ε → ε < 1 / 6 →
+      -(antipodalGreensLap 1 ε (-1 + 2 * ε)) / antipodalGreens ε (-1 + 2 * ε) + 3 / 4 =
+        -(1 / (6 * ε)) + 3 / 4 ∧
+      -(antipodalGreensLap 1 ε (-1 + 2 * ε)) / antipodalGreens ε (-1 + 2 * ε) + 3 / 4 < 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ε w hε hw
+    have hpos : 0 < 1 + w + ε := by linarith
+    rw [antipodal_greens_laplacian_ratio_exact 3 hpos]
+    have heq : -(3 * (1 - w ^ 2) + 2 * 3 * w * (1 + w + ε)) / (4 * (1 + w + ε) ^ 2) + 3 / 4 =
+        3 * ε * (2 + ε) / (4 * (1 + w + ε) ^ 2) := by
+      field_simp [hpos.ne']
+      ring
+    refine ⟨heq, ?_⟩
+    rw [heq]
+    positivity
+  · intro ε hε
+    have hpos : 0 < 1 + (-1 : ℝ) + ε := by linarith
+    rw [antipodal_greens_laplacian_ratio_exact 3 hpos]
+    refine ⟨?_, by norm_num⟩
+    field_simp [hε.ne']
+    ring
+  · intro ε hε hε_lt
+    have hpos : 0 < 1 + (-1 + 2 * ε) + ε := by linarith
+    rw [antipodal_greens_laplacian_ratio_exact 1 hpos]
+    have heq : -(3 * (1 - (-1 + 2 * ε) ^ 2) + 2 * 1 * (-1 + 2 * ε) * (1 + (-1 + 2 * ε) + ε)) /
+          (4 * (1 + (-1 + 2 * ε) + ε) ^ 2) + 3 / 4 =
+        -(1 / (6 * ε)) + 3 / 4 := by
+      field_simp [hε.ne']
+      ring
+    refine ⟨heq, ?_⟩
+    rw [heq]
+    have h1 : (3 / 4 : ℝ) < 1 / (6 * ε) := by
+      rw [lt_div_iff₀ (by positivity)]
+      linarith
+    linarith
+
+end AntipodalLyapunovWeitzenbock
+
+section SwirlParityAndBivector
+
+theorem odd_swirl_cannot_lower_sup_rayleigh
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (A B : H →L[ℝ] H) (α M : ℝ)
+    (hplus : ∀ u : H, ‖u‖ = 1 → ⟪u, (A + α • B) u⟫ ≤ M)
+    (hminus : ∀ u : H, ‖u‖ = 1 → ⟪u, (A - α • B) u⟫ ≤ M) :
+    ∀ u : H, ‖u‖ = 1 → ⟪u, A u⟫ ≤ M := by
+  intro u hu
+  have hp : ⟪u, A u + α • B u⟫ ≤ M := hplus u hu
+  have hm : ⟪u, A u - α • B u⟫ ≤ M := hminus u hu
+  rw [inner_add_right, real_inner_smul_right] at hp
+  rw [inner_sub_right, real_inner_smul_right] at hm
+  linarith
+
+def pureBivectorCodiff {Link A : Type} {d : ℕ} [Fintype Link] [CommRing A] [Algebra ℝ A]
+    (C : Core (LieAxis Link d) A)
+    (B : Link → Fin d → Fin d → A) : LieAxis Link d → A :=
+  fun i => ∑ a : Fin d, (C.X (i.1, a) (B i.1 a i.2) + (2 : ℝ) • (C.X (i.1, a) C.ℓ * B i.1 a i.2))
+
+def gradBivector {Link A : Type} {d : ℕ} [Fintype Link] [CommRing A] [Algebra ℝ A]
+    (C : Core (LieAxis Link d) A) (f P : A) : Link → Fin d → Fin d → A :=
+  fun e a b => C.X (e, a) f * C.X (e, b) P - C.X (e, b) f * C.X (e, a) P
+
+theorem pureBivectorCodiff_lieDiv_zero_and_u1 :
+    (∀ {Link A : Type} [Fintype Link] [CommRing A] [Algebra ℝ A]
+      {d : ℕ} (L : MetricLieAlg d) (C : Core (LieAxis Link d) A),
+      LieFrame L C →
+      ∀ (f P : A) (β : ℝ),
+        (∀ i, C.X i C.ℓ = (β / 2) • C.X i P) →
+        lieDiv C (pureBivectorCodiff C (gradBivector C f P)) = 0) ∧
+    (∀ {Link A : Type} [Fintype Link] [CommRing A] [Algebra ℝ A]
+      (C : Core (LieAxis Link 1) A) (f P : A),
+      (∀ e a b, gradBivector C f P e a b = 0) ∧
+      (∀ i, pureBivectorCodiff C (gradBivector C f P) i = 0)) := by
+  constructor
+  · intro Link A _ _ _ d L C hF f P β hℓ
+    have hanti : ∀ e a b, gradBivector C f P e a b = -gradBivector C f P e b a := by
+      intro e a b; unfold gradBivector; ring
+    have hbiv0 := bivectorSwirl_lieDiv_zero hF (gradBivector C f P) hanti
+    have hsw0 := swirlBracketField_lieDiv_zero hF hℓ f
+
+    have hdecomp : ∀ i, bivectorSwirl L C (gradBivector C f P) i =
+        pureBivectorCodiff C (gradBivector C f P) i + swirlBracketField L C f P i := by
+      intro ⟨e, c⟩
+      unfold bivectorSwirl pureBivectorCodiff swirlBracketField gradBivector
+      congr 1
+
+      have hterm :
+          ∑ a : Fin d, ∑ b : Fin d,
+            (structConst L a b c) • (C.X (e, a) f * C.X (e, b) P - C.X (e, b) f * C.X (e, a) P) =
+          (2 : ℝ) • ∑ a : Fin d, ∑ b : Fin d,
+            (structConst L a b c) • (C.X (e, a) f * C.X (e, b) P) := by
+        have hsub :
+            ∑ a : Fin d, ∑ b : Fin d,
+              (structConst L a b c) • (C.X (e, a) f * C.X (e, b) P - C.X (e, b) f * C.X (e, a) P) =
+            (∑ a : Fin d, ∑ b : Fin d, (structConst L a b c) • (C.X (e, a) f * C.X (e, b) P)) -
+            (∑ a : Fin d, ∑ b : Fin d, (structConst L a b c) • (C.X (e, b) f * C.X (e, a) P)) := by
+          simp_rw [smul_sub, Finset.sum_sub_distrib]
+        rw [hsub]
+        have hswap :
+            ∑ a : Fin d, ∑ b : Fin d, (structConst L a b c) • (C.X (e, b) f * C.X (e, a) P) =
+            -(∑ a : Fin d, ∑ b : Fin d, (structConst L a b c) • (C.X (e, a) f * C.X (e, b) P)) := by
+          rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+          refine Finset.sum_congr rfl fun a _ => ?_
+          rw [← Finset.sum_neg_distrib]
+          refine Finset.sum_congr rfl fun b _ => ?_
+          rw [structConst_antisymm_ab L b a c, neg_smul]
+        rw [hswap, sub_neg_eq_add, two_smul]
+      rw [hterm, smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul]
+
+    have hadd : lieDiv C (bivectorSwirl L C (gradBivector C f P)) =
+        lieDiv C (pureBivectorCodiff C (gradBivector C f P)) +
+        lieDiv C (swirlBracketField L C f P) := by
+      unfold lieDiv
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [hdecomp i, map_add, mul_add, smul_add]
+      abel
+    rw [hbiv0, hsw0, add_zero] at hadd
+    exact hadd.symm
+  · intro Link A _ _ _ C f P
+    have h0 : ∀ e a b, gradBivector C f P e a b = 0 := fun e a b => by
+      fin_cases a; fin_cases b; unfold gradBivector; ring
+    refine ⟨h0, fun ⟨e, c⟩ => ?_⟩
+    unfold pureBivectorCodiff
+    simp only [h0, map_zero, mul_zero, smul_zero, add_zero, Finset.sum_const_zero]
+
+theorem swirl_c_parity_dichotomy
+    {Link A : Type} [Fintype Link] [CommRing A] [Algebra ℝ A]
+    {d : ℕ} (L : MetricLieAlg d) (C C' : Core (LieAxis Link d) A)
+    (hX : ∀ i x, C'.X i x = -(C.X i x)) (hℓ : C'.ℓ = C.ℓ)
+    (f P : A) (i : LieAxis Link d) :
+    (-(C'.X i f) = C.X i f) ∧
+    (-(swirlBracketField L C' f P i) = -(swirlBracketField L C f P i)) ∧
+    (-(pureBivectorCodiff C' (gradBivector C' f P) i) =
+      pureBivectorCodiff C (gradBivector C f P) i) := by
+  have hB : gradBivector C' f P = gradBivector C f P := by
+    funext e a b
+    unfold gradBivector
+    rw [hX, hX, hX, hX]
+    ring
+  refine ⟨by rw [hX, neg_neg], ?_, ?_⟩
+  · congr 1
+    unfold swirlBracketField
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+    rw [hX, hX, neg_mul_neg]
+  · unfold pureBivectorCodiff
+    rw [hB, hℓ, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [hX, hX, neg_mul, smul_neg]
+    abel
+
+end SwirlParityAndBivector
+
+end YMMassGap.ScaleAnomaly

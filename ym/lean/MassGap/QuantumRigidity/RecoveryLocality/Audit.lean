@@ -1,6 +1,0 @@
-import MassGap.QuantumRigidity.RecoveryLocality
-
-#print axioms YMMassGap.RecoveryLocalityControls.recovery_clover_width_and_ward_identities
-#print axioms YMMassGap.RecoveryLocalityControls.recovery_slabs_test_free_and_packets
-#print axioms YMMassGap.RecoveryLocalityControls.locality_cube_packets_and_shear
-#print axioms YMMassGap.RecoveryLocalityControls.feedback_and_response_controls

@@ -1,6 +1,0 @@
-Fischer commutator and minimum at 100 degree pairs, maximum error 4.26e-14
-SU(2) full Wilson drift, 38 incident faces, 9 tests, max relative error 1.38e-14
-SU(3) full Wilson drift, 38 incident faces, 9 tests, max relative error 1.3e-12
-SU(4) full Wilson drift, 38 incident faces, 9 tests, max relative error 3.94e-12
-SU(5) full Wilson drift, 38 incident faces, 9 tests, max relative error 3.56e-12
-SU(6) full Wilson drift, 38 incident faces, 9 tests, max relative error 3.34e-11

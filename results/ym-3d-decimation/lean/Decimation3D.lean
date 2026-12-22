@@ -1,6 +1,0 @@
-module
-
-public import Decimation3D.OddSliceFactorization
-public import Decimation3D.HalfOpenGeometry
-public import Decimation3D.LinkConvolution
-public import Decimation3D.Certificates

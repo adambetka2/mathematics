@@ -1,6 +1,0 @@
-import MassGap.QuantumRigidity.ShiftBlockFlux
-
-#print axioms YMMassGap.ShiftBlockFluxEnergyShape.block_flux_running_and_symbol_identities
-#print axioms YMMassGap.ShiftBlockFluxEnergyShape.block_fourier_schur_and_derivatives
-#print axioms YMMassGap.ShiftBlockFluxEnergyShape.block_energy_variance_and_coercivity
-#print axioms YMMassGap.ShiftBlockFluxEnergyShape.block_rectangles_shape_and_gauge_trace

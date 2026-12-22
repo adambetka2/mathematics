@@ -1,0 +1,394 @@
+module
+
+public import MassGap.ScaleAnomaly.QuantumGreenKubo
+public import MassGap.ContinuumTarget.Assembly.SU2Gauge
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 800000
+
+open scoped BigOperators RealInnerProductSpace
+open Set Filter Topology Real Finset
+open YMMassGap YMMassGap.ContinuumTarget YMMassGap.ClayTrack YMMassGap.Compensation
+open YMMassGap.RotationShear
+
+namespace YMMassGap.ScaleAnomaly
+
+section Pivot1ASubExpBarrier
+
+private lemma geom_sum_succ_le {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (K : ℕ) :
+    ∑ m ∈ Finset.range K, r ^ (m + 1) ≤ r / (1 - r) := by
+  have h1r : 0 < 1 - r := sub_pos.mpr hr1
+  rw [le_div_iff₀ h1r]
+  have htelesc : (∑ m ∈ Finset.range K, r ^ (m + 1)) * (1 - r) = r - r ^ (K + 1) := by
+    induction K with
+    | zero => simp
+    | succ n ihn =>
+      rw [Finset.sum_range_succ, add_mul, ihn]
+      ring
+  rw [htelesc]
+  linarith [pow_nonneg hr0 (K + 1)]
+
+private lemma weighted_geom_sum_succ_le {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (K : ℕ) :
+    ∑ m ∈ Finset.range K, ((m + 1 : ℕ) : ℝ) * r ^ (m + 1) ≤ r / (1 - r) ^ 2 := by
+  have h1r : 0 < 1 - r := sub_pos.mpr hr1
+  have htelesc : (∑ m ∈ Finset.range K, ((m + 1 : ℕ) : ℝ) * r ^ (m + 1)) * (1 - r) =
+      (∑ m ∈ Finset.range K, r ^ (m + 1)) - (K : ℝ) * r ^ (K + 1) := by
+    induction K with
+    | zero => simp
+    | succ K ih =>
+      rw [Finset.sum_range_succ, Finset.sum_range_succ, add_mul, ih]
+      push_cast
+      ring
+  have h1 : (∑ m ∈ Finset.range K, ((m + 1 : ℕ) : ℝ) * r ^ (m + 1)) * (1 - r) ≤ r / (1 - r) := by
+    rw [htelesc]
+    have hnn : 0 ≤ (K : ℝ) * r ^ (K + 1) := mul_nonneg (Nat.cast_nonneg K) (pow_nonneg hr0 _)
+    linarith [geom_sum_succ_le hr0 hr1 K]
+  rw [le_div_iff₀ (sq_pos_of_pos h1r)]
+  have h2 := mul_le_mul_of_nonneg_right h1 h1r.le
+  have h3 : r / (1 - r) * (1 - r) = r := div_mul_cancel₀ r h1r.ne'
+  nlinarith
+
+private lemma four_scale_unroll {X b : ℕ → ℝ} (K : ℕ)
+    (hstep : ∀ j < K, X j ≤ b j + 4 * X (j + 1)) :
+    X 0 ≤ (4 : ℝ) ^ K * (X K + ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m)) := by
+  induction K generalizing X b with
+  | zero => simp
+  | succ K ih =>
+    have h0 := hstep 0 (Nat.succ_pos K)
+    have hshift := ih (X := fun j => X (j + 1)) (b := fun j => b (j + 1))
+      (fun j hj => hstep (j + 1) (Nat.succ_lt_succ hj))
+    have hsum_eq : ∑ m ∈ Finset.range (K + 1), (4 : ℝ)⁻¹ ^ (m + 1) * b (K - m) =
+        (∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1)) +
+        (4 : ℝ)⁻¹ ^ (K + 1) * b 0 := by
+      rw [Finset.sum_range_succ, Nat.sub_self]
+      congr 1
+      refine Finset.sum_congr rfl fun m hm => ?_
+      have hm_lt : m < K := Finset.mem_range.mp hm
+      have hidx : K - m = K - 1 - m + 1 := by omega
+      rw [hidx]
+    have hcancel : (4 : ℝ) ^ (K + 1) * ((4 : ℝ)⁻¹ ^ (K + 1) * b 0) = b 0 := by
+      rw [← mul_assoc, ← mul_pow]
+      norm_num
+    have hmul4 : 4 * X 1 ≤ (4 : ℝ) ^ (K + 1) *
+        (X (K + 1) + ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1)) := by
+      have h1 := mul_le_mul_of_nonneg_left hshift (by norm_num : (0 : ℝ) ≤ 4)
+      calc 4 * X 1 ≤ 4 * ((4 : ℝ) ^ K * (X (K + 1) +
+            ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1))) := h1
+        _ = (4 : ℝ) ^ (K + 1) * (X (K + 1) +
+            ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m + 1)) := by
+            rw [pow_succ']; ring
+    have hsub_eq : K + 1 - 1 = K := Nat.add_sub_cancel K 1
+    rw [hsub_eq, hsum_eq]
+    linarith
+
+theorem weighted_recursion_bound (g : Gauge)
+    {κ β_UV A α C_UV : ℝ}
+    (hκ : 0 < κ) (hβUV : 0 < β_UV) (hA : 0 < A) (hCUV : 0 ≤ C_UV)
+    (hα0 : 0 ≤ α) (hα_lt : α < 1 / (κ * afBetaSlope g)) :
+    let Δβ : ℝ := 2 * κ * afBetaSlope g * Real.log 2
+    let r : ℝ := Real.exp (α * Δβ) / 4
+    let M : ℝ := A * Real.exp (α * β_UV) * (β_UV * r / (1 - r) + Δβ * r / (1 - r) ^ 2)
+    0 < r ∧ r < 1 ∧ 0 < M ∧
+    ∀ (K : ℕ) (β_seq C γ_fluct : ℕ → ℝ),
+      (∀ j ≤ K, 0 < β_seq j) →
+      β_seq K ≤ β_UV →
+      (∀ j < K, β_seq j ≤ β_UV + Δβ * ((K - j : ℕ) : ℝ)) →
+      (∀ j < K, C j ≤ 1 / γ_fluct j + (4 * (β_seq (j + 1) / β_seq j)) * C (j + 1)) →
+      (∀ j < K, 1 / γ_fluct j ≤ A * Real.exp (α * β_seq j)) →
+      C K ≤ C_UV →
+      β_seq 0 * C 0 ≤ (4 : ℝ) ^ K * (β_UV * C_UV + M) := by
+  have hb₀ : 0 < afBetaSlope g := by
+    unfold afBetaSlope; have := g.positive; positivity
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  dsimp only
+  set Δβ : ℝ := 2 * κ * afBetaSlope g * Real.log 2
+  have hΔβ_pos : 0 < Δβ := by positivity
+  set r : ℝ := Real.exp (α * Δβ) / 4
+  have hr_pos : 0 < r := by positivity
+  have hαΔβ_lt : α * Δβ < 2 * Real.log 2 := by
+    have h1 : α * (κ * afBetaSlope g) < 1 := (lt_div_iff₀ (mul_pos hκ hb₀)).mp hα_lt
+    have h2 : α * Δβ = (α * (κ * afBetaSlope g)) * (2 * Real.log 2) := by dsimp only [Δβ]; ring
+    rw [h2]
+    nlinarith
+  have hr_lt1 : r < 1 := by
+    dsimp only [r]
+    rw [div_lt_one (by norm_num : (0 : ℝ) < 4)]
+    have h4 : Real.exp (2 * Real.log 2) = 4 := by
+      rw [show 2 * Real.log 2 = Real.log ((2 : ℝ) ^ (2 : ℕ)) by rw [Real.log_pow]; push_cast; ring,
+        Real.exp_log (by norm_num)]
+      norm_num
+    rw [← h4]
+    exact Real.exp_lt_exp.mpr hαΔβ_lt
+  have h1r_pos : 0 < 1 - r := sub_pos.mpr hr_lt1
+  set M : ℝ := A * Real.exp (α * β_UV) * (β_UV * r / (1 - r) + Δβ * r / (1 - r) ^ 2)
+  have hM_pos : 0 < M := by positivity
+  refine ⟨hr_pos, hr_lt1, hM_pos, fun K β_seq C γ_fluct hβ_pos hβ_end hβ_le hstep hbar hanc => ?_⟩
+  let X : ℕ → ℝ := fun j => β_seq j * C j
+  let b : ℕ → ℝ := fun j => β_seq j * (1 / γ_fluct j)
+  have hX_step : ∀ j < K, X j ≤ b j + 4 * X (j + 1) := by
+    intro j hj
+    have hβj : 0 < β_seq j := hβ_pos j (Nat.le_of_lt hj)
+    have hm := mul_le_mul_of_nonneg_left (hstep j hj) hβj.le
+    have heq : β_seq j * (1 / γ_fluct j + 4 * (β_seq (j + 1) / β_seq j) * C (j + 1)) =
+        β_seq j * (1 / γ_fluct j) + 4 * (β_seq (j + 1) * C (j + 1)) := by
+      field_simp [hβj.ne']
+    dsimp only [X, b]
+    linarith
+  have hunroll := four_scale_unroll K hX_step
+  have hXK_le : X K ≤ β_UV * C_UV := by
+    dsimp only [X]
+    exact (mul_le_mul_of_nonneg_left hanc (hβ_pos K le_rfl).le).trans
+      (mul_le_mul_of_nonneg_right hβ_end hCUV)
+  have hterm : ∀ m ∈ Finset.range K,
+      (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m) ≤
+        A * Real.exp (α * β_UV) * (β_UV * r ^ (m + 1) + Δβ * (((m + 1 : ℕ) : ℝ) * r ^ (m + 1))) := by
+    intro m hm
+    have hm_lt : m < K := Finset.mem_range.mp hm
+    set j : ℕ := K - 1 - m
+    have hj_lt : j < K := by omega
+    have hKj : K - j = m + 1 := by omega
+    have hβj_pos : 0 < β_seq j := hβ_pos j hj_lt.le
+    have hβj_le : β_seq j ≤ β_UV + Δβ * ((m + 1 : ℕ) : ℝ) := by
+      simpa only [hKj] using hβ_le j hj_lt
+    have hexp_le : Real.exp (α * β_seq j) ≤ Real.exp (α * β_UV) * Real.exp (α * Δβ) ^ (m + 1) := by
+      calc Real.exp (α * β_seq j)
+          ≤ Real.exp (α * (β_UV + Δβ * ((m + 1 : ℕ) : ℝ))) :=
+            Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hβj_le hα0)
+        _ = Real.exp (α * β_UV + ((m + 1 : ℕ) : ℝ) * (α * Δβ)) := by congr 1; ring
+        _ = Real.exp (α * β_UV) * Real.exp (((m + 1 : ℕ) : ℝ) * (α * Δβ)) := Real.exp_add _ _
+        _ = Real.exp (α * β_UV) * Real.exp (α * Δβ) ^ (m + 1) := by rw [Real.exp_natCast_mul]
+    have hbj : b j ≤ A * (β_UV + Δβ * ((m + 1 : ℕ) : ℝ)) *
+        (Real.exp (α * β_UV) * Real.exp (α * Δβ) ^ (m + 1)) := by
+      dsimp only [b]
+      have h1 : β_seq j * (1 / γ_fluct j) ≤ β_seq j * (A * Real.exp (α * β_seq j)) :=
+        mul_le_mul_of_nonneg_left (hbar j hj_lt) hβj_pos.le
+      have h2 : β_seq j * (A * Real.exp (α * β_seq j)) ≤
+          (β_UV + Δβ * ((m + 1 : ℕ) : ℝ)) * (A * (Real.exp (α * β_UV) * Real.exp (α * Δβ) ^ (m + 1))) :=
+        mul_le_mul hβj_le (mul_le_mul_of_nonneg_left hexp_le hA.le) (by positivity) (by positivity)
+      linarith
+    have hr_pow : (4 : ℝ)⁻¹ ^ (m + 1) * Real.exp (α * Δβ) ^ (m + 1) = r ^ (m + 1) := by
+      rw [← mul_pow]
+      congr 1
+      dsimp only [r]
+      ring
+    calc (4 : ℝ)⁻¹ ^ (m + 1) * b j
+        ≤ (4 : ℝ)⁻¹ ^ (m + 1) * (A * (β_UV + Δβ * ((m + 1 : ℕ) : ℝ)) *
+            (Real.exp (α * β_UV) * Real.exp (α * Δβ) ^ (m + 1))) :=
+          mul_le_mul_of_nonneg_left hbj (by positivity)
+      _ = A * Real.exp (α * β_UV) * (β_UV + Δβ * ((m + 1 : ℕ) : ℝ)) *
+            ((4 : ℝ)⁻¹ ^ (m + 1) * Real.exp (α * Δβ) ^ (m + 1)) := by ring
+      _ = A * Real.exp (α * β_UV) * (β_UV * r ^ (m + 1) + Δβ * (((m + 1 : ℕ) : ℝ) * r ^ (m + 1))) := by
+          rw [hr_pow]; ring
+  have hsum_le : ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m) ≤ M := by
+    calc ∑ m ∈ Finset.range K, (4 : ℝ)⁻¹ ^ (m + 1) * b (K - 1 - m)
+        ≤ ∑ m ∈ Finset.range K,
+            A * Real.exp (α * β_UV) * (β_UV * r ^ (m + 1) + Δβ * (((m + 1 : ℕ) : ℝ) * r ^ (m + 1))) :=
+          Finset.sum_le_sum hterm
+      _ = A * Real.exp (α * β_UV) *
+            (β_UV * (∑ m ∈ Finset.range K, r ^ (m + 1)) +
+              Δβ * (∑ m ∈ Finset.range K, ((m + 1 : ℕ) : ℝ) * r ^ (m + 1))) := by
+          rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      _ ≤ A * Real.exp (α * β_UV) * (β_UV * (r / (1 - r)) + Δβ * (r / (1 - r) ^ 2)) := by
+          apply mul_le_mul_of_nonneg_left _ (by positivity)
+          exact add_le_add
+            (mul_le_mul_of_nonneg_left (geom_sum_succ_le hr_pos.le hr_lt1 K) hβUV.le)
+            (mul_le_mul_of_nonneg_left (weighted_geom_sum_succ_le hr_pos.le hr_lt1 K) hΔβ_pos.le)
+      _ = M := by dsimp only [M]; ring
+  exact hunroll.trans (mul_le_mul_of_nonneg_left (add_le_add hXK_le hsum_le) (by positivity))
+
+theorem su2_subexp_barrier_ceiling_gt_five :
+    (538 / 100 : ℝ) < 1 / (4 * afBetaSlope YMMassGap.ContinuumTarget.Assembly.su2Gauge) := by
+  unfold afBetaSlope
+  have hca : YMMassGap.ContinuumTarget.Assembly.su2Gauge.ca = 2 := rfl
+  rw [hca]
+  have hpi : (31415 / 10000 : ℝ) < Real.pi := by linarith [Real.pi_gt_d4]
+  have hpi_pos : 0 < Real.pi := Real.pi_pos
+  have hsimp : 1 / (4 * (11 * (2 : ℝ) / (48 * Real.pi ^ 2))) = 6 * Real.pi ^ 2 / 11 := by
+    field_simp [hpi_pos.ne']; ring
+  rw [hsimp]
+  rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 11)]
+  nlinarith
+
+end Pivot1ASubExpBarrier
+
+section DualThomsonVariational
+
+theorem dual_thomson_hilbert_identity
+    {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+    {G : H →L[ℝ] K} {f g_ξ r_ξ : H} {W : K} {γ_fluct : ℝ}
+    (hγ : 0 < γ_fluct)
+    (hDiv : ⟪f, g_ξ⟫ = ⟪G f, W⟫ + ⟪f, r_ξ⟫)
+    (hPoinc : γ_fluct * ‖f‖ ^ 2 ≤ ‖G f‖ ^ 2) :
+    |⟪f, g_ξ⟫| ≤ ‖G f‖ * (‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct) ∧
+    ⟪f, g_ξ⟫ ^ 2 ≤ ‖G f‖ ^ 2 * (‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct) ^ 2 := by
+  have hsqrt_pos : 0 < Real.sqrt γ_fluct := Real.sqrt_pos.mpr hγ
+  have hf_le : ‖f‖ ≤ ‖G f‖ / Real.sqrt γ_fluct := by
+    rw [le_div_iff₀ hsqrt_pos]
+    have hsq : Real.sqrt (γ_fluct * ‖f‖ ^ 2) ≤ Real.sqrt (‖G f‖ ^ 2) := Real.sqrt_le_sqrt hPoinc
+    rw [Real.sqrt_mul hγ.le, Real.sqrt_sq (norm_nonneg f), Real.sqrt_sq (norm_nonneg (G f))] at hsq
+    linarith
+  have habs : |⟪f, g_ξ⟫| ≤ ‖G f‖ * (‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct) := by
+    rw [hDiv]
+    calc |⟪G f, W⟫ + ⟪f, r_ξ⟫|
+        ≤ |⟪G f, W⟫| + |⟪f, r_ξ⟫| := abs_add_le _ _
+      _ ≤ ‖G f‖ * ‖W‖ + ‖f‖ * ‖r_ξ‖ :=
+          add_le_add (abs_real_inner_le_norm _ _) (abs_real_inner_le_norm _ _)
+      _ ≤ ‖G f‖ * ‖W‖ + (‖G f‖ / Real.sqrt γ_fluct) * ‖r_ξ‖ :=
+          add_le_add le_rfl (mul_le_mul_of_nonneg_right hf_le (norm_nonneg _))
+      _ = ‖G f‖ * (‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct) := by ring
+  refine ⟨habs, ?_⟩
+  have hrhs_nn : 0 ≤ ‖G f‖ * (‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct) := by positivity
+  calc ⟪f, g_ξ⟫ ^ 2 = |⟪f, g_ξ⟫| ^ 2 := (sq_abs _).symm
+    _ ≤ (‖G f‖ * (‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct)) ^ 2 :=
+        sq_le_sq.mpr (by rw [abs_of_nonneg (abs_nonneg _), abs_of_nonneg hrhs_nn]; exact habs)
+    _ = ‖G f‖ ^ 2 * (‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct) ^ 2 := by ring
+
+theorem dual_thomson_greenkubo_bound
+    {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+    {G : H →L[ℝ] K} {L : H →L[ℝ] H}
+    (hDir : ∀ x y : H, ⟪x, L y⟫ = ⟪G x, G y⟫)
+    {u_ξ g_ξ r_ξ : H} {W : K} {γ_fluct E_W E_r normXiSq : ℝ}
+    (hγ : 0 < γ_fluct) (hEW : 0 ≤ E_W) (hEr : 0 ≤ E_r) (hXi : 0 ≤ normXiSq)
+    (hPois : L u_ξ = g_ξ)
+    (hDiv : ⟪u_ξ, g_ξ⟫ = ⟪G u_ξ, W⟫ + ⟪u_ξ, r_ξ⟫)
+    (hPoinc : γ_fluct * ‖u_ξ‖ ^ 2 ≤ ‖G u_ξ‖ ^ 2)
+    (hW : ‖W‖ ^ 2 ≤ E_W * normXiSq)
+    (hr : ‖r_ξ‖ ^ 2 ≤ E_r * normXiSq) :
+    ⟪u_ξ, g_ξ⟫ ≤ (Real.sqrt E_W + Real.sqrt (E_r / γ_fluct)) ^ 2 * normXiSq := by
+  have hGK : ‖G u_ξ‖ ^ 2 = ⟪u_ξ, g_ξ⟫ := (quantum_greenkubo_coarse_dirichlet_exact hDir hPois).1
+  have hth := (dual_thomson_hilbert_identity hγ hDiv hPoinc).1
+  have hgu_le : ‖G u_ξ‖ ≤ ‖W‖ + ‖r_ξ‖ / Real.sqrt γ_fluct := by
+    by_cases h0 : ‖G u_ξ‖ = 0
+    · rw [h0]; positivity
+    · have hpos : 0 < ‖G u_ξ‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h0)
+      have habs_eq : |⟪u_ξ, g_ξ⟫| = ‖G u_ξ‖ ^ 2 := by
+        rw [← hGK, abs_of_nonneg (sq_nonneg _)]
+      rw [habs_eq, sq] at hth
+      exact le_of_mul_le_mul_left hth hpos
+  have hW_le : ‖W‖ ≤ Real.sqrt E_W * Real.sqrt normXiSq := by
+    calc ‖W‖ = Real.sqrt (‖W‖ ^ 2) := (Real.sqrt_sq (norm_nonneg W)).symm
+      _ ≤ Real.sqrt (E_W * normXiSq) := Real.sqrt_le_sqrt hW
+      _ = Real.sqrt E_W * Real.sqrt normXiSq := Real.sqrt_mul hEW _
+  have hr_le : ‖r_ξ‖ / Real.sqrt γ_fluct ≤ Real.sqrt (E_r / γ_fluct) * Real.sqrt normXiSq := by
+    have h1 : ‖r_ξ‖ ≤ Real.sqrt E_r * Real.sqrt normXiSq := by
+      calc ‖r_ξ‖ = Real.sqrt (‖r_ξ‖ ^ 2) := (Real.sqrt_sq (norm_nonneg r_ξ)).symm
+        _ ≤ Real.sqrt (E_r * normXiSq) := Real.sqrt_le_sqrt hr
+        _ = Real.sqrt E_r * Real.sqrt normXiSq := Real.sqrt_mul hEr _
+    calc ‖r_ξ‖ / Real.sqrt γ_fluct
+        ≤ (Real.sqrt E_r * Real.sqrt normXiSq) / Real.sqrt γ_fluct :=
+          div_le_div_of_nonneg_right h1 (Real.sqrt_nonneg _)
+      _ = (Real.sqrt E_r / Real.sqrt γ_fluct) * Real.sqrt normXiSq := by ring
+      _ = Real.sqrt (E_r / γ_fluct) * Real.sqrt normXiSq := by rw [← Real.sqrt_div hEr]
+  have hcomb : ‖G u_ξ‖ ≤ (Real.sqrt E_W + Real.sqrt (E_r / γ_fluct)) * Real.sqrt normXiSq := by
+    linarith
+  rw [← hGK]
+  calc ‖G u_ξ‖ ^ 2
+      ≤ ((Real.sqrt E_W + Real.sqrt (E_r / γ_fluct)) * Real.sqrt normXiSq) ^ 2 :=
+        pow_le_pow_left₀ (norm_nonneg _) hcomb 2
+    _ = (Real.sqrt E_W + Real.sqrt (E_r / γ_fluct)) ^ 2 * (Real.sqrt normXiSq) ^ 2 := by ring
+    _ = (Real.sqrt E_W + Real.sqrt (E_r / γ_fluct)) ^ 2 * normXiSq := by rw [Real.sq_sqrt hXi]
+
+theorem u1_zero_mode_greenkubo_le_four
+    {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+    {G : H →L[ℝ] K} {L : H →L[ℝ] H}
+    (hDir : ∀ x y : H, ⟪x, L y⟫ = ⟪G x, G y⟫)
+    {g_ξ : H} {W₀ : K} {normXiSq : ℝ}
+    (hDiv : ∀ f : H, ⟪f, g_ξ⟫ = ⟪G f, W₀⟫)
+    (hW₀ : ‖W₀‖ ^ 2 = 4 * normXiSq) :
+    (∀ f : H, ⟪f, g_ξ⟫ ^ 2 ≤ 4 * normXiSq * ‖G f‖ ^ 2) ∧
+    (∀ u_ξ : H, L u_ξ = g_ξ → ⟪u_ξ, g_ξ⟫ ≤ 4 * normXiSq) := by
+  have hbound : ∀ f : H, ⟪f, g_ξ⟫ ^ 2 ≤ 4 * normXiSq * ‖G f‖ ^ 2 := by
+    intro f
+    rw [hDiv f]
+    have hcs : |⟪G f, W₀⟫| ≤ ‖G f‖ * ‖W₀‖ := abs_real_inner_le_norm _ _
+    have hnn : 0 ≤ ‖G f‖ * ‖W₀‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+    calc ⟪G f, W₀⟫ ^ 2 = |⟪G f, W₀⟫| ^ 2 := (sq_abs _).symm
+      _ ≤ (‖G f‖ * ‖W₀‖) ^ 2 :=
+          sq_le_sq.mpr (by rw [abs_of_nonneg (abs_nonneg _), abs_of_nonneg hnn]; exact hcs)
+      _ = ‖W₀‖ ^ 2 * ‖G f‖ ^ 2 := by ring
+      _ = 4 * normXiSq * ‖G f‖ ^ 2 := by rw [hW₀]
+  refine ⟨hbound, fun u_ξ hPois => ?_⟩
+  have hGK : ‖G u_ξ‖ ^ 2 = ⟪u_ξ, g_ξ⟫ := (quantum_greenkubo_coarse_dirichlet_exact hDir hPois).1
+  have h1 := hbound u_ξ
+  rw [← hGK] at h1 ⊢
+  by_cases h0 : ‖G u_ξ‖ ^ 2 = 0
+  · rw [h0]; nlinarith [sq_nonneg ‖W₀‖]
+  · have hpos : 0 < ‖G u_ξ‖ ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm h0)
+    nlinarith
+
+theorem u1_zero_mode_greenkubo_exact_four
+    {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+    {G : H →L[ℝ] K} {L : H →L[ℝ] H}
+    (hDir : ∀ x y : H, ⟪x, L y⟫ = ⟪G x, G y⟫)
+    {u_ξ g_ξ : H} {W₀ : K} {normXiSq : ℝ}
+    (hPois : L u_ξ = g_ξ)
+    (hGrad : G u_ξ = W₀)
+    (hW₀ : ‖W₀‖ ^ 2 = 4 * normXiSq) :
+    ⟪u_ξ, g_ξ⟫ = 4 * normXiSq := by
+  have hGK : ‖G u_ξ‖ ^ 2 = ⟪u_ξ, g_ξ⟫ := (quantum_greenkubo_coarse_dirichlet_exact hDir hPois).1
+  rw [← hGK, hGrad, hW₀]
+
+end DualThomsonVariational
+
+section NoGoAndEigenmodeWeighted
+
+theorem eigenmode_weighted_twoscale_step {Ω : Type*} [Fintype Ω]
+    {w E_fine E_coarse var_cond γ_V θ_V : Ω → ℝ} {var_0 var_coarse C_1 : ℝ}
+    (hw : ∀ V, 0 ≤ w V) (hEf : ∀ V, 0 ≤ E_fine V)
+    (hE0_pos : 0 < ∑ V : Ω, w V * E_fine V)
+    (hC1_nn : 0 ≤ C_1)
+    (htot : var_0 = (∑ V : Ω, w V * var_cond V) + var_coarse)
+    (hcond : ∀ V, var_cond V ≤ E_fine V / γ_V V)
+    (hcoarse : var_coarse ≤ C_1 * ∑ V : Ω, w V * E_coarse V)
+    (hgk : ∀ V, E_coarse V ≤ θ_V V * E_fine V) :
+    let E_0 : ℝ := ∑ V : Ω, w V * E_fine V
+    let ν : Ω → ℝ := fun V => w V * E_fine V / E_0
+    let C_fluct_eff : ℝ := ∑ V : Ω, ν V * (1 / γ_V V)
+    let θ_eff : ℝ := ∑ V : Ω, ν V * θ_V V
+    (∀ V, 0 ≤ ν V) ∧
+    (∑ V : Ω, ν V = 1) ∧
+    var_0 / E_0 ≤ C_fluct_eff + θ_eff * C_1 := by
+  dsimp only
+  set E_0 : ℝ := ∑ V : Ω, w V * E_fine V
+  let ν : Ω → ℝ := fun V => w V * E_fine V / E_0
+  refine ⟨fun V => div_nonneg (mul_nonneg (hw V) (hEf V)) hE0_pos.le, ?_, ?_⟩
+  · rw [← Finset.sum_div, div_self hE0_pos.ne']
+  · have h1 : ∑ V : Ω, w V * var_cond V ≤ ∑ V : Ω, w V * E_fine V * (1 / γ_V V) := by
+      refine Finset.sum_le_sum fun V _ => ?_
+      have := mul_le_mul_of_nonneg_left (hcond V) (hw V)
+      linarith [show w V * (E_fine V / γ_V V) = w V * E_fine V * (1 / γ_V V) by ring]
+    have h2 : ∑ V : Ω, w V * E_coarse V ≤ ∑ V : Ω, w V * E_fine V * θ_V V := by
+      refine Finset.sum_le_sum fun V _ => ?_
+      have := mul_le_mul_of_nonneg_left (hgk V) (hw V)
+      linarith [show w V * (θ_V V * E_fine V) = w V * E_fine V * θ_V V by ring]
+    have hnum : var_0 ≤ (∑ V : Ω, w V * E_fine V * (1 / γ_V V)) +
+        C_1 * (∑ V : Ω, w V * E_fine V * θ_V V) := by
+      have h3 := mul_le_mul_of_nonneg_left h2 hC1_nn
+      linarith
+    have hdiv := div_le_div_of_nonneg_right hnum hE0_pos.le
+    have hlhs : ((∑ V : Ω, w V * E_fine V * (1 / γ_V V)) +
+        C_1 * (∑ V : Ω, w V * E_fine V * θ_V V)) / E_0 =
+        (∑ V : Ω, ν V * (1 / γ_V V)) + (∑ V : Ω, ν V * θ_V V) * C_1 := by
+      rw [add_div, mul_div_assoc, Finset.sum_div, Finset.sum_div]
+      have ha : (∑ V : Ω, w V * E_fine V * (1 / γ_V V) / E_0) =
+          ∑ V : Ω, ν V * (1 / γ_V V) :=
+        Finset.sum_congr rfl fun V _ => by dsimp only [ν]; ring
+      have hb : (∑ V : Ω, w V * E_fine V * θ_V V / E_0) = ∑ V : Ω, ν V * θ_V V :=
+        Finset.sum_congr rfl fun V _ => by dsimp only [ν]; ring
+      rw [ha, hb]; ring
+    linarith
+
+end NoGoAndEigenmodeWeighted
+
+section PR31ScalingCollapse
+
+end PR31ScalingCollapse
+
+end YMMassGap.ScaleAnomaly

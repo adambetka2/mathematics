@@ -1,6 +1,0 @@
-import MassGap.QuantumRigidity.GTGDecoupling
-
-#print axioms YMMassGap.GTGInfoCodeDecoupling.path_info_sharp_contraction
-#print axioms YMMassGap.GTGInfoCodeDecoupling.path_info_short_arc_and_scalar_control
-#print axioms YMMassGap.GTGInfoCodeDecoupling.coded_transfer_perturbation_and_control
-#print axioms YMMassGap.GTGInfoCodeDecoupling.patch_decoupling_analytic_bounds

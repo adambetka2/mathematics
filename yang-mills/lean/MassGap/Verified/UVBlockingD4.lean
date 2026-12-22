@@ -1,0 +1,1049 @@
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import MassGap.Verified.UVBlockingBalaban
+public import MassGap.Verified.UVBlockingSqrt2
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+
+open scoped BigOperators ComplexConjugate Matrix
+open Finset Real Complex
+open YMMassGap YMMassGap.QuantumRigidity.Sharp4DSU2DecayAndOneill
+open YMMassGap.QuantumRigidity.SmallFieldBlock
+
+namespace YMMassGap.FrontierVerified
+
+section D4SelfSimilarCycle4D
+
+def d4Step1Basis : Matrix (Fin 4) (Fin 4) ℤ :=
+  !![1, 0, 0,  1;
+     1, 1, 0,  0;
+     0, 1, 1,  0;
+     0, 0, 1, -1]
+
+def d4Step2Basis : Matrix (Fin 4) (Fin 4) ℤ :=
+  !![ 1,  0, 0, -1;
+      0, -1, 0,  1;
+      0,  1, 1,  0;
+      0,  1, 0,  1]
+
+theorem d4_cycle_self_similar_isometry :
+    d4Step1Basis.det = -2 ∧
+    d4Step2Basis.det = -2 ∧
+    (d4Step1Basis * d4Step2Basis)ᵀ * (d4Step1Basis * d4Step2Basis) = (2 : ℤ) • (1 : Matrix (Fin 4) (Fin 4) ℤ) := by
+  refine ⟨by decide, by decide, by decide⟩
+
+def d4K (p : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) : ℝ :=
+  p μ + if ℓ then Real.pi else 0
+
+def d4Z (p : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) : ℂ :=
+  Complex.exp (Complex.I * (d4K p ℓ μ : ℂ))
+
+def d4D (p : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) : ℂ :=
+  d4Z p ℓ μ - 1
+
+def d4DCoarse (p : Fin 4 → ℝ) (α : Fin 4) : ℂ :=
+  match α with
+  | 0 => Complex.exp (Complex.I * ((p 0 + p 1 : ℝ) : ℂ)) - 1
+  | 1 => Complex.exp (Complex.I * ((p 1 + p 2 : ℝ) : ℂ)) - 1
+  | 2 => Complex.exp (Complex.I * ((p 2 + p 3 : ℝ) : ℂ)) - 1
+  | 3 => Complex.exp (Complex.I * ((p 0 - p 3 : ℝ) : ℂ)) - 1
+
+def d4Lap (p : Fin 4 → ℝ) (ℓ : Bool) : ℝ :=
+  ∑ μ : Fin 4, (2 - 2 * Real.cos (d4K p ℓ μ))
+
+def d4Q0 (_p : Fin 4 → ℝ) (_ℓ : Bool) : ℂ :=
+  ((1 / Real.sqrt 2 : ℝ) : ℂ)
+
+def d4Q1Str (p : Fin 4 → ℝ) (t_w : ℝ) (α : Fin 4) (idx : Bool × Fin 4) : ℂ :=
+  let ℓ := idx.1
+  let ν := idx.2
+  let c : ℂ := ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4Q0 p ℓ
+  let z0 := d4Z p ℓ 0; let z1 := d4Z p ℓ 1; let z2 := d4Z p ℓ 2; let z3i := (d4Z p ℓ 3)⁻¹
+  let t : ℂ := (t_w : ℂ)
+  let s : ℂ := ((1 - t_w : ℝ) : ℂ)
+  match α, ν with
+  | 0, 0 => c * (t + s * z1)
+  | 0, 1 => c * (s + t * z0)
+  | 1, 1 => c * (t + s * z2)
+  | 1, 2 => c * (s + t * z1)
+  | 2, 2 => c * (t + s * d4Z p ℓ 3)
+  | 2, 3 => c * (s + t * z2)
+  | 3, 0 => c * (t + s * z3i)
+  | 3, 3 => -c * z3i * (s + t * z0)
+  | _, _ => 0
+
+def d4DdStarD (p : Fin 4 → ℝ) (i j : Bool × Fin 4) : ℂ :=
+  if i.1 = j.1 then
+    (if i.2 = j.2 then (d4Lap p i.1 : ℂ) else 0) - d4D p i.1 i.2 * starRingEnd ℂ (d4D p i.1 j.2)
+  else 0
+
+def d4Q1 (p : Fin 4 → ℝ) (t_w w_1 : ℝ) (α : Fin 4) (j : Bool × Fin 4) : ℂ :=
+  d4Q1Str p t_w α j - (w_1 : ℂ) * ∑ i : Bool × Fin 4, d4Q1Str p t_w α i * d4DdStarD p i j
+
+def d4DMat (p : Fin 4 → ℝ) (i : Bool × Fin 4) (ℓ : Bool) : ℂ :=
+  if i.1 = ℓ then d4D p ℓ i.2 else 0
+
+private lemma d4Z_ne_zero (p : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) : d4Z p ℓ μ ≠ 0 :=
+  Complex.exp_ne_zero _
+
+private lemma d4Z_mul_conj (p : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) :
+    d4Z p ℓ μ * starRingEnd ℂ (d4Z p ℓ μ) = 1 := by
+  unfold d4Z
+  rw [← Complex.exp_conj, map_mul, Complex.conj_I, Complex.conj_ofReal, ← Complex.exp_add]
+  have h0 : Complex.I * (d4K p ℓ μ : ℂ) + -Complex.I * (d4K p ℓ μ : ℂ) = 0 := by ring
+  rw [h0, Complex.exp_zero]
+
+private lemma d4Z_inv_eq_conj (p : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) :
+    (d4Z p ℓ μ)⁻¹ = starRingEnd ℂ (d4Z p ℓ μ) := by
+  apply inv_eq_of_mul_eq_one_right
+  exact d4Z_mul_conj p ℓ μ
+
+private lemma d4D_mul_conj (p : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) :
+    d4D p ℓ μ * starRingEnd ℂ (d4D p ℓ μ) = ((2 - 2 * Real.cos (d4K p ℓ μ) : ℝ) : ℂ) := by
+  unfold d4D
+  rw [map_sub, map_one]
+  have h1 : (d4Z p ℓ μ - 1) * (starRingEnd ℂ (d4Z p ℓ μ) - 1) =
+      d4Z p ℓ μ * starRingEnd ℂ (d4Z p ℓ μ) + 1 - (d4Z p ℓ μ + starRingEnd ℂ (d4Z p ℓ μ)) := by ring
+  rw [h1, d4Z_mul_conj]
+  have hsum : d4Z p ℓ μ + starRingEnd ℂ (d4Z p ℓ μ) = ((2 * Real.cos (d4K p ℓ μ) : ℝ) : ℂ) := by
+    unfold d4Z
+    rw [← Complex.exp_conj, map_mul, Complex.conj_I, Complex.conj_ofReal]
+    have hcos : Complex.cos (d4K p ℓ μ : ℂ) =
+        (Complex.exp ((d4K p ℓ μ : ℂ) * Complex.I) + Complex.exp (-(d4K p ℓ μ : ℂ) * Complex.I)) / 2 := by
+      rw [Complex.cos]
+    have hcast : ((Real.cos (d4K p ℓ μ) : ℝ) : ℂ) = Complex.cos (d4K p ℓ μ : ℂ) := Complex.ofReal_cos _
+    rw [Complex.ofReal_mul, Complex.ofReal_ofNat, hcast, hcos]
+    have e1 : Complex.I * (d4K p ℓ μ : ℂ) = (d4K p ℓ μ : ℂ) * Complex.I := by ring
+    have e2 : -Complex.I * (d4K p ℓ μ : ℂ) = -(d4K p ℓ μ : ℂ) * Complex.I := by ring
+    rw [e1, e2]; ring
+  rw [hsum]; push_cast; ring
+
+private lemma d4D_sum_normSq (p : Fin 4 → ℝ) (ℓ : Bool) :
+    ∑ ν : Fin 4, starRingEnd ℂ (d4D p ℓ ν) * d4D p ℓ ν = (d4Lap p ℓ : ℂ) := by
+  unfold d4Lap
+  rw [Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun ν _ => ?_
+  rw [mul_comm, d4D_mul_conj]
+
+private lemma d4Z_add_eq_coarse (p : Fin 4 → ℝ) (ℓ : Bool) (a b : Fin 4) :
+    d4Z p ℓ a * d4Z p ℓ b = Complex.exp (Complex.I * ((p a + p b : ℝ) : ℂ)) := by
+  unfold d4Z d4K
+  rw [← Complex.exp_add]
+  cases ℓ with
+  | false =>
+    simp only [Bool.false_eq_true, ↓reduceIte, add_zero, Complex.ofReal_add]
+    congr 1; ring
+  | true =>
+    simp only [↓reduceIte, Complex.ofReal_add]
+    have hsplit : Complex.I * ((p a : ℂ) + (Real.pi : ℂ)) + Complex.I * ((p b : ℂ) + (Real.pi : ℂ)) =
+        Complex.I * ((p a : ℂ) + (p b : ℂ)) + (2 * Real.pi * Complex.I) := by ring
+    rw [hsplit, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+
+private lemma d4Z_sub_eq_coarse (p : Fin 4 → ℝ) (ℓ : Bool) (a b : Fin 4) :
+    d4Z p ℓ a * (d4Z p ℓ b)⁻¹ = Complex.exp (Complex.I * ((p a - p b : ℝ) : ℂ)) := by
+  unfold d4Z d4K
+  rw [← Complex.exp_neg, ← Complex.exp_add]
+  cases ℓ with
+  | false =>
+    simp only [Bool.false_eq_true, ↓reduceIte, add_zero, Complex.ofReal_sub]
+    congr 1; ring
+  | true =>
+    simp only [↓reduceIte, Complex.ofReal_add, Complex.ofReal_sub]
+    congr 1; ring
+
+theorem d4_q0_normSq_eq_one (p : Fin 4 → ℝ) :
+    ∑ ℓ : Bool, ‖d4Q0 p ℓ‖ ^ 2 = 1 := by
+  rw [Fintype.sum_bool]
+  unfold d4Q0
+  have h1 : ‖(((1 / Real.sqrt 2 : ℝ) : ℂ))‖ ^ 2 = (1 / 2 : ℝ) := by
+    rw [Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+    rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]
+  rw [h1]; norm_num
+
+theorem d4_ghost_spectral_gap_exact_eight (p : Fin 4 → ℝ) (u : Bool → ℂ)
+    (horth : ∑ ℓ : Bool, d4Q0 p ℓ * u ℓ = 0) :
+    ∑ ℓ : Bool, d4Lap p ℓ * ‖u ℓ‖ ^ 2 = 8 * ∑ ℓ : Bool, ‖u ℓ‖ ^ 2 := by
+  have hlap_sum : d4Lap p false + d4Lap p true = 16 := by
+    unfold d4Lap d4K
+    rw [Fin.sum_univ_four, Fin.sum_univ_four]
+    simp only [Bool.false_eq_true, ↓reduceIte, add_zero, Real.cos_add_pi]
+    ring
+  have hu_eq : u true = -u false := by
+    rw [Fintype.sum_bool] at horth
+    unfold d4Q0 at horth
+    have hc : (((1 / Real.sqrt 2 : ℝ) : ℂ)) ≠ 0 := by
+      exact_mod_cast (show (1 / Real.sqrt 2 : ℝ) ≠ 0 by positivity)
+    have hsum0 : u true + u false = 0 := by
+      apply mul_left_cancel₀ hc
+      simpa [mul_add] using horth
+    exact eq_neg_of_add_eq_zero_left hsum0
+  have hnorm_eq : ‖u true‖ ^ 2 = ‖u false‖ ^ 2 := by rw [hu_eq, norm_neg]
+  rw [Fintype.sum_bool, Fintype.sum_bool, hnorm_eq]
+  nlinarith
+
+theorem d4_exact_intertwining_all_p (p : Fin 4 → ℝ) (t_w w_1 : ℝ) :
+    (∀ i : Bool × Fin 4, ∀ ℓ : Bool, ∑ j : Bool × Fin 4, d4DdStarD p i j * d4DMat p j ℓ = 0) ∧
+    (∀ α : Fin 4, ∀ ℓ : Bool,
+      ∑ j : Bool × Fin 4, d4Q1 p t_w w_1 α j * d4DMat p j ℓ =
+        ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4DCoarse p α * d4Q0 p ℓ) := by
+  have hdd : ∀ i : Bool × Fin 4, ∀ ℓ : Bool,
+      ∑ j : Bool × Fin 4, d4DdStarD p i j * d4DMat p j ℓ = 0 := by
+    intro ⟨ℓi, μ⟩ ℓ
+    rw [Fintype.sum_prod_type]
+    have hinner : ∀ ℓj : Bool,
+        ∑ ν : Fin 4, d4DdStarD p (ℓi, μ) (ℓj, ν) * d4DMat p (ℓj, ν) ℓ =
+          if ℓj = ℓ ∧ ℓi = ℓ then
+            (d4Lap p ℓ : ℂ) * d4D p ℓ μ -
+              d4D p ℓ μ * ∑ ν : Fin 4, starRingEnd ℂ (d4D p ℓ ν) * d4D p ℓ ν
+          else 0 := by
+      intro ℓj
+      by_cases h1 : ℓj = ℓ
+      · subst h1
+        by_cases h2 : ℓi = ℓj
+        · subst h2
+          simp only [d4DdStarD, d4DMat, ↓reduceIte, and_self]
+          simp_rw [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
+            Finset.mem_univ, mul_assoc, ← Finset.mul_sum]
+          simp only [↓reduceIte]
+        · simp only [d4DdStarD, d4DMat, h2, ↓reduceIte, zero_mul, Finset.sum_const_zero, and_false]
+      · simp only [d4DMat, h1, ↓reduceIte, mul_zero, Finset.sum_const_zero, false_and]
+    simp_rw [hinner]
+    refine Finset.sum_eq_zero fun ℓj _ => ?_
+    split_ifs with h
+    · rcases h with ⟨rfl, rfl⟩
+      rw [d4D_sum_normSq]; ring
+    · rfl
+  refine ⟨hdd, fun α ℓ => ?_⟩
+  have hstr : ∑ j : Bool × Fin 4, d4Q1Str p t_w α j * d4DMat p j ℓ =
+      ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4DCoarse p α * d4Q0 p ℓ := by
+    rw [Fintype.sum_prod_type]
+    have hreduce : ∀ ℓj : Bool,
+        ∑ ν : Fin 4, d4Q1Str p t_w α (ℓj, ν) * d4DMat p (ℓj, ν) ℓ =
+          if ℓj = ℓ then ∑ ν : Fin 4, d4Q1Str p t_w α (ℓ, ν) * d4D p ℓ ν else 0 := by
+      intro ℓj
+      by_cases h : ℓj = ℓ
+      · subst h; simp only [d4DMat, ↓reduceIte]
+      · simp only [d4DMat, h, ↓reduceIte, mul_zero, Finset.sum_const_zero]
+    simp_rw [hreduce, Finset.sum_ite_eq', Finset.mem_univ]
+    simp only [↓reduceIte, Fin.sum_univ_four]
+    match α with
+    | 0 =>
+      dsimp only [d4Q1Str, d4DCoarse, d4D]
+      have hz := d4Z_add_eq_coarse p ℓ 0 1
+      rw [← hz]; push_cast; ring
+    | 1 =>
+      dsimp only [d4Q1Str, d4DCoarse, d4D]
+      have hz := d4Z_add_eq_coarse p ℓ 1 2
+      rw [← hz]; push_cast; ring
+    | 2 =>
+      dsimp only [d4Q1Str, d4DCoarse, d4D]
+      have hz := d4Z_add_eq_coarse p ℓ 2 3
+      rw [← hz]; push_cast; ring
+    | 3 =>
+      dsimp only [d4Q1Str, d4DCoarse, d4D]
+      have hz := d4Z_sub_eq_coarse p ℓ 0 3
+      have hz3 : d4Z p ℓ 3 * (d4Z p ℓ 3)⁻¹ = 1 := mul_inv_cancel₀ (d4Z_ne_zero p ℓ 3)
+      rw [← hz]
+      simp only [zero_mul]
+      calc _ = ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4Q0 p ℓ *
+              (((t_w : ℂ) + ((1 - t_w : ℝ) : ℂ) * (d4Z p ℓ 3)⁻¹) * (d4Z p ℓ 0 - 1) -
+                (((1 - t_w : ℝ) : ℂ) + (t_w : ℂ) * d4Z p ℓ 0) * (d4Z p ℓ 3 * (d4Z p ℓ 3)⁻¹ - (d4Z p ℓ 3)⁻¹)) := by
+            ring
+        _ = ((1 / Real.sqrt 2 : ℝ) : ℂ) * (d4Z p ℓ 0 * (d4Z p ℓ 3)⁻¹ - 1) * d4Q0 p ℓ := by
+            rw [hz3]; push_cast; ring
+  have hfilt : ∑ j : Bool × Fin 4, d4Q1 p t_w w_1 α j * d4DMat p j ℓ =
+      ∑ j : Bool × Fin 4, d4Q1Str p t_w α j * d4DMat p j ℓ := by
+    unfold d4Q1
+    simp_rw [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum]
+    have hzero : ∑ j : Bool × Fin 4, (∑ i : Bool × Fin 4, d4Q1Str p t_w α i * d4DdStarD p i j) * d4DMat p j ℓ = 0 := by
+      simp_rw [Finset.sum_mul, mul_assoc]
+      rw [Finset.sum_comm]
+      refine Finset.sum_eq_zero fun i _ => ?_
+      rw [← Finset.mul_sum, hdd i ℓ, mul_zero]
+    rw [hzero, mul_zero, sub_zero]
+  rw [hfilt, hstr]
+
+theorem d4_coarse_gauge_invariance_all_p (p : Fin 4 → ℝ) (t_w w_1 κ : ℝ) (hκ : κ ≠ 0)
+    (C : (Bool × Fin 4) → (Bool × Fin 4) → ℂ)
+    (hC_inv : ∀ i : Bool × Fin 4,
+      ∑ j : Bool × Fin 4, C i j *
+        (∑ α : Fin 4, starRingEnd ℂ (d4Q1 p t_w w_1 α j) *
+          (∑ k : Bool × Fin 4, d4Q1 p t_w w_1 α k * (∑ ℓ : Bool, d4DMat p k ℓ * d4Q0 p ℓ))) =
+      ((κ : ℂ)⁻¹) * (∑ ℓ : Bool, d4DMat p i ℓ * d4Q0 p ℓ)) :
+    ∀ α : Fin 4,
+      ∑ β : Fin 4,
+        ((if α = β then (κ : ℂ) else 0) -
+          (κ : ℂ) ^ 2 * ∑ i : Bool × Fin 4, ∑ j : Bool × Fin 4,
+            d4Q1 p t_w w_1 α i * C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j)) *
+        d4DCoarse p β = 0 := by
+  intro α
+  have hint := (d4_exact_intertwining_all_p p t_w w_1).2
+  have hnorm : ∑ ℓ : Bool, d4Q0 p ℓ * starRingEnd ℂ (d4Q0 p ℓ) = 1 := by
+    have h1 := d4_q0_normSq_eq_one p
+    have h2 : ∀ ℓ : Bool, d4Q0 p ℓ * starRingEnd ℂ (d4Q0 p ℓ) = ((‖d4Q0 p ℓ‖ ^ 2 : ℝ) : ℂ) := by
+      intro ℓ; rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+    simp_rw [h2, ← Complex.ofReal_sum, h1, Complex.ofReal_one]
+  have hQ1v : ∀ β : Fin 4,
+      ∑ k : Bool × Fin 4, d4Q1 p t_w w_1 β k * (∑ ℓ : Bool, d4DMat p k ℓ * d4Q0 p ℓ) =
+        ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4DCoarse p β := by
+    intro β
+    have hswap : ∑ k : Bool × Fin 4, d4Q1 p t_w w_1 β k * (∑ ℓ : Bool, d4DMat p k ℓ * d4Q0 p ℓ) =
+        ∑ ℓ : Bool, (∑ k : Bool × Fin 4, d4Q1 p t_w w_1 β k * d4DMat p k ℓ) * d4Q0 p ℓ := by
+      simp_rw [Finset.mul_sum, Finset.sum_mul, mul_assoc]; exact Finset.sum_comm
+    rw [hswap]
+    simp_rw [hint β]
+    have hq0_conj : ∀ ℓ : Bool, d4Q0 p ℓ = starRingEnd ℂ (d4Q0 p ℓ) := by
+      intro ℓ; unfold d4Q0; exact (Complex.conj_ofReal _).symm
+    have hsum : ∑ ℓ : Bool, (((1 / Real.sqrt 2 : ℝ) : ℂ) * d4DCoarse p β * d4Q0 p ℓ) * d4Q0 p ℓ =
+        ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4DCoarse p β * ∑ ℓ : Bool, d4Q0 p ℓ * starRingEnd ℂ (d4Q0 p ℓ) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun ℓ _ => ?_
+      rw [← hq0_conj ℓ]; ring
+    rw [hsum, hnorm, mul_one]
+  have hC_d : ∀ i : Bool × Fin 4,
+      ((1 / Real.sqrt 2 : ℝ) : ℂ) *
+        (∑ β : Fin 4, ∑ j : Bool × Fin 4, C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j) * d4DCoarse p β) =
+      ((κ : ℂ)⁻¹) * (∑ ℓ : Bool, d4DMat p i ℓ * d4Q0 p ℓ) := by
+    intro i
+    have hlhs : ((1 / Real.sqrt 2 : ℝ) : ℂ) *
+        (∑ β : Fin 4, ∑ j : Bool × Fin 4, C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j) * d4DCoarse p β) =
+        ∑ j : Bool × Fin 4, C i j *
+          (∑ β : Fin 4, starRingEnd ℂ (d4Q1 p t_w w_1 β j) * (((1 / Real.sqrt 2 : ℝ) : ℂ) * d4DCoarse p β)) := by
+      rw [Finset.mul_sum]
+      conv_lhs => arg 2; ext β; rw [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun β _ => by ring
+    rw [hlhs]
+    simpa only [hQ1v] using hC_inv i
+  have hs2 : (((1 / Real.sqrt 2 : ℝ) : ℂ)) ≠ 0 := by
+    exact_mod_cast (show (1 / Real.sqrt 2 : ℝ) ≠ 0 by positivity)
+  have hκC : (κ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hκ
+  have hmain : ∑ β : Fin 4,
+      (∑ i : Bool × Fin 4, ∑ j : Bool × Fin 4,
+        d4Q1 p t_w w_1 α i * C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j)) * d4DCoarse p β =
+      ((κ : ℂ)⁻¹) * d4DCoarse p α := by
+    apply mul_left_cancel₀ hs2
+    have hrearr :
+        ((1 / Real.sqrt 2 : ℝ) : ℂ) *
+          (∑ β : Fin 4, (∑ i : Bool × Fin 4, ∑ j : Bool × Fin 4,
+            d4Q1 p t_w w_1 α i * C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j)) * d4DCoarse p β) =
+        ∑ i : Bool × Fin 4, d4Q1 p t_w w_1 α i *
+          (((1 / Real.sqrt 2 : ℝ) : ℂ) *
+            ∑ β : Fin 4, ∑ j : Bool × Fin 4, C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j) * d4DCoarse p β) := by
+      have h1 : ((1 / Real.sqrt 2 : ℝ) : ℂ) *
+          (∑ β : Fin 4, (∑ i : Bool × Fin 4, ∑ j : Bool × Fin 4,
+            d4Q1 p t_w w_1 α i * C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j)) * d4DCoarse p β) =
+          ∑ β : Fin 4, ∑ i : Bool × Fin 4, ∑ j : Bool × Fin 4,
+            d4Q1 p t_w w_1 α i * (((1 / Real.sqrt 2 : ℝ) : ℂ) *
+              (C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j) * d4DCoarse p β)) := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun β _ => ?_
+        rw [Finset.sum_mul, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Finset.sum_mul, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => by ring
+      rw [h1, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.mul_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun β _ => ?_
+      rw [Finset.mul_sum, Finset.mul_sum]
+    rw [hrearr]
+    simp_rw [hC_d]
+    have hpull : ∑ i : Bool × Fin 4, d4Q1 p t_w w_1 α i *
+        (((κ : ℂ)⁻¹) * (∑ ℓ : Bool, d4DMat p i ℓ * d4Q0 p ℓ)) =
+        ((κ : ℂ)⁻¹) * (∑ i : Bool × Fin 4, d4Q1 p t_w w_1 α i * (∑ ℓ : Bool, d4DMat p i ℓ * d4Q0 p ℓ)) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => by ring
+    rw [hpull, hQ1v α]; ring
+  simp_rw [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
+    Finset.mem_univ]
+  simp only [↓reduceIte]
+  have hpull2 : ∑ β : Fin 4, ((κ : ℂ) ^ 2 *
+      (∑ i : Bool × Fin 4, ∑ j : Bool × Fin 4,
+        d4Q1 p t_w w_1 α i * C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j))) * d4DCoarse p β =
+      (κ : ℂ) ^ 2 * ∑ β : Fin 4,
+        (∑ i : Bool × Fin 4, ∑ j : Bool × Fin 4,
+          d4Q1 p t_w w_1 α i * C i j * starRingEnd ℂ (d4Q1 p t_w w_1 β j)) * d4DCoarse p β := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun β _ => by ring
+  rw [hpull2, hmain]
+  field_simp [hκC]; ring
+
+def d4Step2K (q : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) : ℝ :=
+  match μ with
+  | 0 => q 0
+  | 1 => q 1 + if ℓ then Real.pi else 0
+  | 2 => q 2
+  | 3 => q 3 + if ℓ then Real.pi else 0
+
+def d4Step2Z (q : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) : ℂ :=
+  Complex.exp (Complex.I * (d4Step2K q ℓ μ : ℂ))
+
+def d4Step2D (q : Fin 4 → ℝ) (ℓ : Bool) (μ : Fin 4) : ℂ :=
+  d4Step2Z q ℓ μ - 1
+
+def d4Step2DCoarse (q : Fin 4 → ℝ) (α : Fin 4) : ℂ :=
+  match α with
+  | 0 => Complex.exp (Complex.I * (q 0 : ℂ)) - 1
+  | 1 => Complex.exp (Complex.I * ((-q 1 + q 2 + q 3 : ℝ) : ℂ)) - 1
+  | 2 => Complex.exp (Complex.I * (q 2 : ℂ)) - 1
+  | 3 => Complex.exp (Complex.I * ((-q 0 + q 1 + q 3 : ℝ) : ℂ)) - 1
+
+def d4Step2Lap (q : Fin 4 → ℝ) (ℓ : Bool) : ℝ :=
+  ∑ μ : Fin 4, (2 - 2 * Real.cos (d4Step2K q ℓ μ))
+
+def d4Step2Q0 (_q : Fin 4 → ℝ) (_ℓ : Bool) : ℂ :=
+  ((1 / Real.sqrt 2 : ℝ) : ℂ)
+
+def d4Step2Q1 (q : Fin 4 → ℝ) (α : Fin 4) (idx : Bool × Fin 4) : ℂ :=
+  let ℓ := idx.1
+  let ν := idx.2
+  let c : ℂ := ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4Step2Q0 q ℓ
+  let z0i := (d4Step2Z q ℓ 0)⁻¹
+  let z1 := d4Step2Z q ℓ 1; let z1i := (d4Step2Z q ℓ 1)⁻¹
+  let z2 := d4Step2Z q ℓ 2; let z3 := d4Step2Z q ℓ 3
+  let half : ℂ := ((1 / 2 : ℝ) : ℂ)
+  match α, ν with
+  | 0, 0 => c
+  | 1, 1 => -c * half * z1i * (1 + z3 * z2)
+  | 1, 2 => c * half * (z1i + z3)
+  | 1, 3 => c * half * (z1i * z2 + 1)
+  | 2, 2 => c
+  | 3, 0 => -c * half * z0i * (1 + z3 * z1)
+  | 3, 1 => c * half * (z0i + z3)
+  | 3, 3 => c * half * (z0i * z1 + 1)
+  | _, _ => 0
+
+def d4Step2DMat (q : Fin 4 → ℝ) (i : Bool × Fin 4) (ℓ : Bool) : ℂ :=
+  if i.1 = ℓ then d4Step2D q ℓ i.2 else 0
+
+theorem d4_step2_ghost_spectral_gap_ge_four (q : Fin 4 → ℝ) (u : Bool → ℂ)
+    (horth : ∑ ℓ : Bool, d4Step2Q0 q ℓ * u ℓ = 0) :
+    4 * ∑ ℓ : Bool, ‖u ℓ‖ ^ 2 ≤ ∑ ℓ : Bool, d4Step2Lap q ℓ * ‖u ℓ‖ ^ 2 := by
+  have hlap_ge : 8 ≤ d4Step2Lap q false + d4Step2Lap q true := by
+    unfold d4Step2Lap d4Step2K
+    rw [Fin.sum_univ_four, Fin.sum_univ_four]
+    simp only [Bool.false_eq_true, ↓reduceIte, add_zero, Real.cos_add_pi]
+    have hc0 : Real.cos (q 0) ≤ 1 := Real.cos_le_one _
+    have hc2 : Real.cos (q 2) ≤ 1 := Real.cos_le_one _
+    linarith
+  have hu_eq : u true = -u false := by
+    rw [Fintype.sum_bool] at horth
+    unfold d4Step2Q0 at horth
+    have hc : (((1 / Real.sqrt 2 : ℝ) : ℂ)) ≠ 0 := by
+      exact_mod_cast (show (1 / Real.sqrt 2 : ℝ) ≠ 0 by positivity)
+    have hsum0 : u true + u false = 0 := by
+      apply mul_left_cancel₀ hc
+      simpa [mul_add] using horth
+    exact eq_neg_of_add_eq_zero_left hsum0
+  have hnorm_eq : ‖u true‖ ^ 2 = ‖u false‖ ^ 2 := by rw [hu_eq, norm_neg]
+  rw [Fintype.sum_bool, Fintype.sum_bool, hnorm_eq]
+  have hnn : 0 ≤ ‖u false‖ ^ 2 := sq_nonneg _
+  nlinarith
+
+theorem d4_step2_exact_intertwining_all_q (q : Fin 4 → ℝ) :
+    ∀ α : Fin 4, ∀ ℓ : Bool,
+      ∑ j : Bool × Fin 4, d4Step2Q1 q α j * d4Step2DMat q j ℓ =
+        ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4Step2DCoarse q α * d4Step2Q0 q ℓ := by
+  intro α ℓ
+  rw [Fintype.sum_prod_type]
+  have hred : ∀ ℓj : Bool,
+      ∑ ν : Fin 4, d4Step2Q1 q α (ℓj, ν) * d4Step2DMat q (ℓj, ν) ℓ =
+        if ℓj = ℓ then ∑ ν : Fin 4, d4Step2Q1 q α (ℓ, ν) * d4Step2D q ℓ ν else 0 := by
+    intro ℓj
+    by_cases h : ℓj = ℓ
+    · subst h; simp only [d4Step2DMat, ↓reduceIte]
+    · simp only [d4Step2DMat, h, ↓reduceIte, mul_zero, Finset.sum_const_zero]
+  simp_rw [hred, Finset.sum_ite_eq', Finset.mem_univ]
+  simp only [↓reduceIte, Fin.sum_univ_four]
+  match α with
+  | 0 =>
+    dsimp only [d4Step2Q1, d4Step2DCoarse, d4Step2D, d4Step2Z, d4Step2K]
+    simp only [zero_mul]; ring
+  | 1 =>
+    dsimp only [d4Step2Q1, d4Step2DCoarse, d4Step2D]
+    have hz1 : d4Step2Z q ℓ 1 * (d4Step2Z q ℓ 1)⁻¹ = 1 :=
+      mul_inv_cancel₀ (Complex.exp_ne_zero _)
+    have hw1 : (d4Step2Z q ℓ 1)⁻¹ * d4Step2Z q ℓ 2 * d4Step2Z q ℓ 3 =
+        Complex.exp (Complex.I * ((-q 1 + q 2 + q 3 : ℝ) : ℂ)) := by
+      unfold d4Step2Z d4Step2K
+      rw [← Complex.exp_neg, ← Complex.exp_add, ← Complex.exp_add]
+      cases ℓ with
+      | false =>
+        simp only [Bool.false_eq_true, ↓reduceIte, add_zero, Complex.ofReal_add, Complex.ofReal_neg]
+        congr 1; ring
+      | true =>
+        simp only [↓reduceIte, Complex.ofReal_add, Complex.ofReal_neg]
+        congr 1; ring
+    rw [← hw1]
+    simp only [zero_mul]
+    calc _ = ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4Step2Q0 q ℓ * ((1 / 2 : ℝ) : ℂ) *
+            (-(1 + d4Step2Z q ℓ 3 * d4Step2Z q ℓ 2) * (d4Step2Z q ℓ 1 * (d4Step2Z q ℓ 1)⁻¹ - (d4Step2Z q ℓ 1)⁻¹) +
+              ((d4Step2Z q ℓ 1)⁻¹ + d4Step2Z q ℓ 3) * (d4Step2Z q ℓ 2 - 1) +
+              ((d4Step2Z q ℓ 1)⁻¹ * d4Step2Z q ℓ 2 + 1) * (d4Step2Z q ℓ 3 - 1)) := by ring
+      _ = ((1 / Real.sqrt 2 : ℝ) : ℂ) * ((d4Step2Z q ℓ 1)⁻¹ * d4Step2Z q ℓ 2 * d4Step2Z q ℓ 3 - 1) * d4Step2Q0 q ℓ := by
+          rw [hz1]; push_cast; ring
+  | 2 =>
+    dsimp only [d4Step2Q1, d4Step2DCoarse, d4Step2D, d4Step2Z, d4Step2K]
+    simp only [zero_mul]; ring
+  | 3 =>
+    dsimp only [d4Step2Q1, d4Step2DCoarse, d4Step2D]
+    have hz0 : d4Step2Z q ℓ 0 * (d4Step2Z q ℓ 0)⁻¹ = 1 :=
+      mul_inv_cancel₀ (Complex.exp_ne_zero _)
+    have hw3 : (d4Step2Z q ℓ 0)⁻¹ * d4Step2Z q ℓ 1 * d4Step2Z q ℓ 3 =
+        Complex.exp (Complex.I * ((-q 0 + q 1 + q 3 : ℝ) : ℂ)) := by
+      unfold d4Step2Z d4Step2K
+      rw [← Complex.exp_neg, ← Complex.exp_add, ← Complex.exp_add]
+      cases ℓ with
+      | false =>
+        simp only [Bool.false_eq_true, ↓reduceIte, add_zero, Complex.ofReal_add, Complex.ofReal_neg]
+        congr 1; ring
+      | true =>
+        simp only [↓reduceIte, Complex.ofReal_add, Complex.ofReal_neg]
+        have hsplit : -(Complex.I * (q 0 : ℂ)) + Complex.I * ((q 1 : ℂ) + (Real.pi : ℂ)) +
+            Complex.I * ((q 3 : ℂ) + (Real.pi : ℂ)) =
+            Complex.I * (-(q 0 : ℂ) + (q 1 : ℂ) + (q 3 : ℂ)) + (2 * Real.pi * Complex.I) := by ring
+        rw [hsplit, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+    rw [← hw3]
+    simp only [zero_mul]
+    calc _ = ((1 / Real.sqrt 2 : ℝ) : ℂ) * d4Step2Q0 q ℓ * ((1 / 2 : ℝ) : ℂ) *
+            (-(1 + d4Step2Z q ℓ 3 * d4Step2Z q ℓ 1) * (d4Step2Z q ℓ 0 * (d4Step2Z q ℓ 0)⁻¹ - (d4Step2Z q ℓ 0)⁻¹) +
+              ((d4Step2Z q ℓ 0)⁻¹ + d4Step2Z q ℓ 3) * (d4Step2Z q ℓ 1 - 1) +
+              ((d4Step2Z q ℓ 0)⁻¹ * d4Step2Z q ℓ 1 + 1) * (d4Step2Z q ℓ 3 - 1)) := by ring
+      _ = ((1 / Real.sqrt 2 : ℝ) : ℂ) * ((d4Step2Z q ℓ 0)⁻¹ * d4Step2Z q ℓ 1 * d4Step2Z q ℓ 3 - 1) * d4Step2Q0 q ℓ := by
+          rw [hz0]; push_cast; ring
+
+end D4SelfSimilarCycle4D
+
+section SU2EulerIBPAndAntisymmetry
+
+def dot3 (u v : Fin 3 → ℝ) : ℝ :=
+  u 0 * v 0 + u 1 * v 1 + u 2 * v 2
+
+def cross3 (u v : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
+
+def su2PlaqB2 (v₀ v₁ v₂ v₃ : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  fun a => cross3 v₀ v₁ a + cross3 v₂ v₃ a
+
+def su2PlaqV3 (v₀ v₁ v₂ v₃ : Fin 3 → ℝ) : ℝ :=
+  dot3 (fun a => v₀ a + v₁ a - v₂ a - v₃ a) (su2PlaqB2 v₀ v₁ v₂ v₃)
+
+def su2PlaqV3Grad (v₀ v₁ v₂ v₃ : Fin 3 → ℝ) (k : Fin 4) : Fin 3 → ℝ :=
+  match k with
+  | 0 => fun a => cross3 v₂ v₃ a - cross3 v₁ v₂ a - cross3 v₁ v₃ a
+  | 1 => fun a => cross3 v₂ v₃ a + cross3 v₀ v₂ a + cross3 v₀ v₃ a
+  | 2 => fun a => -(cross3 v₀ v₁ a) + cross3 v₃ v₀ a + cross3 v₃ v₁ a
+  | 3 => fun a => -(cross3 v₀ v₁ a) - cross3 v₂ v₀ a - cross3 v₂ v₁ a
+
+def crossMat3 (v : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![   0, -v 2,  v 1;
+      v 2,    0, -v 0;
+     -v 1,  v 0,    0]
+
+theorem su2_v3_euler_homogeneous_identity (v₀ v₁ v₂ v₃ : Fin 3 → ℝ) :
+    3 * su2PlaqV3 v₀ v₁ v₂ v₃ =
+      dot3 v₀ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 0) +
+      dot3 v₁ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 1) +
+      dot3 v₂ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 2) +
+      dot3 v₃ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 3) ∧
+    (∀ δ₀ δ₁ δ₂ δ₃ : Fin 3 → ℝ,
+      HasDerivAt
+        (fun t : ℝ => su2PlaqV3 (fun a => v₀ a + t * δ₀ a) (fun a => v₁ a + t * δ₁ a)
+                                (fun a => v₂ a + t * δ₂ a) (fun a => v₃ a + t * δ₃ a))
+        (dot3 δ₀ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 0) +
+         dot3 δ₁ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 1) +
+         dot3 δ₂ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 2) +
+         dot3 δ₃ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 3)) 0) := by
+  constructor
+  · unfold su2PlaqV3 su2PlaqV3Grad su2PlaqB2 dot3 cross3
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    ring
+  · intro δ₀ δ₁ δ₂ δ₃
+
+    let p0 : ℝ := su2PlaqV3 v₀ v₁ v₂ v₃
+    let p1 : ℝ :=
+      dot3 δ₀ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 0) + dot3 δ₁ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 1) +
+      dot3 δ₂ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 2) + dot3 δ₃ (su2PlaqV3Grad v₀ v₁ v₂ v₃ 3)
+    let p2 : ℝ :=
+      dot3 (fun a => v₀ a + v₁ a - v₂ a - v₃ a) (su2PlaqB2 δ₀ δ₁ δ₂ δ₃) +
+      dot3 (fun a => δ₀ a + δ₁ a - δ₂ a - δ₃ a)
+        (fun a => cross3 v₀ δ₁ a + cross3 δ₀ v₁ a + cross3 v₂ δ₃ a + cross3 δ₂ v₃ a)
+    let p3 : ℝ := su2PlaqV3 δ₀ δ₁ δ₂ δ₃
+    have hpoly : (fun t : ℝ => su2PlaqV3 (fun a => v₀ a + t * δ₀ a) (fun a => v₁ a + t * δ₁ a)
+                                         (fun a => v₂ a + t * δ₂ a) (fun a => v₃ a + t * δ₃ a)) =
+        (fun t : ℝ => p0 + p1 * t + p2 * t ^ 2 + p3 * t ^ 3) := by
+      funext t
+      dsimp only [p0, p1, p2, p3]
+      unfold su2PlaqV3 su2PlaqV3Grad su2PlaqB2 dot3 cross3
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      ring
+    rw [hpoly]
+    have hd : HasDerivAt (fun t : ℝ => p0 + p1 * t + p2 * t ^ 2 + p3 * t ^ 3)
+        (0 + p1 * 1 + p2 * (2 * 0 ^ 1) + p3 * (3 * 0 ^ 2)) 0 := by
+      exact (((hasDerivAt_const 0 p0).add ((hasDerivAt_id 0).const_mul p1)).add
+        ((hasDerivAt_pow 2 (0 : ℝ)).const_mul p2)).add ((hasDerivAt_pow 3 (0 : ℝ)).const_mul p3)
+    simpa using hd
+
+def su2PlaqV3HessColorBlock (v₀ v₁ v₂ v₃ : Fin 3 → ℝ) (j k : Fin 4) : Matrix (Fin 3) (Fin 3) ℝ :=
+  match j, k with
+  | 0, 1 => crossMat3 (fun a => v₂ a + v₃ a)
+  | 1, 0 => -crossMat3 (fun a => v₂ a + v₃ a)
+  | 0, 2 => crossMat3 (fun a => -v₁ a - v₃ a)
+  | 2, 0 => -crossMat3 (fun a => -v₁ a - v₃ a)
+  | 0, 3 => crossMat3 (fun a => v₂ a - v₁ a)
+  | 3, 0 => -crossMat3 (fun a => v₂ a - v₁ a)
+  | 1, 2 => crossMat3 (fun a => v₀ a - v₃ a)
+  | 2, 1 => -crossMat3 (fun a => v₀ a - v₃ a)
+  | 1, 3 => crossMat3 (fun a => v₀ a + v₂ a)
+  | 3, 1 => -crossMat3 (fun a => v₀ a + v₂ a)
+  | 2, 3 => crossMat3 (fun a => -v₀ a - v₁ a)
+  | 3, 2 => -crossMat3 (fun a => -v₀ a - v₁ a)
+  | _, _ => 0
+
+theorem su2_v3_laplacian_vanishes_identically (C : Fin 4 → Fin 4 → ℝ) (v₀ v₁ v₂ v₃ : Fin 3 → ℝ) :
+    ∑ j : Fin 4, ∑ k : Fin 4, C j k * Matrix.trace (su2PlaqV3HessColorBlock v₀ v₁ v₂ v₃ j k) = 0 := by
+  have htr : ∀ v : Fin 3 → ℝ, Matrix.trace (crossMat3 v) = 0 := by
+    intro v
+    simp [Matrix.trace, Matrix.diag, Fin.sum_univ_three, crossMat3]
+  refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun k _ => ?_
+  have hblk : Matrix.trace (su2PlaqV3HessColorBlock v₀ v₁ v₂ v₃ j k) = 0 := by
+    fin_cases j <;> fin_cases k <;>
+      simp [su2PlaqV3HessColorBlock, Matrix.trace_neg, Matrix.trace_zero, htr]
+  rw [hblk, mul_zero]
+
+end SU2EulerIBPAndAntisymmetry
+
+section BalabanNicolaiStability
+
+private lemma vecNorm3_nonneg_d4 (v : Fin 3 → ℝ) : 0 ≤ vecNorm3 v := Real.sqrt_nonneg _
+
+private lemma vecNorm3_sq_d4 (v : Fin 3 → ℝ) :
+    vecNorm3 v ^ 2 = v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 := by
+  unfold vecNorm3 vecDot3
+  rw [Real.sq_sqrt (by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2)])]
+  ring
+
+theorem exact_s3_bn_plaquette_lower_bound
+    (r ε_s : ℝ) (_hr0 : 0 ≤ r) (hr1 : r < 1) (hε0 : 0 < ε_s) (_hε1 : ε_s < 1)
+    (v₀ v₁ v₂ v₃ : Fin 3 → ℝ)
+    (h0 : vecNorm3 v₀ ≤ r) (h1 : vecNorm3 v₁ ≤ r)
+    (h2 : vecNorm3 v₂ ≤ r) (h3 : vecNorm3 v₃ ≤ r) :
+    let c_min := Real.sqrt (1 - r ^ 2)
+    let c_star := (1 + c_min) / 2
+    let δ := (1 - c_min) / 2
+    let q₀ := su2OfImVec v₀ (h0.trans hr1.le)
+    let q₁ := su2OfImVec v₁ (h1.trans hr1.le)
+    let q₂ := su2OfImVec v₂ (h2.trans hr1.le)
+    let q₃ := su2OfImVec v₃ (h3.trans hr1.le)
+    let U_p := q₀ * q₁ * q₂⁻¹ * q₃⁻¹
+    let X : Fin 3 → ℝ := fun a => c_star * (v₀ a + v₁ a - v₂ a - v₃ a) + su2PlaqB2 v₀ v₁ v₂ v₃ a
+    (1 - ε_s) * vecNorm3 X ^ 2 -
+        ((1 - ε_s) / ε_s) * (4 * δ ^ 2) *
+          (vecNorm3 v₀ ^ 2 + vecNorm3 v₁ ^ 2 + vecNorm3 v₂ ^ 2 + vecNorm3 v₃ ^ 2) ≤
+      2 * (1 - U_p.1 0) := by
+  intro c_min c_star δ q₀ q₁ q₂ q₃ U_p X
+  let s₀ := q₀.1 0; let s₁ := q₁.1 0; let s₂ := q₂.1 0; let s₃ := q₃.1 0
+  let R : Fin 3 → ℝ := fun a =>
+    (s₁ - c_star) * v₀ a + (s₀ - c_star) * v₁ a - (s₃ - c_star) * v₂ a - (s₂ - c_star) * v₃ a
+
+  have hge_XR : vecNorm3 (fun a => X a + R a) ^ 2 ≤ 2 * (1 - U_p.1 0) := by
+    set V : Fin 3 → ℝ := su2ImVec (q₀ * q₁) - su2ImVec (q₃ * q₂)
+    have hV_eq : V = fun a => X a + R a := by
+      have hIm_mul : ∀ p q : SU2,
+          su2ImVec (p * q) = (q.1 0) • su2ImVec p + (p.1 0) • su2ImVec q +
+            vecCross3 (su2ImVec p) (su2ImVec q) := fun p q => by
+        funext i; match i with
+        | 0 => change SU2.qmul p.1 q.1 1 = _; simp [SU2.qmul, su2ImVec, vecCross3]; ring
+        | 1 => change SU2.qmul p.1 q.1 2 = _; simp [SU2.qmul, su2ImVec, vecCross3]; ring
+        | 2 => change SU2.qmul p.1 q.1 3 = _; simp [SU2.qmul, su2ImVec, vecCross3]; ring
+      have hIm_of : ∀ (v : Fin 3 → ℝ) (hv : vecNorm3 v ≤ 1), su2ImVec (su2OfImVec v hv) = v := fun v hv => by
+        funext i; match i with
+        | 0 => rfl
+        | 1 => rfl
+        | 2 => rfl
+      dsimp only [V]
+      rw [hIm_mul q₀ q₁, hIm_mul q₃ q₂, hIm_of v₀ _, hIm_of v₁ _, hIm_of v₂ _, hIm_of v₃ _]
+      funext a
+      dsimp only [X, R, s₀, s₁, s₂, s₃, su2PlaqB2, cross3, vecCross3]
+      match a with
+      | 0 =>
+        simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero]
+        ring
+      | 1 =>
+        simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+          Matrix.cons_val_one, Matrix.cons_val_zero]
+        ring
+      | 2 =>
+        simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val]
+        ring
+    rw [← hV_eq, vecNorm3_sq_d4]
+    have hq01 : (q₀ * q₁).1 0 ^ 2 + (q₀ * q₁).1 1 ^ 2 + (q₀ * q₁).1 2 ^ 2 + (q₀ * q₁).1 3 ^ 2 = 1 :=
+      (q₀ * q₁).2
+    have hq32 : (q₃ * q₂).1 0 ^ 2 + (q₃ * q₂).1 1 ^ 2 + (q₃ * q₂).1 2 ^ 2 + (q₃ * q₂).1 3 ^ 2 = 1 :=
+      (q₃ * q₂).2
+    have hUp_eq : U_p = (q₀ * q₁) * (q₃ * q₂)⁻¹ := by dsimp only [U_p]; group
+    have hU0 : U_p.1 0 = (q₀ * q₁).1 0 * (q₃ * q₂).1 0 + (q₀ * q₁).1 1 * (q₃ * q₂).1 1 +
+        (q₀ * q₁).1 2 * (q₃ * q₂).1 2 + (q₀ * q₁).1 3 * (q₃ * q₂).1 3 := by
+      rw [hUp_eq]; change SU2.qmul (q₀ * q₁).1 (SU2.qconj (q₃ * q₂).1) 0 = _
+      simp only [SU2.qmul, SU2.qconj]; ring
+    rw [hU0]
+    dsimp only [V, su2ImVec]
+    simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    nlinarith [sq_nonneg ((q₀ * q₁).1 0 - (q₃ * q₂).1 0)]
+
+  have hyoung : (1 - ε_s) * vecNorm3 X ^ 2 - ((1 - ε_s) / ε_s) * vecNorm3 R ^ 2 ≤
+      vecNorm3 (fun a => X a + R a) ^ 2 := by
+    rw [vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4]
+    have hcomp : ∀ x y : ℝ, (1 - ε_s) * x ^ 2 - ((1 - ε_s) / ε_s) * y ^ 2 ≤ (x + y) ^ 2 := by
+      intro x y
+      have hsq : 0 ≤ (x * ε_s + y) ^ 2 / ε_s := by positivity
+      have hid : (x + y) ^ 2 - ((1 - ε_s) * x ^ 2 - ((1 - ε_s) / ε_s) * y ^ 2) =
+          (x * ε_s + y) ^ 2 / ε_s := by field_simp [hε0.ne']; ring
+      linarith
+    linarith [hcomp (X 0) (R 0), hcomp (X 1) (R 1), hcomp (X 2) (R 2)]
+
+  have hs_bound : ∀ (v : Fin 3 → ℝ) (hv : vecNorm3 v ≤ r),
+      |(su2OfImVec v (hv.trans hr1.le)).1 0 - c_star| ≤ δ := by
+    intro v hv
+    change |Real.sqrt (1 - vecDot3 v v) - c_star| ≤ δ
+    have hdot_eq : vecDot3 v v = vecNorm3 v ^ 2 := by
+      rw [vecNorm3_sq_d4]; unfold vecDot3; ring
+    have hlo : c_min ≤ Real.sqrt (1 - vecDot3 v v) :=
+      Real.sqrt_le_sqrt (by rw [hdot_eq]; nlinarith [vecNorm3_nonneg_d4 v])
+    have hhi : Real.sqrt (1 - vecDot3 v v) ≤ 1 :=
+      calc Real.sqrt (1 - vecDot3 v v)
+          ≤ Real.sqrt 1 := Real.sqrt_le_sqrt (by rw [hdot_eq]; nlinarith [vecNorm3_nonneg_d4 v])
+        _ = 1 := Real.sqrt_one
+    rw [abs_le]
+    dsimp only [c_star, δ]
+    constructor <;> linarith
+  have hR_le : vecNorm3 R ^ 2 ≤ 4 * δ ^ 2 * (vecNorm3 v₀ ^ 2 + vecNorm3 v₁ ^ 2 + vecNorm3 v₂ ^ 2 + vecNorm3 v₃ ^ 2) := by
+    rw [vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4]
+    have hcs4 : ∀ a b c d : ℝ, (a + b - c - d) ^ 2 ≤ 4 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) := by
+      intro a b c d
+      nlinarith [sq_nonneg (a - b), sq_nonneg (a + c), sq_nonneg (a + d),
+                 sq_nonneg (b + c), sq_nonneg (b + d), sq_nonneg (c - d)]
+    have hb0 : (s₀ - c_star) ^ 2 ≤ δ ^ 2 := by
+      have := hs_bound v₀ h0; rw [← sq_abs (s₀ - c_star)]
+      exact pow_le_pow_left₀ (abs_nonneg _) this 2
+    have hb1 : (s₁ - c_star) ^ 2 ≤ δ ^ 2 := by
+      have := hs_bound v₁ h1; rw [← sq_abs (s₁ - c_star)]
+      exact pow_le_pow_left₀ (abs_nonneg _) this 2
+    have hb2 : (s₂ - c_star) ^ 2 ≤ δ ^ 2 := by
+      have := hs_bound v₂ h2; rw [← sq_abs (s₂ - c_star)]
+      exact pow_le_pow_left₀ (abs_nonneg _) this 2
+    have hb3 : (s₃ - c_star) ^ 2 ≤ δ ^ 2 := by
+      have := hs_bound v₃ h3; rw [← sq_abs (s₃ - c_star)]
+      exact pow_le_pow_left₀ (abs_nonneg _) this 2
+    have hcoord : ∀ a : Fin 3,
+        R a ^ 2 ≤ 4 * δ ^ 2 * (v₀ a ^ 2 + v₁ a ^ 2 + v₂ a ^ 2 + v₃ a ^ 2) := by
+      intro a
+      dsimp only [R]
+      calc ((s₁ - c_star) * v₀ a + (s₀ - c_star) * v₁ a - (s₃ - c_star) * v₂ a - (s₂ - c_star) * v₃ a) ^ 2
+          ≤ 4 * (((s₁ - c_star) * v₀ a) ^ 2 + ((s₀ - c_star) * v₁ a) ^ 2 +
+                 ((s₃ - c_star) * v₂ a) ^ 2 + ((s₂ - c_star) * v₃ a) ^ 2) := hcs4 _ _ _ _
+        _ ≤ 4 * (δ ^ 2 * v₀ a ^ 2 + δ ^ 2 * v₁ a ^ 2 + δ ^ 2 * v₂ a ^ 2 + δ ^ 2 * v₃ a ^ 2) := by
+            have e0 : ((s₁ - c_star) * v₀ a) ^ 2 ≤ δ ^ 2 * v₀ a ^ 2 := by rw [mul_pow]; gcongr
+            have e1 : ((s₀ - c_star) * v₁ a) ^ 2 ≤ δ ^ 2 * v₁ a ^ 2 := by rw [mul_pow]; gcongr
+            have e2 : ((s₃ - c_star) * v₂ a) ^ 2 ≤ δ ^ 2 * v₂ a ^ 2 := by rw [mul_pow]; gcongr
+            have e3 : ((s₂ - c_star) * v₃ a) ^ 2 ≤ δ ^ 2 * v₃ a ^ 2 := by rw [mul_pow]; gcongr
+            linarith
+        _ = 4 * δ ^ 2 * (v₀ a ^ 2 + v₁ a ^ 2 + v₂ a ^ 2 + v₃ a ^ 2) := by ring
+    linarith [hcoord 0, hcoord 1, hcoord 2]
+  have hcoef_nn : 0 ≤ (1 - ε_s) / ε_s := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left hR_le hcoef_nn]
+
+theorem bn_cross_product_sq_and_frechet_bounds :
+    (∀ u v : Fin 3 → ℝ, vecNorm3 (cross3 u v) ^ 2 ≤ vecNorm3 u ^ 2 * vecNorm3 v ^ 2) ∧
+    (∀ v₀ v₁ v₂ v₃ : Fin 3 → ℝ,
+      vecNorm3 (su2PlaqB2 v₀ v₁ v₂ v₃) ^ 2 ≤
+        vecNorm3 v₀ ^ 4 + vecNorm3 v₁ ^ 4 + vecNorm3 v₂ ^ 4 + vecNorm3 v₃ ^ 4) ∧
+    (∀ (p_a : ℝ) (φ₀ φ₁ φ₂ φ₃ δ₀ δ₁ δ₂ δ₃ : Fin 3 → ℝ),
+      vecNorm3 φ₀ ≤ p_a → vecNorm3 φ₁ ≤ p_a → vecNorm3 φ₂ ≤ p_a → vecNorm3 φ₃ ≤ p_a →
+      vecNorm3 (fun a => cross3 δ₀ φ₁ a + cross3 φ₀ δ₁ a + cross3 δ₂ φ₃ a + cross3 φ₂ δ₃ a) ^ 2 ≤
+        4 * p_a ^ 2 * (vecNorm3 δ₀ ^ 2 + vecNorm3 δ₁ ^ 2 + vecNorm3 δ₂ ^ 2 + vecNorm3 δ₃ ^ 2)) := by
+  have hlag : ∀ u v : Fin 3 → ℝ, vecNorm3 (cross3 u v) ^ 2 ≤ vecNorm3 u ^ 2 * vecNorm3 v ^ 2 := by
+    intro u v
+    rw [vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4]
+    unfold cross3
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    nlinarith [sq_nonneg (u 0 * v 0 + u 1 * v 1 + u 2 * v 2)]
+  refine ⟨hlag, ?_, ?_⟩
+  · intro v₀ v₁ v₂ v₃
+    have h2 : vecNorm3 (su2PlaqB2 v₀ v₁ v₂ v₃) ^ 2 ≤
+        2 * (vecNorm3 (cross3 v₀ v₁) ^ 2 + vecNorm3 (cross3 v₂ v₃) ^ 2) := by
+      rw [vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4]
+      unfold su2PlaqB2
+      nlinarith [sq_nonneg (cross3 v₀ v₁ 0 - cross3 v₂ v₃ 0),
+                 sq_nonneg (cross3 v₀ v₁ 1 - cross3 v₂ v₃ 1),
+                 sq_nonneg (cross3 v₀ v₁ 2 - cross3 v₂ v₃ 2)]
+    have ham1 : 2 * (vecNorm3 v₀ ^ 2 * vecNorm3 v₁ ^ 2) ≤ vecNorm3 v₀ ^ 4 + vecNorm3 v₁ ^ 4 := by
+      nlinarith [sq_nonneg (vecNorm3 v₀ ^ 2 - vecNorm3 v₁ ^ 2)]
+    have ham2 : 2 * (vecNorm3 v₂ ^ 2 * vecNorm3 v₃ ^ 2) ≤ vecNorm3 v₂ ^ 4 + vecNorm3 v₃ ^ 4 := by
+      nlinarith [sq_nonneg (vecNorm3 v₂ ^ 2 - vecNorm3 v₃ ^ 2)]
+    linarith [hlag v₀ v₁, hlag v₂ v₃]
+  · intro p_a φ₀ φ₁ φ₂ φ₃ δ₀ δ₁ δ₂ δ₃ h0 h1 h2 h3
+    have h4 : vecNorm3 (fun a => cross3 δ₀ φ₁ a + cross3 φ₀ δ₁ a + cross3 δ₂ φ₃ a + cross3 φ₂ δ₃ a) ^ 2 ≤
+        4 * (vecNorm3 (cross3 δ₀ φ₁) ^ 2 + vecNorm3 (cross3 φ₀ δ₁) ^ 2 +
+             vecNorm3 (cross3 δ₂ φ₃) ^ 2 + vecNorm3 (cross3 φ₂ δ₃) ^ 2) := by
+      rw [vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4, vecNorm3_sq_d4]
+      have hc : ∀ a b c d : ℝ, (a + b + c + d) ^ 2 ≤ 4 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) := by
+        intro a b c d
+        nlinarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (a - d),
+                   sq_nonneg (b - c), sq_nonneg (b - d), sq_nonneg (c - d)]
+      linarith [hc (cross3 δ₀ φ₁ 0) (cross3 φ₀ δ₁ 0) (cross3 δ₂ φ₃ 0) (cross3 φ₂ δ₃ 0),
+                hc (cross3 δ₀ φ₁ 1) (cross3 φ₀ δ₁ 1) (cross3 δ₂ φ₃ 1) (cross3 φ₂ δ₃ 1),
+                hc (cross3 δ₀ φ₁ 2) (cross3 φ₀ δ₁ 2) (cross3 δ₂ φ₃ 2) (cross3 φ₂ δ₃ 2)]
+    have hs0 : vecNorm3 φ₀ ^ 2 ≤ p_a ^ 2 := pow_le_pow_left₀ (vecNorm3_nonneg_d4 _) h0 2
+    have hs1 : vecNorm3 φ₁ ^ 2 ≤ p_a ^ 2 := pow_le_pow_left₀ (vecNorm3_nonneg_d4 _) h1 2
+    have hs2 : vecNorm3 φ₂ ^ 2 ≤ p_a ^ 2 := pow_le_pow_left₀ (vecNorm3_nonneg_d4 _) h2 2
+    have hs3 : vecNorm3 φ₃ ^ 2 ≤ p_a ^ 2 := pow_le_pow_left₀ (vecNorm3_nonneg_d4 _) h3 2
+    have e0 : vecNorm3 (cross3 δ₀ φ₁) ^ 2 ≤ p_a ^ 2 * vecNorm3 δ₀ ^ 2 := by
+      have := hlag δ₀ φ₁; nlinarith [sq_nonneg (vecNorm3 δ₀)]
+    have e1 : vecNorm3 (cross3 φ₀ δ₁) ^ 2 ≤ p_a ^ 2 * vecNorm3 δ₁ ^ 2 := by
+      have := hlag φ₀ δ₁; nlinarith [sq_nonneg (vecNorm3 δ₁)]
+    have e2 : vecNorm3 (cross3 δ₂ φ₃) ^ 2 ≤ p_a ^ 2 * vecNorm3 δ₂ ^ 2 := by
+      have := hlag δ₂ φ₃; nlinarith [sq_nonneg (vecNorm3 δ₂)]
+    have e3 : vecNorm3 (cross3 φ₂ δ₃) ^ 2 ≤ p_a ^ 2 * vecNorm3 δ₃ ^ 2 := by
+      have := hlag φ₂ δ₃; nlinarith [sq_nonneg (vecNorm3 δ₃)]
+    linarith
+
+theorem bn_global_diffeomorphism_injectivity {E : Type*} [SeminormedAddCommGroup E]
+    (Ω : Set E) (g : E → E) (ρ : ℝ) (hρ : ρ < 1)
+    (hlip : ∀ x ∈ Ω, ∀ y ∈ Ω, ‖g x - g y‖ ≤ ρ * ‖x - y‖) :
+    (∀ x ∈ Ω, ∀ y ∈ Ω, (1 - ρ) * ‖x - y‖ ≤ ‖(x + g x) - (y + g y)‖) ∧
+    (∀ x ∈ Ω, ∀ y ∈ Ω, (x + g x) = (y + g y) → ‖x - y‖ = 0) := by
+  have hbi : ∀ x ∈ Ω, ∀ y ∈ Ω, (1 - ρ) * ‖x - y‖ ≤ ‖(x + g x) - (y + g y)‖ := by
+    intro x hx y hy
+    have htri : ‖x - y‖ - ‖g x - g y‖ ≤ ‖(x + g x) - (y + g y)‖ := by
+      have heq : (x + g x) - (y + g y) = (x - y) + (g x - g y) := by abel
+      rw [heq]
+      have heq2 : (x - y) + (g x - g y) + (-(g x - g y)) = x - y := by abel
+      have h1 : ‖x - y‖ ≤ ‖(x - y) + (g x - g y)‖ + ‖-(g x - g y)‖ := by
+        calc ‖x - y‖ = ‖((x - y) + (g x - g y)) + (-(g x - g y))‖ := by rw [heq2]
+          _ ≤ ‖(x - y) + (g x - g y)‖ + ‖-(g x - g y)‖ := norm_add_le _ _
+      rw [norm_neg] at h1
+      linarith
+    linarith [hlip x hx y hy]
+  refine ⟨hbi, fun x hx y hy heq => ?_⟩
+  have hle := hbi x hx y hy
+  rw [heq, sub_self, norm_zero] at hle
+  have h1 : 0 < 1 - ρ := by linarith
+  have h2 : ‖x - y‖ ≤ 0 := nonpos_of_mul_nonpos_right hle h1
+  exact le_antisymm h2 (norm_nonneg _)
+
+theorem bn_cross_mat_trace_zero_and_frob (u v : Fin 3 → ℝ) :
+    Matrix.trace (crossMat3 v) = 0 ∧
+    Matrix.trace ((crossMat3 u)ᵀ * crossMat3 v) = 2 * dot3 u v := by
+  constructor
+  · simp [Matrix.trace, Matrix.diag, Fin.sum_univ_three, crossMat3]
+  · simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_three, Matrix.mul_apply,
+      Matrix.transpose_apply, crossMat3, dot3, Matrix.of_apply,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    ring
+
+theorem bn_sharp_log_one_add_bound (ρ : ℝ) (hρ0 : 0 < ρ) (hρ1 : ρ < 1) :
+    ∀ z : ℂ, ‖z‖ ≤ ρ →
+      ‖Complex.log (1 + z) - z‖ ≤ ((-Real.log (1 - ρ) - ρ) / ρ ^ 2) * ‖z‖ ^ 2 := by
+  intro z hz
+  have hre_pos : 0 < (1 + z).re := by
+    have h1 : |z.re| ≤ ‖z‖ := Complex.abs_re_le_norm z
+    have h2 : -ρ ≤ z.re := by linarith [(abs_le.mp h1).1]
+    simp only [Complex.add_re, Complex.one_re]; linarith
+  have hslit : 1 + z ∈ Complex.slitPlane := Or.inl hre_pos
+  have hlog := Complex.log_eq_integral hslit
+  have hcont1 : ContinuousOn (fun t : ℝ => (1 + t • z)⁻¹) (Set.uIcc 0 1) := by
+    rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)]
+    exact Complex.continuousOn_one_add_mul_inv hslit
+  have hint1 : IntervalIntegrable (fun t : ℝ => (1 + t • z)⁻¹) MeasureTheory.volume 0 1 :=
+    hcont1.intervalIntegrable
+  have hsub_eq : Complex.log (1 + z) - z =
+      -(z ^ 2) * ∫ t in (0 : ℝ)..1, (t : ℂ) * (1 + t • z)⁻¹ := by
+    rw [hlog]
+    have h1 : z * (∫ t in (0 : ℝ)..1, (1 + t • z)⁻¹) - z =
+        z * ((∫ t in (0 : ℝ)..1, (1 + t • z)⁻¹) - ∫ _ in (0 : ℝ)..1, (1 : ℂ)) := by
+      simp [intervalIntegral.integral_const]; ring
+    rw [h1, ← intervalIntegral.integral_sub hint1 intervalIntegrable_const]
+    have hpoint : ∀ t ∈ Set.uIcc (0 : ℝ) 1,
+        (1 + t • z)⁻¹ - 1 = (-z) * ((t : ℂ) * (1 + t • z)⁻¹) := by
+      intro t ht
+      rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] at ht
+      have hne : (1 : ℂ) + t • z ≠ 0 := by
+        have hr : 0 < (1 + t • z).re := by
+          have h1 : |z.re| ≤ ‖z‖ := Complex.abs_re_le_norm z
+          have h2 : -ρ ≤ z.re := by linarith [(abs_le.mp h1).1]
+          simp only [Complex.add_re, Complex.one_re, Complex.real_smul, Complex.mul_re,
+            Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+          nlinarith [ht.1, ht.2]
+        intro h0; rw [h0] at hr; simp at hr
+      rw [Complex.real_smul] at hne ⊢
+      field_simp [hne]; ring
+    rw [intervalIntegral.integral_congr hpoint, intervalIntegral.integral_const_mul]
+    ring
+  have hcont_rhs : ContinuousOn (fun t : ℝ => t / (1 - ρ * t)) (Set.uIcc 0 1) := by
+    rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)]
+    refine continuousOn_id.div (continuousOn_const.sub (continuousOn_const.mul continuousOn_id)) ?_
+    intro t ht; nlinarith [ht.1, ht.2]
+  have hnorm_int : ‖∫ t in (0 : ℝ)..1, (t : ℂ) * (1 + t • z)⁻¹‖ ≤
+      ∫ t in (0 : ℝ)..1, t / (1 - ρ * t) := by
+    refine intervalIntegral.norm_integral_le_of_norm_le (by norm_num)
+      (Filter.Eventually.of_forall fun t ht => ?_) hcont_rhs.intervalIntegrable
+    have ht0 : 0 ≤ t := ht.1.le
+    have ht1 : t ≤ 1 := ht.2
+    have hden_pos : 0 < 1 - ρ * t := by nlinarith
+    have hlb : 1 - ρ * t ≤ ‖1 + t • z‖ := by
+      have htri : ‖(1 : ℂ)‖ - ‖t • z‖ ≤ ‖1 + t • z‖ := by
+        have h := norm_add_le (1 + t • z) (-(t • z))
+        rw [add_neg_cancel_right, norm_neg] at h; linarith
+      rw [norm_one, norm_smul, Real.norm_of_nonneg ht0] at htri
+      nlinarith
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht0, norm_inv, div_eq_mul_inv]
+    exact mul_le_mul_of_nonneg_left (inv_anti₀ hden_pos hlb) ht0
+  have hftc : ∫ t in (0 : ℝ)..1, t / (1 - ρ * t) = (-Real.log (1 - ρ) - ρ) / ρ ^ 2 := by
+    let F : ℝ → ℝ := fun t => (-Real.log (1 - ρ * t) - ρ * t) / ρ ^ 2
+    have hderiv : ∀ t ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt F (t / (1 - ρ * t)) t := by
+      intro t ht
+      rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] at ht
+      have hpos : 0 < 1 - ρ * t := by nlinarith [ht.1, ht.2]
+      have hd0 : HasDerivAt (fun s : ℝ => ρ * s) ρ t := by
+        simpa using (hasDerivAt_id t).const_mul ρ
+      have hd1 : HasDerivAt (fun s : ℝ => 1 - ρ * s) (-ρ) t := hd0.const_sub 1
+      have hd2 : HasDerivAt (fun s : ℝ => -Real.log (1 - ρ * s)) (-(-ρ / (1 - ρ * t))) t :=
+        (hd1.log hpos.ne').neg
+      have hd3 : HasDerivAt (fun s : ℝ => -Real.log (1 - ρ * s) - ρ * s)
+          (-(-ρ / (1 - ρ * t)) - ρ) t := hd2.sub hd0
+      have hd4 := hd3.div_const (ρ ^ 2)
+      have heq : (-(-ρ / (1 - ρ * t)) - ρ) / ρ ^ 2 = t / (1 - ρ * t) := by
+        field_simp [hρ0.ne', hpos.ne']; ring
+      rwa [heq] at hd4
+    have heval := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont_rhs.intervalIntegrable
+    have hF0 : F 0 = 0 := by simp [F]
+    have hF1 : F 1 = (-Real.log (1 - ρ) - ρ) / ρ ^ 2 := by simp [F]
+    rw [heval, hF1, hF0, sub_zero]
+  rw [hsub_eq, norm_mul, norm_neg, norm_pow, mul_comm]
+  rw [hftc] at hnorm_int
+  exact mul_le_mul_of_nonneg_right hnorm_int (sq_nonneg _)
+
+theorem bn_sharp_traceless_logdet_bound {ι : Type*} (ρ : ℝ) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
+    (s : Finset ι) (lam : ι → ℂ)
+    (hsum0 : ∑ i ∈ s, lam i = 0)
+    (hbound : ∀ i ∈ s, ‖lam i‖ ≤ ρ) :
+    -(∑ i ∈ s, (Complex.log (1 + lam i)).re) ≤
+      ((-Real.log (1 - ρ) - ρ) / ρ ^ 2) * ∑ i ∈ s, ‖lam i‖ ^ 2 := by
+  have hsingle := bn_sharp_log_one_add_bound ρ hρ0 hρ1
+  have hre0 : ∑ i ∈ s, (lam i).re = 0 := by
+    have h := congrArg Complex.re hsum0
+    simpa [Complex.zero_re] using h
+  have hrew : -(∑ i ∈ s, (Complex.log (1 + lam i)).re) =
+      ∑ i ∈ s, -(Complex.log (1 + lam i) - lam i).re := by
+    simp only [Complex.sub_re, neg_sub]
+    rw [Finset.sum_sub_distrib, hre0, zero_sub]
+  rw [hrew, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i hi => ?_
+  calc -(Complex.log (1 + lam i) - lam i).re
+      ≤ |(Complex.log (1 + lam i) - lam i).re| := neg_le_abs _
+    _ ≤ ‖Complex.log (1 + lam i) - lam i‖ := Complex.abs_re_le_norm _
+    _ ≤ ((-Real.log (1 - ρ) - ρ) / ρ ^ 2) * ‖lam i‖ ^ 2 := hsingle (lam i) (hbound i hi)
+
+theorem bn_strict_q2_completion_of_square
+    (l₀ l_use θ γ_c nd nb ip : ℝ)
+    (hsp : 0 < 2 * l₀ - 1 - l_use) (hip : |ip| ≤ nd * nb) :
+    let l₂ := 2 * l₀ - 1
+    let l_spare := l₂ - l_use
+    let b₂_ex := θ ^ 2 * γ_c / 2 - l₀ + (2 * l₀ - θ) ^ 2 / (2 * l_spare)
+    (l_use / 2) * nd ^ 2 + θ * ip + (θ ^ 2 * γ_c / 2) * nb ^ 2 - b₂_ex * nb ^ 2 ≤
+      (l₂ / 2) * nd ^ 2 + (2 * l₀) * ip + l₀ * nb ^ 2 := by
+  intro l₂ l_spare b₂_ex
+  have hsp' : 0 < l_spare := hsp
+  have h1 : -(2 * l₀ - θ) * ip ≤ (l_spare / 2) * nd ^ 2 + ((2 * l₀ - θ) ^ 2 / (2 * l_spare)) * nb ^ 2 := by
+    have hprod : -(2 * l₀ - θ) * ip ≤ |2 * l₀ - θ| * (nd * nb) := by
+      calc -(2 * l₀ - θ) * ip ≤ |-(2 * l₀ - θ) * ip| := le_abs_self _
+        _ = |2 * l₀ - θ| * |ip| := by rw [abs_mul, abs_neg]
+        _ ≤ |2 * l₀ - θ| * (nd * nb) := mul_le_mul_of_nonneg_left hip (abs_nonneg _)
+    have hsq : 0 ≤ (l_spare * nd - |2 * l₀ - θ| * nb) ^ 2 / (2 * l_spare) := by positivity
+    have hid : (l_spare / 2) * nd ^ 2 + ((2 * l₀ - θ) ^ 2 / (2 * l_spare)) * nb ^ 2 -
+        |2 * l₀ - θ| * (nd * nb) = (l_spare * nd - |2 * l₀ - θ| * nb) ^ 2 / (2 * l_spare) := by
+      have hab : |2 * l₀ - θ| ^ 2 = (2 * l₀ - θ) ^ 2 := sq_abs _
+      field_simp [hsp'.ne']; nlinarith [hab]
+    linarith
+  dsimp only [l₂, l_spare, b₂_ex] at h1 ⊢
+  linarith
+
+end BalabanNicolaiStability
+
+section D4Beta8MultistepUVRG
+
+private lemma neg_log_one_sub_bounds_d4 {x : ℝ} (_hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
+    x ≤ -Real.log (1 - x) ∧ -Real.log (1 - x) ≤ x + 2 * x ^ 2 := by
+  have h1x : 0 < 1 - x := by linarith
+  constructor
+  · have h := Real.log_le_sub_one_of_pos h1x
+    linarith
+  · have h := Real.log_le_sub_one_of_pos (show 0 < (1 - x)⁻¹ by positivity)
+    rw [Real.log_inv] at h
+    have halg : (1 - x)⁻¹ - 1 ≤ x + 2 * x ^ 2 := by
+      have hdiff : x + 2 * x ^ 2 - ((1 - x)⁻¹ - 1) = (x ^ 2 * (1 - 2 * x)) / (1 - x) := by
+        field_simp [h1x.ne']; ring
+      have hnn : 0 ≤ (x ^ 2 * (1 - 2 * x)) / (1 - x) := by
+        exact div_nonneg (mul_nonneg (sq_nonneg x) (by linarith)) h1x.le
+      linarith
+    linarith
+
+private lemma sum_inv_sq_linear_le_d4 {a d : ℝ} (ha : 0 < a) (hd : 0 < d) (N : ℕ) :
+    ∑ j ∈ Finset.range N, 1 / (a + d * (j : ℝ)) ^ 2 ≤ 1 / a ^ 2 + 1 / (d * a) := by
+  cases N with
+  | zero => simp; positivity
+  | succ m =>
+    have hsplit : ∑ j ∈ Finset.range (m + 1), 1 / (a + d * (j : ℝ)) ^ 2 =
+        1 / a ^ 2 + ∑ j ∈ Finset.range m, 1 / (a + d * ((j + 1 : ℕ) : ℝ)) ^ 2 := by
+      rw [Finset.sum_range_succ']; simp [add_comm]
+    rw [hsplit]
+    have htele : ∑ j ∈ Finset.range m, 1 / (a + d * ((j + 1 : ℕ) : ℝ)) ^ 2 ≤ 1 / (d * a) := by
+      have hterm : ∀ j : ℕ, 1 / (a + d * ((j + 1 : ℕ) : ℝ)) ^ 2 ≤
+          (1 / d) * (1 / (a + d * (j : ℝ)) - 1 / (a + d * ((j + 1 : ℕ) : ℝ))) := by
+        intro j
+        have hpos0 : 0 < a + d * (j : ℝ) := by positivity
+        have hpos1 : 0 < a + d * ((j + 1 : ℕ) : ℝ) := by positivity
+        have hle : a + d * (j : ℝ) ≤ a + d * ((j + 1 : ℕ) : ℝ) := by push_cast; linarith
+        have hdiff : (1 / d) * (1 / (a + d * (j : ℝ)) - 1 / (a + d * ((j + 1 : ℕ) : ℝ))) =
+            1 / ((a + d * (j : ℝ)) * (a + d * ((j + 1 : ℕ) : ℝ))) := by
+          push_cast; field_simp [hd.ne', hpos0.ne', hpos1.ne']; ring
+        rw [hdiff]
+        exact one_div_le_one_div_of_le (by positivity) (by nlinarith)
+      calc ∑ j ∈ Finset.range m, 1 / (a + d * ((j + 1 : ℕ) : ℝ)) ^ 2
+          ≤ ∑ j ∈ Finset.range m, (1 / d) * (1 / (a + d * (j : ℝ)) - 1 / (a + d * ((j + 1 : ℕ) : ℝ))) :=
+            Finset.sum_le_sum fun j _ => hterm j
+        _ = (1 / d) * ∑ j ∈ Finset.range m, (1 / (a + d * (j : ℝ)) - 1 / (a + d * ((j + 1 : ℕ) : ℝ))) := by
+            rw [← Finset.mul_sum]
+        _ = (1 / d) * (1 / a - 1 / (a + d * (m : ℝ))) := by
+            congr 1
+            have h := Finset.sum_range_sub' (fun j : ℕ => 1 / (a + d * (j : ℝ))) m
+            simpa using h
+        _ ≤ (1 / d) * (1 / a) := by
+            refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+            linarith [show (0 : ℝ) ≤ 1 / (a + d * (m : ℝ)) by positivity]
+        _ = 1 / (d * a) := by ring
+    linarith
+
+end D4Beta8MultistepUVRG
+
+section Item5D4Beta8Master
+
+end Item5D4Beta8Master
+
+end YMMassGap.FrontierVerified

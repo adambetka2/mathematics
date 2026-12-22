@@ -1,2 +1,0 @@
-Matrix comparison after Airy, angular and Wick checks: gap > 628416033/2478440000 > 0.2535
-32 monomials in 18 error comparisons satisfy the stated powers of epsilon.

@@ -41,26 +41,26 @@ path = ".lake/downstream/mathlib4"
 [[lean_lib]]
 name = "Gromov"
 roots = ["Gromov"]
-srcDir = "results/gromov-77-microflexibility/lean"
+srcDir = "conjectures/partial/gromov-77-microflexibility/lean"
 
 [[lean_lib]]
 name = "Curved"
-srcDir = "results/gromov-42-curved-targets/lean"
+srcDir = "conjectures/partial/gromov-42-curved-targets/lean"
 roots = ["Gromov.Curved"]
 
 [[lean_lib]]
 name = "Rigidity"
-srcDir = "results/gromov-76-cartan-rigidity/lean"
+srcDir = "conjectures/partial/gromov-76-cartan-rigidity/lean"
 roots = ["Gromov.Rigidity"]
 
 [[lean_lib]]
 name = "Multiplicity"
-srcDir = "results/gromov-77-multiplicity/lean"
+srcDir = "conjectures/partial/gromov-77-multiplicity/lean"
 roots = ["Gromov.Freedom"]
 
 [[lean_lib]]
 name = "Openness"
-srcDir = "results/de-leo-smooth-openness/lean"
+srcDir = "conjectures/partial/de-leo-smooth-openness/lean"
 roots = [
   "Gromov.Advance", "Gromov.Balance", "Gromov.Colors", "Gromov.Control",
   "Gromov.Cut", "Gromov.ExactResult", "Gromov.Frequency", "Gromov.Gauge",
@@ -73,7 +73,7 @@ roots = [
 
 [[lean_lib]]
 name = "Methods"
-srcDir = "methods/lean"
+srcDir = "frameworks/methods/lean"
 roots = [
   "Gromov.TheoryResult", "Gromov.Unification", "Gromov.Bendings", "Gromov.Avoid",
   "Gromov.Conormal", "Gromov.Dimensions", "Gromov.Extension", "Gromov.Multiplier",
@@ -82,512 +82,506 @@ roots = [
 
 [[lean_lib]]
 name = "CurvedNonlinear"
-srcDir = "results/gromov-42-smooth-targets/lean"
+srcDir = "conjectures/partial/gromov-42-smooth-targets/lean"
 roots = ["Gromov.CurvedNonlinear"]
 
 [[lean_lib]]
 name = "LorentzianLifting"
-srcDir = "results/gromov-lorentzian-lifting/lean"
+srcDir = "conjectures/partial/gromov-lorentzian-lifting/lean"
 roots = ["Gromov.Lorentz"]
 
 [[lean_lib]]
 name = "EqualMetrics"
-srcDir = "results/gromov-78-equal-metrics/lean"
+srcDir = "conjectures/partial/gromov-78-equal-metrics/lean"
 roots = ["Gromov.EqualMetrics"]
 
 [[lean_lib]]
 name = "PhysicsConstraints"
-srcDir = "constraints/lean"
+srcDir = "frameworks/constraints/lean"
 roots = ["Gromov.Physics"]
 
 [[lean_lib]]
 name = "LocalDecomp"
-srcDir = "results/gromov-local-embeddings/lean"
+srcDir = "conjectures/partial/gromov-local-embeddings/lean"
 roots = ["Gromov.LocalDecomp"]
 
 [[lean_lib]]
 name = "HigherOrderPDE"
-srcDir = "results/gromov-higher-order-pde/lean"
+srcDir = "conjectures/partial/gromov-higher-order-pde/lean"
 roots = ["HigherOrderPDE"]
 
 [[lean_lib]]
 name = "YMMassGap"
-srcDir = "ym/lean"
+srcDir = "yang-mills/lean"
 roots = ["MassGap"]
 
 [[lean_lib]]
 name = "Quantum"
-srcDir = "quantum/lean"
+srcDir = "yang-mills/quantum/lean"
 roots = ["Gromov.Quantum"]
 
 [[lean_lib]]
 name = "DPColoring"
-srcDir = "results/kaul-mudrock-dp-coloring/lean"
+srcDir = "conjectures/solved/kaul-mudrock-dp-coloring/lean"
 roots = ["DPColoring"]
 
 [[lean_lib]]
 name = "YMMain"
-srcDir = "ym/main"
+srcDir = "yang-mills/statement"
 roots = ["Local", "Routes"]
 
 [[lean_lib]]
 name = "Results"
-srcDir = "results"
+srcDir = "lean"
 roots = ["All"]
 globs = ["All"]
 
 [[lean_lib]]
 name = "AmbientDiffeomorphisms"
-srcDir = "results/gromov-33-ambient-diffeomorphisms/lean"
+srcDir = "conjectures/partial/gromov-33-ambient-diffeomorphisms/lean"
 roots = ["AmbientDiffeomorphisms"]
 globs = ["AmbientDiffeomorphisms.+"]
 
 [[lean_lib]]
 name = "AnalyticImmersions"
-srcDir = "results/gromov-2-analytic-parallelizable/lean"
+srcDir = "conjectures/partial/gromov-2-analytic-parallelizable/lean"
 roots = ["AnalyticImmersions"]
 globs = ["AnalyticImmersions.+"]
 
 [[lean_lib]]
 name = "AnalyticTargets"
-srcDir = "results/gromov-42-cocompact-analytic-targets/lean"
+srcDir = "conjectures/partial/gromov-42-cocompact-analytic-targets/lean"
 roots = ["AnalyticTargets"]
 globs = ["AnalyticTargets.+"]
 
 [[lean_lib]]
 name = "Analyticity"
-srcDir = "results/gromov-81a-automatic-analyticity/lean"
+srcDir = "conjectures/partial/gromov-81a-automatic-analyticity/lean"
 roots = ["Analyticity"]
 globs = ["Analyticity.+"]
 
 [[lean_lib]]
 name = "AreaQuantifier"
-srcDir = "results/chatterjee-4-1-area-quantifier/lean"
+srcDir = "yang-mills/proofs/chatterjee-4-1-area-quantifier/lean"
 roots = ["AreaQuantifier"]
 globs = ["AreaQuantifier.+"]
 
 [[lean_lib]]
 name = "CasimirScaling"
-srcDir = "results/hong-glueball-casimir-scaling/lean"
+srcDir = "yang-mills/proofs/hong-glueball-casimir-scaling/lean"
 roots = ["CasimirScaling"]
 globs = ["CasimirScaling.+"]
 
 [[lean_lib]]
 name = "CenterSymmetry"
-srcDir = "results/chatterjee-center-symmetry-confinement/lean"
+srcDir = "yang-mills/proofs/chatterjee-center-symmetry-confinement/lean"
 roots = ["CenterSymmetry"]
 globs = ["CenterSymmetry.+"]
 
 [[lean_lib]]
 name = "FundamentalConfinement"
-srcDir = "results/wilson-su2-fundamental-confinement/lean"
+srcDir = "yang-mills/proofs/wilson-su2-fundamental-confinement/lean"
 roots = ["FundamentalConfinement"]
 globs = ["FundamentalConfinement.+"]
 
 [[lean_lib]]
 name = "ContinuumQuantifier"
-srcDir = "results/chatterjee-5-2-continuum-quantifier/lean"
+srcDir = "yang-mills/proofs/chatterjee-5-2-continuum-quantifier/lean"
 roots = ["ContinuumQuantifier"]
 globs = ["ContinuumQuantifier.+"]
 
 [[lean_lib]]
 name = "DifferentialPowers"
-srcDir = "results/gromov-45-entire-differential-powers/lean"
+srcDir = "conjectures/solved/gromov-45-entire-differential-powers/lean"
 roots = ["DifferentialPowers"]
 globs = ["DifferentialPowers.+"]
 
 [[lean_lib]]
 name = "DifferentialWaring"
-srcDir = "results/gromov-13-differential-waring/lean"
+srcDir = "conjectures/partial/gromov-13-differential-waring/lean"
 roots = ["DifferentialWaring"]
 globs = ["DifferentialWaring.+"]
 
 [[lean_lib]]
 name = "EllipticSurfaces"
-srcDir = "results/gromov-55-elliptic-surfaces-bolza/lean"
+srcDir = "conjectures/solved/gromov-55-elliptic-surfaces-bolza/lean"
 roots = ["EllipticSurfaces"]
 globs = ["EllipticSurfaces.+"]
 
 [[lean_lib]]
 name = "EqualMetricsSurfaces"
-srcDir = "results/gromov-78-equal-metrics-surfaces/lean"
+srcDir = "conjectures/partial/gromov-78-equal-metrics-surfaces/lean"
 roots = ["EqualMetrics"]
 globs = ["EqualMetrics.+"]
 
 [[lean_lib]]
 name = "ExactCubes"
-srcDir = "results/gromov-28-exact-cubes/lean"
+srcDir = "conjectures/partial/gromov-28-exact-cubes/lean"
 roots = ["ExactCubes"]
 globs = ["ExactCubes.+"]
 
 [[lean_lib]]
 name = "Fibration"
-srcDir = "results/gromov-21-smooth-fibration/lean"
+srcDir = "conjectures/partial/gromov-21-smooth-fibration/lean"
 roots = ["Fibration"]
 globs = ["Fibration.+"]
 
 [[lean_lib]]
 name = "FormalRealizations"
-srcDir = "results/gromov-24-formal-realizations/lean"
+srcDir = "conjectures/partial/gromov-24-formal-realizations/lean"
 roots = ["FormalRealizations"]
 globs = ["FormalRealizations.+"]
 
 [[lean_lib]]
 name = "FreeSurfaces"
-srcDir = "results/de-leo-free-surfaces-r5/lean"
+srcDir = "conjectures/partial/de-leo-free-surfaces-r5/lean"
 roots = ["FreeSurfaces"]
 globs = ["FreeSurfaces.+"]
 
 [[lean_lib]]
 name = "FreeTori"
-srcDir = "results/de-leo-gromov-22-free-tori/lean"
+srcDir = "conjectures/partial/de-leo-gromov-22-free-tori/lean"
 roots = ["FreeTori"]
 globs = ["FreeTori.+"]
 
 [[lean_lib]]
 name = "GaussExtension"
-srcDir = "results/oh-tataru-yang-mills-excision/lean"
+srcDir = "yang-mills/proofs/oh-tataru-yang-mills-excision/lean"
 roots = ["GaussExtension"]
 globs = ["GaussExtension.+"]
 
 [[lean_lib]]
 name = "GlobalEmbedding"
-srcDir = "results/yang-wang-global-isometric-embedding/lean"
+srcDir = "conjectures/partial/yang-wang-global-isometric-embedding/lean"
 roots = ["GlobalEmbedding"]
 globs = ["GlobalEmbedding.+"]
 
 [[lean_lib]]
 name = "Globalization"
-srcDir = "results/gromov-54-odd-degree-globalization/lean"
+srcDir = "conjectures/partial/gromov-54-odd-degree-globalization/lean"
 roots = ["Globalization"]
 globs = ["Globalization.+"]
 
 [[lean_lib]]
 name = "HigherFreeness"
-srcDir = "results/de-leo-k-free-tori/lean"
+srcDir = "conjectures/solved/de-leo-k-free-tori/lean"
 roots = ["HigherFreeness"]
 globs = ["HigherFreeness.+"]
 
 [[lean_lib]]
 name = "HomotopyClasses"
-srcDir = "results/de-leo-formal-homotopy-classes/lean"
+srcDir = "conjectures/solved/de-leo-formal-homotopy-classes/lean"
 roots = ["HomotopyClasses"]
 globs = ["HomotopyClasses.+"]
 
 [[lean_lib]]
 name = "JetDimension"
-srcDir = "results/gromov-74-higher-metric-dimension/lean"
+srcDir = "conjectures/partial/gromov-74-higher-metric-dimension/lean"
 roots = ["JetDimension"]
 globs = ["JetDimension.+"]
 
 [[lean_lib]]
 name = "KillingData"
-srcDir = "results/beig-chrusciel-schoen-killing-data/lean"
+srcDir = "conjectures/partial/beig-chrusciel-schoen-killing-data/lean"
 roots = ["KillingData"]
 globs = ["KillingData.+"]
 
 [[lean_lib]]
 name = "LocalEmbedding"
-srcDir = "results/long-4d-local-isometric-embedding/lean"
+srcDir = "conjectures/partial/long-4d-local-isometric-embedding/lean"
 roots = ["LocalEmbedding"]
 globs = ["LocalEmbedding.+"]
 
 [[lean_lib]]
 name = "MinimumWidth"
-srcDir = "results/gromov-44-minimum-power-width/lean"
+srcDir = "conjectures/partial/gromov-44-minimum-power-width/lean"
 roots = ["MinimumWidth"]
 globs = ["MinimumWidth.+"]
 
 [[lean_lib]]
 name = "MixedDecomposition"
-srcDir = "results/gromov-58-mixed-nash-decomposition/lean"
+srcDir = "conjectures/partial/gromov-58-mixed-nash-decomposition/lean"
 roots = ["MixedDecomposition"]
 globs = ["MixedDecomposition.+"]
 
 [[lean_lib]]
 name = "MixedHessian"
-srcDir = "results/de-leo-cross-free-odd-tori/lean"
+srcDir = "conjectures/solved/de-leo-cross-free-odd-tori/lean"
 roots = ["MixedHessian"]
 globs = ["MixedHessian.+"]
 
 [[lean_lib]]
 name = "HilbertCubeMultiplicity"
-srcDir = "results/gromov-77-hilbert-cube-multiplicity/lean"
+srcDir = "conjectures/partial/gromov-77-hilbert-cube-multiplicity/lean"
 roots = ["Multiplicity"]
 globs = ["Multiplicity.+"]
 
 [[lean_lib]]
 name = "NashTwist"
-srcDir = "results/gromov-60-entire-nash-twist/lean"
+srcDir = "conjectures/solved/gromov-60-entire-nash-twist/lean"
 roots = ["NashTwist"]
 globs = ["NashTwist.+"]
 
 [[lean_lib]]
 name = "NullDust"
-srcDir = "results/touati-reverse-burnett-null-dust/lean"
+srcDir = "conjectures/partial/touati-reverse-burnett-null-dust/lean"
 roots = ["NullDust"]
 globs = ["NullDust.+"]
 
 [[lean_lib]]
 name = "PartialFreeness"
-srcDir = "results/de-leo-partial-freeness/lean"
+srcDir = "conjectures/partial/de-leo-partial-freeness/lean"
 roots = ["PartialFreeness"]
 globs = ["PartialFreeness.+"]
 
 [[lean_lib]]
 name = "PeriodicMetrics"
-srcDir = "results/gromov-73-periodic-higher-metrics/lean"
+srcDir = "conjectures/partial/gromov-73-periodic-higher-metrics/lean"
 roots = ["PeriodicMetrics"]
 globs = ["PeriodicMetrics.+"]
 
 [[lean_lib]]
 name = "Quadrics"
-srcDir = "results/gromov-39-quadric-targets/lean"
+srcDir = "conjectures/partial/gromov-39-quadric-targets/lean"
 roots = ["Quadrics"]
 globs = ["Quadrics.+"]
 
 [[lean_lib]]
 name = "RepresentationTopology"
-srcDir = "results/gromov-15-power-representation-topology/lean"
+srcDir = "conjectures/partial/gromov-15-power-representation-topology/lean"
 roots = ["RepresentationTopology"]
 globs = ["RepresentationTopology.+"]
 
 [[lean_lib]]
 name = "ReverseBurnett"
-srcDir = "results/huneau-luk-reverse-burnett/lean"
+srcDir = "conjectures/partial/huneau-luk-reverse-burnett/lean"
 roots = ["ReverseBurnett"]
 globs = ["ReverseBurnett.+"]
 
 [[lean_lib]]
 name = "SectionTopology"
-srcDir = "results/gromov-25-formal-section-topology/lean"
+srcDir = "conjectures/partial/gromov-25-formal-section-topology/lean"
 roots = ["SectionTopology"]
 globs = ["SectionTopology.+"]
 
 [[lean_lib]]
 name = "SmoothTargets"
-srcDir = "results/gromov-42-eleven-to-sixty-seven/lean"
+srcDir = "conjectures/partial/gromov-42-eleven-to-sixty-seven/lean"
 roots = ["SmoothTargets"]
 globs = ["SmoothTargets.+"]
 
 [[lean_lib]]
 name = "SplitSignature"
-srcDir = "results/gromov-38-split-signature-formulas/lean"
+srcDir = "conjectures/partial/gromov-38-split-signature-formulas/lean"
 roots = ["SplitSignature"]
 globs = ["SplitSignature.+"]
 
 [[lean_lib]]
 name = "SteinSources"
-srcDir = "results/gromov-46-stein-differential-powers/lean"
+srcDir = "conjectures/partial/gromov-46-stein-differential-powers/lean"
 roots = ["SteinSources"]
 globs = ["SteinSources.+"]
 
 [[lean_lib]]
 name = "StrainCorrection"
-srcDir = "results/lewicka-von-karman-strain-flexibility/lean"
+srcDir = "conjectures/solved/lewicka-von-karman-strain-flexibility/lean"
 roots = ["StrainCorrection"]
 globs = ["StrainCorrection.+"]
 
 [[lean_lib]]
 name = "WeightedPowers"
-srcDir = "results/gromov-59-weighted-differential-powers/lean"
+srcDir = "conjectures/partial/gromov-59-weighted-differential-powers/lean"
 roots = ["WeightedPowers"]
 globs = ["WeightedPowers.+"]
 
 [[lean_lib]]
 name = "WeightedPullbacks"
-srcDir = "results/gromov-75-weighted-pullbacks/lean"
+srcDir = "conjectures/partial/gromov-75-weighted-pullbacks/lean"
 roots = ["WeightedPullbacks"]
 globs = ["WeightedPullbacks.+"]
 
 [[lean_lib]]
 name = "RadialLt"
-srcDir = "results/partial/lieb-thirring-radial-sharp/lean"
+srcDir = "conjectures/partial/lieb-thirring-radial-sharp/lean"
 roots = ["RadialLT"]
 globs = ["RadialLT.+"]
 
 [[lean_lib]]
 name = "HaldaneSpin2"
-srcDir = "results/partial/haldane-spin-2-chain/lean"
+srcDir = "conjectures/partial/haldane-spin-2-chain/lean"
 roots = ["HaldaneSpinTwo"]
 globs = ["HaldaneSpinTwo", "HaldaneSpinTwo.+"]
 
 [[lean_lib]]
 name = "ExpanderCutoff"
-srcDir = "results/partial/vertex-transitive-expander-cutoff/lean"
+srcDir = "conjectures/partial/vertex-transitive-expander-cutoff/lean"
 roots = ["ExpanderCutoff"]
 globs = ["ExpanderCutoff", "ExpanderCutoff.+"]
 
 [[lean_lib]]
 name = "PluralityStablest"
-srcDir = "results/partial/plurality-is-stablest/lean"
+srcDir = "conjectures/partial/plurality-is-stablest/lean"
 roots = ["PluralityStablest"]
 globs = ["PluralityStablest", "PluralityStablest.+"]
 
 [[lean_lib]]
-name = "SU2U1Separation"
-srcDir = "results/ym-su2-u1-separation/lean"
-roots = ["SU2U1Separation"]
-globs = ["SU2U1Separation", "SU2U1Separation.+"]
-
-[[lean_lib]]
 name = "HaldaneFull"
-srcDir = "results/partial/haldane-full-conjecture/lean"
+srcDir = "conjectures/partial/haldane-full-conjecture/lean"
 roots = ["HaldaneFull"]
 globs = ["HaldaneFull", "HaldaneFull.+"]
 
 [[lean_lib]]
 name = "DpUndecidability"
-srcDir = "results/dong-yang-dp-undecidability/lean"
+srcDir = "conjectures/partial/dong-yang-dp-undecidability/lean"
 roots = ["DPUndecidability"]
 globs = ["DPUndecidability", "DPUndecidability.+"]
 
 [[lean_lib]]
 name = "SpectralGraphs"
-srcDir = "results/duhamel-cazenave-spectral-graphs/lean"
+srcDir = "conjectures/solved/duhamel-cazenave-spectral-graphs/lean"
 roots = ["SpectralGraphs"]
 globs = ["SpectralGraphs", "SpectralGraphs.+"]
 
 [[lean_lib]]
 name = "FranklUnionClosed"
-srcDir = "results/partial/frankl-union-closed-sets/lean"
+srcDir = "conjectures/partial/frankl-union-closed-sets/lean"
 roots = ["FranklUnionClosed"]
 globs = ["FranklUnionClosed", "FranklUnionClosed.+"]
 
 [[lean_lib]]
 name = "HadamardDet"
-srcDir = "results/partial/hadamard-maximal-determinant/lean"
+srcDir = "conjectures/partial/hadamard-maximal-determinant/lean"
 roots = ["HadamardDet"]
 globs = ["HadamardDet", "HadamardDet.+"]
 
 [[lean_lib]]
 name = "Conway99"
-srcDir = "results/partial/conway-99-graph/lean"
+srcDir = "conjectures/partial/conway-99-graph/lean"
 roots = ["Conway99"]
 globs = ["Conway99", "Conway99.+"]
 
 [[lean_lib]]
 name = "PolyaEigenvalues"
-srcDir = "results/partial/polya-dirichlet-eigenvalues/lean"
+srcDir = "conjectures/partial/polya-dirichlet-eigenvalues/lean"
 roots = ["PolyaEigenvalues"]
 globs = ["PolyaEigenvalues", "PolyaEigenvalues.+"]
 
 [[lean_lib]]
 name = "ReedBound"
-srcDir = "results/partial/reed-chromatic-bound/lean"
+srcDir = "conjectures/partial/reed-chromatic-bound/lean"
 roots = ["ReedBound"]
 globs = ["ReedBound", "ReedBound.Statement", "ReedBound.BrooksSmallDegree"]
 
 [[lean_lib]]
 name = "KmExtremal"
-srcDir = "results/kaul-mudrock-extremal-covers/lean"
+srcDir = "conjectures/partial/kaul-mudrock-extremal-covers/lean"
 roots = ["KmExtremal"]
 globs = ["KmExtremal", "KmExtremal.+"]
 
 [[lean_lib]]
 name = "DpKfold"
-srcDir = "results/dp-kfold-color-functions/lean"
+srcDir = "conjectures/solved/dp-kfold-color-functions/lean"
 roots = ["DPKfold"]
 globs = ["DPKfold", "DPKfold.+"]
 
 [[lean_lib]]
 name = "DpHypergraph"
-srcDir = "results/dp-hypergraph-color-functions/lean"
+srcDir = "conjectures/solved/dp-hypergraph-color-functions/lean"
 roots = ["DPHypergraph"]
 globs = ["DPHypergraph", "DPHypergraph.+"]
 
 [[lean_lib]]
 name = "DpSigned"
-srcDir = "results/dp-signed-graphs/lean"
+srcDir = "conjectures/partial/dp-signed-graphs/lean"
 roots = ["DPSigned"]
 globs = ["DPSigned", "DPSigned.+"]
 
 [[lean_lib]]
 name = "DpThreshold"
-srcDir = "results/dp-threshold-complexity/lean"
+srcDir = "conjectures/partial/dp-threshold-complexity/lean"
 roots = ["DPThreshold"]
 globs = ["DPThreshold", "DPThreshold.+"]
 
 [[lean_lib]]
 name = "DpThresholdBridge"
-srcDir = "results/dp-threshold-complexity/lean"
+srcDir = "conjectures/partial/dp-threshold-complexity/lean"
 roots = ["DPThresholdBridge"]
 globs = ["DPThresholdBridge", "DPThresholdBridge.+"]
 
 [[lean_lib]]
 name = "DPHolonomy"
-srcDir = "results/ym-dp-holonomy/lean"
+srcDir = "yang-mills/proofs/dp-holonomy/lean"
 roots = ["DPHolonomy"]
 globs = ["DPHolonomy", "DPHolonomy.+"]
 
 [[lean_lib]]
 name = "PlaquetteDobrushin"
-srcDir = "results/ym-su2-plaquette-dobrushin/lean"
+srcDir = "yang-mills/proofs/su2-plaquette-dobrushin/lean"
 roots = ["PlaquetteDobrushin"]
 globs = ["PlaquetteDobrushin"]
 
 [[lean_lib]]
 name = "CubeDobrushin"
-srcDir = "results/ym-su2-cube-dobrushin/lean"
+srcDir = "yang-mills/proofs/su2-cube-dobrushin/lean"
 roots = ["CubeDobrushin"]
 globs = ["CubeDobrushin"]
 
 [[lean_lib]]
 name = "DualThomsonOneLoop"
-srcDir = "results/ym-dual-thomson-one-loop/lean"
+srcDir = "yang-mills/proofs/dual-thomson-one-loop/lean"
 roots = ["DualThomsonOneLoop"]
 globs = ["DualThomsonOneLoop"]
 
 [[lean_lib]]
 name = "SmallFieldPeierls"
-srcDir = "results/ym-small-field-peierls/lean"
+srcDir = "yang-mills/proofs/small-field-peierls/lean"
 roots = ["SmallFieldPeierls"]
 globs = ["SmallFieldPeierls"]
 
 [[lean_lib]]
 name = "StrongCouplingGap"
-srcDir = "results/ym-strong-coupling-gap/lean"
+srcDir = "yang-mills/proofs/strong-coupling-gap/lean"
 roots = ["StrongCouplingGap"]
 globs = ["StrongCouplingGap", "StrongCouplingGap.+"]
 
 [[lean_lib]]
-name = "Beta10235"
-srcDir = "results/ym-beta-1-0235/lean"
-roots = ["Beta10235"]
-globs = ["Beta10235", "Beta10235.+"]
-
-[[lean_lib]]
 name = "BalabanBlocking"
-srcDir = "results/ym-balaban-blocking/lean"
+srcDir = "yang-mills/proofs/balaban-blocking/lean"
 roots = ["BalabanBlocking"]
 globs = ["BalabanBlocking", "BalabanBlocking.+"]
 
 [[lean_lib]]
 name = "CubeGap"
-srcDir = "results/ym-cube-gap/lean"
+srcDir = "yang-mills/proofs/cube-gap/lean"
 roots = ["CubeGap"]
 globs = ["CubeGap"]
 
 [[lean_lib]]
 name = "PlaquetteGap"
-srcDir = "results/ym-plaquette-gap/lean"
+srcDir = "yang-mills/proofs/plaquette-gap/lean"
 roots = ["PlaquetteGap"]
 globs = ["PlaquetteGap"]
 
 [[lean_lib]]
-name = "Decimation3D"
-srcDir = "results/ym-3d-decimation/lean"
-roots = ["Decimation3D"]
-globs = ["Decimation3D", "Decimation3D.+"]
+name = "LangevinGap"
+srcDir = "yang-mills/proofs/plaquette-gap/lean"
+roots = ["LangevinGap"]
+globs = ["LangevinGap"]
+
+[[lean_lib]]
+name = "SurfaceGap"
+srcDir = "yang-mills/proofs/surface-gap/lean"
+roots = ["SurfaceGap"]
+globs = ["SurfaceGap"]
 
 [[lean_lib]]
 name = "BorsukR4"
-srcDir = "results/partial/borsuk-partition-4d/lean"
+srcDir = "conjectures/partial/borsuk-partition-4d/lean"
 roots = ["BorsukR4.SimplexShaving"]
 globs = ["BorsukR4.+"]
 
 [[lean_lib]]
 name = "SampleCompression"
-srcDir = "results/partial/sample-compression/lean"
+srcDir = "conjectures/partial/sample-compression/lean"
 roots = ["SampleCompression"]
 globs = ["SampleCompression", "SampleCompression.+"]
