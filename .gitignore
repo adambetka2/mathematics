@@ -10,7 +10,6 @@ __pycache__/
 *.dylib
 *.dSYM/
 /yang-mills/experiments/archive/torus_purity
-/AGENTS.md
 /CLAUDE.md
 /.claude/
 /.codex/
