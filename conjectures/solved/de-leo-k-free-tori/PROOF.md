@@ -3,9 +3,9 @@
 [De Leo, Conjecture 1](https://arxiv.org/pdf/2605.24610) (pp. 20–24) asks for a smooth $k$-free map of the two-torus into $\mathbb R^{\binom{k+2}2-1}$ for every $k\ge2$. The paper gives examples for orders 2 through 6.
 
 **Theorem.** Let $k\ge2$ and $N=\binom{k+2}2-1$. There is a smooth map $F\colon\mathbb R^2\to\mathbb R^N$, $2\pi$-periodic in each variable, such that at every point the $N$ vectors
-$$
+```math
 \partial_x^p\partial_y^qF,\qquad 1\le p+q\le k,
-$$
+```
 are linearly independent. Equivalently, the two-torus has a smooth $k$-free map into $\mathbb R^N$. $\qquad$(`deLeo`)
 
 There are exactly $N$ such derivatives, so the osculating matrix is square and freeness means that its determinant never vanishes. Translations of the cover preserve all derivatives, so the doubly periodic lift is the same as a map of the torus.
@@ -29,20 +29,20 @@ For $r=3,4,5$ the coefficients are explicit (`curve_seeds`, `curve3_nonsingular`
 For $r\ge6$ assume the result in dimension $r-3$. Let $H$ be the zero-mean $(2r-6)$-fold periodic primitive of $g_3$ and set $g(t)=(g_{r-3}(t),H(Nt))$. Multiply the last three rows of the derivative matrix by $N^{-(2r-6)}$ and the last three columns by $1,N^{-2},N^{-4}$. The lower left block then tends to zero uniformly, and the diagonal blocks are the matrices of $g_{r-3}$ at $t$ and of $g_3$ at $Nt$. Treat the two phases as independent points of $[0,2\pi]^2$. The rescaled entries extend continuously to $1/N=0$, where the determinant is a product of two nonvanishing functions. By compactness every large integer $N$ works. (`attach`, `Scaling.eventual`, `Curve.add`)
 
 **Step 3. Pure frequency pairs.** Use $s$ pairs of components $(\cos(ux+vy),\sin(ux+vy))$ with
-$$
-(u,v)=(2^j,2^{(k+1)j}),\qquad 0\le j<s .
-$$
+```math
+(u,v)=(2^j,2^{(k+1)j}),\qquad 0\le j\lt s .
+```
 Rotating the two rows of a pair by $-(ux+vy)$, one row reads the even monomials and the other the odd ones, with multipliers $i^{p+q}u^pv^q$. Any $s$ columns of one parity give an evaluation matrix that is a Vandermonde matrix on the distinct nodes $2^{p+(k+1)q}$, up to signs. (`nonsingular`) The layout of rows and columns by parity and the expansion of the determinant are `layout`, `even_layout`, `odd_layout` and `assemble`. The component count is $2s+\big||E|-|O|\big|=N$.
 
 **Step 4. Even orders $k=2m\ge6$.** Add $m$ components $H(Ny)$ with $H''=g_m$ from Step 2. These rows vanish on every column involving $x$, so in the Laplace expansion they can only select the pure $y$ derivatives of orders $2,4,\dots,2m$. Their minor is a power of $N$ times the determinant of Step 2, and the remaining minor is the Vandermonde minor of Step 3. Here $N=1$ suffices. (`even_free`)
 
 **Step 5. Odd orders $k=2m+1\ge9$.** Add three components $H(Nx)$ and $m-1$ components $L(Ny)$ with $H^{(2m-3)}=g_3$ and $L^{(5)}=g_{m-1}$. The added rows can only select odd pure columns. The unique largest power of $N$ comes from the orders
-$$
+```math
 x:\ 2m-3,\,2m-1,\,2m+1,\qquad y:\ 5,7,\dots,2m+1 .
-$$
+```
 Its coefficient is, up to sign, the product of two Vandermonde determinants and the two curve determinants, so it is bounded away from zero. All other terms carry lower powers of $N$ with bounded coefficients. By compactness the determinant never vanishes for large $N$. (`leading_compact`, `lower_order`, `odd_free`)
 
-**Step 6. Order seven.** Here $|E|=15$ and $|O|=20$. Take fifteen frequency pairs (`Seven.base`). Add three blocks $B_u=e^{iux}\sum_{v=-3}^3(a_v+ib_v)e^{ivy}$ with $u=7,8,0$ and append $\operatorname{Re}B_7,\operatorname{Im}B_7,\operatorname{Re}B_8,\operatorname{Im}B_8,\operatorname{Im}B_0$, giving 35 components. In a column relation the even evaluation matrix is invertible, so all even unknowns vanish. The odd evaluation matrix has rank 15, and the remaining odd unknowns are $Nw$ for an explicit integer $20\times5$ matrix $N$ spanning its kernel (`Seven.inverseE`, `Seven.inverseO`). After demodulation the five extra rows give a $5\times5$ Laurent matrix in $e^{iy}$ (`Seven.projected`). Its constant coefficient and tail bound are
+**Step 6. Order seven.** Here $|E|=15$ and $|O|=20$. Take fifteen frequency pairs (`Seven.base`). Add three blocks $B_u=e^{iux}\sum_{v=-3}^3(a_v+ib_v)e^{ivy}$ with $u=7,8,0$ and append $\mathop{\mathrm{Re}}B_7,\mathop{\mathrm{Im}}B_7,\mathop{\mathrm{Re}}B_8,\mathop{\mathrm{Im}}B_8,\mathop{\mathrm{Im}}B_0$, giving 35 components. In a column relation the even evaluation matrix is invertible, so all even unknowns vanish. The odd evaluation matrix has rank 15, and the remaining odd unknowns are $Nw$ for an explicit integer $20\times5$ matrix $N$ spanning its kernel (`Seven.inverseE`, `Seven.inverseO`). After demodulation the five extra rows give a $5\times5$ Laurent matrix in $e^{iy}$ (`Seven.projected`). Its constant coefficient and tail bound are
 ```
 13080666273975878172770224982594842987961204898457302081900380160000000
 11308189706422913910416937978493251871936823840616496243975127040000000

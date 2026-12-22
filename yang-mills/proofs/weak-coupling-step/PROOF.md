@@ -8,7 +8,9 @@ Statements called *theorem* are proved in Lean for every lattice size, with the 
 
 **Definition.** Let `X` be a coarse corner and `μ` a direction. For each of the 8 offsets `y ∈ {0,1}⁴` with `y_μ = 0` walk from `X` to `X + y` along increasing directions, go two links in direction `μ`, and walk back to `X + 2μ`. Let `M_μ(X)` be the mean of the 8 products. The coarse link is drawn with density proportional to `exp(λ ½tr(V⁻¹M))` and normalized for each `U`, so the action with `V` fixed is
 
-$$S_V(U)=\beta\sum_P\bigl(1-\tfrac12\operatorname{tr}P\bigr)-\lambda\sum_c\tfrac12\operatorname{tr}(V_c^{-1}M_c)+\sum_c\log\frac{2I_1(\lambda|M_c|)}{\lambda|M_c|}.$$
+```math
+S_V(U)=\beta\sum_P\bigl(1-\tfrac12\mathop{\mathrm{tr}}P\bigr)-\lambda\sum_c\tfrac12\mathop{\mathrm{tr}}(V_c^{-1}M_c)+\sum_c\log\frac{2I_1(\lambda|M_c|)}{\lambda|M_c|}.
+```
 
 It replaces the product of two links on one line, which cannot be used repeatedly.
 
@@ -29,11 +31,15 @@ With the average and `V` flat, step 1 gives 1.5 and 0.5 at β = 5 and 3.85. The 
 
 **Theorem** ([`frozen_invariant_box_gap`](../../lean/MassGap/WeakCoupling/InvariantBox.lean)). Let `S` be a smooth action that is invariant under gauge transformations equal to 1 on a set `C` of sites, `K = ∇²S`, and `turn U v x` the divergence of `v` at the site `x`, transported by `U`. Take finitely many boxes `a` with weights `w_a ≥ 0`, `Σ_a w_a = 1` on every link, and continuous forms `H_a` with
 
-$$\sum_aH_a(v,v)\le K(v,v)+s\sum_{x\notin C}|\mathrm{turn}\,U\,v\,x|^2\qquad\text{for all }U,v .$$
+```math
+\sum_aH_a(v,v)\le K(v,v)+s\sum_{x\notin C}|\mathrm{turn}\,U\,v\,x|^2\qquad\text{for all }U,v .
+```
 
 Suppose that for each box, with all links outside a finite set frozen at an arbitrary field, all smooth families `f_j` satisfy
 
-$$\kappa\Bigl\langle\sum_jw_a(j)f_j^2\Bigr\rangle\le\Bigl\langle\delta\sum_jw_a(j)|\nabla_{\text{near}}f_j|^2+H_a(f,f)\Bigr\rangle .$$
+```math
+\kappa\Bigl\langle\sum_jw_a(j)f_j^2\Bigr\rangle\le\Bigl\langle\delta\sum_jw_a(j)|\nabla_{\text{near}}f_j|^2+H_a(f,f)\Bigr\rangle .
+```
 
 If `0 ≤ δ ≤ 1` and `2(1−δ) + κ > 0`, every differentiable invariant `F` satisfies `Var F ≤ (2(1−δ)+κ)⁻¹⟨|∇F|²⟩`. The theorem does not mention the coarse link, so it applies to the averaged one.
 
@@ -47,13 +53,17 @@ If `0 ≤ δ ≤ 1` and `2(1−δ) + κ > 0`, every differentiable invariant `F`
 
 **Theorem** ([`isolated_stage_gap`](../../lean/MassGap/WeakCoupling/IsolatedStage.lean)). Let `I` be a set of links such that no plaquette contains two of them. Freeze all other links at any field `U`, and let `G_e` be the sum of the six staples of `e ∈ I`. Then for every `β ≥ 0` and every differentiable `F`, under the Wilson measure for the links in `I`
 
-$$\operatorname{Var}F\le\Bigl\langle\sum_{e\in I}\frac{|\nabla_eF|^2}{\tfrac12+\tfrac{\beta}{5}|G_e|}\Bigr\rangle .$$
+```math
+\mathop{\mathrm{Var}}F\le\Bigl\langle\sum_{e\in I}\frac{|\nabla_eF|^2}{\tfrac12+\tfrac{\beta}{5}|G_e|}\Bigr\rangle .
+```
 
 There is no condition on `U`, `β` or the volume. On a lattice with even sides one eighth of all links form such a set ([`parityStage_card`](../../lean/MassGap/WeakCoupling/ParityStage.lean)).
 
 *Proof.* The links of `I` are independent, with densities `exp(β⟨u, G_e⟩)`. Write `k = β|G_e|` and let `x` be the cosine of the angle between the link and its field. Follow the force with strength `(1−x)/2` ([`weighted_certificate_gap`](../../lean/MassGap/WeakCoupling/WeightedCertificate.lean)). The claim becomes
 
-$$1+k\bigl(x^2+\tfrac x4-\tfrac14\bigr)+\tfrac{k^2}{8}(1-x^2)^2\ \ge\ \tfrac12+\tfrac k5 ,$$
+```math
+1+k\bigl(x^2+\tfrac x4-\tfrac14\bigr)+\tfrac{k^2}{8}(1-x^2)^2\ \ge\ \tfrac12+\tfrac k5 ,
+```
 
 and the difference of the two sides is `½(k(1−x²)/2 − 1)² + k(½(x+¼)² + 3/160)`.
 

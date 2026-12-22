@@ -17,16 +17,16 @@ The maps $Y_u$ need not lie in the typical class. Congruence is with the source 
 
 ## Proof
 
-**Step 1. One patch.** Let $X$ lie in the regular class of [microflexibility](../gromov-77-microflexibility/), fix a chart, a nonempty open set $D'$ inside it and a point $a$. The lifting theorem used for finite cubes gives a family $f_t$, $t\in[0,1]$, of displacements in the chart with $f_0=0$, supported in a compact subset of $D'$, with all derivatives jointly continuous in $(t,x)$, such that $X+f_t$ induces the metric of $X$. At some point $p\in D'$ it moves $X(p)$ by $\varepsilon t\,w$, where $w=X(p)-X(a)$ if this is nonzero and $w=(1,\dots,1)$ otherwise. (`patch`)
+**Step 1. One patch.** Let $X$ lie in the regular class of [microflexibility](../gromov-77-microflexibility/), fix a chart, a nonempty open set $D'$ inside it and a point $a$. The lifting theorem used for finite cubes gives a family $f_t$, $t\in[0,1]$, of displacements in the chart with $f_0=0$, supported in a compact subset of $D'$, with all derivatives jointly continuous in $(t,x)$, such that $X+f_t$ induces the metric of $X$. At some point $p\in D'$ it moves $X(p)$ by $`\varepsilon t\,w`$, where $w=X(p)-X(a)$ if this is nonzero and $w=(1,\dots,1)$ otherwise. (`patch`)
 
 **Step 2. Shrinking the time interval.** Given a family as in Step 1 and an index $i$, there is $\delta_i\in(0,1]$ such that every derivative of order at most $i$ of $f_{\delta_i t}$ is bounded by $2^{-i}$ for all $t$ and $x$. This follows from joint continuity, compact support and the tube lemma. Derivatives of higher order stay bounded by a constant. (`shrink`)
 
 **Step 3. The series.** For families $f_i$ as in Step 2 put $F_u=\sum_i f_i(\delta_iu_i)$. For each derivative order only finitely many terms exceed $2^{-i}$, so the series of derivatives of every order converges uniformly. Hence $F_u$ is smooth, all its derivatives are jointly continuous in $(u,x)$ for the product topology, and its first derivative is the sum of the first derivatives. (`series`)
 
 **Step 4. Assembly.** Choose countably many pairwise disjoint nonempty open sets $U_i$ inside a compact $K\subset D$ in one chart, and apply Step 1 to each, with a common point $a\notin D$. Put $Y_u=X+F_u$. At any point at most one term of the series is nonzero nearby, so the first derivative of $F_u$ equals that of a single displacement or is zero. This holds also at accumulation points of the $U_i$. So $Y_u$ induces the metric of $X$. (`metric_eq`) At the point $p_i\in U_i$ of Step 1,
-$$
+```math
 Y_u(p_i)-Y_u(a)=X(p_i)-X(a)+\varepsilon_i\delta_iu_i\,w_i ,
-$$
+```
 and a rigid motion preserves the length of this chord. The length determines $u_i$, also when $X(p_i)=X(a)$. So congruence of $Y_u$ and $Y_v$ forces $u_i=v_i$ for every $i$. (`assemble`, using `recover`)
 
 **Step 5. Infinitely many patches.** Let $p\in D$ and take a compact neighbourhood $K$ of $p$ inside $D$ and a chart. Its interior is infinite: a finite open set in a connected Hausdorff space would be closed and open, hence all of $M$, which contradicts $D\neq M$. An infinite open set contains a sequence of pairwise disjoint nonempty open sets. Step 4 then applies to every $X$ in the regular class, and above the threshold $q>s$ that class is typical. (`infiniteMany`, `gromov77`)

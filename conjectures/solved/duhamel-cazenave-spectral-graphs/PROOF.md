@@ -2,14 +2,14 @@
 
 [Duhamel and Cazenave](https://www.lamsade.dauphine.fr/~cazenave/papers/SpectralGraphTheoryConjectureGeneration.pdf) generated conjectures in spectral graph theory by machine; [Cazenave's status paper](https://arxiv.org/abs/2611.03879) and the [author archive](https://www.lamsade.dauphine.fr/~cazenave/papers/preuves_spectrales.zip) list them. The 13 rows below and the 18 controls further down were marked open (`ouverte`) in the archive index whose hash is pinned in [check.py](experiments/check.py). The 13 rows share one proof.
 
-**Theorem.** Let $G$ be a connected simple graph with $n\ge2$ vertices, adjacency matrix $A$, degrees $d_i$, real rank $r=\operatorname{rank}A$, largest adjacency eigenvalue $\rho$, $x=\sqrt\rho$, and Randić index
-$$
+**Theorem.** Let $G$ be a connected simple graph with $n\ge2$ vertices, adjacency matrix $A$, degrees $d_i$, real rank $r=\mathop{\mathrm{rank}}A$, largest adjacency eigenvalue $\rho$, $x=\sqrt\rho$, and Randić index
+```math
 R=\sum_{ij\in E}\frac1{\sqrt{d_id_j}} .
-$$
+```
 Put $T=\sum_i d_i$ and $W=\sum_{i\to j}\sqrt{d_id_j}$, the sum over ordered adjacent pairs. Then
-$$
+```math
 r\le R\Big(1+\sqrt{W/T}\Big)\le R(1+x),
-$$
+```
 and $r$ is at most each of the following, where logarithms are natural.
 
 | Corpus ID | Upper bound for $r$ |
@@ -17,11 +17,11 @@ and $r$ is at most each of the following, where logarithms are natural.
 | 200454 | $R(1+x)$ |
 | 160534 | $2Rx$ |
 | 201641 | $R(2+x)$ |
-| 201661 | $R\,2^x$ |
-| 34473 | $R\,2^\rho$ |
+| 201661 | $`R\,2^x`$ |
+| 34473 | $`R\,2^\rho`$ |
 | 160526 | $2^{R+x}$ |
 | 234593 | $(2R)^x$ |
-| 235128 | $x\,2^R$ |
+| 235128 | $`x\,2^R`$ |
 | 160551 | $2^{R+\log\rho}$ |
 | 160544 | $2R^x$ |
 | 253880 | $(1+x)^R$ |
@@ -30,24 +30,24 @@ and $r$ is at most each of the following, where logarithms are natural.
 
 ## Proof
 
-**Step 1. A matching from the rank.** $A$ has a nonzero $r\times r$ minor. Expanding its determinant gives a permutation whose $r$ entries are all nonzero. So there are injective maps $u,v\colon\{1,\dots,r\}\to V$ with $u_k$ adjacent to $v_k$ for every $k$. (`exists_det_ne_zero_submatrix_of_rank`, `exists_directed_matching_of_adjRank`)
+**Step 1. A matching from the rank.** $A$ has a nonzero $r\times r$ minor. Expanding its determinant gives a permutation whose $r$ entries are all nonzero. So there are injective maps $`u,v\colon\{1,\dots,r\}\to V`$ with $u_k$ adjacent to $v_k$ for every $k$. (`exists_det_ne_zero_submatrix_of_rank`, `exists_directed_matching_of_adjRank`)
 
 **Step 2. A global budget.** Let $w_{ij}=\sqrt{d_id_j}$, $s=\sqrt{W/T}$, $c=s(1+s)$, and
-$$
+```math
 F(w)=\Big(w^{-1/2}-\frac{w^{1/2}}{c}\Big)^2=\frac1w+\frac{w}{c^2}-\frac2c\ \ge0 .
-$$
+```
 Summing over ordered adjacent pairs gives the exact identity $\sum_{i\to j}F(w_{ij})=2R+W/c^2-2T/c$. Since $F\ge0$, the sum over the $r$ matched pairs of Step 1 is at most the same quantity.
 
 **Step 3. The cost of one pair.** For $s,w>0$,
-$$
+```math
 F(w)+\frac{(s^2+2s)\,w}{c^2}=\frac2{1+s}+\frac{(w-s)^2}{s^2w}.
-$$
+```
 (`channel_identity`)
 
 **Step 4. Conclusion of the rank bound.** On the matching, $w_{u_kv_k}\le(d_{u_k}+d_{v_k})/2$, and by injectivity $\sum_k w_{u_kv_k}\le T$. Sum Step 3 over the matching and use Step 2:
-$$
+```math
 \frac{2r}{1+s}\le 2R+\frac{W}{c^2}-\frac{2T}{c}+\frac{(s^2+2s)T}{c^2}=2R,
-$$
+```
 because $W=s^2T$. Hence $r\le R(1+s)$. (`budget_implication`, `adjRank_le_randicIndex_mul_one_add_sqrt_rayleigh`)
 
 **Step 5. Rayleigh quotient.** $W/T$ is the Rayleigh quotient of $A$ at the vector $(\sqrt{d_i})_i$, so $W/T\le\rho$. This gives row 200454. (`directedGeomDegSum_le_spectralRadius_mul_lapTrace`, `corpus_200454`)
@@ -69,7 +69,7 @@ $\qquad\blacksquare$ (`corpus_235128`, `corpus_160551`, `corpus_160544`, `corpus
 
 ## Controls
 
-Eighteen further rows of the corpus are proved with ordinary spectral estimates. Here $L$ is the Laplacian, $\mu\ge\nu$ its two largest eigenvalues, $\Delta$ the maximum degree, and $T=\operatorname{tr}L=2m$.
+Eighteen further rows of the corpus are proved with ordinary spectral estimates. Here $L$ is the Laplacian, $\mu\ge\nu$ its two largest eigenvalues, $\Delta$ the maximum degree, and $T=\mathop{\mathrm{tr}}L=2m$.
 
 | ID | Inequality | ID | Inequality |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Eighteen further rows of the corpus are proved with ordinary spectral estimates.
 | 495459 | $R\le T^{\sqrt r/2}$ | | |
 | 508536 | $R\le T^{r/4}$ | | |
 
-The basic chain is $2R=\operatorname{tr}(AD^{-1/2}AD^{-1/2})\le\sum|\lambda_i(A)|\le\sqrt{rT}\le r\rho$, since $D^{-1/2}AD^{-1/2}$ has spectrum in $[-1,1]$. (`two_mul_randicIndex_le_sum_abs_eigenvalues`, `sum_abs_adj_eigenvalues_le_sqrt_rank_mul_trace`, `two_mul_randicIndex_le_rank_mul_spectralRadius`) Also $2R\le n$, $r\ge2$, and the Laplacian of a connected graph has rank $n-1$. (`two_mul_randicIndex_le_order`, `adjRank_ge_two`, `lapMatrix_rank_eq`)
+The basic chain is $2R=\mathop{\mathrm{tr}}(AD^{-1/2}AD^{-1/2})\le\sum|\lambda_i(A)|\le\sqrt{rT}\le r\rho$, since $D^{-1/2}AD^{-1/2}$ has spectrum in $[-1,1]$. (`two_mul_randicIndex_le_sum_abs_eigenvalues`, `sum_abs_adj_eigenvalues_le_sqrt_rank_mul_trace`, `two_mul_randicIndex_le_rank_mul_spectralRadius`) Also $2R\le n$, $r\ge2$, and the Laplacian of a connected graph has rank $n-1$. (`two_mul_randicIndex_le_order`, `adjRank_ge_two`, `lapMatrix_rank_eq`)
 
 For rows with $\rho<2$ the graph is a tree, the spectrum is symmetric and $r$ is even. For $r=4$ Perron simplicity and integrality of the characteristic polynomial give $\rho^2\ge n/2$; for $r\ge6$, $\rho^2\ge3$. For odd $r$ the graph is not a tree, so $\rho\ge2$; for $r=3$ the eigenvalues sum to zero, which gives $R\le\rho$. (`isAcyclic_of_spectralRadius_lt_two`, `even_adjRank_of_isTree`, `perron_simple`, `half_order_le_sq_spectralRadius_of_tree_rank_four`, `three_le_sq_spectralRadius_of_tree_ge_six`, `two_le_spectralRadius_of_odd_adjRank`, `randicIndex_le_spectralRadius_of_rank_three`) The rest is one-variable calculus. (`corpus_79107` to `corpus_508536`)
 

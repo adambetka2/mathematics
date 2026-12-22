@@ -3,9 +3,9 @@
 [De Leo](https://arxiv.org/abs/2605.24610) proves in [§3](https://arxiv.org/pdf/2605.24610#page=24) that every closed surface has a free embedding into $\mathbb R^5$; this is a formalization of that argument.
 
 A smooth map $f\colon M\to\mathbb R^5$ from a surface is free if, in a smooth chart at each point, the five vectors
-$$
+```math
 \partial_1f,\ \partial_2f,\ \partial_{11}f,\ \partial_{12}f,\ \partial_{22}f
-$$
+```
 form a basis (`Free`). A free embedding is a free map that is a topological embedding (`FreeEmbedding`).
 
 **Theorem.**
@@ -24,19 +24,19 @@ The statement for an arbitrary compact smooth surface given only as a Lean type 
 **Step 1. Freeness is local.** Freeness can be checked in one smooth chart at each point. A change of chart acts on the five vectors by a block triangular matrix whose diagonal blocks are the Jacobian and its symmetric square, and an invertible affine map of $\mathbb R^5$ preserves freeness. (`free_of_charts`, `affine`)
 
 **Step 2. The collar (Lemma 1).** For $r>0$ there is a smooth map $F$ on $[0,1]\times S^1$, free for $u\in[0,1]$, equal near $u=0$ to the cylinder
-$$
+```math
 \big(r\cos\theta,\ r\sin\theta,\ r^2u\cos2\theta,\ r^2u\sin2\theta,\ -r^2u^2/2\big)
-$$
+```
 and equal near $u=1$ to the quadratic model
-$$
+```math
 m(x,y)=\big(x,\ y,\ \tfrac{x^2-y^2}{2},\ xy,\ \tfrac{x^2+y^2}{2}\big)
-$$
+```
 in polar coordinates $(x,y)=(2ru\cos\theta,2ru\sin\theta)$. (`collar`)
 
 The map has the polar form $(a\cos\theta,\ a\sin\theta,\ ua\cos2\theta,\ ua\sin2\theta,\ c)$ in the profiles $a(u),c(u)$, rescaled as above, and its frame determinant reduces to
-$$
+```math
 2a^3\big((3ua'-a)c''+(2a'-3ua'')c'\big)>0 .
-$$
+```
 (`polar_det`, `Good`) Explicit polynomial profiles of degree nine satisfy this on $[0,1]$. Positivity of the resulting polynomial $K$ of degree $16$ and of the profile is proved by exact Bernstein expansions on rational subintervals, in place of a Sturm count; $K$ here is twice the polynomial printed in the paper. (`K_pos`, `polyA_pos`) The profiles are then corrected by terms $\delta^3A(u)\chi((u-p)/\delta)$ to agree exactly with the cylinder and the model near the two ends. The second derivatives of a correction carry a factor of at least $\delta$, so for small $\delta$ the determinant keeps its sign by compactness. (`ends`, `patch_good`, `profiles`)
 
 **Step 3. Normalization (Lemma 2).** At a point where $f$ is free, an invertible affine map of $\mathbb R^5$ makes the $2$-jet of $f$ equal to that of $m$. (`normalize`) The remainder $H$ then has zero $2$-jet. It is replaced by $H(\delta B(x/\delta))$, where $B$ vanishes near the inner circle and is the identity outside a bounded set. The possible singularity $\delta^{-1}DH(\delta B(z))$ is controlled because $DH$ is differentiable with zero derivative at $0$. For small $\delta$ this gives a free map equal to $f$ outside a disk of radius $4\delta$ and equal to $m$ on a circle inside it. (`disk`, `regular_disk`, `normalize_collar`) With Step 2 this punctures $f$ and attaches a free collar that ends in a cylinder. (`puncture`)
@@ -45,7 +45,7 @@ $$
 
 **Step 5. The base pieces.** On a surface locally modelled on the flat torus, the doubly periodic free map of the plane of order two from [free tori of higher order](../../solved/de-leo-k-free-tori/) descends. (`torus_free`) On a surface with local homogeneous coordinates to the projective plane, the normalized Veronese map $v\mapsto vv^{\mathsf T}/|v|^2$ is free; it does not depend on the scale or sign of $v$, and rotations act on it linearly. (`rotate`, `projective_free`) By induction over the presentation, every model surface and every presented surface has a free map. (`Model.free`, `Presented.free`)
 
-**Step 6. From free maps to embeddings.** Take an auxiliary smooth embedding $e$ of the compact surface $M$ into some $\mathbb R^n$. Treat the coordinates $t=e_i$ one at a time and replace $g$ by $g+t\,v$ for a vector $v\in\mathbb R^5$. The bad vectors, those with $g(x)+t(x)v=g(y)+t(y)v$ for some $x,y$ with $t(x)\ne t(y)$, lie in a finite union of differentiable images of open subsets of $\mathbb R^4$, so their complement is dense. Compactness lets $v$ be chosen small enough to keep $g+tv$ free. (`stable`) After this step, equal images force equal values of $t$ and equal old images. (`separate`) After all $n$ steps the map is injective, hence an embedding of the compact surface. No transversality theorem is used. $\qquad\blacksquare$ (`embed`)
+**Step 6. From free maps to embeddings.** Take an auxiliary smooth embedding $e$ of the compact surface $M$ into some $\mathbb R^n$. Treat the coordinates $t=e_i$ one at a time and replace $g$ by $`g+t\,v`$ for a vector $v\in\mathbb R^5$. The bad vectors, those with $g(x)+t(x)v=g(y)+t(y)v$ for some $x,y$ with $t(x)\ne t(y)$, lie in a finite union of differentiable images of open subsets of $\mathbb R^4$, so their complement is dense. Compactness lets $v$ be chosen small enough to keep $g+tv$ free. (`stable`) After this step, equal images force equal values of $t$ and equal old images. (`separate`) After all $n$ steps the map is injective, hence an embedding of the compact surface. No transversality theorem is used. $\qquad\blacksquare$ (`embed`)
 
 **Step 7. The explicit surfaces.** The sphere, the projective plane and the torus are built as smooth manifolds with explicit atlases and are shown to be models. (`s2_model`, `rp2_model`, `t2_model`) For connected, compact, Hausdorff model surfaces $M,N$ with an orientation-reversing diffeomorphism near a disk (`HasFlip`), the connected sum is built as a quotient, proved to be a compact connected Hausdorff smooth surface, and shown to carry the charts of Step 4. (`ConnSum`, `connSum_sumCharts`, `connSum_model`) Iterating gives the Klein bottle, the orientable surfaces and the connected sums of projective planes; finite disjoint unions are presented. (`orientableSurface_model`, `nonOrientableSurface_model`, `surfaceUnion_presented`)
 

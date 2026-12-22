@@ -4,27 +4,27 @@
 
 This folder proves the algebraic and linear ingredients without symmetry. The nonlinear vacuum construction beyond $U(1)$ symmetry is not proved.
 
-**Result 1 (finite selection).** Let $I$ and $J$ be finite, $\delta>0$, $d\ge1$ and $d\delta>4$. For each $j\in J$ let $F_j$ be a function of weights $x\in\mathbb R^I$ of one of two kinds: $F_j=L(Ax)$ with $A$ linear, $L$ a linear form and $|L(Ae_i)|\ge\delta$ for some $i$; or $F_j=B(Ax,Ax)$ with $B$ bilinear, $B(Ae_i,Ae_i)=0$ and $|B(Ae_i,Ae_j)+B(Ae_j,Ae_i)|\ge\delta$ for some $i,j$. Then there are weights $x_i\in[d,\,d(2|J|+1)]$ with $|F_j(x)|>1$ for all $j$. The threshold $1$ can be replaced by any $\mu>0$ with $4\mu<d\delta$.
+**Result 1 (finite selection).** Let $I$ and $J$ be finite, $\delta>0$, $d\ge1$ and $d\delta>4$. For each $j\in J$ let $F_j$ be a function of weights $x\in\mathbb R^I$ of one of two kinds: $F_j=L(Ax)$ with $A$ linear, $L$ a linear form and $|L(Ae_i)|\ge\delta$ for some $i$; or $F_j=B(Ax,Ax)$ with $B$ bilinear, $B(Ae_i,Ae_i)=0$ and $|B(Ae_i,Ae_j)+B(Ae_j,Ae_i)|\ge\delta$ for some $i,j$. Then there are weights $`x_i\in[d,\,d(2|J|+1)]`$ with $|F_j(x)|>1$ for all $j$. The threshold $1$ can be replaced by any $\mu>0$ with $4\mu<d\delta$.
 
 **Result 2 (continuum of points).** If such families depend on a point $x$ of a compact set $S$, separation at the points of a finite $\varepsilon$-net together with an oscillation bound gives one choice of weights that separates at every point of $S$; on a ball a Lipschitz bound suffices, with the weight box still of size linear in $|J|$.
 
 **Result 3 (lacunary weights).** Let $w$ be positive with $w_{k+1}\ge Rw_k$. If the coefficients satisfy $|c_a|\le C$, $|c_m|\ge1$ at the top index $m$, and the entries are bounded by $M$, then
-$$
+```math
 \Big|\sum_ac_aw_av_a\Big|\ge\tfrac\delta2\,w_m\quad\text{if }2CM\le(R-1)\delta,\ |v_m|\ge\delta,
-$$
-and the analogous null quadratic bound $\tfrac\delta2\,w_mw_p$ holds if $R\ge2$ and $8C^2M\le(R-1)\delta$. The ratio condition involves $C$, $M$, $\delta$ only, not the number of beams. For continuous nondegenerate families on a compact space, one geometric sequence $w_a=w_0R^a$ separates all such combinations at every point.
+```
+and the analogous null quadratic bound $`\tfrac\delta2\,w_mw_p`$ holds if $R\ge2$ and $8C^2M\le(R-1)\delta$. The ratio condition involves $C$, $M$, $\delta$ only, not the number of beams. For continuous nondegenerate families on a compact space, one geometric sequence $w_a=w_0R^a$ separates all such combinations at every point.
 
 **Result 4 (null geometry).** For future null covectors $\xi,\zeta$ in $\mathbb R^{1+n}$ with spatial parts $|\vec\xi|,|\vec\zeta|$ and unit directions $\hat\xi,\hat\zeta$,
-$$
+```math
 \eta(\xi,\zeta)=-\tfrac12\,|\vec\xi|\,|\vec\zeta|\,\|\hat\xi-\hat\zeta\|^2 ,
-$$
+```
 which is negative when the directions differ. Hence finitely many continuous families of future null covectors with pairwise distinct directions satisfy the hypotheses of Results 1 and 3.
 
 **Result 5 (polarizations and weak limit).** Every future null covector $\xi\in\mathbb R^{1+3}$ has an orthonormal pair $E_+(\xi),E_\times(\xi)$ of transverse traceless polarizations. Let $\xi_a$ be finitely many pairwise distinct future null covectors, $f_a\ge0$ and $\varphi_a$ angles, and put
-$$
+```math
 h_\lambda(x)=\lambda\sum_a\sqrt{8f_a}\,e(\xi_a,\varphi_a)\cos(\xi_a\cdot x/\lambda),\qquad e=\cos\varphi\,E_++\sin\varphi\,E_\times .
-$$
-The flat-space quadratic stress $\tfrac14\,\partial_\mu h^{\alpha\beta}\,\partial_\nu h_{\alpha\beta}$ equals $\sum_af_a\,\xi_{a\mu}\xi_{a\nu}$ plus oscillating cosines with frequencies $2\xi_a$ and $\xi_a\pm\xi_b$, and against every compactly supported $C^1$ test function it converges to the null dust $\sum_af_a\,\xi_a\otimes\xi_a$ with error $O(\lambda)$.
+```
+The flat-space quadratic stress $`\tfrac14\,\partial_\mu h^{\alpha\beta}\,\partial_\nu h_{\alpha\beta}`$ equals $`\sum_af_a\,\xi_{a\mu}\xi_{a\nu}`$ plus oscillating cosines with frequencies $2\xi_a$ and $\xi_a\pm\xi_b$, and against every compactly supported $C^1$ test function it converges to the null dust $`\sum_af_a\,\xi_a\otimes\xi_a`$ with error $O(\lambda)$.
 
 ## Proof
 

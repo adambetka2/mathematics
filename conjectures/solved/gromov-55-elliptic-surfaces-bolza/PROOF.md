@@ -3,9 +3,9 @@
 [Gromov, p. 48](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=48) asks about isometric immersions of negatively curved surfaces in $\mathbb R^4$ with a global normal field whose second fundamental form is positive definite.
 
 Let $\mathbb D$ be the unit disk with the metric $4|dz|^2/(1-|z|^2)^2$ of curvature $-1$, let $\rho=e^{i\pi/4}$, and for $0<t<1$ let $a(t)=2\Re(c)/(1+|c|^2)$ with $c=te^{i\pi/8}$. Put
-$$
+```math
 G_k(w)=\frac{w-a\rho^k}{1-a\bar\rho^k w},\qquad k=0,1,2,3 .
-$$
+```
 For $t=2^{-1/4}$ these are the side pairings of the regular octagon of the [standard Bolza presentation](https://link.aps.org/pdf/10.1103/PhysRevResearch.3.013211#page=12), rotated so that the first pairing acts along the real axis; $G_k$ sends the corner $c\rho^k$ to $-\overline{c\rho^k}$.
 
 **Theorem 1.** Let $0<t<1$. There is no pair of maps $f,N\colon\mathbb D\to\mathbb R^4$ such that $f$ is a smooth isometric immersion, $N$ is a differentiable unit normal field along $f$, the second fundamental form $-\langle dN,df\rangle$ is positive definite everywhere, and $f$ and $N$ are invariant under $G_0,\dots,G_3$.
@@ -21,29 +21,29 @@ This $S$ is the Bolza surface; its genus is not computed in Lean and is not used
 **Step 1. A second normal.** Let $X,Y$ be the orthonormal tangent frame obtained from the conformal coordinates of $\mathbb D$ and let $N$ be the positive unit normal. The oriented four-dimensional cross product gives a unit normal $M$ orthogonal to $X,Y,N$. Changing the positive orthonormal tangent frame by a rotation does not change $M$, so $M$ is invariant whenever $f$ and $N$ are. (`cross4`, `cross4_rotate`, `cross4_perp`, `fourth_ortho`, `fourth_diff`)
 
 **Step 2. The Gauss equation.** Let $A$ and $B$ be the shape matrices of $N$ and $M$ in the frame $X,Y$. Differentiating the metric and commuting derivatives gives
-$$
+```math
 \det A+\det B=-1 .
-$$
+```
 (`immersion_equations`, `immersion_exists`, `curvature`) Since $A$ is positive definite, $\det B<0$, so
-$$
+```math
 H=B_{11}-B_{22}+2iB_{12}
-$$
+```
 never vanishes. (`shear`, `ne_zero`)
 
 **Step 3. Gluing.** If a pairing $G$ rotates the frame by an angle $\theta(x)$, invariance of $M$ gives $B(x)=R(\theta)^TB(Gx)R(\theta)$, hence $H(x)=e^{-2i\theta(x)}H(Gx)$. (`matches_form`, `rotate`, `transform`) For $G_k$ the angle is $\theta(z)=-2\arg(1-a\bar\rho^kz)$, which is continuous because the denominator has positive real part. (`disk_deriv`, `disk_phase`, `rotation_diskMap`) Along each paired edge the angle at the lower endpoint is smaller than at the upper endpoint. (`positive_turn`)
 
 **Step 4. The winding count.** The disk is simply connected, so $H=e^{L}$ for a continuous $L$. (`obstruction`) Let $a_j=\Im L(v_j)$ at the eight vertices. On a pair of oppositely traversed edges, $L(x)-L(Gx)+2i\theta(x)$ is constant, and the endpoint inequality gives
-$$
-a_{k+1}-a_k<a_{k+4}-a_{k+5},\qquad k=0,1,2,3 .
-$$
+```math
+a_{k+1}-a_k\lt a_{k+4}-a_{k+5},\qquad k=0,1,2,3 .
+```
 (`edge_change`) Summing the four inequalities, both sides telescope to the same total, a contradiction. No surface classification, index theorem or Gauss–Bonnet theorem is used. (`no_adapted`, `octagon`, `polygon`, `no_periodic`)
 
 **Step 5. The Bolza radius.** At $t=2^{-1/4}$ the hypotheses of Step 4 hold. (`bolza`) For Theorem 2, compose $F$ and $\nu$ with $\pi$; the result is a pair as in Theorem 1. (`no_smooth_elliptic_bolza_manifold`, `no_smooth_elliptic_bolzaSurface`) The quotient of $\mathbb D$ by the pairings is compact because the closed Dirichlet octagon is compact and maps onto it. (`bolzaDirichletOctagon_isCompact`, `bolzaProj_surj_on_compact_ball`, `bolzaProj_gen`)
 
-**Step 6. Integer coordinates.** Put $\kappa=2+2\sqrt2$. At $t=2^{-1/4}$ one has $(1+\sqrt2)\,a=\sqrt\kappa$, so $G_k$ is the Möbius map
-$$
+**Step 6. Integer coordinates.** Put $\kappa=2+2\sqrt2$. At $t=2^{-1/4}$ one has $`(1+\sqrt2)\,a=\sqrt\kappa`$, so $G_k$ is the Möbius map
+```math
 w\mapsto\frac{\alpha w+\sqrt\kappa\,\beta}{\sqrt\kappa\,\bar\beta w+\bar\alpha},\qquad \alpha=1+\sqrt2,\quad\beta=-\rho^k,\quad \alpha\bar\alpha-\kappa\beta\bar\beta=1 .
-$$
+```
 (`shift_value`, `represents_generator`) Products and inverses keep this form with $\alpha,\beta\in\mathbb Z[\rho]$. The substitution $\rho\mapsto\rho^3$ sends $\sqrt2$ to $-\sqrt2$, so the conjugates satisfy $|\alpha'|^2+(2\sqrt2-2)|\beta'|^2=1$ and are bounded. Writing $\alpha=\alpha_0+\alpha_1\rho+\alpha_2\rho^2+\alpha_3\rho^3$, one also has $\alpha_0$ odd, $\alpha_2$ even and $\alpha_1\equiv\alpha_3$ modulo $2$. (`Entry`, `Entry.mul`, `Entry.inverse`, `represented`)
 
 **Step 7. The action.** If $g\in\Gamma$ maps a point of $|w|\le r$ into $|w|\le r$, then $|\alpha|\le1/((1-r)(1-r^2))$. An element of $\mathbb Z[\rho]$ is determined up to finitely many choices by bounds on itself and its conjugate, so only finitely many $g$ occur. (`head_bound`, `entry_finite`, `deckDiscontinuous`) If $g$ has a fixed point then $|\Re\alpha|\le1$. Also $|\Re\alpha'|\le1$, and $\Re\alpha+\Re\alpha'=2\alpha_0$ with $\alpha_0$ odd. Hence $\Re\alpha=\Re\alpha'=\pm1$, which forces $\beta=0$ and $\alpha=\pm1$, and $g$ is the identity. (`fixed_trivial`, `deck_free`)

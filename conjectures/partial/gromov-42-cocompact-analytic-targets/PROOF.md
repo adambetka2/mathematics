@@ -8,9 +8,9 @@
 * there is a compact $K\subset N$ such that every point of $N$ is carried into $K$ by an analytic diffeomorphism of $N$ preserving $h$.
 
 Then there is a set $\mathcal U$ of smooth maps $M\to N$, open and dense in the strong Whitney topology, together with orders $a,b$, open sets $\Omega_{c,d}$ of $a$-jets and smooth rules $r_{c,d}$, one for each pair of charts, such that for every $f\in\mathcal U$ the $a$-jets of $f$ lie in $\Omega$ and for every smooth symmetric two-tensor $g$ on $M$ there is a vector field $V$ along $f$ with
-$$
+```math
 \frac{d}{dt}\Big|_{t=0}(f+tV)^*h=g,\qquad V(x)=r_{c,d}\big(x,j^a_xf\big)\big(j^b_xg\big)
-$$
+```
 in every pair of charts. $\qquad$(`arbitrary_atlas`)
 
 On the same kind of set the metric pullback $f\mapsto f^*h$ is also locally open and has short parametric lifts. (`arbitrary_openness`) Both statements hold with smooth isometries in place of analytic ones. (`smooth_action`, `smooth_openness`) Neither manifold needs to be compact, and no freeness, properness or discreteness of the isometric action is used. The case of general smooth metrics without local analyticity is not covered.

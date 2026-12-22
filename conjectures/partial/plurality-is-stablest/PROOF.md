@@ -1,37 +1,36 @@
 # Plurality is stablest for three candidates: radial estimates
 
 The Plurality is Stablest conjecture, in its Gaussian form, says that for $q\ge3$ and $\rho\in(0,1)$ the partition of $(\mathbb R^n,\gamma_n)$ into $q$ sets of measure $1/q$ that maximizes the noise stability
-$$
-\operatorname{Stab}_\rho(A)=\sum_{i=1}^q\langle\mathbf 1_{A_i},U_\rho\mathbf 1_{A_i}\rangle_{\gamma_n}
-$$
+```math
+\mathop{\mathrm{Stab}}\nolimits_\rho(A)=\sum_{i=1}^q\langle\mathbf 1_{A_i},U_\rho\mathbf 1_{A_i}\rangle_{\gamma_n}
+```
 is the standard simplex partition into $q$ congruent cones; by the invariance principle of Mossel, O'Donnell and Oleszkiewicz this gives the discrete statement. The case $q=2$ is Borell's theorem. For unequal measures the analogue fails (Heilman, Mossel and Neeman, arXiv:1403.0885), the limit $\rho\to1$ is the theorem of Milman and Neeman, and maximizers for $q=3$ reduce to the plane (Heilman and Tarter, arXiv:2011.05583). Heilman proved the balanced case $q=3$ for small $\rho>0$ (arXiv:2306.03312 and later work).
 
 Notation. On $(0,\infty)$ let $\mu$ be the Rayleigh measure $re^{-r^2/2}dr$, and for $\rho\in(0,1)$ put
-$$
+```math
 W_\rho(r,s)=\frac{e^{-\rho^2(r^2+s^2)/(2(1-\rho^2))}}{1-\rho^2},\qquad z=\frac{\rho rs}{1-\rho^2},
-$$
-$$
+```
+```math
 A(z)=I_0(z)+\sum_{n\ge1}a_nI_n(z),\qquad D_3(z)=\sum_{n\ge1}d_nI_n(z),
-$$
-with Bessel functions $I_n$, $a_n=\big(32[n\text{ odd}]-27[3\nmid n]\big)/(2\pi^2n^2)$ and $d_n=\big(27[3\nmid n]-16[n\text{ odd}]\big)/(4\pi^2n^2)$. Let $K_\rho(r,s)=W_\rho(r,s)A(z)$ and $V_\rho(r)=2\int W_\rho(r,s)D_3(z)\,d\mu(s)$. For $u,v$ in the simplex $\Delta_3$ let $\Phi_z(u,v)=\sum_i\psi_z(u_i,v_i)$ with $\psi_z(a,b)=\int_{-a/2}^{a/2}\int_{-b/2}^{b/2}e^{z\cos2\pi(x-y)}dx\,dy$, and $m_0=(\frac13,\frac13,\frac13)$.
+```
+with Bessel functions $I_n$, $a_n=\big(32[n\text{ odd}]-27[3\nmid n]\big)/(2\pi^2n^2)$ and $d_n=\big(27[3\nmid n]-16[n\text{ odd}]\big)/(4\pi^2n^2)$. Let $K_\rho(r,s)=W_\rho(r,s)A(z)$ and $`V_\rho(r)=2\int W_\rho(r,s)D_3(z)\,d\mu(s)`$. For $u,v$ in the simplex $\Delta_3$ let $\Phi_z(u,v)=\sum_i\psi_z(u_i,v_i)$ with $`\psi_z(a,b)=\int_{-a/2}^{a/2}\int_{-b/2}^{b/2}e^{z\cos2\pi(x-y)}dx\,dy`$, and $m_0=(\frac13,\frac13,\frac13)$.
 
 **Proved.**
 
-1. Radial inequality for $0<\rho\le9/20$. For every measurable $g$ on $(0,\infty)$ with $\int g\,d\mu=0$ and $\int V_\rho g^2\,d\mu<\infty$,
-$$
-\iint K_\rho(r,s)\,g(r)g(s)\,d\mu(r)\,d\mu(s)\le\int V_\rho(r)\,g(r)^2\,d\mu(r),
-$$
-and hence the same for the sum over three such profiles $g_1,g_2,g_3$.
+1. Radial inequality for $0<\rho\le9/20$. For every measurable $g$ on $(0,\infty)$ with $`\int g\,d\mu=0`$ and $`\int V_\rho g^2\,d\mu<\infty`$,
+
+   $`\displaystyle \iint K_\rho(r,s)\,g(r)g(s)\,d\mu(r)\,d\mu(s)\le\int V_\rho(r)\,g(r)^2\,d\mu(r),`$
+
+   and hence the same for the sum over three such profiles $g_1,g_2,g_3$.
 2. Radial inequality for $-1<\rho<0$. For every measurable $L\colon(0,\infty)\to\Delta_3$, balanced or not,
-$$
-0\le\iint W_{-\rho}(r,s)\Big(\Phi_z\big(L(r),L(s)\big)-\Phi_z(m_0,m_0)\Big)\,d\mu(r)\,d\mu(s),\qquad z=\frac{\rho rs}{1-\rho^2}.
-$$
-3. The von Mises majorant on the simplex: for $z\ge0$, $|\varphi|\le1$ and $u,v\in\Delta_3$, $\Phi_z(u,v)-\Phi_z(m_0,m_0)$ is bounded by an explicit quadratic expression in $u-m_0$, $v-m_0$ with coefficients $A(z)-2D_3(z)$, $D_3(z)$ and $\varphi\,\delta(z)$.
-4. Ground-state identity. For a symmetric kernel $W\ge0$ with a positive function $h$ and $\kappa h=\int W(\cdot,y)h(y)\,dy$,
-$$
-\iint W f(x)f(y)-\int\kappa f^2=-\frac12\iint W(x,y)h(x)h(y)\Big(\frac{f(x)}{h(x)}-\frac{f(y)}{h(y)}\Big)^2\le0 .
-$$
-It gives negativity of all higher modes of the simplex Jacobi operator for every $q\ge3$ and $\rho\in(0,1)$, and of the rotational mode for $q=3$ with $h(r)=r$.
+
+   $`\displaystyle 0\le\iint W_{-\rho}(r,s)\Big(\Phi_z\big(L(r),L(s)\big)-\Phi_z(m_0,m_0)\Big)\,d\mu(r)\,d\mu(s),\qquad z=\frac{\rho rs}{1-\rho^2}.`$
+3. The von Mises majorant on the simplex: for $z\ge0$, $|\varphi|\le1$ and $u,v\in\Delta_3$, $\Phi_z(u,v)-\Phi_z(m_0,m_0)$ is bounded by an explicit quadratic expression in $u-m_0$, $v-m_0$ with coefficients $A(z)-2D_3(z)$, $D_3(z)$ and $`\varphi\,\delta(z)`$.
+4. Ground-state identity. For a symmetric kernel $W\ge0$ with a positive function $h$ and $`\kappa h=\int W(\cdot,y)h(y)\,dy`$,
+
+   $`\displaystyle \iint W f(x)f(y)-\int\kappa f^2=-\frac12\iint W(x,y)h(x)h(y)\Big(\frac{f(x)}{h(x)}-\frac{f(y)}{h(y)}\Big)^2\le0 .`$
+
+   It gives negativity of all higher modes of the simplex Jacobi operator for every $q\ge3$ and $\rho\in(0,1)$, and of the rotational mode for $q=3$ with $h(r)=r$.
 5. Abstract no-go lemmas. A supermartingale majorant of the stability that equals a martingale on a cone and is strictly larger on a set of positive measure cannot be sharp at the center. For the profile used to test circular symmetrization, an explicit excess integral is at most $\pi^2/12<1<\pi^2/9$.
 
 **Open.**
@@ -44,7 +43,7 @@ It gives negativity of all higher modes of the simplex Jacobi operator for every
 
 **Step 1. Bounds for the potential.** $I_{n+1}\le I_n$ on $[0,\infty)$. Expectations of the Rice distribution give a closed form lower bound $V_\rho(r)\ge V_{\mathrm{lo}}\big(\rho r/\sqrt{1-\rho^2}\big)$, and $1/V_{\mathrm{lo}}$ is bounded by a $25$-piece rational and exponential envelope. (`besselI_antitone`, `D3_vm_ge`, `A_vm_taylor_rem_le`, `rice_f2`, `rice_f1_eq`, `rice_f1_ge`, `V0_ge_Vlo`, `inv_Vlo_le_env`)
 
-**Step 2. A Hilbert–Schmidt bound.** Weight $\mu$ by the envelope of Step 1 to get $\bar\mu$. There is $f$ with $\iint\big(K_\rho(r,s)-f(r)-f(s)\big)^2d\bar\mu\,d\bar\mu<1$. For $\rho\le3/20$ this follows from a Bessel tail bound and Gaussian moments. For $3/20\le\rho\le9/20$ the interval is cut into $21$ pieces; on each, the Bessel expansion truncated at mode $20$ is bounded by exact integer interval arithmetic at scale $10^{12}$, checked by `decide`, with a tail bound and a Lipschitz bound in $\rho$. (`analytic_hs_lt_one_continuum`)
+**Step 2. A Hilbert–Schmidt bound.** Weight $\mu$ by the envelope of Step 1 to get $\bar\mu$. There is $f$ with $`\iint\big(K_\rho(r,s)-f(r)-f(s)\big)^2d\bar\mu\,d\bar\mu<1`$. For $\rho\le3/20$ this follows from a Bessel tail bound and Gaussian moments. For $3/20\le\rho\le9/20$ the interval is cut into $21$ pieces; on each, the Bessel expansion truncated at mode $20$ is bounded by exact integer interval arithmetic at scale $10^{12}$, checked by `decide`, with a tail bound and a Lipschitz bound in $\rho$. (`analytic_hs_lt_one_continuum`)
 
 **Step 3. Contraction.** If the balanced normalized kernel has Hilbert–Schmidt norm at most $1$, the quadratic form of $K$ is dominated by that of $V$ on mean-zero profiles; the constant and rank-one terms vanish by balance. This proves item 1. (`hilbert_schmidt_contraction`, `schur_hilbert_schmidt_contraction`, `plurality_q3_radial_quadratic_nonpos_continuum`, `plurality_q3_three_part_quadratic_nonpos_continuum`)
 
@@ -66,10 +65,10 @@ The other scripts test what fails:
 |---|---|
 | [coupled_arcs.py](experiments/coupled_arcs.py) | On the circle, partitions splitting one set into two arcs beat every pair of rotated or reflected three-arc partitions, so a coupled three-arc rearrangement inequality is false |
 | [global_2d.py](experiments/global_2d.py) | The same in the plane: two-arc splits on shells beat optimally rotated three-arc partitions at $\rho=0.5$ and $0.8$ |
-| [rc_theorem.py](experiments/rc_theorem.py), [rc_stress.py](experiments/rc_stress.py) | A finite-$\rho$ second-variation formula with a remainder $R(c)$ that reduces to Milman–Neeman as $\rho\to1$; searches for cones where the remainder is negative |
+| [rc_theorem.py](experiments/rc_theorem.py), [rc_stress.py](experiments/rc_stress.py) | A finite-$`\rho`$ second-variation formula with a remainder $R(c)$ that reduces to Milman–Neeman as $\rho\to1$; searches for cones where the remainder is negative |
 | [critical_q.py](experiments/critical_q.py) | The full second-variation form on random cones with volume-preserving variations |
 | [mbo_newton.py](experiments/mbo_newton.py), [mbo_q4.py](experiments/mbo_q4.py) | Threshold dynamics with balanced projection for $q=4$ |
-| [unequal_weights.py](experiments/unequal_weights.py) | Monte Carlo search over polynomial partitions for $q=4,5,6$ at $\rho\in\{0.3,0.5,0.7,0.85,0.95\}$; no partition beat the simplex |
+| [unequal_weights.py](experiments/unequal_weights.py) | Monte Carlo search over polynomial partitions for $q=4,5,6$ at $`\rho\in\{0.3,0.5,0.7,0.85,0.95\}`$; no partition beat the simplex |
 | [squashed_nonradial.py](experiments/squashed_nonradial.py), [verify_theorems.py](experiments/verify_theorems.py) | High-precision checks of squashed simplices for $q=4,5$, and side checks of radial trace bounds |
 
 Since maximizers for unequal measures are curved (Heilman–Mossel–Neeman), a second-variation test that ignores the measure constraint cannot certify the balanced case for any $\rho\in(0,1)$.

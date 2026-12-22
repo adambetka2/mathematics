@@ -3,19 +3,19 @@
 [De Leo, pp. 38–39](https://arxiv.org/pdf/2605.24610#page=38) asks which homotopy classes of formal free maps on a torus at the critical dimension contain the derivative frame of a genuine free map.
 
 **Theorem.** Let $n\ge2$, $q=n(n+3)/2$ and $T^n=\mathbb R^n/(2\pi\mathbb Z)^n$. Fix an ordering $\sigma$ of the $q$ derivative slots, that is, of the $n$ first derivatives $\partial_i$ and the $n(n+1)/2$ unordered second derivatives $\partial_i\partial_j$; such orderings exist. Let $A\colon T^n\to GL_q(\mathbb R)$ be smooth. Then there is a smooth map $F=(F_1,\dots,F_q)\colon T^n\to\mathbb R^q$ that is free, meaning that at every point the vectors $\partial_iF$ and $\partial_i\partial_jF$ are linearly independent, and a smooth homotopy $h\colon\mathbb R\times T^n\to GL_q(\mathbb R)$ with $h(0,\cdot)=A$ and
-$$
+```math
 h(1,x)=J_\sigma F(x),\qquad J_\sigma F(x)_{rk}=\partial_{\sigma(k)}F_r(x).
-$$
+```
 So every homotopy class of formal frames contains a free map, with no condition on the determinant sign, the winding or the third invariant. Injectivity on components and a relative parametric h-principle are not claimed.
 
 ## Proof
 
 Write $J(F)$ for $J_\sigma F$ when $\sigma$ is fixed. Call a frame $M$ null if $x\mapsto M(2x)$ deforms through invertible periodic matrices to a constant matrix. (`Null`)
 
-**Step 1. Product rule for fast oscillations.** For periodic $g$, $f$ and an integer $N>0$, the first and second derivatives of $g(x)f(Nx)$ are computed exactly. After dividing first-derivative columns by $N$ and second-derivative columns by $N^2$, they equal $g(x)\,\partial f(Nx)$ plus terms carrying $r=1/N$:
-$$
+**Step 1. Product rule for fast oscillations.** For periodic $g$, $f$ and an integer $N>0$, the first and second derivatives of $g(x)f(Nx)$ are computed exactly. After dividing first-derivative columns by $N$ and second-derivative columns by $N^2$, they equal $`g(x)\,\partial f(Nx)`$ plus terms carrying $r=1/N$:
+```math
 r\,\partial_ig\,f,\qquad r\big(\partial_ig\,\partial_jf+\partial_jg\,\partial_if\big)+r^2\,\partial_i\partial_jg\,f .
-$$
+```
 (`fast_D`, `fast_H`, `product_entry`)
 
 **Step 2. Realization criterion.** Suppose $\sigma$ covers all slots and $F$ is periodic with $J(F)$ null, deforming to the constant $C$. Given a formal frame $A$, put $B=AC^{-1}$ and $G_N(x)=B(x)F(Nx)$. Treat $x$ and $y=Nx$ as independent torus variables. At $r=0$ the rescaled frame is $B(x)J(F)(y)$, which is invertible. By compactness of the torus it stays invertible for all $x$, $y$ and $r\in[0,1/N]$ once $N$ is large. (`uniform`) Restoring the positive column factors $N$ and $N^2$ along this path deforms $B(x)J(F)(Nx)$ to $J(G_N)$. (`deform_twist`) For even $N$ the matrix $B(x)J(F)(Nx)$ deforms to $BC=A$ by composing the null deformation with $x\mapsto Nx/2$. (`Deforms.cover`) An invertible frame of a covering order makes the map free. (`free_frame`) Hence every formal frame is realized. (`realize`)
@@ -23,9 +23,9 @@ $$
 **Step 3. Doubled loops are trivial.** Let $q\ge3$, let $L$ be a smooth $2\pi$-periodic loop in $GL_q(\mathbb R)$ and let $a$ be a continuous function on $\mathbb R^n$ that changes by integer multiples of $2\pi$ under lattice translations, with $a(0)=0$. Then $x\mapsto L(2a(x))$ deforms to the constant $L(0)$. (`circuit_even`)
 
 The proof clears the loop to upper triangular form one entry at a time. A pivot pair is first moved by a small constant off the negative of its plane curve, which has dimension at most one, and compactness keeps the loop invertible. (`pivot`) A Givens rotation then clears the entry; its angle lifts to a continuous function. (`circles`, `givens_smooth`) A rotation by twice an angle contracts inside three rows through the matrices
-$$
+```math
 Q(a,b,c),\qquad \det Q(a,b,c)=(a^2+b^2+c^2)^3 .
-$$
+```
 (`det_q`, `rot_even`, `givens_even`) An upper triangular loop has diagonal entries of fixed sign and contracts by linear interpolation. (`triangular`, `triangularize`)
 
 **Step 4. Two and three variables.** The free maps on $T^2$ and $T^3$ from the [free tori result](../../partial/de-leo-gromov-22-free-tori/) have derivative frames that factor into rotations with integer phases and one smooth loop. Step 3 contracts each factor after doubling all coordinates, so both frames are null. (`null_two`, `null_three`, `seed_frame`, `seed_factor`) With Step 2 this already settles $n=3$ for the order $(\partial_1,\partial_2,\partial_1^2,\partial_2^2,\partial_3,\partial_3^2,\partial_1\partial_2,\partial_1\partial_3,\partial_2\partial_3)$. (`three`)

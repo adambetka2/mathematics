@@ -2,16 +2,16 @@
 
 [Gromov, question 53](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=48) asks for local realization of higher-degree forms by maps. Here the target is the odd diagonal form $\sum_a y_a^p$: a map $f\colon\mathbb R^n\to\mathbb R^w$ pulls it back to $\Phi_p(f)=\sum_a (df_a)^p$. General curved targets are not treated.
 
-Let $S_k=\binom{n+k-1}{k}$ and $w=(S_p+S_{p-1})\,p$.
+Let $S_k=\binom{n+k-1}{k}$ and $`w=(S_p+S_{p-1})\,p`$.
 
-**Theorem.** Let $n\ge1$ and let $p\ge3$ be odd. There are a smooth map $H\colon\mathbb R^n\times\operatorname{Sym}^p(\mathbb R^n)^*\to\mathbb R^w$, affine in the second variable, and a linear map $B\colon\mathbb R^w\to\mathbb R^n$ with $B(H(x,c))=x$, such that for every smooth field $c$ of symmetric $p$-forms on $\mathbb R^n$ the map
-$$
+**Theorem.** Let $n\ge1$ and let $p\ge3$ be odd. There are a smooth map $H\colon\mathbb R^n\times\mathop{\mathrm{Sym}}\nolimits^p(\mathbb R^n)^*\to\mathbb R^w$, affine in the second variable, and a linear map $B\colon\mathbb R^w\to\mathbb R^n$ with $B(H(x,c))=x$, such that for every smooth field $c$ of symmetric $p$-forms on $\mathbb R^n$ the map
+```math
 f_c(x)=H\big(x,c(x)\big)
-$$
+```
 is smooth, injective, an immersion, and satisfies $\Phi_p(f_c)=c$. The identity $\Phi_p(f_c)(x)=c(x)$ already holds at every point where $c$ is differentiable. Moreover, for every smooth symmetric field $h$ the map $u_h(x)=H(x,h(x))-H(x,0)$ is smooth, vanishes where $h$ vanishes, and satisfies
-$$
+```math
 \Phi_p(f_c+s\,u_h)=c+s\,h\qquad\text{for all }s\in\mathbb R .
-$$
+```
 In particular $c$ may vanish to any order, and the realization is global on $\mathbb R^n$.
 
 The proof is part of [higher-order PDE](../); this folder adds no new Lean code.
@@ -22,7 +22,7 @@ The proof is part of [higher-order PDE](../); this folder adds no new Lean code.
 
 **Step 2. A linear left inverse.** The moment identities also let one read $Y_a$ linearly from each packet. The low covectors $l_k$ span the dual space, so $x$ is a linear function of the low values: there is a linear $B$ with $B(H(x,c))=x$. Hence $f_c$ is injective. Differentiating $B\circ f_c=\mathrm{id}$ gives $B\circ df_c=\mathrm{id}$, so $f_c$ is an immersion. (`Design.readRow_graph`, `Design.projection`, `projection_derivative`)
 
-**Step 3. The affine line.** Since $H$ is affine in the form, $f_{c+sh}=f_c+s\,u_h$. Step 1 applied to $c+sh$ gives $\Phi_p(f_c+s\,u_h)=c+s\,h$, and differentiating at $s=0$ shows that $u_h$ solves the linearized equation. $\qquad\blacksquare$ (`affine_line`, `vanishing`, `simultaneous`, `relative_odd`)
+**Step 3. The affine line.** Since $H$ is affine in the form, $`f_{c+sh}=f_c+s\,u_h`$. Step 1 applied to $c+sh$ gives $`\Phi_p(f_c+s\,u_h)=c+s\,h`$, and differentiating at $s=0$ shows that $u_h$ solves the linearized equation. $\qquad\blacksquare$ (`affine_line`, `vanishing`, `simultaneous`, `relative_odd`)
 
 ## Lean
 

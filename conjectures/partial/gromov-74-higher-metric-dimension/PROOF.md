@@ -3,18 +3,18 @@
 [Gromov, question 74](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=67) asks for the minimum target dimension of higher-order isometric maps as a function of regularity. This folder settles the jet-counting form of the question for second-order data: realizing an open set of jets needs $q\ge s_{n,2}+s_{n,4}$, a strict inequality suffices, and equality suffices for $n=1$.
 
 For $f\colon O\to\mathbb R^q$ on an open set $O\subseteq\mathbb R^n$ let $\Psi_2(f)=(g,K)$ with
-$$
+```math
 g_{ij}=\langle\partial_if,\partial_jf\rangle,\qquad
 K_{ijkl}=\tfrac13\big(\langle\partial_{ij}f,\partial_{kl}f\rangle+\langle\partial_{ik}f,\partial_{jl}f\rangle+\langle\partial_{il}f,\partial_{jk}f\rangle\big).
-$$
+```
 Let $s_{n,d}=\binom{n+d-1}{d}$ and $q_n=s_{n,2}+s_{n,4}$, the number of independent entries of $(g,K)$. For $k\ge1$ and $x\in O$ let $J_k(f)(x)$ be the list of derivatives $\partial^ag$ and $\partial^aK$ at $x$ over all multi-indices $a$ with every $a_i<k$.
 
 **Theorem.**
 
-1. If $k>2n(q+1)$ and the set $\{J_k(f)(x)\}$, over smooth $f\colon O\to\mathbb R^q$, has nonempty interior, then $q\ge q_n$. The same holds for formal jets of $f$. For $q<q_n$ the missing jets are dense.
-2. If $q>q_n$, the set $\{J_k(f)(x)\}$ has nonempty interior for every $k$, every open $O$ and every $x\in O$.
+1. If $k>2n(q+1)$ and the set $`\{J_k(f)(x)\}`$, over smooth $f\colon O\to\mathbb R^q$, has nonempty interior, then $q\ge q_n$. The same holds for formal jets of $f$. For $q<q_n$ the missing jets are dense.
+2. If $q>q_n$, the set $`\{J_k(f)(x)\}`$ has nonempty interior for every $k$, every open $O$ and every $x\in O$.
 3. For $n=1$, $q_1=2$, and the set has nonempty interior for $q=2$ and every $k$. So for $n=1$ it has nonempty interior for all large $k$ if and only if $q\ge2$. Moreover, if $G,K$ are smooth on $\mathbb R$ with $G>0$ and $(G')^2<4GK$, there is a smooth plane curve $\gamma$ with $|\gamma'|^2=G$ and $|\gamma''|^2=K$.
-4. Given such pairs $(G_i,K_i)$ for $i=1,\dots,n$, there is a smooth $F\colon\mathbb R^n\to\mathbb R^{2n}$ with $\Psi_2(F)=\big(\sum_iG_i(x_i)\,dx_i^2,\ \sum_iK_i(x_i)\,dx_i^4\big)$.
+4. Given such pairs $(G_i,K_i)$ for $i=1,\dots,n$, there is a smooth $F\colon\mathbb R^n\to\mathbb R^{2n}$ with $`\Psi_2(F)=\big(\sum_iG_i(x_i)\,dx_i^2,\ \sum_iK_i(x_i)\,dx_i^4\big)`$.
 
 Whether equality $q=q_n$ suffices for $n\ge2$ is open.
 

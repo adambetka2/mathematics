@@ -2,23 +2,23 @@
 
 In Balaban's renormalization group for lattice gauge theory the fine field in each $2^4$ block is transported along a maximal tree, averaged over the links that cross to the next block, and resampled around the average. Here the exact algebraic and Haar-measure facts of one such SU(2) blocking are checked, together with gauge decoupling of polymers. Nothing here proves a mass gap; the renormalization group flow is only measured numerically.
 
-Configurations are maps from the links of a periodic $4$-dimensional lattice to SU(2), viewed as unit quaternions, with product Haar measure. A gauge transformation $g$ acts by $U_e\mapsto g_{s(e)}U_eg_{t(e)}^{-1}$. Write $\langle V,W\rangle=\tfrac12\operatorname{tr}(VW^{-1})$.
+Configurations are maps from the links of a periodic $4$-dimensional lattice to SU(2), viewed as unit quaternions, with product Haar measure. A gauge transformation $g$ acts by $U_e\mapsto g_{s(e)}U_eg_{t(e)}^{-1}$. Write $\langle V,W\rangle=\tfrac12\mathop{\mathrm{tr}}(VW^{-1})$.
 
 **Theorem 1 (forest decoupling).** Let $\Phi_1,\Phi_2$ be continuous gauge-invariant functions on configurations of a finite graph, depending only on link sets $S_1$ and $S_2$. If every assignment of group elements to $S_1\cap S_2$ can be gauged to the identity (for example if $S_1\cap S_2$ is empty, a single non-loop link, or a forest), then
-$$
+```math
 \int\Phi_1\Phi_2\,dU=\int\Phi_1\,dU\int\Phi_2\,dU .
-$$
+```
 The conditional integral of a gauge-invariant function over the other links does not depend on the values on a gauge-fixable set. On the periodic lattice with $L,T\ge2$ this applies to any two polymers sharing exactly one link.
 
 **Theorem 2 (blocking).**
 
 1. In a $2^4$ block the $64$ links split into $15$ tree links, $17$ internal non-tree links and $32$ bridge links, $8$ in each direction, and no tree link is a bridge link. The $96$ plaquettes split into $24$ with no bridge link, $48$ with one and $24$ with two.
-2. Let $T_y(r)$ be the transport from the root of block $y$ to the point $r$ of the block along the tree, and for a bridge link at $r$ in direction $\mu$ let $T_y(r)\,U\,T_{y+\mu}(r')^{-1}$ be the bridged link. The sum $S_{y,\mu}$ of the eight bridged links transforms as $S\mapsto g_{\mathrm{root}(y)}\,S\,g_{\mathrm{root}(y+\mu)}^{-1}$, its norm is gauge invariant, and where $S\ne0$ the block link $W_{y,\mu}=S_{y,\mu}/\|S_{y,\mu}\|\in\mathrm{SU}(2)$ is gauge covariant.
-3. The kernel $k_\lambda(W,V)=e^{\lambda\langle V,W\rangle}/Z_0(\lambda)$ with $Z_0(\lambda)=\int e^{\lambda\cdot\frac12\operatorname{tr}g}\,dg$ is a positive probability density in $V$ for every $W$; its normalization does not depend on $W$, and $k_\lambda(aWb^{-1},aVb^{-1})=k_\lambda(W,V)$.
+2. Let $T_y(r)$ be the transport from the root of block $y$ to the point $r$ of the block along the tree, and for a bridge link at $r$ in direction $\mu$ let $`T_y(r)\,U\,T_{y+\mu}(r')^{-1}`$ be the bridged link. The sum $S_{y,\mu}$ of the eight bridged links transforms as $`S\mapsto g_{\mathrm{root}(y)}\,S\,g_{\mathrm{root}(y+\mu)}^{-1}`$, its norm is gauge invariant, and where $S\ne0$ the block link $`W_{y,\mu}=S_{y,\mu}/\|S_{y,\mu}\|\in\mathrm{SU}(2)`$ is gauge covariant.
+3. The kernel $k_\lambda(W,V)=e^{\lambda\langle V,W\rangle}/Z_0(\lambda)$ with $`Z_0(\lambda)=\int e^{\lambda\cdot\frac12\mathop{\mathrm{tr}}g}\,dg`$ is a positive probability density in $V$ for every $W$; its normalization does not depend on $W$, and $k_\lambda(aWb^{-1},aVb^{-1})=k_\lambda(W,V)$.
 
 **Theorem 3 (arithmetic facts).** Lean also checks the following finite statements.
 
-* For the $18$ edges of $K_{1,2,2,2}$ and $u=121/500$, every nonempty set $m$ of an even number of vertices satisfies $\sum_{F:\,\partial F=m}u^{|F|}\le1$, where $F$ runs over edge sets whose odd-degree vertices are $m$; the inequality is strict for $m=\{0,1\}$. This is an exact computation over the $2^7$ vertex subsets.
+* For the $18$ edges of $K_{1,2,2,2}$ and $u=121/500$, every nonempty set $m$ of an even number of vertices satisfies $`\sum_{F:\,\partial F=m}u^{|F|}\le1`$, where $F$ runs over edge sets whose odd-degree vertices are $m$; the inequality is strict for $`m=\{0,1\}`$. This is an exact computation over the $2^7$ vertex subsets.
 * If $T>0$ and $1+3u^4T^5\le T$, then $u^4\le256/9375$, so $u<0.4066$.
 * If a covariance splits as a conditional part plus a coarse part, with bounds $C_fe^{-m_fD}$ and $C_ce^{-m_cD/2}$, it is at most $(C_f+C_c)e^{-\min(m_f,m_c/2)D}$.
 The last item takes its bounds as inputs; this folder does not establish them for SU(2).
@@ -31,7 +31,7 @@ The last item takes its bounds as inputs; this folder does not establish them fo
 
 **Step 3. Block combinatorics.** The partitions of links and plaquettes of a $2^4$ block are checked by enumeration. (`block24_link_partition`, `block24_plaquette_partition`)
 
-**Step 4. Covariance.** Each tree transport is a product of links along a path from the root, so it transforms by the gauge at its two ends. A bridged link then transforms by the gauge at the two roots. Quaternion multiplication is linear and $\|aSb\|=\|S\|$ for unit $a,b$, which gives the covariance of the sum, the invariance of its norm, and the covariance of the projection to SU(2). (`balaban_tree_transport_gauge_covariant`, `balaban_bridge_link_gauge_covariant`, `balaban_8bridge_sum_gauge_covariant`, `balaban_8bridge_norm_gauge_invariant`, `projectSU2_qmul_su2`, `balaban_unit_link_gauge_covariant`)
+**Step 4. Covariance.** Each tree transport is a product of links along a path from the root, so it transforms by the gauge at its two ends. A bridged link then transforms by the gauge at the two roots. Quaternion multiplication is linear and $`\|aSb\|=\|S\|`$ for unit $a,b$, which gives the covariance of the sum, the invariance of its norm, and the covariance of the projection to SU(2). (`balaban_tree_transport_gauge_covariant`, `balaban_bridge_link_gauge_covariant`, `balaban_8bridge_sum_gauge_covariant`, `balaban_8bridge_norm_gauge_invariant`, `projectSU2_qmul_su2`, `balaban_unit_link_gauge_covariant`)
 
 **Step 5. The kernel.** The integrand is at least $e^{-|\lambda|}$, so $Z_0(\lambda)>0$. Right invariance of Haar measure gives $\int e^{\lambda\langle V,W\rangle}dV=Z_0(\lambda)$ for every $W$. Invariance follows from $\langle aVb^{-1},aWb^{-1}\rangle=\langle V,W\rangle$. (`kunitZ0_pos`, `kunit_normalizer_independent_of_center`, `kunit_is_probability_density`, `kunit_density_gauge_invariant`)
 

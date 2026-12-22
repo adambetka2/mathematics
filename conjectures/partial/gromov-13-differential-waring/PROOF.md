@@ -3,9 +3,9 @@
 [Gromov, question 13](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=9) asks for the minimum number of $p$-th powers of exact one-forms needed to write a symmetric tensor of degree $p$.
 
 **Theorem.** Let $M$ be a smooth, Hausdorff, second-countable manifold without boundary of dimension $n\ge1$, let $p\ge3$ be odd and let $S_p=\binom{n+p-1}{p}$. Let $g$ be a smooth homogeneous form of degree $p$ on the tangent bundle, that is, locally a finite sum $\sum_j a_j\prod_{k=1}^p dz_{jk}$ with smooth $a_j$, $z_{jk}$. Then there are smooth functions $f_1,\dots,f_N$ on $M$ with
-$$
-g=\sum_{i=1}^N (df_i)^p,\qquad N=\begin{cases}(p+2)(S_p+n)&\text{if $M$ is compact},\\ 2p\,(S_p+n)&\text{in general.}\end{cases}
-$$
+```math
+g=\sum_{i=1}^N (df_i)^p,\qquad N=\begin{cases}(p+2)(S_p+n)&\text{if }M\text{ is compact},\\ 2p\,(S_p+n)&\text{in general.}\end{cases}
+```
 These are upper bounds; the minimum remains open.
 
 ## Proof
@@ -19,18 +19,18 @@ In a chart let $u_j(x)$ be the gradients and perturb each by a constant vector $
 On the manifold, take a locally finite smooth bump covering and add to the coordinates of each chart a linear perturbation multiplied by its bump. (`z`, `z_ok`) Where one bump equals one, changing its parameter shifts the gradients by an arbitrary constant. (`move`) On each of countably many compact sets of this kind, spanning is open and dense in the parameters. (`open_good`, `dense_good`) Baire's theorem gives one choice that works everywhere.
 
 **Step 2. Smooth coefficients.** Because the powers span at every point, there are smooth functions $c_1,\dots,c_m$ with
-$$
+```math
 g=\sum_{j=1}^m c_j\,(dz_j)^p .
-$$
+```
 Locally the coefficients are $B^T(BB^T)^{-1}$ applied to $g$, where the columns of $B$ are the powers of the gradients; they are glued with a partition of unity. (`smooth_coeff`, `local_atom`, `glue_local`, `glue_coeff`, `coefficients`)
 
 **Step 3. One weighted power on a general manifold.** There is a smooth map $H\colon\mathbb R^2\to\mathbb R^{2p}$ with
-$$
+```math
 \sum_{i=1}^{2p}(dH_i)^p=y\,(dx)^p
-$$
+```
 on the whole plane, from the affine line formula of the [higher order PDE results](../gromov-higher-order-pde/). (`global_plane`) Pulling back along $(z_j,c_j)\colon M\to\mathbb R^2$ writes $c_j(dz_j)^p$ as $2p$ exact powers. (`transfer`, `general_cost`)
 
-**Step 4. One weighted power on a compact manifold.** There is $H\colon\mathbb R^2\to\mathbb R^{p+2}$, smooth on the strip $|y|<1$, with $\sum_i(dH_i)^p=y\,(dx)^p$ there. (`strip_full`) On compact $M$ choose $C>\sup|c_j|$, apply the strip formula to $(z_j,c_j/C)$ and multiply every output by $C^{1/p}$, which is allowed since $p$ is odd. This writes $c_j(dz_j)^p$ as $p+2$ exact powers. (`compact_cost`)
+**Step 4. One weighted power on a compact manifold.** There is $H\colon\mathbb R^2\to\mathbb R^{p+2}$, smooth on the strip $|y|<1$, with $`\sum_i(dH_i)^p=y\,(dx)^p`$ there. (`strip_full`) On compact $M$ choose $C>\sup|c_j|$, apply the strip formula to $(z_j,c_j/C)$ and multiply every output by $C^{1/p}$, which is allowed since $p$ is odd. This writes $c_j(dz_j)^p$ as $p+2$ exact powers. (`compact_cost`)
 
 **Step 5. Conclusion.** Apply Step 3 or Step 4 to each of the $m$ terms of Step 2 and add. $\qquad\blacksquare$ (`assemble`, `compact`, `general`)
 

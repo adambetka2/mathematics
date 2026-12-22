@@ -3,24 +3,24 @@
 [De Leo, cross-free maps with two odd factors](https://arxiv.org/abs/2609.23172) defines cross-free maps by invertibility of the mixed Hessian ([Definition 1 and Remark 6](https://arxiv.org/pdf/2609.23172)) and constructs the cases $(2,2)$ and $(3,4)$. This folder treats the product of two three-tori, the case $(3,3)$.
 
 **Theorem.** There are nine smooth functions $F_1,\dots,F_9$ on $\mathbb R^3\times\mathbb R^3$, each $2\pi$-periodic in all six coordinates $x=(x_0,x_1,x_2)$, $y=(y_0,y_1,y_2)$, such that at every point the $9\times9$ matrix
-$$
+```math
 \Big(\partial_{x_j}\partial_{y_k}F_i\Big)_{1\le i\le 9,\ (j,k)\in\{0,1,2\}^2}
-$$
+```
 is invertible, for every ordering of the nine columns $(j,k)$. So the mixed Hessians of $F_1,\dots,F_9$ span all $3\times3$ matrices at every point of $T^3\times T^3$.
 
 ## Proof
 
 **Step 1. The construction.** Fix integer vectors $p_i,q_i\in\mathbb Z^3$ for $0\le i<4$, put $p_4=q_4=0$, and let $P_i=p_i\cdot x+q_i\cdot y$. Let $t=x_0+y_0$, $s=x_1+y_1$, take the four harmonics $h=(0,1,0),(1,-1,0),(1,0,0),(1,1,0)$ with $\theta_h=h_0t+h_1s$, and for each row $i$ set
-$$
+```math
 V_i=\sum_h(a_{ih}\cos\theta_h+b_{ih}\sin\theta_h),\qquad
 U_i=\sum_h(d_{ih}\cos\theta_h-c_{ih}\sin\theta_h)
-$$
+```
 with integer coefficients. The nine functions are the real and imaginary parts of $e^{iP_i}(L+U_i+iV_i)$ for $0\le i<4$, together with $V_4$. They are smooth and periodic for every amplitude $L$. All integer data are fixed in `SearchDefs.lean` and in [search.py](experiments/search.py). (`F`, `periodic`)
 
 **Step 2. Rotating the rows.** Differentiate, negate, and rotate each pair of rows by $-P_i$. With $A_i=p_i\otimes q_i$ and $D_{ih}=p_i\otimes h+h\otimes q_i$, the rotated real rows are $L A_i$ plus a bounded continuous function of $(t,s)$, and the rotated imaginary rows are exactly
-$$
+```math
 \sum_h (a_{ih}\cos\theta_h+b_{ih}\sin\theta_h)(A_i+h\otimes h)+(c_{ih}\cos\theta_h+d_{ih}\sin\theta_h)D_{ih}.
-$$
+```
 (`rotated_part`, `main`)
 
 **Step 3. Reduction to a matrix on a two-torus.** The rotation and the division of the real rows by $L$ are a left multiplication of the mixed Hessian by a fixed matrix. The product is a matrix $M(1/L,t,s)$ whose upper rows are $A_i+L^{-1}(\text{correction})$ and whose lower rows are as in Step 2. Reordering the columns changes the determinant only by a sign, and a determinant of a product is the product of the determinants. So it suffices to show $\det M(1/L,t,s)\ne0$ for all $t,s$. (`transform_eq`, `sufficient`)

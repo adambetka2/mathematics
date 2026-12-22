@@ -3,9 +3,9 @@
 The [Eisenbud–Green–Harris conjecture](https://www.proofatlas.ai/open-problems/#problem-eisenbud-green-harris-conjecture) compares an ideal containing a regular sequence with the lex-plus-powers ideal of the same degrees.
 
 Statement. Let $S=K[x_1,\dots,x_n]$ and let $f_1,\dots,f_n$ be a homogeneous regular sequence of degrees $a_1\le\dots\le a_n$. For every homogeneous ideal $I\supseteq(f_1,\dots,f_n)$ there is a lex-plus-powers ideal $L\supseteq(x_1^{a_1},\dots,x_n^{a_n})$ with the same Hilbert function as $I$. Equivalently, in $R=S/(f_1,\dots,f_n)$, for every degree $d$ and every subspace $V\subseteq R_d$ of dimension $r$,
-$$
+```math
 \dim R_1V\ \ge\ \dim R'_1\,\Lambda_r ,
-$$
+```
 where $R'=S/(x_1^{a_1},\dots,x_n^{a_n})$ and $\Lambda_r$ is the span of the first $r$ monomials of $R'_d$ in lex order.
 
 **Proved.** Nothing new is proved here. The monomial case $f_i=x_i^{a_i}$ is the Clements–Lindström theorem; it and the case $n=4$, degrees $(2,2,2,2)$, treated by Chen, serve as controls for the programs below.

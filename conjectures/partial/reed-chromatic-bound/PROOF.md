@@ -1,9 +1,9 @@
 # Reed's bound on the chromatic number
 
 [Reed's conjecture](https://www.proofatlas.ai/open-problems/#problem-reed-conjecture-on-chromatic-number) asks whether every finite simple graph satisfies
-$$
+```math
 \chi(G)\le\Big\lceil\frac{\Delta(G)+1+\omega(G)}2\Big\rceil ,
-$$
+```
 where $\Delta$ is the maximum degree and $\omega$ the clique number.
 
 **Proved.**
@@ -28,7 +28,7 @@ where $\Delta$ is the maximum degree and $\omega$ the clique number.
 
 ## Computations
 
-[circulants.sh](experiments/circulants.sh) samples $K_4$-free circulant graphs $H$ on $n\in\{13,16,\dots,37\}$ vertices and computes their independence numbers exactly. The complement $G=\overline H$ has $\omega(G)=\alpha(H)$ and $\alpha(G)\le3$, hence $\chi(G)\ge\lceil n/3\rceil$; in all samples this lower bound stays at or below the Reed bound $\lceil(n-d+\alpha(H))/2\rceil$ of $G$, where $d$ is the degree of $H$. This finds no counterexample.
+[circulants.sh](experiments/circulants.sh) samples $K_4$-free circulant graphs $H$ on $`n\in\{13,16,\dots,37\}`$ vertices and computes their independence numbers exactly. The complement $G=\overline H$ has $\omega(G)=\alpha(H)$ and $\alpha(G)\le3$, hence $\chi(G)\ge\lceil n/3\rceil$; in all samples this lower bound stays at or below the Reed bound $\lceil(n-d+\alpha(H))/2\rceil$ of $G$, where $d$ is the degree of $H$. This finds no counterexample.
 
 ## Lean
 

@@ -3,15 +3,15 @@
 [Gromov, questions 73–74, p. 67](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=67) asks about maps inducing higher metric data and the target dimension they need. Here the all-points theorem for the second-order data is carried over to periodic maps and periodic data.
 
 For a map $X\colon\mathbb R^n\to\mathbb R^q$ let
-$$
-\Psi(X)=\big(g_X,\,E_X\big),\qquad g_X=\sum_r dX_r\otimes dX_r,\qquad E_X=\operatorname{Sym}\sum_r \nabla^2X_r\otimes\nabla^2X_r ,
-$$
-where $\operatorname{Sym}$ averages $\nabla^2X_r(e_{i_0},e_{i_1})\nabla^2X_r(e_{i_2},e_{i_3})$ over the three pairings of $\{i_0,i_1,i_2,i_3\}$. A map is periodic if it is smooth and invariant under translation by $\mathbb Z^n$, that is, a map from the flat torus. Write $S_k=\binom{n+k-1}{k}$.
+```math
+\Psi(X)=\big(g_X,\,E_X\big),\qquad g_X=\sum_r dX_r\otimes dX_r,\qquad E_X=\mathop{\mathrm{Sym}}\sum_r \nabla^2X_r\otimes\nabla^2X_r ,
+```
+where $\mathop{\mathrm{Sym}}$ averages $\nabla^2X_r(e_{i_0},e_{i_1})\nabla^2X_r(e_{i_2},e_{i_3})$ over the three pairings of $`\{i_0,i_1,i_2,i_3\}`$. A map is periodic if it is smooth and invariant under translation by $\mathbb Z^n$, that is, a map from the flat torus. Write $S_k=\binom{n+k-1}{k}$.
 
-**Theorem.** Let $n\ge1$ and $q>S_2+S_4$. There is a set $\mathcal U$ of periodic maps $\mathbb R^n\to\mathbb R^q$, open and dense among periodic maps in the $C^\infty$ topology, with the following property. For every $Y\in\mathcal U$, every $m$ and every $r>0$ there are $s$ and $\varepsilon>0$ such that for every periodic $X$ with $\|X-Y\|_{C^s}<\varepsilon$ and every periodic pair $e=(e_2,e_4)$ of a symmetric $2$-tensor and a symmetric $4$-tensor with $\|e\|_{C^s}<\varepsilon$, there is a periodic $u$ with $\|u\|_{C^m}<r$ and
-$$
+**Theorem.** Let $n\ge1$ and $q>S_2+S_4$. There is a set $\mathcal U$ of periodic maps $\mathbb R^n\to\mathbb R^q$, open and dense among periodic maps in the $C^\infty$ topology, with the following property. For every $Y\in\mathcal U$, every $m$ and every $r>0$ there are $s$ and $\varepsilon>0$ such that for every periodic $X$ with $`\|X-Y\|_{C^s}<\varepsilon`$ and every periodic pair $e=(e_2,e_4)$ of a symmetric $2$-tensor and a symmetric $4$-tensor with $`\|e\|_{C^s}<\varepsilon`$, there is a periodic $u$ with $`\|u\|_{C^m}<r`$ and
+```math
 \Psi(X+u)=\Psi(X)+e .
-$$
+```
 One finite order $d$ and one smooth differential right inverse on $d$-jets serve the whole family: every $Y\in\mathcal U$ has all its $d$-jets in the domain of that inverse.
 
 The statement is local openness near generic maps. Large data and the least admissible $q$ are not addressed.

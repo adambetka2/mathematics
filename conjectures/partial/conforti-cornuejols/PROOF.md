@@ -8,11 +8,11 @@ The [Conforti–Cornuéjols conjecture](https://www.proofatlas.ai/open-problems/
 
 ## Proof
 
-**Step 1. The star of a vertex.** Let $v_0$ have degree at least $4$ and take four of its edges $\{v_0,a_i,b_i\}$. By linearity they meet only in $v_0$, so the eight vertices $N=\{a_i,b_i\}$ are distinct.
+**Step 1. The star of a vertex.** Let $v_0$ have degree at least $4$ and take four of its edges $`\{v_0,a_i,b_i\}`$. By linearity they meet only in $v_0$, so the eight vertices $`N=\{a_i,b_i\}`$ are distinct.
 
-**Step 2. A second edge at each neighbour.** Each $u\in N$ has even positive degree, so it lies in an edge $\{u,x,y\}$ not containing $v_0$. If $x$ lay in the same star edge as $u$, two edges would share two vertices. If $x$ lay in another star edge, that edge, the star edge of $u$ and $\{u,x,y\}$ would form a loose triangle through $v_0$, $x$ and $u$. Hence $x,y\in M=V\setminus(\{v_0\}\cup N)$.
+**Step 2. A second edge at each neighbour.** Each $u\in N$ has even positive degree, so it lies in an edge $`\{u,x,y\}`$ not containing $v_0$. If $x$ lay in the same star edge as $u$, two edges would share two vertices. If $x$ lay in another star edge, that edge, the star edge of $u$ and $`\{u,x,y\}`$ would form a loose triangle through $v_0$, $x$ and $u$. Hence $`x,y\in M=V\setminus(\{v_0\}\cup N)`$.
 
-**Step 3. A triangle-free graph on $M$.** The eight pairs $\{x,y\}$ are distinct, since two edges $\{u,x,y\}$, $\{u',x,y\}$ would share two vertices. They form a graph on $M$ with $8$ edges. A triangle $\{x,y\},\{y,z\},\{x,z\}$ in it would give three edges of $H$ meeting pairwise in $y$, $z$, $x$, a loose triangle. So the graph is triangle-free.
+**Step 3. A triangle-free graph on $M$.** The eight pairs $`\{x,y\}`$ are distinct, since two edges $`\{u,x,y\}`$, $`\{u',x,y\}`$ would share two vertices. They form a graph on $M$ with $8$ edges. A triangle $`\{x,y\},\{y,z\},\{x,z\}`$ in it would give three edges of $H$ meeting pairwise in $y$, $z$, $x$, a loose triangle. So the graph is triangle-free.
 
 **Step 4. Mantel.** A triangle-free graph on $m$ vertices has at most $\lfloor m^2/4\rfloor$ edges, and $\lfloor25/4\rfloor=6<8$. So $|M|\ge6$ and $|V|\ge1+8+6=15$. $\qquad\blacksquare$
 
@@ -20,7 +20,7 @@ For $|M|=8$ the graph can be two disjoint $4$-cycles or an $8$-cycle; the candid
 
 ## Searches
 
-For a clutter $C$ on $V$ and weights $w\ge0$, $\tau_w$ is the minimum weight of a cover, $\tau^*_w$ its linear relaxation and $\nu_w$ the maximum $w$-packing of edges. $C$ is ideal if $\tau^*_w=\tau_w$ for all $w$, has the packing property if $\nu=\tau$ for every minor, and has the max-flow min-cut property if $\nu_w=\tau_w$ for all $w$. A counterexample is a clutter with the packing property and a weight with $\tau_w>\nu_w$.
+For a clutter $C$ on $V$ and weights $w\ge0$, $\tau_w$ is the minimum weight of a cover, $`\tau^*_w`$ its linear relaxation and $`\nu_w`$ the maximum $`w`$-packing of edges. $`C`$ is ideal if $`\tau^*_w=\tau_w`$ for all $w$, has the packing property if $\nu=\tau$ for every minor, and has the max-flow min-cut property if $\nu_w=\tau_w$ for all $w$. A counterexample is a clutter with the packing property and a weight with $\tau_w>\nu_w$.
 
 | Script | What it computes |
 |---|---|

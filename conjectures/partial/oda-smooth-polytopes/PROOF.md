@@ -8,7 +8,7 @@ Oda asked whether every smooth lattice polytope $P\subset\mathbb R^d$ has the in
 
 ## Searches
 
-The programs build smooth complete fans, choose ample right-hand sides $b$ with linear programming, enumerate the lattice points of $P=\{x:\langle u_i,x\rangle\le b_i\}$ and of $2P$, and test $2P\cap\mathbb Z^d=(P\cap\mathbb Z^d)+(P\cap\mathbb Z^d)$. Some runs also test $3P$.
+The programs build smooth complete fans, choose ample right-hand sides $b$ with linear programming, enumerate the lattice points of $`P=\{x:\langle u_i,x\rangle\le b_i\}`$ and of $2P$, and test $2P\cap\mathbb Z^d=(P\cap\mathbb Z^d)+(P\cap\mathbb Z^d)$. Some runs also test $3P$.
 
 * **Control.** For the non-smooth Reeve simplex with $r=2$ the test finds the missing point $(1,1,1)\in2P\setminus(P+P)$.
 * **Minimal ample polytopes under flips.** 176 polytopes in $d=3$ (735 flips), 154 in $d=4$ (417 flips) and 104 in $d=5$ (158 flips). All passed.

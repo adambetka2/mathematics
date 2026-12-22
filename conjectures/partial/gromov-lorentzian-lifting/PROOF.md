@@ -5,9 +5,9 @@ Gromov's survey (p. 38, Remark (b)) notes that a linear right inverse of the lin
 Write $s_n=n(n+1)/2$. Let $\mathbb R^{q_+,q_-}$ carry the form $\eta=\sum_{r\le q_+}dy_r^2-\sum_{r>q_+}dy_r^2$ and write $g_X=X^*\eta$ and $L_X=dg_X$. All manifolds are smooth, Hausdorff and second countable. A generic class is a set of maps open and dense in the strong Whitney topology.
 
 **Theorem 1 (algebraic embeddings).** Let $n\ge1$, $q>s_n$ and $M$ an $n$-manifold. There are a generic class $\mathcal U$ of maps $M\to\mathbb R^q$ and operators $R_f$ on symmetric tensors such that for every $f\in\mathcal U$ and every smooth symmetric $2$-tensor $g$ on $M$, of any signature or none,
-$$
+```math
 F=\big(f+v,\;v\big)\colon M\to\mathbb R^{q,q},\qquad v=R_f\big(g-g_f\big),
-$$
+```
 is an immersion with $F^*\eta=g$, and $F$ is a proper embedding whenever $f$ is. If $M$ admits a proper embedding into $\mathbb R^q$, then $\mathcal U$ contains one. For $n\ge3$ a proper embedding $M\to\mathbb R^q$ always exists, so every $g$ is induced by a proper embedding into $\mathbb R^{q,q}$. In particular every smooth spacetime metric on a $4$-manifold is induced by a proper embedding into $\mathbb R^{11,11}$.
 
 **Theorem 2 (thresholds).** Let $n\ge1$ and $q=q_++q_-$.
@@ -18,16 +18,16 @@ is an immersion with $F^*\eta=g$, and $F$ is a proper embedding whenever $f$ is.
 
 **Theorem 3 (Lorentzian lifting).** Let $n\ge1$, $q_++q_->s_n$ and $p+m=n$. On a generic class with compact-parameter short lifting, the following holds. Let $P$ be compact, $X_a$ ($a\in P$) a continuous family in the class whose metrics have signature $(p,m)$ on an open set $U$, and $g(t,a)$ a family of symmetric tensors, smooth in space and continuous in $(t,a)$, with $g(0,a)=g_{X_a}$ and $g(t,a)=g_{X_a}$ outside a compact $K\subset V\subset U$. Then there are $\varepsilon>0$, a compact $D\subset V$ and a family $Y(t,a)$ in the class with $Y(0,a)=X_a$, $Y=X$ outside $D$, metrics of signature $(p,m)$ on $U$, $g_{Y(t,a)}=g(t,a)$ on $U$ for $t\le\varepsilon$, and $Y(t,a)=X_a$ for all $t$ whenever $g(\cdot,a)$ is constant. The case $n=4$, $\mathbb R^{10,1}$, signature $(3,1)$ is the spacetime case.
 
-**Theorem 4 (splitting and integration).** If $q_++q_->s_n$, on a generic class every $X$ has a linear right inverse $R$ of $L_X$ that is local (it vanishes where the input vanishes on an open set). Every smooth $V$ splits as $V=RL_XV+(V-RL_XV)$ into a lift and an infinitesimal bending, both supported where $V$ is. Every compactly supported $h$ is the velocity of a path $Y_t$, $|t|\le\varepsilon$, in the class with $g_{Y_t}=g_X+t\,h$, $Y_t=X$ outside a compact set and $\partial_tY_t|_{t=0}=Rh$. Every compactly supported infinitesimal bending is the velocity of a path of isometric maps.
+**Theorem 4 (splitting and integration).** If $q_++q_->s_n$, on a generic class every $X$ has a linear right inverse $R$ of $L_X$ that is local (it vanishes where the input vanishes on an open set). Every smooth $V$ splits as $V=RL_XV+(V-RL_XV)$ into a lift and an infinitesimal bending, both supported where $V$ is. Every compactly supported $h$ is the velocity of a path $Y_t$, $|t|\le\varepsilon$, in the class with $`g_{Y_t}=g_X+t\,h`$, $Y_t=X$ outside a compact set and $\partial_tY_t|_{t=0}=Rh$. Every compactly supported infinitesimal bending is the velocity of a path of isometric maps.
 
 ## Proof
 
 **Step 1. A global linear inverse.** For $q>s_n$ there are a cover, a partition of unity and a generic class $\mathcal U$ on which the Euclidean linearized operator has a global linear right inverse $R_f$ given by a finite-order rule. (`global_linear`)
 
 **Step 2. The split ansatz.** For $F=(f+v,v)$ in $\mathbb R^{q,q}$,
-$$
+```math
 F^*\eta=|d(f+v)|^2-|dv|^2=g_f+L_fv .
-$$
+```
 With $v=R_f(g-g_f)$ this is $g$. The difference of the two blocks of $F$ is $f$, so $F$ is an immersion when $f$ is, injective when $f$ is, and proper when $f$ is. (`metricSig_splitAnsatz`, `splitAnsatz_immersion`, `splitAnsatz_injective`, `splitAnsatz_proper`, `splitAnsatz_properEmbedding`)
 
 **Step 3. Proper embeddings.** Proper embeddings form a strongly open set, so the generic class contains one near any proper embedding. This proves Theorem 1 relative to a given proper embedding. (`properEmbedding_open`, `global_algebraic_embedding`, `spacetime_4d_algebraic_embedding`) For $n\ge3$, $q>s_n$ implies $q\ge2n+1$. There are smooth proper maps, hence proper immersions for $q>s_n$, and the easy Whitney theorem makes them proper embeddings. (`exists_smooth_proper_map`, `exists_proper_immersion_of_slots_lt`, `exists_properEmbedding_of_proper_immersion`, `exists_properEmbedding_of_slots_lt`, `global_algebraic_embedding_unconditional`, `spacetime_4d_algebraic_embedding_unconditional`)

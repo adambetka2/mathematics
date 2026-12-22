@@ -3,9 +3,9 @@
 [Gromov, item 42, pp. 41–42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks whether, for $q>s_n=n(n+1)/2$ and every smooth target metric $h$, the linearization of $X\mapsto X^*h$ has a differential right inverse on generic maps $M^n\to N^q$.
 
 Statement. Let $n\ge1$ and $q>s_n$. Let $M^n$ and $N^q$ be nonempty, Hausdorff, second-countable smooth manifolds and $h$ a smooth symmetric nondegenerate $2$-tensor on $N$ of any signature. Put $\Phi_h(X)=X^*h$. Case $(n,q)$ of item 42 asks for a set $\mathcal U$ of smooth maps $M\to N$, open and dense in the strong Whitney topology, orders $a,b$, and in each pair of charts a smooth rule $r$ on an open set of $a$-jets of maps, linear in $b$-jets of symmetric tensors, such that for every $X\in\mathcal U$ and every smooth symmetric $2$-tensor $g$ on $M$ the field $V=r(x,j^aX)(j^bg)$ transforms as a tangent vector along $X$ in all target charts and
-$$
+```math
 d\Phi_h(X)[V]=g .
-$$
+```
 (`Conjecture42`, `Case42`, `Generic`, `Inverts`)
 
 **Result.** Write $r=q-s_n\ge1$.
@@ -23,21 +23,21 @@ The orders $a,b$ are shown to exist; no numerical bound is given except in the e
 ## Proof
 
 **Step 1. The linearization.** With $U_i=\partial_iX$ and $W=h(X)V$,
-$$
+```math
 d\Phi_h(X)[V]_{ij}=U_i\cdot\partial_jW+U_j\cdot\partial_iW-K_h(X)(U_i,U_j,V),
-$$
+```
 where $K_h(u,v,w)=(D_uh)(v,w)+(D_vh)(u,w)-(D_wh)(u,v)$. Index raising is smooth by nondegeneracy, so it suffices to produce $W$. With $H_{ij}=\partial_i\partial_jX+\Gamma(X)(U_i,U_j)$ this reads
-$$
+```math
 d\Phi_h(X)[V]_{ij}=\partial_i(U_j\cdot W)+\partial_j(U_i\cdot W)-2H_{ij}\cdot W .
-$$
+```
 (`first_variation`, `normal_form`, `Metric.raise`, `Minor.identity`)
 
 **Step 2. From charts to manifolds.** It suffices to give, for one order $k$ and every smooth nondegenerate metric $m$ on $\mathbb R^q$, a coordinate solver: an open test on $k$-jets of maps $\mathbb R^n\to\mathbb R^q$, a smooth rule linear in jets of $g$ that solves the linearized equation wherever the test holds, and finite perturbation families whose dense parameters satisfy the test everywhere on any open domain. Each metric germ is extended to a metric on all of $\mathbb R^q$ by a bump function. Strong Whitney openness and density are handled on locally finite covers by compact chart pieces, with compactly supported perturbations and a locally stationary limit. Partitions of unity on source and target are applied to the input tensor before solving, and the outputs are transformed to a common chart as tangent vectors. (`Atlas.Coordinate`, `Atlas.local_to_global`, `Atlas.of_book`, `Atlas.generic`, `Atlas.inverts`)
 
 **Step 3. Curves.** For $n=1$ write $u=X'$, $a=u'$ and $w=a+\Gamma_X(u,u)$. Then $\tfrac12d\Phi_h(X)[V]=(u\cdot W)'-w\cdot W$. Taking $W=(fQ)'+fA$ gives $2f$ as soon as
-$$
+```math
 u\cdot Q=0,\qquad u\cdot A=(w+a)\cdot Q,\qquad w'\cdot Q-w\cdot A=1 .
-$$
+```
 For each pair $(i,j)$ two explicit candidates produce $F=w\cdot Z$ and $H=u_iw'\cdot Z-w_i(w+a)\cdot Z$ with $Z=u_ie_j-u_je_i$; weighting by these values and dividing by $\sum(F^2+H^2)$ solves the system wherever this sum is nonzero. The bad jets lie on regular zero loci of two functions, so generic curves avoid them on the whole line. The rule uses four derivatives of $X$ and one of $g$. (`Curve.solve`, `Curve.inverse`, `Curve.regular_cover`, `Curve.avoid`, `Curve.patch_solver`, `Curve.manifold`)
 
 **Step 4. The free range $q\ge s_n+2n$.** Let $Z$ have the $n+s_n$ columns $U_i$ and $H_{ij}$, $i\le j$. Where they are independent, solve $Z^{\mathsf T}W=(0,-g/2)$ with the Gram matrix $Z^{\mathsf T}Z$, which is positive definite in coordinates even for indefinite $h$. Step 1 gives $d\Phi_h(X)[V]=g$. A dependence $Zb=0$ normalized by one coefficient is cut out by $q+1$ independent equations against $n+(n+s_n)$ extra variables, so generic maps avoid it. (`FreeMap.solve_spec`, `FreeMap.identity`, `FreeMap.independent_dense`, `FreeMap.manifold`)
@@ -50,7 +50,7 @@ For each pair $(i,j)$ two explicit candidates produce $F=w\cdot Z$ and $H=u_iw'\
 
 **Step 8. Excluding bad primes.** A prime that fails the tests has a bounded number of independent map conditions. It is then displaced or persistent. Successive arguments exclude both alternatives in growing ranges of $(n,r)$: slices, quadratic and pencil relations, projective ratios, adaptive rows, overlapping rows, layers and reordering. The last range is the one in the Result. $\qquad\blacksquare$ (`Conormal.Slice.displaced`, `Conormal.Coisotropic.persistent`, `Conormal.Slice.range42`, `Conormal.Quadratic.range42`, `Conormal.Pencil.range42`, `Conormal.Mixed.range42`, `Conormal.Many.range42`, `Conormal.Overlap.range42`, `Conormal.Layer.range42`, `Conormal.Reorder.no_persistent`, `Conormal.Reorder.no_moving`, `Conormal.Reorder.range42`, `Conormal.Reorder.reduced42`)
 
-**Step 9. Special targets.** If the metric germs come from a family whose connection jets generate a finite algebra, the tests of Step 7 are uniform over the family. (`Conormal.Background.from_tests`, `Conormal.Background.manifold`) For a compact target with analytic charts, each point has an analytic patch of finite order and compactness gives a common order. (`Conormal.Analytic.finite_order`, `Conormal.Analytic.compact_target`) For polynomial connection coefficients the multiplier ideal contains a nonzero polynomial, and certificates give a generic inverse. (`Poly.seed`, `Poly.local_inverse`, `Poly.generic_inverse`, `Poly.manifold`) If $hT=\rho I$ with $K_h(u,v,Tw)=(D_u\rho)\,(v\cdot w)+(D_v\rho)\,(u\cdot w)$, then $R^h_Xg=T(X)R^0_X(g/\rho(X))$ with the Euclidean inverse $R^0$. For the hemisphere $D=1+y\cdot y$, $\rho=D^{-1}$, $T=I+yy^{\mathsf T}$. (`projective`, `Round.metric`, `Round.hemisphere`)
+**Step 9. Special targets.** If the metric germs come from a family whose connection jets generate a finite algebra, the tests of Step 7 are uniform over the family. (`Conormal.Background.from_tests`, `Conormal.Background.manifold`) For a compact target with analytic charts, each point has an analytic patch of finite order and compactness gives a common order. (`Conormal.Analytic.finite_order`, `Conormal.Analytic.compact_target`) For polynomial connection coefficients the multiplier ideal contains a nonzero polynomial, and certificates give a generic inverse. (`Poly.seed`, `Poly.local_inverse`, `Poly.generic_inverse`, `Poly.manifold`) If $hT=\rho I$ with $`K_h(u,v,Tw)=(D_u\rho)\,(v\cdot w)+(D_v\rho)\,(u\cdot w)`$, then $R^h_Xg=T(X)R^0_X(g/\rho(X))$ with the Euclidean inverse $R^0$. For the hemisphere $D=1+y\cdot y$, $\rho=D^{-1}$, $T=I+yy^{\mathsf T}$. (`projective`, `Round.metric`, `Round.hemisphere`)
 
 ## Limits of the methods
 

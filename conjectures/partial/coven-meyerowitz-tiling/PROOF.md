@@ -21,16 +21,16 @@ All computations are in floating point with SciPy and HiGHS. They are evidence, 
 
 ### Difference-count relaxation
 
-For a tiling $A\oplus B=\mathbb Z_M$ let $f(g)$ and $b(g)$ count the ordered pairs of elements of $A$, respectively $B$, whose difference has $\gcd$ with $M$ equal to $g$. Their transforms under the Ramanujan kernel $K(d,g)=\mu(q)/\varphi(q)$, $q=d/\gcd(d,g)$, are nonnegative, vanish exactly at the $d$ with $\Phi_d\mid A$ (respectively $\Phi_d\mid B$), and tiling makes $f,b$ disjointly supported away from $g=M$ and the transforms complementary at every $d>1$. A failure of (T2) at a target $d^*$ adds the constraint $\hat F(d^*)>0$. If the resulting system is infeasible, the relaxation proves (T2) for that split and target.
+For a tiling $A\oplus B=\mathbb Z_M$ let $f(g)$ and $b(g)$ count the ordered pairs of elements of $A$, respectively $B$, whose difference has $\gcd$ with $M$ equal to $g$. Their transforms under the Ramanujan kernel $K(d,g)=\mu(q)/\varphi(q)$, $q=d/\gcd(d,g)$, are nonnegative, vanish exactly at the $d$ with $\Phi_d\mid A$ (respectively $\Phi_d\mid B$), and tiling makes $f,b$ disjointly supported away from $g=M$ and the transforms complementary at every $d>1$. A failure of (T2) at a target $`d^*`$ adds the constraint $`\hat F(d^*)>0`$. If the resulting system is infeasible, the relaxation proves (T2) for that split and target.
 
-- For $M\in\{36,72,100,108,144,225\}$, which have two primes, the system was infeasible in every case tested.
-- For $M=900$ and $S_A=\{4,5,9\}$ the system was feasible at $d^*\in\{20,45,180\}$, with reported values $\hat F(20)=125$, $\hat F(45)=106.25$, $\hat F(180)=143.75$. Since (T2) holds at $M=900$, this relaxation alone cannot decide (T2) once three primes are present.
+- For $`M\in\{36,72,100,108,144,225\}`$, which have two primes, the system was infeasible in every case tested.
+- For $M=900$ and $`S_A=\{4,5,9\}`$ the system was feasible at $`d^*\in\{20,45,180\}`$, with reported values $\hat F(20)=125$, $\hat F(45)=106.25$, $\hat F(180)=143.75$. Since (T2) holds at $M=900$, this relaxation alone cannot decide (T2) once three primes are present.
 
 ### Extra cyclotomic divisors on $\mathbb Z_{1800}$
 
 Exact-cover integer programs, Szabó-type constructions and simulated annealing produced many tiles $A$ with $|A|=30$, aperiodic and not in a coset of a proper subgroup, for which $\Phi_{d}\mid A$ for some $d$ that is a (T2) target of the other factor. A complement $B'$ of such an $A$ with $\Phi_d\nmid B'$ would violate (T2). None was found in any of the 12 splits.
 
-For one split, $S_A=\{2,3,25\}$ with $\Phi_{360},\Phi_{72}\mid A$, one coordinate of the $\Phi_{360}$ residue of a complement was optimized over relaxed complements $g$ with $\mathbf 1_A*g=1$. It reaches $12.0$ for nonnegative fractional $g$ and $9.7397$ for positive definite $g$, but $0$ when $g(0)=1$ is also imposed, and the integer program over 0–1 complements returned $0$ as both minimum and maximum. So the weaker relaxations allow residues that genuine complements do not have.
+For one split, $`S_A=\{2,3,25\}`$ with $\Phi_{360},\Phi_{72}\mid A$, one coordinate of the $\Phi_{360}$ residue of a complement was optimized over relaxed complements $g$ with $\mathbf 1_A*g=1$. It reaches $12.0$ for nonnegative fractional $g$ and $9.7397$ for positive definite $g$, but $0$ when $g(0)=1$ is also imposed, and the integer program over 0–1 complements returned $0$ as both minimum and maximum. So the weaker relaxations allow residues that genuine complements do not have.
 
 ### Scripts
 

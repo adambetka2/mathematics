@@ -14,7 +14,7 @@ Write $s_n=n(n+1)/2$ and $T^n=\mathbb R^n/\mathbb Z^n$. A pair $(f_1,f_2)$ has e
 
 **Theorem 5 (isotropic maps).** If $q_++q_-\le s_n+n$, no isotropic immersion of an open set of $\mathbb R^n$ into $\mathbb R^{q_+,q_-}$ admits a prolonged differential right inverse of the linearized metric operator. In particular equal-metric pairs are never infinitesimally invertible when $s_n<2q\le s_n+n$. At $(n,q_+,q_-)=(2,3,3)$, just above the band, there is an isotropic immersion with an explicit first-order smooth right inverse.
 
-**Theorem 6 (regular locus and open manifolds).** Let $q_++q_->s_n$. There is an open jet relation $\Omega$, invariant under diffeomorphisms of the source, whose holonomic sections into $\mathbb R^{q_+,q_-}$ form an open dense set of immersions of every manifold $M^n$, with short parametric homotopy lifting for the metric equation. Given a smooth family of local $\Omega$-regular solutions around the cube $[0,1]^{n-1}\times\{0\}$, there is a global $\Omega$-regular solution on $\mathbb R^n$ for the zero metric, and on the open slab $(0,1)^{n-1}\times\mathbb R$ for metrics pulled back from $\mathbb R^{n-1}$; this is the open-manifold argument of [Gromov, pp. 52–53](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=52).
+**Theorem 6 (regular locus and open manifolds).** Let $q_++q_->s_n$. There is an open jet relation $\Omega$, invariant under diffeomorphisms of the source, whose holonomic sections into $\mathbb R^{q_+,q_-}$ form an open dense set of immersions of every manifold $M^n$, with short parametric homotopy lifting for the metric equation. Given a smooth family of local $\Omega$-regular solutions around the cube $`[0,1]^{n-1}\times\{0\}`$, there is a global $\Omega$-regular solution on $\mathbb R^n$ for the zero metric, and on the open slab $(0,1)^{n-1}\times\mathbb R$ for metrics pulled back from $\mathbb R^{n-1}$; this is the open-manifold argument of [Gromov, pp. 52–53](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=52).
 
 The range $n<q\le s_n$ remains open for the approximation question; Theorem 4 covers generic first maps below $s_n$ but does not exclude approximation.
 
@@ -23,9 +23,9 @@ The range $n<q\le s_n$ remains open for the approximation question; Theorem 4 co
 ### Theorem 1
 
 **Step 1. Linear form of the equation.** Put $u=(f_1+f_2)/2$ and $v=(f_1-f_2)/2$. Then $f_1^*e-f_2^*e=2L_u(v)$ with
-$$
+```math
 L_u(v)_{ij}=\partial_iu\cdot\partial_jv+\partial_ju\cdot\partial_iv ,
-$$
+```
 so equal metrics means $L_u(v)=0$, a linear equation in $v$. (`phi_add_eq_phi_sub_of_variation_eq_zero`)
 
 **Step 2. A periodic fitting map.** For $q>s_n$ there is an algebraic right inverse of $L_u$, polynomial in a finite jet of $u$ divided by a power of a polynomial $b$. There is a smooth $\mathbb Z^n$-periodic map $\psi$ with $|b(j^k\psi)|\ge c_0>0$ everywhere, taken from the dense set of regular maps $T^n\to\mathbb R^q$. (`Plan.uniform`, `exists_periodic_fitting_map`)
@@ -40,7 +40,7 @@ Theorem 1 also gives approximation on $[0,1]^n$ under the stronger assumption $q
 
 **Step 5. $q=n$.** If $(f_1,f_2)$ is an immersion and $f_1^*e=f_2^*e$, then $f_1^*e$ is positive definite, so $f_1$ and $f_2$ are local diffeomorphisms and $f_2\circ f_1^{-1}$ is locally a Euclidean isometry, hence affine. Connectedness makes the affine map global. Pairs far from congruent cannot be approximated. $\qquad\blacksquare$ (`local_euclid_isometry_affine`, `equal_metric_immersion_obstruction_at_n`)
 
-**Step 6. Dimension one.** Take smooth steps $B_\sigma$ from $0$ to $1$, one for each sign pattern $\sigma\in\{\pm1\}^m$, whose derivatives have disjoint supports. On each short interval the $a$-th function moves by $\sigma_a$ times a common amount through the step $B_\sigma$, with the patterns chosen to follow the targets. At each point at most one step moves, so all derivatives have the same absolute value. $\qquad\blacksquare$ (`exists_disjoint_step_pair`, `gromov78_dim1_non_immersion`, `exists_disjoint_steps`, `gromov78_dim1_tuples_circle`, `gromov78_dim1_tuples_non_immersion`)
+**Step 6. Dimension one.** Take smooth steps $B_\sigma$ from $0$ to $1$, one for each sign pattern $`\sigma\in\{\pm1\}^m`$, whose derivatives have disjoint supports. On each short interval the $a$-th function moves by $\sigma_a$ times a common amount through the step $B_\sigma$, with the patterns chosen to follow the targets. At each point at most one step moves, so all derivatives have the same absolute value. $\qquad\blacksquare$ (`exists_disjoint_step_pair`, `gromov78_dim1_non_immersion`, `exists_disjoint_steps`, `gromov78_dim1_tuples_circle`, `gromov78_dim1_tuples_non_immersion`)
 
 **Step 7. Below $s_n$.** This is the generic pseudo-Euclidean Cartan rigidity of the [Lorentzian lifting result](../gromov-lorentzian-lifting/), in the Euclidean signature. $\qquad\blacksquare$ (`cartan76_pseudo_euclidean`, `compact_rigidity_test_below_sn`)
 

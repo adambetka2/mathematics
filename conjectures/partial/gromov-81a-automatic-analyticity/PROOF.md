@@ -19,16 +19,16 @@ Two further facts are proved:
 ## Proof
 
 **Step 1. A flat bending.** Let $b(t)=\tfrac12e^{-1/t}$ for $t>0$ and $b(t)=0$ for $t\le0$, and $a(t)=\sqrt{1-b(t)^2}$. Both are smooth and $a>0$. (`b`, `a`, `gap`, `smoothA`, `smoothB`) Replace the first coordinate $t$ of $\mathbb R^{n+1}$ by the unit-speed plane curve with velocity $(a(t),b(t))$:
-$$
+```math
 F(t,x_2,\dots,x_{n+1})=\Big(\int_0^ta,\ \int_0^tb,\ x_2,\dots,x_{n+1},\ 0,\dots,0\Big).
-$$
-(`bend`) Then $dF(v)=(a\,v_1,b\,v_1,v_2,\dots,v_{n+1},0)$, so $|dF(v)|=|v|$ and $dF$ is injective. (`dbend`, `metric`, `immersion`)
+```
+(`bend`) Then $`dF(v)=(a\,v_1,b\,v_1,v_2,\dots,v_{n+1},0)`$, so $|dF(v)|=|v|$ and $dF$ is injective. (`dbend`, `metric`, `immersion`)
 
 **Step 2. An analytic arc.** The arc $c(t)=(t,\sqrt{1-t^2},0,\dots,0)$ is analytic at $0$ and lies on $S^n$. (`arc`, `arcAnalytic`, `onSphere`) The second component of $F\circ c$ is $\int_0^tb$, whose derivative $b$ is not analytic at $0$. $\qquad\blacksquare$ (`counterexample`)
 
 **Step 3. Ambient isometries are affine.** For a $C^2$ map with $|dF(v)|=|v|$, differentiating $dF^{\mathsf T}dF=I$ and symmetrizing shows that the second derivative vanishes, so $dF$ is locally constant and $F$ is affine and orthogonal on the connected set $U$. (`euclidean_isometry_is_affine`, `automatic_codim_zero`)
 
-**Step 4. Codimension one.** Extend $f$ radially by $F(x)=f(x/|x|)$. The Gauss equation on orthonormal tangent frames and the Beez–Killing lemma for $n\ge3$ show that the second fundamental forms of $f$ and of the round sphere agree up to sign. The unit normal $N=\tfrac1n\Delta F$ is $C^1$, and the Weingarten equation $dN+dF=0$ holds. Then $G(x)=|x|\,(F(x)-c_0)$ is a Euclidean isometry of a neighbourhood, and Step 3 makes it affine. $\qquad\blacksquare$ (`sphere_codim1_rigidity_and_analyticity`)
+**Step 4. Codimension one.** Extend $f$ radially by $F(x)=f(x/|x|)$. The Gauss equation on orthonormal tangent frames and the Beez–Killing lemma for $n\ge3$ show that the second fundamental forms of $f$ and of the round sphere agree up to sign. The unit normal $N=\tfrac1n\Delta F$ is $C^1$, and the Weingarten equation $dN+dF=0$ holds. Then $`G(x)=|x|\,(F(x)-c_0)`$ is a Euclidean isometry of a neighbourhood, and Step 3 makes it affine. $\qquad\blacksquare$ (`sphere_codim1_rigidity_and_analyticity`)
 
 **Step 5. Curves.** For a unit-speed curve the velocity is $(\cos\theta,\sin\theta)$ with $\theta'=\kappa$; analytic curvature gives an analytic angle and hence an analytic curve. (`curve_analytic_of_analytic_curvature`)
 

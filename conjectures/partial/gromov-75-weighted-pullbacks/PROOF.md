@@ -1,19 +1,19 @@
 # Weighted pullbacks of Euclidean metrics
 
-[Gromov, question 75, p. 68](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=68) asks which metrics on $n$-manifolds are sums $\sum_i W_i^2\,f_i^*(\text{Euclidean metric of }\mathbb R^{q_i})$ with smooth weights $W_i$ and maps $f_i$.
+[Gromov, question 75, p. 68](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=68) asks which metrics on $n$-manifolds are sums $`\sum_i W_i^2\,f_i^*(\text{Euclidean metric of }\mathbb R^{q_i})`$ with smooth weights $W_i$ and maps $f_i$.
 
 Write $s=n(n+1)/2$. Flatten the $q_i$ coordinates into $d=\sum_iq_i$ potentials $Z_r$, each either unweighted or assigned to one of $a$ weight functions $W_{c(r)}$, and consider
-$$
+```math
 g=\sum_{r=1}^d W_{c(r)}\,(dZ_r)^2 .
-$$
+```
 Signed weights $W$ enlarge the attainable set; squared weights $W^2$ are Gromov's case. In Gromov's form $a+d=\sum_i(q_i+1)$.
 
 Here a $k$-jet at $x$ consists of the partial derivatives $\partial^\alpha g_{ij}(x)$ with every entry of $\alpha$ less than $k$.
 
 **Theorem 1 (lower bound).** Let $k>2n(a+d+1)$. If the set of $k$-jets at a point $x$ of metrics of this form, with smooth $W$ and $Z$ on an open set of $\mathbb R^n$ or with formal jets, has nonempty interior, then $a+d\ge s$. The same holds with squared weights; in grouped form,
-$$
+```math
 \sum_i(q_i+1)\ge \frac{n(n+1)}2 .
-$$
+```
 If $a+d<s$, the jets that are not attained form a dense set.
 
 **Theorem 2 (twice the bound suffices).** Let $a=d=s$, with each potential carrying its own weight, so that $\sum_i(q_i+1)=2s$. Let $O\subset\mathbb R^n$ be open and $x\in O$.
@@ -29,7 +29,7 @@ Whether the squared-weight jets have nonempty interior when $s\le\sum_i(q_i+1)<2
 
 **Step 1. Finitely many inputs.** The $k$-jet of $\sum_rW_{c(r)}(dZ_r)^2$ at $x$ depends only on the jets of $W$ and $Z$ of bounded order, through a differentiable map between finite-dimensional spaces. (`factor`, `diff_finite`)
 
-**Step 2. Counting dimensions.** For $a+d<s$ and $k>2n(a+d+1)$ the space of inputs has smaller dimension than the space of $k$-jets of symmetric $2$-tensors, which has dimension $s\,k^n$. (`box_gap`) The image of a differentiable map from a space of smaller dimension has dense complement. (`dense_missing`) So nonempty interior forces $a+d\ge s$. (`gromov75`)
+**Step 2. Counting dimensions.** For $a+d<s$ and $k>2n(a+d+1)$ the space of inputs has smaller dimension than the space of $k$-jets of symmetric $2$-tensors, which has dimension $`s\,k^n`$. (`box_gap`) The image of a differentiable map from a space of smaller dimension has dense complement. (`dense_missing`) So nonempty interior forces $a+d\ge s$. (`gromov75`)
 
 **Step 3. Smooth and squared weights.** For smooth $W$ and $Z$ the $k$-jet of the metric equals the formal expression in the jets of $W$ and $Z$. (`prolongation`) Squares of smooth functions are smooth, and grouping columns by weight is a special assignment. (`smooth_bound`, `square_bound`, `grouped`) This proves Theorem 1. $\qquad\blacksquare$
 

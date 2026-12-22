@@ -28,15 +28,15 @@ Parts 2 to 4 are contained in part 5 and are steps of its proof.
 ### Theorem 1
 
 **Step 1. Quadratic remainder.** For a smooth target metric $h$ of any signature,
-$$
+```math
 \|\Phi_h(X+Y)-\Phi_h(X)-d\Phi_h(X)Y\|_{C^k}\le C\,\|Y\|_{C^{k+1}}^2
-$$
+```
 on compact sets, with $C$ depending on bounds for $h$ and $X$. (`curvedRemainder_bound`, `curved_step_bound`)
 
-**Step 2. A localized Nash–Moser solver.** In a chart, let the linearization have a right inverse of order $k$ on an open set of jets. For compact $K\subset\operatorname{int}L$ and $X$ close to a regular $Y$ in $C^{\ell}$ with $\ell=\mathrm{sharpLoss}(k,m)$, every smooth symmetric correction supported in $K$ and small enough is realized by a smooth $u$ supported near $K$ and small in $C^m$. (`sharp_compact_inversion`, `curved_localized`, `flat_localized_sharp`) The loss is smaller than that of the flat solver and satisfies
-$$
+**Step 2. A localized Nash–Moser solver.** In a chart, let the linearization have a right inverse of order $k$ on an open set of jets. For compact $K\subset\mathop{\mathrm{int}}L$ and $X$ close to a regular $Y$ in $C^{\ell}$ with $\ell=\mathrm{sharpLoss}(k,m)$, every smooth symmetric correction supported in $K$ and small enough is realized by a smooth $u$ supported near $K$ and small in $C^m$. (`sharp_compact_inversion`, `curved_localized`, `flat_localized_sharp`) The loss is smaller than that of the flat solver and satisfies
+```math
 3\,\mathrm{sharpLoss}(k,m)\le\max(7m+24k+105,\ 72k+239).
-$$
+```
 (`sharpLoss_lt_nashLoss`, `sharpLoss_asymptotic`, `sharpLoss_le_linear`) When the inverse has denominators $b$, the operator norm, the cost of one correction and the admissible radius are bounded by explicit polynomials in $1/|b|$. (`recipe_opNorm_bound`, `linearized_correction_cost`, `safe_jet_radius`, `quantitative_curved_inversion`, `quantitative_plan_inversion`)
 
 **Step 3. Local openness on the manifold.** Correct the metric chart by chart over a locally finite cover, in finitely many rounds of disjoint patches, keeping each new map inside the prescribed Whitney neighborhood. (`curved_one_patch`, `curved_rounds`, `curved_locally_open`)

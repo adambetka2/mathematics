@@ -7,10 +7,10 @@ There is no Lean proof in this folder. All results are computations. Counting is
 **Proved (by computer).**
 
 1. The exact counters agree with the known numbers of transversals of the cyclic squares $\mathbb Z_n$ for $3\le n\le13$ (OEIS A006717):
-$$
-3,\ 0,\ 15,\ 0,\ 133,\ 0,\ 2025,\ 0,\ 37851,\ 0,\ 1030367,
-$$
-and with brute force for full and partial transversals for $n\le8$.
+
+   $`\displaystyle 3,\ 0,\ 15,\ 0,\ 133,\ 0,\ 2025,\ 0,\ 37851,\ 0,\ 1030367,`$
+
+   and with brute force for full and partial transversals for $n\le8$.
 2. There are Latin squares of order $11$ with $1{,}737$ transversals and of order $13$ with $51{,}939$ transversals, far fewer than the cyclic squares.
 
 **Open.** Both conjectures. For order $9$ the known minimum number of transversals is $68$; it was not reached here.

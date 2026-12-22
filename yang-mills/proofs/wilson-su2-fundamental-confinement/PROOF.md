@@ -7,10 +7,10 @@ Configurations assign an element of $SU(2)$, viewed as a unit quaternion, to eve
 **Theorem.** Let $\beta\in\mathbb R$.
 
 1. There is $b=b(\beta)\in[0,1)$ such that for every DLR law $\mu$ at coupling $\beta$, every $R\ge1$ and every $T\ge0$,
-$$
-\big|\mathbb E_\mu W_{R,T}\big|\le b^{\,T}.
-$$
-(`time_decay`)
+
+   $`\displaystyle \big|\mathbb E_\mu W_{R,T}\big|\le b^{\,T}.`$
+
+   (`time_decay`)
 2. If there is $a>0$ with $\sup_U|m_R(U)|\le e^{-aR}$ for all large $R$ (`Screening`), then there is $c>0$ with $|\mathbb E_\mu W_{R,T}|\le e^{-cRT}$ for every DLR law $\mu$ and all $R,T\ge1$ (`AreaLaw`). (`screening_area`)
 
 The screening estimate of item 2 is not proved. The precise target, which concerns all periodic subsequential infinite-volume limits (`WilsonConfinementSU2`), also needs each such limit to be identified with a DLR law; existence of DLR laws is not used or proved here. Item 1 alone gives decay in $T$ only, not in the area.

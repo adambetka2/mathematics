@@ -7,9 +7,8 @@
 1. $\mathcal U$ is open and dense in $C^\infty(M,\mathbb R^q)$.
 2. For $X\in\mathcal U$ the linearization $L_XY=\frac{d}{dt}\Phi(X+tY)\big|_{t=0}$ has a right inverse which is a linear differential operator of finite order, with coefficients depending smoothly on a finite jet of $X$.
 3. For every $X\in\mathcal U$ and every neighbourhood $V$ of $X$ there is a neighbourhood $W$ of $\Phi(X)$ in the smooth symmetric two-tensors such that every $h\in W$ equals $\Phi(Y)$ for some $Y\in V\cap\mathcal U$:
-$$
-\forall X\in\mathcal U,\ \forall V\ni X,\ \exists W\ni\Phi(X),\qquad W\subseteq \Phi(V\cap\mathcal U).
-$$
+
+   $`\displaystyle \forall X\in\mathcal U,\ \forall V\ni X,\ \exists W\ni\Phi(X),\qquad W\subseteq \Phi(V\cap\mathcal U).`$
 
 Equivalently, $\Phi$ restricted to $\mathcal U$ is an open map into smooth symmetric two-tensors, and into Riemannian metrics.
 
@@ -22,24 +21,24 @@ In one chart this gives an open set of $k$-jets and smooth coefficients $\mathrm
 **Step 2. The quadratic identity.** $\Phi(X+Y)=\Phi(X)+L_XY+\Phi(Y)$. Hence if $L_XV=h-\Phi(X)$, then $h-\Phi(X+Y)=L_X(V-Y)-\Phi(Y)$. (`metric_sum`, `error_step`)
 
 **Step 3. Smoothing operators.** On $\mathbb R^n$ let $S_{t,p}$ be convolution at scale $1/t$ with a fixed bump, corrected $p$ times so that low-degree Taylor terms are reproduced. For compactly supported $f$ there are tame bounds
-$$
+```math
 \|S_{t,p}f\|_{C^j}\le C\,t^j2^p\|f\|_{C^0},\qquad \|f-S_{t,p}f\|_{C^j}\le 2^p\,t^{-r}\|f\|_{C^{j+r}}\quad(r\le p),
-$$
+```
 and $S_{t,p}$ moves supports by at most $p/t$. (`smooth_high`, `smooth_error`, `smooth_local`, `smoother_exists`)
 
 **Step 4. The iteration in one chart.** Fix $X$ and a target $g_0$ on a compact set. Starting from $u_0=0$ put
-$$
+```math
 u_{i+1}=u_i+S_{t_i,p_i}\big(\mathrm{coeff}(j^k(X+u_i))\,j^k(g_0-\Phi(X+u_i))\big),\qquad t_{i+1}^2=t_i^3 .
-$$
+```
 If $g_0-\Phi(X)$ is small in $C^k$ and $t_0$ is large, every $u_i$ stays in the domain of the machine, its support stays in a fixed neighbourhood of the compact set, and the error $g_0-\Phi(X+u_i)$ is at most $t_i^{-(4m+12)}$ in $C^k$. By Step 2 and the tame bounds, the error decays faster than every power of $t_i$. (`step`, `Setup.run`, `Setup.improvement`, `rapid`)
 
 The series $\sum_i(u_{i+1}-u_i)$ converges in every $C^j$, so its limit $u$ is smooth and small in $C^m$, and $\Phi(X+u)=g_0$. (`limit_smooth`, `small`, `off_outer`, `exact`, `compact_inversion`)
 
-Uniformly for $X$ near a fixed reference map on a compact set $L$, this gives: for every compact $K\subset\operatorname{int}L$ and $r>0$ there is $\varepsilon>0$ such that every smooth symmetric $e$ supported in $K$ with $\|e\|_{C^{m'}}<\varepsilon$ is $\Phi(X+u)-\Phi(X)$ for some smooth $u$ supported in $L$ with $\|u\|_{C^m}<r$. Here $m'$ is a fixed larger order. (`localized`)
+Uniformly for $X$ near a fixed reference map on a compact set $L$, this gives: for every compact $K\subset\mathop{\mathrm{int}}L$ and $r>0$ there is $\varepsilon>0$ such that every smooth symmetric $e$ supported in $K$ with $`\|e\|_{C^{m'}}<\varepsilon`$ is $\Phi(X+u)-\Phi(X)$ for some smooth $u$ supported in $L$ with $`\|u\|_{C^m}<r`$. Here $m'$ is a fixed larger order. (`localized`)
 
 **Step 5. A coloured refinement.** Refine the cover so that the pieces carry colours $0,\dots,n+1$ and pieces of one colour are disjoint. The colouring compares the partition functions $\rho_i$ multiplied by weights $e^{\sum_b i^b z_b}$ with $z\in\mathbb R^{n+2}$. A Hausdorff-dimension count shows that for generic $z$ no $n+2$ of the weighted functions take one common positive value at one point. (`untie`, `front_cover`, `refine_cover`)
 
-**Step 6. Patching.** Cut the change $h-\Phi(X)$ into the pieces $\rho_i\,(h-\Phi(X))$. Solve each piece in its chart by Step 4, extend the correction by zero, and add all corrections of one colour at once; they have disjoint supports. After $n+2$ rounds, one per colour, the full change is realized. The tolerances of each round are chosen from those of the next round, piece by piece, which gives one strong neighbourhood. (`cut_small`, `one_patch`, `batch`, `rounds`, `nonlinear`)
+**Step 6. Patching.** Cut the change $h-\Phi(X)$ into the pieces $`\rho_i\,(h-\Phi(X))`$. Solve each piece in its chart by Step 4, extend the correction by zero, and add all corrections of one colour at once; they have disjoint supports. After $n+2$ rounds, one per colour, the full change is realized. The tolerances of each round are chosen from those of the next round, piece by piece, which gives one strong neighbourhood. (`cut_small`, `one_patch`, `batch`, `rounds`, `nonlinear`)
 
 **Step 7. Conclusion.** Steps 1 and 6 give items 1 to 3. $\qquad\blacksquare$ (`locally_open`, `joint`)
 
