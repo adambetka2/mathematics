@@ -1,6 +1,6 @@
 # When do the hidden adjustments overtake the direct response?
 
-16 December 2026 · [Competition](competition.md) · [Inertia](inertia.md) · [Uniform low band](uniform-band.md) · [Parallel coefficient bounds](../../quantum/anomaly-bound.md)
+16 December 2026 · [Competition](competition.md) · [Inertia](inertia.md) · [Uniform low band](uniform_band.md) · [Parallel coefficient bounds](../../quantum/anomaly_bound.md)
 
 **Paper calculation.** At weak magnetic coefficient $b$ in the strong bare coupling regime, a collective SU(2) plaquette excitation initially has a larger mean energy than its purely electric counterpart. At longer Euclidean preparation times the sign reverses. For the uniform superposition the first equality of mean energies occurs at
 
@@ -46,7 +46,7 @@ $$
 
 The uniform vector has $v=24$, one face has $v=12$, and the constant combination with coefficients $+1,-1,0$ on the three face orientations, normalized over the torus, has $v=12$ as well. A pattern with $v=8$ on an even torus is the alternating sign on parallel faces in one plane orientation, flipping sign on moving one step along either in-plane axis. The other orientations have zero amplitude. Its four parallel neighbors give adjacency expectation $-4$. In fact $v\ge8$, since the unsigned edge-to-face incidence matrix $J$ has $J^*J=4I_{\rm op}+\mathrm{Adj}$.
 
-In the first-order correction to a raw plaquette, the scalar spin-one character has coefficient $-1/15$ and energy 8. This follows by applying $(6-E)/(3(E-3))$ to the spin-one part of $P_p\phi_p$ of amplitude $1/2$. Centering removes the constant. For a shared pair the two correction coefficients on $P_q\phi_p$ are $1/3,-1/21$ and the corresponding squared Haar norms before these factors are $1/16,3/16$, by [the two spin channels](plaquette-motion.md). Each pair enters with amplitude $c_p+c_q$. The link parity test makes different pairs orthogonal. Thus the squared norms of the first-order corrections by free energy are
+In the first-order correction to a raw plaquette, the scalar spin-one character has coefficient $-1/15$ and energy 8. This follows by applying $(6-E)/(3(E-3))$ to the spin-one part of $P_p\phi_p$ of amplitude $1/2$. Centering removes the constant. For a shared pair the two correction coefficients on $P_q\phi_p$ are $1/3,-1/21$ and the corresponding squared Haar norms before these factors are $1/16,3/16$, by [the two spin channels](plaquette_motion.md). Each pair enters with amplitude $c_p+c_q$. The link parity test makes different pairs orthogonal. Thus the squared norms of the first-order corrections by free energy are
 
 | $E$ | $w_E$ | $E-3$ |
 |---|---:|---:|
@@ -77,7 +77,7 @@ $$
 
 The initial mean energy shift is independent of the pattern. All the dependence on coherence is in how much a pattern can lower its energy as the higher modes fade.
 
-**Justification of the error estimate.** This step uses the paper bounds in [UniformBand, §§3–5](uniform-band.md). In the weighted space let $S$ denote its corrected centered trial map, $D=7I_{\rm op}/60-(12I_{\rm op}+\mathrm{Adj})/84$, and $J_0$ the centered raw map. Then
+**Justification of the error estimate.** This step uses the paper bounds in [UniformBand, §§3–5](uniform_band.md). In the weighted space let $S$ denote its corrected centered trial map, $D=7I_{\rm op}/60-(12I_{\rm op}+\mathrm{Adj})/84$, and $J_0$ the centered raw map. Then
 $$
 AS=S(3I_{\rm op}+b^2D)+O(|b|^4),\qquad
 S^*S=I_{\rm op}+O(|b|),\qquad
@@ -108,7 +108,7 @@ $$
 =\frac{71}{420}.
 $$
 
-The series is not uniform as $s\to\infty$. For example, a single local plaquette has overlap with many momenta and can ultimately select a much lower edge than the diagonal coefficient $-11/420$. For the uniform pattern the global low coefficient $-71/420$ follows separately from the [band argument](uniform-band.md).
+The series is not uniform as $s\to\infty$. For example, a single local plaquette has overlap with many momenta and can ultimately select a much lower edge than the diagonal coefficient $-11/420$. For the uniform pattern the global low coefficient $-71/420$ follows separately from the [band argument](uniform_band.md).
 
 For the uniform pattern the final gap shift splits into one direct increase and a larger decrease,
 $$

@@ -1,8 +1,3 @@
-"""Check the tree, triangular plaquettes and the signed SU(2) cell response.
-
-Run with Python, NumPy and SciPy. The response experiment uses the full R=2
-box and self-normalized importance sampling. It does not estimate a mass.
-"""
 from itertools import product, combinations
 
 import numpy as np
@@ -46,8 +41,6 @@ def geometry(r):
 
 
 def star():
-    # Orient all inner links outwards. For this one cell each interacting face
-    # then has the form Re(q_i exp(t h_p e1) q_j^{-1}), with q_0 fixed to 1.
     wall, free, faces = geometry(2)
     center = (1, 1, 1, 1)
     inner = [(step(center, 3, -1), 3)] + free
@@ -67,8 +60,6 @@ def star():
     stiffness = d.T @ d
     lift = -np.linalg.solve(stiffness, d.T @ a)
     relaxed = a + d @ lift
-    # Strongest linear screening in this boundary gauge. Normalize to unit
-    # filled stiffness, then use exactly the same direction in both integrals.
     _, v = eigh(a.T @ a, relaxed.T @ relaxed)
     fixed = a @ v[:, -1]
     moved = relaxed @ v[:, -1]
@@ -98,7 +89,6 @@ def batch(rng, beta, cell, count=4096):
             + 2 * np.log(np.abs(sinc)).sum(axis=1))
     w = np.exp(logw - logw.max()) * (angle < np.pi).all(axis=1)
     w /= w.sum()
-    # Mean score is exactly zero at identity by simultaneous conjugation.
     variance = beta * (w @ (score**2))
     return np.r_[w @ contact - variance, variance, 1/(count * (w @ w))]
 
@@ -130,8 +120,6 @@ if __name__ == '__main__':
         print(f'{beta:4}  {direct:9.5f}  {moved:9.5f}  {first:13.6f}   {second:13.6f}  '
               f'{ess:6.3f}  {diff.mean():+.5f} +/- {se:.5f}')
         assert abs(diff.mean()) < 5 * se and second < first
-        # Apply (16) at t=0 to exp(s*a_e), then divide by s^2 and take s->0.
-        # D/s^2 tends to active_cost/2. U/s is the negative moved score.
         sample = beta * data[:, 3] / active_cost
         lower_ratios.append((beta, sample.mean(), sample.std(ddof=1) / np.sqrt(len(data))))
     print(f'flat beta^2 Var(moved score) / active curvature, bound >= {1/9660:.8f}')

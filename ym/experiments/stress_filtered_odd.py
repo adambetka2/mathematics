@@ -1,4 +1,3 @@
-"""Finite matrices testing stress-filtered-odd.md. These are not Wilson samples."""
 import numpy as np
 from math import exp, expm1
 
@@ -18,7 +17,6 @@ def trial(P, mark, T, a, b, step, lag):
             return (power(a+j)@C@power(2*T-2*step-b-j)).T/free.T
         l=projection(0)-projection(lag)
         response += .5*np.sum(law*abs(l-l.T)**2)
-    # Form the paired drop without subtracting nearly equal norms.
     eig,V=np.linalg.eigh(P)
     C=V.T@A@V
     terms=[]
@@ -57,7 +55,6 @@ def check():
     print('omega    Fisher loss/beta    normalized drop   filtered fraction')
     for w in (1.,.1,.01,.001,.0001):
         r=exp(-w)
-        # Standard transition has exponent -beta*(y-r*x)^2/(2*r).
         loss=r/(1+r*r)
         drop=-expm1(-2*w)
         filtered=expm1(-w)**2

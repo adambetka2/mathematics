@@ -1,4 +1,3 @@
-"""Exact two-qubit examples for Gromov.Quantum.Experiment. Requires SymPy."""
 from collections import deque
 from itertools import product
 
@@ -24,17 +23,11 @@ commands = {
 
 
 def coordinates(h):
-    """Traceless Hermitian Pauli coordinates, with no numerical rank tolerance."""
     assert h == h.H and h.trace() == 0
     return Matrix([[(h * b).trace() / 4 for b in basis.values()]])
 
 
 def design(gates):
-    """Grow the observable span by prepending commands to independent rows.
-
-    The queue stores actual experiments. Dependent rows can be dropped because
-    conjugation is linear. Closing under each generator certifies all words.
-    """
     for u in gates.values():
         assert u.H * u == eye(4)
     rows = zeros(0, 15)
@@ -63,7 +56,6 @@ def design(gates):
 
 
 def compare():
-    # The extremal states have the same two single-qubit marginals.
     family = [(eye(4) + sign * basis["ZZ"]) / 4 for sign in (-1, 1)]
     for rho in family:
         assert rho.trace() == 1 and rho.is_positive_semidefinite
@@ -86,8 +78,6 @@ def compare():
 
 
 def conditioning():
-    # On rho(t)=(I+t ZZ)/4, |t|<=1, a pulse rotates XI towards ZZ.
-    # Choose the tangent of half the angle rational to keep the powers exact.
     a = Rational(1, 1000)
     u = (eye(4) - I * a * basis["YZ"]) / sqrt(1 + a**2)
     assert u.H * u == eye(4)
@@ -104,7 +94,6 @@ def conditioning():
         if depth in (1, 10, 100):
             assert x**2 + z**2 == 1 and z > 0
             error = min(1, noise / z)
-            # Opposite t with opposite noise give exactly the same observation.
             assert abs(z * error) <= noise
             print(f"{depth:5d}   {float(z):11.8f}   {float(error):.8f}")
 

@@ -1,6 +1,6 @@
 # How much can the vacuum undo by changing the color direction?
 
-[Lean entry point](../../ym/lean/ym_mass_gap/entropy.lean) · [Unfolded statements](../../ym/lean/ym_mass_gap/entropy/statement_audit.lean) · [Vacuum](vacuum.md) · [Boxes](boxes.md)
+[Lean entry point](../../ym/lean/MassGap/Entropy.lean) · [Unfolded statements](../../ym/lean/MassGap/Entropy/StatementAudit.lean) · [Vacuum](vacuum.md) · [Boxes](boxes.md)
 
 **Result.** In the four-dimensional periodic SU(2) Wilson ensemble, a color deformation cannot simultaneously commute with a plaquette and be predictable from the other links at arbitrarily small cost relative to its norm. This holds at every site, at every nonnegative coupling and in every box with sides at least two. The deformation may depend on the entire field. There is also a separate two-sided energy estimate at weak coupling.
 
@@ -14,7 +14,7 @@ $$
 D_b=1+3(1+6b)(2+4\mathrm e).
 $$
 
-For any continuous three-component color field $v(U)$ and any continuous prediction $a(U)$ independent of the value of the selected link, [prediction](../../ym/lean/ym_mass_gap/entropy/prediction.lean) proves
+For any continuous three-component color field $v(U)$ and any continuous prediction $a(U)$ independent of the value of the selected link, [prediction](../../ym/lean/MassGap/Entropy/Prediction.lean) proves
 
 $$
 \boxed{
@@ -32,7 +32,7 @@ $$
 \sin^2t\,F(i_jU_e)\le 2 F(U_e)+2 F((\cos t\pm i_j\sin t)U_e).
 $$
 
-To avoid changing variables by a field-dependent sign, bound the selected weighted term by the sum of **both** rotated weighted terms, paying $\mathrm e$. Each fixed rotation preserves Haar. Summing over the three imaginary units gives [average](../../ym/lean/ym_mass_gap/entropy/rotation.lean),
+To avoid changing variables by a field-dependent sign, bound the selected weighted term by the sum of **both** rotated weighted terms, paying $\mathrm e$. Each fixed rotation preserves Haar. Summing over the three imaginary units gives [average](../../ym/lean/MassGap/Entropy/Rotation.lean),
 
 $$
 \mathbb E\left[F(U_e)+\sum_{j=1}^3 F(i_jU_e)\right]\le D_b\mathbb E F(U_e).
@@ -46,7 +46,7 @@ Take $Q=U_{23}(x)$ in the complementary plane. The exact commutator defect is
 $$
 M=1-\tau(PQP^{-1}Q^{-1})=2|\operatorname{Im}P\times\operatorname{Im}Q|^2.
 $$
-For any continuous $W\ge0$ independent of links $(x,0)$ and $(x,2)$, [exterior_floor](../../ym/lean/ym_mass_gap/entropy/commutator.lean) gives
+For any continuous $W\ge0$ independent of links $(x,0)$ and $(x,2)$, [exterior_floor](../../ym/lean/MassGap/Entropy/Commutator.lean) gives
 $$
 \boxed{D_b^2\,\mathbb E[WM]\ge12\,\mathbb E W.} \tag{2}
 $$
@@ -60,24 +60,24 @@ For quaternion values $u,v$ at the ends of a link $g$, define
 $$
 J(g,u,v)=1-\tau(gvg^{-1}u^{-1})=\tfrac12|u-gvg^{-1}|^2.
 $$
-The [transport proof](../../ym/lean/ym_mass_gap/entropy/transport.lean) bounds $2 |p\times\operatorname{Im}u|^2$ by four times the sum of $J$ around the plaquette. Thus (1) gives a bound using four edge costs and one prediction error, even when the four vertex values are functions of all the links.
+The [transport proof](../../ym/lean/MassGap/Entropy/Transport.lean) bounds $2 |p\times\operatorname{Im}u|^2$ by four times the sum of $J$ around the plaquette. Thus (1) gives a bound using four edge costs and one prediction error, even when the four vertex values are functions of all the links.
 
-There is a stronger direct test on one link when both endpoint fields ignore that link. The [adjoint step](../../ym/lean/ym_mass_gap/entropy/adjoint.lean) gives
+There is a stronger direct test on one link when both endpoint fields ignore that link. The [adjoint step](../../ym/lean/MassGap/Entropy/Adjoint.lean) gives
 $$
 D_b\,\mathbb E J(U_e,u,v)\ge 4\,\mathbb E[1-\tau(u)\tau(v)].
 $$
-For imaginary unit fields this bounds the magnitude of the transported dot product in expectation by $1-4/D_b$, using both $v$ and $-v$. This is color transport. The scalar in the tensor product of two adjoint representations is fixed by every simultaneous rotation, since $(R u)\cdot(R v)=u\cdot v$. Squaring a color contraction to obtain a singlet gap would therefore be invalid. The earlier [ground-state calculation](../quantum/zero-response.md) gives a sharper contraction in its own setting.
+For imaginary unit fields this bounds the magnitude of the transported dot product in expectation by $1-4/D_b$, using both $v$ and $-v$. This is color transport. The scalar in the tensor product of two adjoint representations is fixed by every simultaneous rotation, since $(R u)\cdot(R v)=u\cdot v$. Squaring a color contraction to obtain a singlet gap would therefore be invalid. The earlier [ground-state calculation](../quantum/zero_response.md) gives a sharper contraction in its own setting.
 
 ## 4. Thermal route and the size of the bulk cancellation
 
-Now let $A$ satisfy [Sized](../../ym/lean/ym_mass_gap/torus/weak.lean), including the Haar small-ball exponent $d$, the plaquette energy bounds and the absence of a link potential. Write $V=(2n)^4$, $S$ for the total unscaled nonnegative action, $Z_n(b)=\int e^{-b S}$ and $P_n=81\log Z_n-\log Z_{3n}$. Here $n\ge3$ counts half lengths.
+Now let $A$ satisfy [Sized](../../ym/lean/MassGap/Torus/Weak.lean), including the Haar small-ball exponent $d$, the plaquette energy bounds and the absence of a link potential. Write $V=(2n)^4$, $S$ for the total unscaled nonnegative action, $Z_n(b)=\int e^{-b S}$ and $P_n=81\log Z_n-\log Z_{3n}$. Here $n\ge3$ counts half lengths.
 
-The improved [gauge orbit count](../../ym/lean/ym_mass_gap/torus/flat.lean) costs $\nu(Q)^{V-1}$ for the transformations preserving the seed constraints, where $Q$ is the small link neighborhood. Integrate a highest remaining vertex first. A lower neighbor already determines a translate of $Q^{-1}$ for its gauge transformation. There is no factor growing with the length of the path back to the root. Four seam anchors range at radius $b^{-1/4}$, and the remaining $4V-4$ links at radius $b^{-1/2}$. The net power is
+The improved [gauge orbit count](../../ym/lean/MassGap/Torus/Flat.lean) costs $\nu(Q)^{V-1}$ for the transformations preserving the seed constraints, where $Q$ is the small link neighborhood. Integrate a highest remaining vertex first. A lower neighbor already determines a translate of $Q^{-1}$ for its gauge transformation. There is no factor growing with the length of the path back to the root. Four seam anchors range at radius $b^{-1/4}$, and the remaining $4V-4$ links at radius $b^{-1/2}$. The net power is
 $$
 -d-(4V-4)d/2+(V-1)d/2=-(3V-1)d/2.
 $$
 
-[Entropy](../../ym/lean/ym_mass_gap/torus/entropy.lean) yields a constant $C$ independent of box and coupling, for $b\ge r_0^{-4}$,
+[Entropy](../../ym/lean/MassGap/Torus/Entropy.lean) yields a constant $C$ independent of box and coupling, for $b\ge r_0^{-4}$,
 $$
 \frac d2\log b-CV\le \log Z_n+\frac{3d}2 V\log b
 \le CV+P_n/54.
@@ -91,7 +91,7 @@ $$
 $$
 Constants can be weakened to use the same pair in both statements. The expectation bound follows by the tangent inequality for $\log Z$. The tail bounds follow by changing the coupling in the integrals over those events. The continuity, conditioning and group assumptions are all in the finite integrals. There is no assumed pressure bound here.
 
-For the faithful Wilson action the [SU(2) corollaries](../../ym/lean/ym_mass_gap/entropy.lean) give, with $L=2n$, mean plaquette $m_L$ and mean squared transverse staple force $\Delta_L$ in the [link identity](../../ym/lean/ym_mass_gap/master_assembly/su2_schwinger_dyson.lean),
+For the faithful Wilson action the [SU(2) corollaries](../../ym/lean/MassGap/Entropy.lean) give, with $L=2n$, mean plaquette $m_L$ and mean squared transverse staple force $\Delta_L$ in the [link identity](../../ym/lean/MassGap/RouteAssembly/SU2SchwingerDyson.lean),
 $$
  c_1\le b(1-m_L)\le C_1,\qquad
  R_L:=b(18-b\Delta_L)=18b(1-m_L).
@@ -100,11 +100,11 @@ Hence $\Delta_L=18/b+O(b^{-2})$ uniformly in this range. The common leading forc
 $$
  P_n'(b)=\frac{27 L^4}{b}(R_{3L}-R_L).
 $$
-Only a bounded residual has been proved. A sufficient signed comparison in the [pressure corridor](../../ym/lean/ym_mass_gap/strip_response/energy.lean) would require an upper bound of order $b\log L/L^4$ on this difference, with constants uniform over the required coupling interval. Bulk stability alone loses essentially the whole volume. The two tails exclude domination by extreme *total* action in the stated weak-coupling range. They do not prove cancellation inside the remaining window.
+Only a bounded residual has been proved. A sufficient signed comparison in the [pressure corridor](../../ym/lean/MassGap/StripResponse/Energy.lean) would require an upper bound of order $b\log L/L^4$ on this difference, with constants uniform over the required coupling interval. Bulk stability alone loses essentially the whole volume. The two tails exclude domination by extreme *total* action in the stated weak-coupling range. They do not prove cancellation inside the remaining window.
 
 ## 5. A signed test on four consecutive slices
 
-**Paper calculation.** To see where the scalar can recover the lost color response, take the finite spatial box and the infinite-time ground-state chain in temporal gauge as in [electric response](../quantum/zero-response.md). The following argument uses its transfer description, independently of any continuum construction. Let $V_s$ be the spatial action, $B(x,y)=t\sum_e x_e\cdot y_e$, $a=e^{-V_s/2}\psi$ for the positive top wavefunction $\psi$, and $u=D\log a$. The two-slice density is proportional to $a(x)e^{B(x,y)}a(y)$. Write $P$ for the Markov transition in this section only. The left derivatives use the same frame on both slices.
+**Paper calculation.** To see where the scalar can recover the lost color response, take the finite spatial box and the infinite-time ground-state chain in temporal gauge as in [electric response](../quantum/zero_response.md). The following argument uses its transfer description, independently of any continuum construction. Let $V_s$ be the spatial action, $B(x,y)=t\sum_e x_e\cdot y_e$, $a=e^{-V_s/2}\psi$ for the positive top wavefunction $\psi$, and $u=D\log a$. The two-slice density is proportional to $a(x)e^{B(x,y)}a(y)$. Write $P$ for the Markov transition in this section only. The left derivatives use the same frame on both slices.
 
 For smooth invariant real $f$, put $g=Pf$, $r=f(Y)-g(X)$, $S_X=u(X)+D_XB(X,Y)$. The simultaneous left rotation of a pair of links leaves $B$ invariant. Changing the output variable in the conditional expectation gives
 $$
@@ -162,7 +162,7 @@ This variational argument is on paper. It isolates a slow gauge-invariant mode e
 
 ## 7. A bound on the whole low-energy band
 
-Use two **spatial** faces $P=U_{01}(x)$ and $Q=U_{21}(x)$ on slice $X$. Their last edge is shared. Write $M_s=1-\tau(PQP^{-1}Q^{-1})$. The distinct first links still suffice in the rotation argument. For every real continuous amplitude $F$ of the entire configuration, and any continuous $H$ blind to the two first links, [spatial_form](../../ym/lean/ym_mass_gap/entropy/singlet.lean) proves in Lean
+Use two **spatial** faces $P=U_{01}(x)$ and $Q=U_{21}(x)$ on slice $X$. Their last edge is shared. Write $M_s=1-\tau(PQP^{-1}Q^{-1})$. The distinct first links still suffice in the rotation argument. For every real continuous amplitude $F$ of the entire configuration, and any continuous $H$ blind to the two first links, [spatial_form](../../ym/lean/MassGap/Entropy/Singlet.lean) proves in Lean
 $$
  6\mathbb E H^2\le D_b^2\mathbb E[M_s F^2+2(H-F)^2].
 $$
@@ -179,7 +179,7 @@ In particular on the whole band $T\ge1-\epsilon$, the compression of $M_s$ is bo
 $$
  [Z(b/2)/Z(b)]^{1/(2n)^3}\le \exp(2m K)
 $$
-for $b$ sufficiently large and $\log b\le n$. The last step uses the rectangular lower and cut bounds in [flat_bounds](../../ym/lean/ym_mass_gap/torus/weak.lean) at $b$ and $b/2$. The lost temporal slice costs $O(\log b/m)$ per site. This part uses no small pressure assumption. Taking the $2m$-th root and the infinite-time limit gives
+for $b$ sufficiently large and $\log b\le n$. The last step uses the rectangular lower and cut bounds in [flat_bounds](../../ym/lean/MassGap/Torus/Weak.lean) at $b$ and $b/2$. The lost temporal slice costs $O(\log b/m)$ per site. This part uses no small pressure assumption. Taking the $2m$-th root and the infinite-time limit gives
 $\|T^{1/2}\exp(b B_p/2)T^{1/2}\|\le e^K$.
 Indeed the marked transfer is the symmetric multiplication sandwich, whose norm equals that of the displayed operator by the $A^*A,AA^*$ identity. On the band $T\ge1-\epsilon>0$, applying this bound to $T^{-1/2}f$ yields
 $\langle f,\exp(b B_p/2)f\rangle\le e^K\|f\|^2/(1-\epsilon)$.
@@ -222,12 +222,12 @@ Reflection positivity applied to the difference of two narrow time smearings cen
 
 The estimate even rules out $C(u)=o(u^{-2})$ near zero for a nonconstant radial covariance represented by a locally integrable function, bounded away from the origin and without contact terms. In that case the missing integral is $o(t)$ and the remaining difference is bounded by a constant times $t^2\int_t^R |C(u)|du=o(t)$. The same convexity argument applies.
 
-**Independent Lean obstruction.** [point_vacuum](../../ym/lean/ym_mass_gap/entropy/point.lean) works in the repository's continuum target. If a Hilbert vector is fixed by the two boosts with off-diagonal entries $\pm3/4$, it lies on the vacuum line. Each boost halves a different null displacement. Conjugate repeatedly, apply strong continuity, then add the two null displacements to obtain all time translations. The sector's zero-atom identity finishes the proof. This is a separate finite-norm statement. A point value of a distribution need not create such a vector.
+**Independent Lean obstruction.** [point_vacuum](../../ym/lean/MassGap/Entropy/Point.lean) works in the repository's continuum target. If a Hilbert vector is fixed by the two boosts with off-diagonal entries $\pm3/4$, it lies on the vacuum line. Each boost halves a different null displacement. Conjugate repeatedly, apply strong continuity, then add the two null displacements to obtain all time translations. The sector's zero-atom identity finishes the proof. This is a separate finite-norm statement. A point value of a distribution need not create such a vector.
 
 **Consequence for the attack.** Keeping the local commutator of order one is too weak a normalization for a nontrivial Euclidean scalar continuum field. To extract information on physical excitations, center first, measure correlations of separated smeared insertions and determine the additional divergent field normalization. A comparison of ratios at separated times cancels a common field normalization, but proving that the ratios describe a nonzero continuum field still requires independent control of their scale. This obstruction also explains why placing a local lower bound directly into a proposed mass formula misses the central subtraction.
 
 ## Scope and checks
 
-Run `./verify.sh ym-entropy` and `uv run python ym/experiments/innovation.py` at the repository root. This checks the unfolded tests and replays the selected theorem roots. The thermal results use the normalized plaquette action, while the link rotations use the equivalent positive half-trace weight. The lattice estimates before §5 concern finite volumes. The [continuum target](continuum-target.md) still requires nontrivial fields, the continuum symmetries and short-distance identification, and a positive physical spectral threshold.
+Run `./verify.sh ym-entropy` and `uv run python ym/experiments/innovation.py` at the repository root. This checks the unfolded tests and replays the selected theorem roots. The thermal results use the normalized plaquette action, while the link rotations use the equivalent positive half-trace weight. The lattice estimates before §5 concern finite volumes. The [continuum target](continuum_target.md) still requires nontrivial fields, the continuum symmetries and short-distance identification, and a positive physical spectral threshold.
 
 The single-link conditional law is familiar from [SU(2) heat-bath methods](https://theory.gsi.de/~ebratkov/Conferences/STRONG2021/talks/Jana_Guenther.pdf#page=41). Weak-coupling free energy and periodic ultraviolet stability have established precedents in [Chatterjee](https://arxiv.org/abs/1602.01222) and [Faria da Veiga and O'Carroll](https://arxiv.org/abs/2005.00899). The exact local inequalities and the four-slice diagnostic are derived here. Their novelty has not been established. For the full problem see [Jaffe and Witten](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).

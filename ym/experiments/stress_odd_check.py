@@ -1,4 +1,3 @@
-"""Small transfer matrices for the finite odd estimate. No Wilson data."""
 from math import isclose, factorial
 import numpy as np
 
@@ -17,7 +16,6 @@ def check(P, marks, h, J, a, b):
     for M in (A, A.conj().T):
         S += np.linalg.norm(power(a) @ M @ power(T-b))**2 / Z
         S1 += np.linalg.norm(power(a+h) @ M @ power(T-b-h))**2 / Z
-        # Exact projection on odd functions of both ends of the trial slab
         H = (power(a) @ M @ power(2*T-2*h-b)).T / power(2*T-2*h).T
         response += .5 * np.sum(law * abs(H-H.T)**2)
     lam, V = np.linalg.eigh(P)
@@ -42,7 +40,6 @@ def check(P, marks, h, J, a, b):
 
 
 def cone(t):
-    # Integral of exp(-tr) r^5 (1-sin(r)/r) dr on the null cone.
     return factorial(5)/t**6 - (factorial(4)/(t-1j)**5).imag
 
 

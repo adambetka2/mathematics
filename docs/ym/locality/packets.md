@@ -1,6 +1,6 @@
 # A neutral disturbance on its own spatial and time scale
 
-19 December 2026 · [Gaussian comparison](dynamics.md) · [Earlier low levels in small volumes](../bending/growing-box.md)
+19 December 2026 · [Gaussian comparison](dynamics.md) · [Earlier low levels in small volumes](../bending/growing_box.md)
 
 **Paper proof for review.** For the continuous-time Wilson SU(2) Hamiltonian at arbitrarily large spatial volume, the log-vacuum estimate gives a local gauge-invariant trial in the trivial electric-flux sector. It has variance bounded below and Dirichlet energy of order at most the inverse of its spatial width. The construction also gives its two-time scaling limit strictly inside the range of control. This is an upper bound on the neutral threshold. In particular any proposed uniform rigidity estimate on the scale of the elementary transverse fluctuations must lose strength with distance.
 

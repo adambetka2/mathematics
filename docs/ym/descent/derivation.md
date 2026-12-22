@@ -15,7 +15,7 @@ $$
 
 Apply a right heat factor to both terms when forming $Y_i$. This is an algebraic contraction in a fixed frame. For measurements in moving frames one would have to transform the test as well. The physical stress coupling is a separate input.
 
-The flat Hamiltonian constraint inverse removes the affine moment obstructions. If the moment vectors of three successive sources form an arithmetic progression, their second difference is in the range of the weak constraint operator [with the existing norm bound](../../../ym/lean/ym_mass_gap/descent/geometry.lean). This suggested using exactly that stencil on the current. The constraint solve is a geometric motivation and is not required in the spectral proof.
+The flat Hamiltonian constraint inverse removes the affine moment obstructions. If the moment vectors of three successive sources form an arithmetic progression, their second difference is in the range of the weak constraint operator [with the existing norm bound](../../../ym/lean/MassGap/Descent/Geometry.lean). This suggested using exactly that stencil on the current. The constraint solve is a geometric motivation and is not required in the spectral proof.
 
 ## A generator made from its own second difference
 
@@ -38,7 +38,7 @@ $$
 \Delta^3 J=i[Q,\bar A].
 $$
 
-This is the crucial field identity. Its proof in a concrete theory requires common domains or an equivalent form construction, regularization of the box averages and passage of the local charge identity through the smearings. The bounded-operator version is [`Channel.Translation`](../../../ym/lean/ym_mass_gap/descent/channel.lean). Lean takes this identity as input.
+This is the crucial field identity. Its proof in a concrete theory requires common domains or an equivalent form construction, regularization of the box averages and passage of the local charge identity through the smearings. The bounded-operator version is [`Channel.Translation`](../../../ym/lean/MassGap/Descent/Channel.lean). Lean takes this identity as input.
 
 ## Keeping the higher energies
 
@@ -63,7 +63,7 @@ P'Q\bar A P'=(PQ P')^*(P\bar A P')+((1-P)Q P')^*((1-P)\bar A P').
 $$
 
 For the high block $x$ from $P'$ to $1-P$, a single box average gives $y$. Integrating the conjugation on the spectral domain gives
-$H_{\rm high}y-y H_{\rm low}=z$, $\|z\|\le\|x\|/T_j$, using dimensionless Hamiltonians. Multiply by $H_{\rm high}^{-1}$, whose norm is at most $1/e_j$. Since $\|H_{\rm low}\|\le e_{j+1}$, this gives $2\|y\|\le\|x\|$. One can first truncate the high spectrum and then pass to matrix elements. The [Lean filter](../../../ym/lean/ym_mass_gap/descent/filter.lean) starts with the bounded identity. [`Maps`](../../../ym/lean/ym_mass_gap/descent/average.lean) requires it for all inputs of the given averaging map.
+$H_{\rm high}y-y H_{\rm low}=z$, $\|z\|\le\|x\|/T_j$, using dimensionless Hamiltonians. Multiply by $H_{\rm high}^{-1}$, whose norm is at most $1/e_j$. Since $\|H_{\rm low}\|\le e_{j+1}$, this gives $2\|y\|\le\|x\|$. One can first truncate the high spectrum and then pass to matrix elements. The [Lean filter](../../../ym/lean/MassGap/Descent/Filter.lean) starts with the bounded identity. [`Maps`](../../../ym/lean/MassGap/Descent/Average.lean) requires it for all inputs of the given averaging map.
 
 Put $d_j=\|P A P\|$, $r_j=32^j$, $C_N=128[16(N+40)]^5$. The low blocks have norms bounded by $C_N r_j d_j$ and $d_j$. The high blocks have bounds $C_N r_j(4M)2^{-n_j}$ and $4M$. The second ordering is the adjoint. This gives
 
@@ -72,7 +72,7 @@ $$
   2 C_N r_j\left(d_j^2+\frac{16M^2}{2^N r_j^4}\right)=G_j .
 $$
 
-Only one factor needs high-energy suppression. The remaining estimate uses $\|A P_1\|\le4M$. The [projection split](../../../ym/lean/ym_mass_gap/descent/cut.lean) uses the same $Q$ and $\bar A$ in both orderings. [`Channel.run`](../../../ym/lean/ym_mass_gap/descent/channel.lean) constructs the algebraic witnesses from these maps. The lower-level existential `Ward` record alone would be a weaker interface.
+Only one factor needs high-energy suppression. The remaining estimate uses $\|A P_1\|\le4M$. The [projection split](../../../ym/lean/MassGap/Descent/Cut.lean) uses the same $Q$ and $\bar A$ in both orderings. [`Channel.run`](../../../ym/lean/MassGap/Descent/Channel.lean) constructs the algebraic witnesses from these maps. The lower-level existential `Ward` record alone would be a weaker interface.
 
 ## The iteration
 
@@ -88,7 +88,7 @@ $$
 B,M\ge0,\quad M^2\le2^N B^2,\quad 2^{21}(2 C_N)B\le1,
 $$
 
-then [induction](../../../ym/lean/ym_mass_gap/descent/iteration.lean) gives $r_j^2 d_j\le4B$. Any fixed compression below $1/2$ has norm bounded by every $d_j$ and vanishes. No limit in operator norm of the projections is needed.
+then [induction](../../../ym/lean/MassGap/Descent/Iteration.lean) gives $r_j^2 d_j\le4B$. Any fixed compression below $1/2$ has norm bounded by every $d_j$ and vanishes. No limit in operator norm of the projections is needed.
 
 For $N=2k$ take $B=2^{-54}(k+20)^{-5}$ and $M=2^k B$. In particular, if the detector sees positive energy below $s/2$, for some $i$ at least one of the following must hold under the translation and readout hypotheses.
 
@@ -98,11 +98,11 @@ $$
 (k+20)^5\|Z_i\|>\frac1{9\cdot2^{54}}.
 $$
 
-This [obstruction](../../../ym/lean/ym_mass_gap/descent/infrared.lean) requires no analytic continuation. The small constants make a direct numerical success demanding.
+This [obstruction](../../../ym/lean/MassGap/Descent/Infrared.lean) requires no analytic continuation. The small constants make a direct numerical success demanding.
 
 ## The vacuum readout
 
-In a joint spectral representation take a single measure dominating all four positive vacuum spectral measures. Let $\rho$ be the density of the centered $T_{00}(f_s)$ signal and $\rho_i$ those of $J_i$, with the same dimensionless normalization. For $0<E\le1/2$, the projection of $A\Omega$ has multiplier $(e^{\pm ip_i}-1)^2$. Thus the integral of $\sin^4(p_i)\rho_i$ over that band is bounded by every $d_j^2$. The [readout proof](../../../ym/lean/ym_mass_gap/descent/readout.lean) starts with this spectral comparison. Since $|p_i|\le E\le1/2$, no nonzero zero of the sine occurs. Conservation gives
+In a joint spectral representation take a single measure dominating all four positive vacuum spectral measures. Let $\rho$ be the density of the centered $T_{00}(f_s)$ signal and $\rho_i$ those of $J_i$, with the same dimensionless normalization. For $0<E\le1/2$, the projection of $A\Omega$ has multiplier $(e^{\pm ip_i}-1)^2$. Thus the integral of $\sin^4(p_i)\rho_i$ over that band is bounded by every $d_j^2$. The [readout proof](../../../ym/lean/MassGap/Descent/Readout.lean) starts with this spectral comparison. Since $|p_i|\le E\le1/2$, no nonzero zero of the sine occurs. Conservation gives
 
 $$
 E^2 \rho\le 3\sum_i p_i^2\rho_i=0.
@@ -112,15 +112,15 @@ Hence $\Gamma_{00}\ge s/2$. This uses the nonzero signal and its actual spectral
 
 ## What the 1961 theorem adds
 
-Use the two packet orderings and Fourier convention in [the earlier packet derivation](../bending/prior-art.md). For packet center $p$ and energy cap $a$ including the momentum uncertainty, the two supports obey $\omega\le a-|k-p|$ and $\omega\ge g$ where $g=\Gamma_{00}/s$. A nonzero total time-translation charge detects the origin in the commutator support. For example, a small Fourier test at zero would otherwise remove the spatial integral of the commutator. Compact smearing and causal support justify the spatial integral with that time test.
+Use the two packet orderings and Fourier convention in [the earlier packet derivation](../bending/prior_art.md). For packet center $p$ and energy cap $a$ including the momentum uncertainty, the two supports obey $\omega\le a-|k-p|$ and $\omega\ge g$ where $g=\Gamma_{00}/s$. A nonzero total time-translation charge detects the origin in the commutator support. For example, a small Fourier test at zero would otherwise remove the spatial integral of the commutator. Compact smearing and causal support justify the spatial integral with that time test.
 
-If $a<g$, the [Bros–Messiah–Stora analytic completion theorem](https://doi.org/10.1063/1.1703750) applies to the two tube functions under the stated assumptions. See [Armbrüster, Theorem 4.11](https://arxiv.org/pdf/2309.06346#page=7). Lean assumes the corresponding support extension [`Completes`](../../../ym/lean/ym_mass_gap/descent/transfer.lean). We proved the full real envelope for this region. A pair of hyperboloid sheets $u\pm\sqrt{\ell^2+|k-v|^2}$ contains the region between the two graphs exactly when
+If $a<g$, the [Bros–Messiah–Stora analytic completion theorem](https://doi.org/10.1063/1.1703750) applies to the two tube functions under the stated assumptions. See [Armbrüster, Theorem 4.11](https://arxiv.org/pdf/2309.06346#page=7). Lean assumes the corresponding support extension [`Completes`](../../../ym/lean/MassGap/Descent/Transfer.lean). We proved the full real envelope for this region. A pair of hyperboloid sheets $u\pm\sqrt{\ell^2+|k-v|^2}$ contains the region between the two graphs exactly when
 
 $$
 \ell\ge0,\qquad u+|v-p|\le a,\qquad u+\ell\ge g .
 $$
 
-The far cone enforces the middle condition and $k=v$ enforces the last one. Intersecting the open inter-sheet regions [gives precisely](../../../ym/lean/ym_mass_gap/descent/completion.lean)
+The far cone enforces the middle condition and $k=v$ enforces the last one. Intersecting the open inter-sheet regions [gives precisely](../../../ym/lean/MassGap/Descent/Completion.lean)
 
 $$
 a-\sqrt{(g-a)^2+|k-p|^2}<\omega<g .

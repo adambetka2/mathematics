@@ -4,7 +4,7 @@
 
 ## 1. Recover just the source we need
 
-The metric-inducing operator sends an immersion $X$ to its pullback metric. Write $L_X$ for [its first variation](../../../results/gromov-77-microflexibility/lean/gromov/jet_rule.lean#L94). At an immersion into a flat space, split a variation into a tangent vector field and normal components,
+The metric-inducing operator sends an immersion $X$ to its pullback metric. Write $L_X$ for [its first variation](../../../results/gromov-77-microflexibility/lean/Gromov/JetRule.lean). At an immersion into a flat space, split a variation into a tangent vector field and normal components,
 $$
 V=dX(v)+\sum_a w_a n_a,\qquad
 (L_X V)_{ij}=\nabla_i v_j+\nabla_j v_i-2\sum_a w_a\,\mathrm{II}^a_{ij}.
@@ -68,7 +68,7 @@ $$
 L(r)w=\left(r^j\sum_i s_i^j w_i\right)_{j=0}^3
 =\operatorname{diag}(1,r,r^2,r^3)Vw.
 $$
-The constant Vandermonde matrix $V$ is invertible. This finite-dimensional polynomial family satisfies the expansion and finite-completion requirements of [the order test](../../../constraints/lean/gromov/physics/projected/rates.lean#L91). At truncation order three all sources are recoverable since the inverse has at most cubic growth. A nonzero fixed target $y$ costs exactly $\Theta(r^{-j})$ where $j$ is its highest nonzero slot, by $w=V^{-1}\operatorname{diag}(1,r^{-1},r^{-2},r^{-3})y$. The nested codimensions are $3,2,1,0$. This also checks the conclusion directly, without invoking a theorem about a varying right-hand side.
+The constant Vandermonde matrix $V$ is invertible. This finite-dimensional polynomial family satisfies the expansion and finite-completion requirements of [the order test](../../../constraints/lean/Gromov/Physics/Projected/Rates.lean). At truncation order three all sources are recoverable since the inverse has at most cubic growth. A nonzero fixed target $y$ costs exactly $\Theta(r^{-j})$ where $j$ is its highest nonzero slot, by $w=V^{-1}\operatorname{diag}(1,r^{-1},r^{-2},r^{-3})y$. The nested codimensions are $3,2,1,0$. This also checks the conclusion directly, without invoking a theorem about a varying right-hand side.
 
 For extracting the leading coefficient from arbitrary cubics under uniform measurement error, (2) has optimal amplification $4/r^3$ in the unscaled polynomial samples $P(u)$. Its weights have this absolute sum. The cubic $4(u/r)^3-3(u/r)$ is bounded in absolute value by one on the interval and has leading coefficient $4/r^3$. Thus even sampling the full interval cannot improve this worst-case constant. Fewer than four distinct samples cannot recover the coefficient for arbitrary cubics, as a monic cubic can vanish on the sample points. These optimality statements concern interpolation. Additional constraints on realizable stress tensors could reduce the set of allowable data.
 

@@ -1,10 +1,3 @@
-"""Cross-check the spin and contact sign by direct SU(2) differentiation.
-
-This numerical test uses a different tree in the interior, chosen so that
-the determinant factors for the first 16 cells are actual submatrices.
-Run like wilson_second.py. The exact inequality does not depend on this test.
-"""
-
 from itertools import product
 
 import numpy as np

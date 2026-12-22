@@ -1,9 +1,3 @@
-"""Check the wall comparison by summing a 2x2x2 spatial Z2 cell over time.
-
-The finite group tests the integration identities. It has no Yang-Mills scaling
-trajectory. No random interior sampling is used.
-"""
-
 from itertools import combinations, product
 from math import exp, expm1, log
 
@@ -42,7 +36,6 @@ def kernels(n, beta, seed):
         cost.append(len(faces) - sum(plaquettes))
         readings.append(plaquettes[0])
         time_links = {x: rng.choice((-1, 1)) for x in verts if x != (1, 1, 1)}
-        # Every unretained temporal plaquette has one free central time link.
         signs = np.array([time_links.get(x, 1) * time_links.get(shift(x, i), 1)
                           for x, i in internal])
         score = (states * signs) @ states.T
@@ -62,7 +55,6 @@ def chain(arrays):
 
 
 def diameter(a):
-    # Log cross-ratio diameter from every pair of rows.
     logs = np.log(a)
     return np.ptp(logs[None, :, :] - logs[:, None, :], axis=2).max()
 
@@ -88,8 +80,6 @@ def trial(steps, readings, h):
         upper += log_ratio.max()
     assert lower - 1e-10 <= exact <= upper + 1e-10
 
-    # Every pair of pins, not just pins drawn from the model. Compare a bounded
-    # central observable at one slice with its average under free exterior pins.
     a, b = chain(steps[:h]), chain(steps[h:2*h])
     weights = a @ b
     numerator = (a * readings[h]) @ b
@@ -102,7 +92,6 @@ def trial(steps, readings, h):
 
 
 def pin_angle(steps, h):
-    """Conditional correlation of two alternating pin families, one pin each."""
     data = steps[:2*h]
     left = chain(data[:h])
     right = chain(data[h:])
@@ -118,7 +107,6 @@ def pin_angle(steps, h):
 
 
 def pin_filter():
-    """Enumerate a short Ising chain, including the two external endpoint pins."""
     radius = 8
     sites = np.arange(-radius, radius+1)
     codes = np.arange(2**len(sites))[:, None]
@@ -152,7 +140,6 @@ def pin_filter():
         assert np.max(np.abs(y-z)) < 1e-10
         return y
 
-    # T_j(2Q-I) by the three-term recurrence. Each step reads one more site.
     previous, term = None, f
     total = f.copy()
     for degree in range(1, 7):

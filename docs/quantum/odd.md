@@ -1,6 +1,6 @@
 # An odd local observable tests a surviving state
 
-[Current theorem](currents.md) · [Even sums](../../quantum/lean/gromov/quantum/even_sum.lean) · [Odd observables](../../quantum/lean/gromov/quantum/odd.lean) · [Status](refinement.md)
+[Current theorem](currents.md) · [Even sums](../../quantum/lean/Gromov/Quantum/EvenSum.lean) · [Odd observables](../../quantum/lean/Gromov/Quantum/Odd.lean) · [Status](refinement.md)
 
 Work in a stationary reflection-positive Euclidean path law with a positive symmetric contraction $T$ on its physical Osterwalder–Schrader space. Denote reflection about time zero by $\theta$. Write $F_t$ for translation and $f=[F]$ for the physical class of a future observable. The ordinary path norm and physical norm differ,
 $$
@@ -28,7 +28,7 @@ $$
 $$
 These increments decrease. If one were strictly negative then eventually $V_n<0$. Hence every partial sum on the right is bounded by $\mathbb E W^2/2$.
 
-For any positive symmetric contraction $U$ and $P\ge0$, [`current_iff_even_sum`](../../quantum/lean/gromov/quantum/even_sum.lean) proves
+For any positive symmetric contraction $U$ and $P\ge0$, [`current_iff_even_sum`](../../quantum/lean/Gromov/Quantum/EvenSum.lean) proves
 $$
  \forall n,\quad \sum_{k<n}\langle h,U^{2k}h\rangle\le P
  \quad\Longleftrightarrow\quad
@@ -40,7 +40,7 @@ Indeed $y_n=\sum_{k<n}U^{2k}h$ satisfies $(I-U^2)y_n=h-U^{2n}h$. Its energy is a
 $$
  \frac{2|\mathbb E W_{-r}F|^2}{\mathbb E W^2\,\|f\|^2}\ge\kappa . \tag{3}
 $$
-Then the physical correlation at $\tau$ is at most $(1-\kappa)\|f\|^2$. The [formal theorem](../../quantum/lean/gromov/quantum/odd.lean) `continuous_of_odd` gives rate $-\log(1-\kappa)/\tau$ on the supplied continuum space. It uses two scalar comparisons, so it need not assume any particular rule for choosing $r$. A formula with exponent $-m\tau$ uses the **full** separation $2ar$.
+Then the physical correlation at $\tau$ is at most $(1-\kappa)\|f\|^2$. The [formal theorem](../../quantum/lean/Gromov/Quantum/Odd.lean) `continuous_of_odd` gives rate $-\log(1-\kappa)/\tau$ on the supplied continuum space. It uses two scalar comparisons, so it need not assume any particular rule for choosing $r$. A formula with exponent $-m\tau$ uses the **full** separation $2ar$.
 
 This lower bound on overlap for surviving states is **open**. The quantity in (3) can be tested using finite supports. Restrict the trial words in advance to make the estimate informative.
 
@@ -62,7 +62,7 @@ Integrate first on slice zero, then on slice $k$. At $k=1$ the second differenti
 $$
  |\langle j,g\rangle|^2\le (A-B/2)(\|g\|^2-\|Tg\|^2).
 $$
-This is [`Block.divergence`](../../quantum/lean/gromov/quantum/odd.lean). It gives the same constants as the edge calculation and applies to the entire physical space. Thus (2) in [Currents](currents.md) works for a positive-time word with $D=\mathbb E[WF]$, using ordinary measurements on the **same path**. The proof uses local integration by parts and reflection only. For an infinite-volume limit the needed identities pass from finite bounded smooth local insertions at fixed cutoff. One must still select the physical state and match the continuum.
+This is [`Block.divergence`](../../quantum/lean/Gromov/Quantum/Odd.lean). It gives the same constants as the edge calculation and applies to the entire physical space. Thus (2) in [Currents](currents.md) works for a positive-time word with $D=\mathbb E[WF]$, using ordinary measurements on the **same path**. The proof uses local integration by parts and reflection only. For an infinite-volume limit the needed identities pass from finite bounded smooth local insertions at fixed cutoff. One must still select the physical state and match the continuum.
 
 ## Which freedom actually helps?
 

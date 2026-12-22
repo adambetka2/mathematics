@@ -1,8 +1,3 @@
-"""SU(2) gauge averaging in a Wilson transfer layer at a flat background.
-
-Checkerboard heat bath on a 3-torus. One global rotation is integrated
-analytically per observation. The batch errors do not bound equilibration.
-"""
 import numpy as np
 
 
@@ -10,7 +5,6 @@ def heat(field, rng):
     k = np.linalg.norm(field, axis=-1)
     assert np.min(k) > 0
     v = field / k[:, None]
-    # The law of u=1-v.q is proportional to exp(-k*u) sqrt(u*(2-u)).
     u = rng.gamma(1.5, size=k.shape) / k
     retry = 2*rng.random(k.shape)**2+u > 2
     while retry.any():
@@ -34,10 +28,8 @@ def shc(t):
 
 def observation(x, y, b, profile):
     p, j = left_pair(x, y)
-    # Right multiplication by i.
     z = y[:, [1, 0, 3, 2]]*np.array([-1, 1, 1, -1])
     q, d = left_pair(x, z)
-    # The global left axis is uniform on the 2-sphere.
     def ratio(a, c):
         l = a/np.sqrt(b)
         r = c/np.sqrt(b)
@@ -59,15 +51,11 @@ def run(L, b, draws=2400):
                     for i in range(3) for s in (-1, 1)]).T
     pos = np.indices(grid.shape).reshape(3, V)
     colors = [np.flatnonzero(pos.sum(0)%2 == j) for j in (0, 1)]
-    # One component in direction 0, varying either transversely or along 0.
-    # The second shape is a periodic gradient, exactly gauge equivalent to zero.
     profile = np.cos(2*np.pi*pos[[1, 0]]/L)*np.sqrt(2/V)
     x = np.zeros((V, 4))
     x[:, 0] = 1.
     out, orbit = [], []
     orient = np.random.default_rng(1287+L+int(b))
-    # Constant noncommuting holonomies in directions 0 and 1.
-    # This profile is outside any fixed rescaled norm ball as b*L grows.
     angles = np.pi/np.array([3*L,4*L])
     loss = 1-np.cos(angles)
     cost = V*loss.sum()
@@ -77,7 +65,6 @@ def run(L, b, draws=2400):
         if i >= 300:
             y = x[nbr[:, 0]]
             out.append(observation(x, y, b, profile))
-            # Global rotation and simultaneous reversal preserve the spin law.
             g = orient.normal(size=4)
             g /= np.linalg.norm(g)
             axis = 2*np.outer(g[1:],g[1:]) + (2*g[0]**2-1)*np.eye(3)

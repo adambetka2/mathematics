@@ -1,6 +1,6 @@
 # Can a vacuum cancellation make mass?
 
-16 December 2026 · [Quantum response](response.md) · [Lean module](../../ym/lean/ym_mass_gap/crossing.lean) · [Verification targets](../../checks/targets.tsv)
+16 December 2026 · [Quantum response](response.md) · [Lean module](../../ym/lean/MassGap/Crossing.lean) · [Verification targets](../../checks/targets.tsv)
 
 Take a smooth, strictly positive, nonconstant vacuum wavefunction $\psi$ on a compact connected configuration manifold without boundary. Assume invariance under a compact group acting by isometries. Write $\ell=\log\psi$ and $T=-2\nabla^2\ell$ with one index raised. Our question concerns the signed contribution of $T$ in the second energy moment. Three meanings of zero matter here.
 
@@ -30,6 +30,6 @@ on the cubic lattice. A low-energy cancellation therefore forces spectral spread
 2. [The Wilson lattice and the dynamics](crossing/wilson.md) gives the interval independent of box size, the cost of making a cancellation, the recurrence theorem, and the obstruction at continuum refinement.
 3. [An explicit interacting counterexample](crossing/rotor.md) gives strictly positive analytic vacua, invariant functions with exact cancellation and arbitrarily small mean energy across the family, and [numerical checks](../../ym/data/crossing/rotor.txt).
 
-**What failed.** A zero of the signed vacuum contribution cannot by itself explain a Yang–Mills gap. These zeros occur abundantly even in an example with no uniform gap. Recurrence constrains a detector edge, but under the [refinement assumptions](response/four-dimensions.md) the bare signed contribution is forced strongly negative at every fixed physical separation with positive mean energy. A physical continuum claim would require a bound on the finite remainder after that cancellation.
+**What failed.** A zero of the signed vacuum contribution cannot by itself explain a Yang–Mills gap. These zeros occur abundantly even in an example with no uniform gap. Recurrence constrains a detector edge, but under the [refinement assumptions](response/four_dimensions.md) the bare signed contribution is forced strongly negative at every fixed physical separation with positive mean energy. A physical continuum claim would require a bound on the finite remainder after that cancellation.
 
-[Lean statements](../../ym/lean/ym_mass_gap/crossing/statement_audit.lean) verify specific implications. The geometric realization, smooth localization, application of the spectral theorem, and identification with the lattice Hamiltonian are given as mathematical arguments here. No continuum construction, positive continuum lower bound or priority claim is asserted.
+[Lean statements](../../ym/lean/MassGap/Crossing/StatementAudit.lean) verify specific implications. The geometric realization, smooth localization, application of the spectral theorem, and identification with the lattice Hamiltonian are given as mathematical arguments here. No continuum construction, positive continuum lower bound or priority claim is asserted.

@@ -2,7 +2,7 @@
 
 - **Base commit verified**: `260d7c4f3ed2580ac0a69bee301e6f8541841cdd` (`origin/main`).
 - **Working branch**: `codex/neon-yang-mills` (isolated checkout; zero existing files, definitions, `final.lean`, shared registries, or build files modified).
-- **Public Lean entry point**: `ym/lean/ym_mass_gap/assembly.lean` (`ym_mass_gap.assembly`), re-exporting 8 new acyclic modules across `vacuum/assembly/`, `self_rotor/assembly/`, `continuum_target/assembly/`, and `assembly/`, independently checked by `assembly/statement_audit.lean` and `assembly/audit.lean` (65 theorem roots, only `[propext, Classical.choice, Quot.sound]`, replayed across 4 independent kernels).
+- **Public Lean entry point**: `ym/lean/MassGap/Assembly.lean` (`MassGap.Assembly`), re-exporting 8 new acyclic modules across `vacuum/assembly/`, `self_rotor/assembly/`, `continuum_target/assembly/`, and `assembly/`, independently checked by `assembly/statement_audit.lean` and `assembly/audit.lean` (65 theorem roots, only `[propext, Classical.choice, Quot.sound]`, replayed across 4 independent kernels).
 
 ---
 
@@ -13,7 +13,7 @@ For every compact simple gauge group $G$, establish the existence of a nontrivia
 $$\Delta > 0,\qquad \operatorname{spec}(H) \cap (0, \Delta) = \varnothing,\qquad m := \sup\{\Delta > 0 : \operatorname{spec}(H) \cap (0, \Delta) = \varnothing\} \in (0, \infty).$$
 
 ### Local Lean Target (`YMMassGap.Final.Problem tables`)
-Defined in `ym/lean/ym_mass_gap/shared/target.lean` (equivalent to `AllGroups tables` by `Final.exact_target`):
+Defined in `ym/lean/MassGap/Shared/Target.lean` (equivalent to `AllGroups tables` by `Final.exact_target`):
 ```lean
 def AtMass (Q : Theory R) (m : ℝ) : Prop :=
   0 < m ∧
@@ -111,7 +111,7 @@ Required obligations (strict quantifier order):
 
 ## 3. Research Mechanism Ledger (Final Formalized Status)
 
-| ID | Mechanism / Route | Key Equation / Result | Status | Verified in Lean (`ym_mass_gap.assembly`) | Remaining / Exact Blocker | Cheapest Falsification Test | Owned File |
+| ID | Mechanism / Route | Key Equation / Result | Status | Verified in Lean (`MassGap.Assembly`) | Remaining / Exact Blocker | Cheapest Falsification Test | Owned File |
 |---|---|---|---|---|---|---|---|
 | M1 | `Y/vacuum/` — `from_flexibility` (`PredictionTest`) | $M - q \ge \frac{h^2 R^2}{3(M+2hR+h^2 m_3)}$; $\delta \le \Gamma - \frac{\alpha}{6}\Gamma^2 \le \frac{3}{2\alpha}$ | **Complete & Formalized** (Blocked for $\kappa_n h_n^2 \to \infty$ unconditionally & for $\liminf \kappa_n h_n^2 > 0$ on full-space families; collapses to `Survives` for $\kappa_n h_n \to 0$) | `Prediction.gap_lower`, `prediction_time_quadratic_bound`, `PredictionTest.{quadratic_bound,edge_lt_of_pos,no_unbounded_probes,not_of_divergent,of_survives_of_linear_zero,not_of_adversarial_linear_divergent}`, `theory_predictionTest_obstructed_of_{univ,divergent}` | Bounded-edge total probe set $P=\{\Omega,v_0\}\cup\{e_k+v_0\}$ evades finite $\alpha < 6/m$; `Fields.unbounded_edge` uses $L^2$-limit filter (not yet finite word); 4-moment $\kappa_n h_n^2 \to 0$ converse on paper | 3D rank-2 `adversarialPrediction` (`κₙ hₙ → ∞`); bounded-edge total subset; massive free 4D scalar | `vacuum/assembly/spacing.lean`, `assembly/synthesis.lean` |
 | M2 | `Y/vacuum/` — General-$G$ Bochner, 3-layer Gauss, `from_gauss`, Bakry–Émery, Orbit Submersion | $M_2 = B + \frac{c_A\kappa}{4}M_1 + V$; 3-layer $A \le \frac{47}{8}F$ ($N\ge 5$), $\le \frac{41}{7}F$ ($N\ge 6$); $\text{Ric}_\rho < -\frac{55}{564}c_A < 0$ | **`from_gauss` & Bakry–Émery OBSTRUCTED & Formalized** | `adjoint_commutator_norm_sq_quarter`, `su2/su3_commutator_norm_sq_quarter`, `three_layer_step_{seven,six}`, `Geometry.{discarded_lower_of_outer,obstructed_of_tighter_outer}`, `Family.gauss_obstructed`, `theory_gaussTest_obstructed`, `SplitG.{compensation,bakry_emery_obstructed,bakry_emery_negative_seven}`, `shiftSplit_survives_iff`, `orbit_submersion_balance`, `submersion_uv_coeff_zero_iff` | $\mathbb{T}_N^3$ lattice incidence counting giving $A \le \frac{47}{8}F$ is on paper (passed as `htight`); repo `Geometry` hardcodes $SU(2)$ ($c_A=2$); genuine subleading $O(1)$ dynamics in `from_vacuum` remains open | Free massless $U(1)$ Maxwell ($c_A=0$); 1-link rotor $b > 3/4$; split shift $B\mapsto B+\chi, V\mapsto V-\chi$; $d_{\text{sp}}=2$ vs $3$ | `vacuum/assembly/bochner_gauss.lean`, `assembly/synthesis.lean` |
@@ -123,7 +123,7 @@ Required obligations (strict quantifier order):
 
 ## 4. Strongest Proved Results and Exact Scope Caveats
 
-All 65 proof roots in `ym/lean/ym_mass_gap/assembly/audit.lean` are verified with zero `sorry`, zero `admit`, zero `native_decide`, zero extra axioms (only `[propext, Classical.choice, Quot.sound]`), and accepted by 4 independent kernels. Every implication leaves all unproved hypotheses explicitly on its left.
+All 65 proof roots in `ym/lean/MassGap/Assembly/Audit.lean` are verified with zero `sorry`, zero `admit`, zero `native_decide`, zero extra axioms (only `[propext, Classical.choice, Quot.sound]`), and accepted by 4 independent kernels. Every implication leaves all unproved hypotheses explicitly on its left.
 
 ### A. Constructive Structural Discharges Toward `Final.Problem`
 1. **`YMMassGap.ContinuumTarget.Assembly.su2Gauge : ContinuumTarget.Gauge`** and **`nonempty_gauge : Nonempty ContinuumTarget.Gauge`** (`continuum_target/assembly/su2_gauge.lean`):
@@ -191,9 +191,9 @@ For the Yang–Mills team, the earliest missing arrows in the dependency diagram
 
 ## 6. Verification Record
 
-- `LEAN_NUM_THREADS=1 lake build +ym_mass_gap.assembly`: **PASS** (0 errors, 0 warnings).
+- `LEAN_NUM_THREADS=1 lake build +MassGap.Assembly`: **PASS** (0 errors, 0 warnings).
 - Hygiene grep across all new Lean files for `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `extern`: **PASS** (0 occurrences in code).
-- `LEAN_NUM_THREADS=1 ./checks/run.sh ym_mass_gap.assembly ym/lean/ym_mass_gap/assembly here`: **PASS**
+- `LEAN_NUM_THREADS=1 ./checks/run.sh MassGap.Assembly ym/lean/MassGap/Assembly here`: **PASS**
   - `statement_audit.lean` with `-DwarningAsError=true`: PASS
   - `audit.lean` with `-DwarningAsError=true`: PASS — **Checked 65 theorem roots**, all depending only on `[propext, Classical.choice, Quot.sound]`
   - `leanexport` + 4 independent kernels (`Lean paranoid`, `con-leche`, `con-ron`, `Lean default`): **PASS** (accepted 52,487 declarations)

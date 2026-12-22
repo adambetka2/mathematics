@@ -1,12 +1,12 @@
 # How the vacuum responds, transmits interactions and sets an energy threshold
 
-16 December 2026 · [Quantum rigidity and flexibility](../../quantum/README.md) · [Hypothesis](../ym/rigidity.md) · [Lean](../../quantum/lean/gromov/quantum/interactions.lean) · [Coefficients and tests](../../quantum/data/interactions.txt)
+16 December 2026 · [Quantum rigidity and flexibility](../../quantum/README.md) · [Hypothesis](../ym/rigidity.md) · [Lean](../../quantum/lean/Gromov/Quantum/Interactions.lean) · [Coefficients and tests](../../quantum/data/interactions.txt)
 
 **Can two regions interact if every elementary reading between them stays fixed?** Yes, in the $SU(2)$ lattice model below. Two faces separated by one intervening face retain $2349/4909$ of their leading response when we hold **all** other plaquette means fixed. The rest of the vacuum still has room to rearrange. A prescription for the means leaves the joint distribution undetermined.
 
 **Does this imply mass?** A different measurement gives the sharp answer. Compare the energy released by a static source to the size of its fluctuations in the original vacuum. The largest normalized response, over a sufficiently rich class of probes, determines the lowest excitation energy exactly. This also handles a zero threshold. A particular nonzero interaction cannot settle that question.
 
-The variational equivalence in §1 is [proved in Lean](../../quantum/lean/gromov/quantum/interactions/static.lean). The gauge theory applications here and in the two companion notes are mathematical derivations for review. They use continuous time and fixed spatial spacing. All energies in the lattice application are divided by the electric energy unit $\kappa$.
+The variational equivalence in §1 is [proved in Lean](../../quantum/lean/Gromov/Quantum/Interactions/Static.lean). The gauge theory applications here and in the two companion notes are mathematical derivations for review. They use continuous time and fixed spatial spacing. All energies in the lattice application are divided by the electric energy unit $\kappa$.
 
 ## 1. Read the gap from the ground energy alone
 
@@ -49,7 +49,7 @@ Conversely, take $c>\sigma_V^2/m$. For all sufficiently small $t>0$, $p=ct^2$ sa
 $$
  \boxed{m\big(m\|w\|^2-E(w)\big)\le\|mw-x_V\|^2.} \tag{4}
 $$
-Thus any direction violating the proposed floor forces a measurable violation for every source close enough to $mw$. Density finishes the proof. Only the trial direction needs finite energy. In [the formalization](../../quantum/lean/gromov/quantum/interactions/static.lean) source vectors and trial vectors lie in a common inner product test space, which need not be complete. The proof on a form domain with source vectors in the ambient space is the same.
+Thus any direction violating the proposed floor forces a measurable violation for every source close enough to $mw$. Density finishes the proof. Only the trial direction needs finite energy. In [the formalization](../../quantum/lean/Gromov/Quantum/Interactions/Static.lean) source vectors and trial vectors lie in a common inner product test space, which need not be complete. The proof on a form domain with source vectors in the ambient space is the same.
 
 This proof also gives a simpler infinitesimal form. For $\sigma_V>0$ let $R_V=\limsup_{t\downarrow0}D_V(t)/(t^2\sigma_V^2)$. With inverse infinity interpreted as zero,
 $$
@@ -83,7 +83,7 @@ $$
  \Delta\le\frac{\chi[a]}{2g[a]}
            \le\frac{2C[a]}{\chi[a]}\qquad(C[a]>0).
 $$
-The first ratio is energy per squared change of the vacuum ray. The second is the reciprocal of the normalized energy release in (5). Both infima equal the gap under the density hypothesis. If a probe excites one definite energy they coincide already for that probe. This connects the [vacuum jet](vacuum-jet.md) to the [minimum current cost](../ym/bending/inertia.md).
+The first ratio is energy per squared change of the vacuum ray. The second is the reciprocal of the normalized energy release in (5). Both infima equal the gap under the density hypothesis. If a probe excites one definite energy they coincide already for that probe. This connects the [vacuum jet](vacuum_jet.md) to the [minimum current cost](../ym/bending/inertia.md).
 
 ### What is the price of keeping a reading fixed?
 
@@ -93,7 +93,7 @@ $$
    =\tfrac12 y^T\chi^{-1}y,\qquad
  w_*=\sum_i(\chi^{-1}y)_i v_i .
 $$
-Any other solution is $w_*+z$ with $z$ invisible to all readings. Its extra energy is exactly $\langle z,Lz\rangle$ since $Lw_*$ lies in the span of the $F_i$. This is the right inverse and kernel decomposition for vacuum motion. Minimization here concerns the quadratic term. The [finite source argument](vacuum-control.md) realizes it with actual vacua.
+Any other solution is $w_*+z$ with $z$ invisible to all readings. Its extra energy is exactly $\langle z,Lz\rangle$ since $Lw_*$ lies in the span of the $F_i$. This is the right inverse and kernel decomposition for vacuum motion. Minimization here concerns the quadratic term. The [finite source argument](vacuum_control.md) realizes it with actual vacua.
 
 Keep the means in a set $B$ fixed by adjusting their sources. The remaining probes $A$ respond by the Schur complement
 $$
@@ -104,7 +104,7 @@ The compensating sources change by $-\chi_{BB}^{-1}\chi_{BA}\,ds_A$. This remove
 
 ## 3. Two faces sharing one link at arbitrary strength
 
-Use the [Hamiltonian lattice convention](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.11.395) of [the local Fourier estimate](anomaly-bound.md) on an even periodic spatial cube of side $N\ge6$,
+Use the [Hamiltonian lattice convention](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.11.395) of [the local Fourier estimate](anomaly_bound.md) on an even periodic spatial cube of side $N\ge6$,
 $$
  H(\mathbf b)/\kappa=T-\sum_p b_p P_p,\qquad
  T=-\sum_e\Delta_e,\qquad P_p=\tfrac12\operatorname{Tr}U_p .
@@ -138,13 +138,13 @@ Restrict to the plane of $f,w/\sqrt V$. Its matrix relative to $\mu$ has diagona
 $$
  \mu-e(s,t)\ge\frac{\sqrt{\delta^2+4V}-\delta}{2}.
 $$
-[Lean](../../quantum/lean/gromov/quantum/interactions.lean) proves the equivalent quadratic inequality from the residual identities. The [variational check](../../quantum/experiments/interactions.py) at $s=t=1$ gives a lowering about $1.05351\times10^{-4}$ against the plane estimate $1.02630\times10^{-4}$.
+[Lean](../../quantum/lean/Gromov/Quantum/Interactions.lean) proves the equivalent quadratic inequality from the residual identities. The [variational check](../../quantum/experiments/interactions.py) at $s=t=1$ gives a lowering about $1.05351\times10^{-4}$ against the plane estimate $1.02630\times10^{-4}$.
 
-**Which correlation matters?** The [fixed-distribution calculation](vacuum-balance.md) shows that the relative orientation of the two holonomies must acquire a bias for any energy lowering. Keeping the full joint law of their traces fixed still allows $39/40$ of the leading saving as $s,t\to0$. A loop around both faces detects the change.
+**Which correlation matters?** The [fixed-distribution calculation](vacuum_balance.md) shows that the relative orientation of the two holonomies must acquire a bias for any energy lowering. Keeping the full joint law of their traces fixed still allows $39/40$ of the leading saving as $s,t\to0$. A loop around both faces detects the change.
 
 ## 4. Can a response cross a region whose readings stay fixed?
 
-Now give **every** face the same coefficient $b$. Choose two coplanar faces translated by $d$ steps along one of their edges, $1\le d<N/2$. Apply a small extra source at the left endpoint and read the derivative of the right endpoint. Compare leaving the other sources alone to holding all other means fixed. At each fixed $d$ the [strip calculation](vacuum-strip.md) gives
+Now give **every** face the same coefficient $b$. Choose two coplanar faces translated by $d$ steps along one of their edges, $1\le d<N/2$. Apply a small extra source at the left endpoint and read the derivative of the right endpoint. Compare leaving the other sources alone to holding all other means fixed. At each fixed $d$ the [strip calculation](vacuum_strip.md) gives
 $$
  \chi_{0d}=\tfrac16 c_d b^{2d}+O_d(b^{2d+2}),\qquad
  S_{0d}=\tfrac16 h_d b^{2d}+O_d(b^{2d+2}).
@@ -161,11 +161,11 @@ For every $d\ge3$,
 $$
  0<h_d/c_d\le\tfrac13(7/10)^{d-3}.
 $$
-The ratio concerns the **first nonzero coefficients** as $b\to0$ at fixed $d$. It does not bound the full response ratio as $d\to\infty$ at fixed $b$. The [reflection argument](vacuum-control.md) controls the sign of the free response for all $b\ge0$ and of the constrained response for odd separations. The even constrained case away from the series regime remains open here.
+The ratio concerns the **first nonzero coefficients** as $b\to0$ at fixed $d$. It does not bound the full response ratio as $d\to\infty$ at fixed $b$. The [reflection argument](vacuum_control.md) controls the sign of the free response for all $b\ge0$ and of the constrained response for odd separations. The even constrained case away from the series regime remains open here.
 
 ### What changes when the means cannot?
 
-For a positive vacuum $\Psi$ let $d\rho=\Psi^2dU$. A real deformation $\Psi(1+\varepsilon u)$ with centered $u$ changes the density by $2\varepsilon u\,d\rho$. Fixing a plaquette mean gives one orthogonality equation $\langle u,P_p-r_p\rangle_\rho=0$. Products of readings and other loops can still respond. The [ground-state transform](../ym/bending/vacuum-geometry.md) gives the energy coefficient $\int|\nabla u|^2d\rho$. In particular two prescribed local amplitude functions on disjoint links have zero direct gradient cross term.
+For a positive vacuum $\Psi$ let $d\rho=\Psi^2dU$. A real deformation $\Psi(1+\varepsilon u)$ with centered $u$ changes the density by $2\varepsilon u\,d\rho$. Fixing a plaquette mean gives one orthogonality equation $\langle u,P_p-r_p\rangle_\rho=0$. Products of readings and other loops can still respond. The [ground-state transform](../ym/bending/vacuum_geometry.md) gives the energy coefficient $\int|\nabla u|^2d\rho$. In particular two prescribed local amplitude functions on disjoint links have zero direct gradient cross term.
 
 There is an exact way to isolate the freedom in this statement. Write $D_{ij}=\int\nabla P_i\cdot\nabla P_j\,d\rho$. For a vector $a$ the trial shape $\sum_i a_i(P_i-r_i)$ changes the means by $2Ca$. Allow **every** shape giving that same change. The cost falls from $a^T D a$ to $2a^T C\chi^{-1}C a$. The difference
 $$
@@ -189,8 +189,8 @@ The limiting threshold is exactly $h$. The complete equal-time vacuum state and 
 
 At $h=0$ the one-flip matrix is $D^*D$ where $(Du)_j=u_j-u_{j-1}$ with $u_0=0$. The inverse of $D$ is cumulative summation, so the static Pauli $X$ response is exactly $\chi_{ij}=2\min(i,j)$. The response from the first site to the last stays two while the gap collapses. Holding every intervening $X$ mean fixed removes this mixed response entirely for $N\ge3$, since the inverse susceptibility is tridiagonal. The [calculation](../../quantum/experiments/interactions.py) checks this cancellation. It shows why the surviving response in §4 is information about the gauge dynamics beyond the general matrix inequalities.
 
-With the earlier [self-interaction calculation](../ym/bending/self-interaction.md) this gives a sharper version of the hypothesis. Interactions can restrict some shapes and still allow a collective shape to spread at vanishing cost. A gap requires resistance to the cheapest normalized rearrangement after every allowed adjustment. The equal-time vacuum alone needs an energy law or a response experiment to supply that information.
+With the earlier [self-interaction calculation](../ym/bending/self_interaction.md) this gives a sharper version of the hypothesis. Interactions can restrict some shapes and still allow a collective shape to spread at vanishing cost. A gap requires resistance to the cheapest normalized rearrangement after every allowed adjustment. The equal-time vacuum alone needs an energy law or a response experiment to supply that information.
 
 In four dimensions the missing step is a bound such as (1) with a common $m>0$ in **physical units**, for a sufficiently rich renormalized source family in a nontrivial continuum theory. The fixed-spacing results cannot supply that step. Adding a constant to $H$ changes none of the centered experiments. The absolute gravitating energy of the vacuum therefore lies outside what these measurements can determine.
 
-[Verification and reproducibility](vacuum-strip.md#verification) · [Vacuum control and reflections](vacuum-control.md) · [Strong-coupling series](vacuum-strip.md)
+[Verification and reproducibility](vacuum_strip.md#verification) · [Vacuum control and reflections](vacuum_control.md) · [Strong-coupling series](vacuum_strip.md)

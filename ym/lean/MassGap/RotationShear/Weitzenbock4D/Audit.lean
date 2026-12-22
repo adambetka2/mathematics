@@ -1,0 +1,19 @@
+import MassGap.RotationShear.Weitzenbock4D
+
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.energy4D_selfDual_split
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.topCharge4D_selfDual_split
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.weitzenbock4DPlus_explicit
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.weitzenbock4DPlus_selfDual_factor
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.weitzenbock4D_zero_of_commute
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su3_cartan_weitzenbock4D_zero
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su2_weitzenbock4D_hadamard_ceiling
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su2_weitzenbock4D_instanton_saturation
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su2_weitzenbock4D_balanced_suppression
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.ym4d_weitzenbock_small_field_coercivity
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.ym4d_instanton_energy_gap
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su2_three_plaq_normTrace_chiral_diff
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su2_six_face_cube_bianchi_trace
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su2Weitzenbock4D_gauge_invariant
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.su2Weitzenbock4D_timeReflect_parity
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.wilson4D_weitzenbock4DMinus_expect_zero
+#print axioms YMMassGap.RotationShear.Weitzenbock4D.abelian_weitzenbock4D_zero

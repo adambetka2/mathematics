@@ -1,9 +1,3 @@
-"""Finite checks for the paper estimates in ../notes/wightman/gtg-information.md.
-
-No Wilson ensemble samples or claims about its spectral gap are used.
-Run with uv run python -B ym/experiments/gtg_information.py.
-"""
-
 from itertools import product
 from math import prod
 
@@ -12,7 +6,6 @@ import numpy as np
 
 
 def projection_check():
-    """Compare (6) to an explicit Hilbert-space projection with overlapping sets."""
     family = ((0, 1), (1, 2), (0, 2, 3))
     keep = (0.32, 0.79, 0.71, 0.92)
     one = np.array([1.0, 0.0])
@@ -44,7 +37,6 @@ def projection_check():
 
 
 def tilted_su2_check():
-    """Compute the character Gram matrix independently of the moment asymptotics."""
     mp.mp.dps = 70
     print("SU(2)              k    B      B^(2k) * loss     limit")
     for k in (1, 2, 3):
@@ -62,7 +54,6 @@ def tilted_su2_check():
 
 
 def scalar_check():
-    """Confirm the Hermite coefficient and asymptotic relative one-step loss."""
     mp.mp.dps = 70
     rho = mp.mpf("0.0001")
     cov = mp.exp(-1) * (

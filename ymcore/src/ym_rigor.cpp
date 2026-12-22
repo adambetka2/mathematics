@@ -12,17 +12,11 @@
 
 namespace ymcore {
 
-/* ============================================================================
- * Fast IEEE-754 double modified Bessel I_d(x) (exact power series, x >= 0)
- * ============================================================================ */
 double besseli_f64(int d, double x) {
     if (d < 0) d = -d;
     if (x == 0.0) return (d == 0) ? 1.0 : 0.0;
-    // Power series converges rapidly for all lattice couplings (x <= 50)
-    // Use log-scaled starting term to avoid intermediate overflow if needed
     double half = 0.5 * x;
     double z = half * half;
-    // Compute half^d / d! safely
     double term = 1.0;
     for (int k = 1; k <= d; ++k) term *= half / static_cast<double>(k);
     double sum = term;
@@ -34,9 +28,6 @@ double besseli_f64(int d, double x) {
     return sum;
 }
 
-/* ============================================================================
- * Exact Gauss-Legendre nodes & weights on [-1, 1]
- * ============================================================================ */
 void gauss_legendre(int n, std::vector<double> &x, std::vector<double> &w) {
     x.assign(n, 0.0);
     w.assign(n, 0.0);
@@ -64,16 +55,6 @@ void gauss_legendre(int n, std::vector<double> &x, std::vector<double> &w) {
     }
 }
 
-/* ============================================================================
- * Certified MPFR Interval Bessel I_d(x)
- *
- * Since I_d(x) = (x/2)^d * sum_{m=0}^inf (x^2/4)^m / (m! (m+d)!) is strictly
- * increasing with strictly nonnegative terms for all x >= 0, d >= 0:
- *   - Lower bound at x_lo: truncate at M terms, all ops rounded MPFR_RNDD.
- *   - Upper bound at x_hi: sum M terms rounded MPFR_RNDU + analytic geometric
- *     remainder t_M / (1 - r) where r = z_hi / ((M+1)(M+d+1)) < 0.5, all ops
- *     rounded MPFR_RNDU (with 1 - r rounded MPFR_RNDD before dividing RNDU!).
- * ============================================================================ */
 
 struct MpzBox { mpz_t z; };
 struct MpfrBox { mpfr_t f; };
@@ -81,7 +62,7 @@ struct MpfrBox { mpfr_t f; };
 struct BesseliMpfrScratch {
     int prec;
     mpfr_t half, z, sum, zpow, term, rem, rat, one_m_r, hd, tmp;
-    std::vector<MpzBox> denom_z; // m! * (m + d)!
+    std::vector<MpzBox> denom_z;
     int cached_d = -1;
     int cached_M = 0;
 
@@ -127,7 +108,6 @@ struct BesseliMpfrScratch {
         cached_M = M + 1;
     }
 
-    // Rigorous lower bound I_d(x) (x >= 0) -> out (rounded RNDD)
     void eval_lo(int d, const mpfr_t x, int M, mpfr_t out) {
         if (mpfr_zero_p(x)) {
             mpfr_set_ui(out, d == 0 ? 1u : 0u, MPFR_RNDD);
@@ -147,13 +127,11 @@ struct BesseliMpfrScratch {
         mpfr_mul(out, hd, sum, MPFR_RNDD);
     }
 
-    // Rigorous upper bound I_d(x) (x >= 0) -> out (rounded RNDU)
     int eval_hi(int d, const mpfr_t x, int M_req, mpfr_t out) {
         if (mpfr_zero_p(x)) {
             mpfr_set_ui(out, d == 0 ? 1u : 0u, MPFR_RNDU);
             return 0;
         }
-        // Automatically ensure M is large enough that geometric ratio r = z / ((M+1)(M+d+1)) < 0.5
         double xd = mpfr_get_d(x, MPFR_RNDU);
         double zd = 0.25 * xd * xd;
         int M = M_req;
@@ -171,14 +149,12 @@ struct BesseliMpfrScratch {
             mpfr_add(sum, sum, term, MPFR_RNDU);
             mpfr_mul(zpow, zpow, z, MPFR_RNDU);
         }
-        // Analytic geometric tail: sum_{m>=M} z^m/(m!(m+d)!) <= t_M / (1 - r),
-        // where t_M = z^M / (M!(M+d)!) and r = z / ((M+1)(M+d+1)) < 0.5
         mpfr_div_z(term, zpow, denom_z[M].z, MPFR_RNDU);
         unsigned long rden = static_cast<unsigned long>(M + 1) * static_cast<unsigned long>(M + d + 1);
         mpfr_div_ui(rat, z, rden, MPFR_RNDU);
         if (mpfr_cmp_d(rat, 0.5) >= 0) return -2;
-        mpfr_ui_sub(one_m_r, 1u, rat, MPFR_RNDD); // lower bound on 1 - r
-        mpfr_div(rem, term, one_m_r, MPFR_RNDU);  // upper bound on tail
+        mpfr_ui_sub(one_m_r, 1u, rat, MPFR_RNDD);
+        mpfr_div(rem, term, one_m_r, MPFR_RNDU);
         mpfr_add(sum, sum, rem, MPFR_RNDU);
         mpfr_pow_ui(hd, half, static_cast<unsigned long>(d), MPFR_RNDU);
         mpfr_mul(out, hd, sum, MPFR_RNDU);
@@ -247,7 +223,7 @@ int certify_bessel_ratio_poly_iv_impl(
     double &max_deficit_out) {
     if (beta <= 0.0 || d_spin < 2 || k_pow < 1 || s_max <= 0.0 || deg < 1 || n_sub < 1) return -1;
     for (int p = 1; p <= deg; ++p) {
-        if (coeffs[p] < -1e-15) return -2; // require monotone nondecreasing polynomial
+        if (coeffs[p] < -1e-15) return -2;
     }
     if (prec_bits < 64) prec_bits = 128;
     if (m_terms < 10) m_terms = 30;
@@ -271,7 +247,6 @@ int certify_bessel_ratio_poly_iv_impl(
 
         mpfr_set_d(b_mp, beta, MPFR_RNDU);
         double s2_d = s_max * s_max;
-        // Exact interval enclosure of s_max^2
         mpfr_t sm_mp;
         mpfr_init2(sm_mp, prec_bits);
         mpfr_set_d(sm_mp, s_max, MPFR_RNDN);
@@ -288,14 +263,12 @@ int certify_bessel_ratio_poly_iv_impl(
 
         double local_max = t_max[tid];
         for (int64_t i = begin; i < end; ++i) {
-            // Subinterval [a_i, b_i] covers [S^2 * i / n_sub, S^2 * (i+1) / n_sub] with zero gaps
             mpfr_mul_ui(a_mp, S2_lo, static_cast<unsigned long>(i), MPFR_RNDD);
             mpfr_div_ui(a_mp, a_mp, static_cast<unsigned long>(n_sub), MPFR_RNDD);
 
             mpfr_mul_ui(b_end, S2_hi, static_cast<unsigned long>(i + 1), MPFR_RNDU);
             mpfr_div_ui(b_end, b_end, static_cast<unsigned long>(n_sub), MPFR_RNDU);
 
-            // Upper bound on g(x) at right endpoint b_end
             mpfr_sqrt(sqrt_b, b_end, MPFR_RNDU);
             mpfr_mul(brb, b_mp, sqrt_b, MPFR_RNDU);
             int rc = sc_d.eval_hi(d_spin, brb, m_terms, num_hi);
@@ -304,7 +277,6 @@ int certify_bessel_ratio_poly_iv_impl(
             mpfr_div(rat_hi, num_hi, den_lo, MPFR_RNDU);
             mpfr_pow_ui(g_hi, rat_hi, static_cast<unsigned long>(k_pow), MPFR_RNDU);
 
-            // Lower bound on monotone polynomial P(x) at left endpoint a_mp via Horner (RNDD)
             mpfr_set(p_lo, c_arr[deg].f, MPFR_RNDD);
             for (int p = deg - 1; p >= 0; --p) {
                 mpfr_mul(p_lo, p_lo, a_mp, MPFR_RNDD);
@@ -337,12 +309,9 @@ int certify_bessel_ratio_poly_iv_impl(
     return 0;
 }
 
-/* ============================================================================
- * Fast C++20 Section-1 SU(2) Quadrature Kernels (block_max_norms, sq4_r, u3_r)
- * ============================================================================ */
 
 static inline int norm_idx(int k, int two_m) {
-    int m = two_m / 2; // 1..5
+    int m = two_m / 2;
     return m * (m - 1) + (k - 1);
 }
 
@@ -367,7 +336,6 @@ int su2_block_max_norms_impl(double beta, int btype, int r1, int r2, double *nor
         sin_psi[j] = std::sin(psi);
     }
 
-    // Flattened 2D arrays of size NGRID = 3072 (24 KB — fits in L1 cache!)
     std::vector<double> W2D(NGRID), X0(NGRID), X1(NGRID), S2(NGRID);
     for (int i = 0; i < NU; ++i) {
         double wi = wg[i] / NPSI;
@@ -381,7 +349,6 @@ int su2_block_max_norms_impl(double beta, int btype, int r1, int r2, double *nor
         }
     }
 
-    // Powers X0^a (a=0..10), X1^b (b=0..10), S2^c (c=0..5)
     std::vector<std::vector<double>> X0p(11, std::vector<double>(NGRID, 1.0));
     std::vector<std::vector<double>> X1p(11, std::vector<double>(NGRID, 1.0));
     std::vector<std::vector<double>> S2p(6, std::vector<double>(NGRID, 1.0));
@@ -406,7 +373,6 @@ int su2_block_max_norms_impl(double beta, int btype, int r1, int r2, double *nor
         cos2c_avg[c] = comb / std::pow(4.0, c);
     }
 
-    // Precompute multinomial basis terms (a, b, c) for each k=1..10
     struct MonoTerm { int a, b, c; double coeff_base; };
     std::vector<std::vector<MonoTerm>> terms_by_k(11);
     for (int k = 1; k <= 10; ++k) {
@@ -421,7 +387,6 @@ int su2_block_max_norms_impl(double beta, int btype, int r1, int r2, double *nor
         }
     }
 
-    // Build list of normalized weight grids w[NGRID] to evaluate
     std::vector<std::vector<double>> w_list;
     if (btype == 1) {
         for (int ir = 0; ir < 9; ++ir) {
@@ -437,7 +402,6 @@ int su2_block_max_norms_impl(double beta, int btype, int r1, int r2, double *nor
             w_list.push_back(std::move(w));
         }
     } else {
-        // Chebyshev CH[d][NGRID]
         std::vector<std::vector<double>> CH(DMAX_Q + 1, std::vector<double>(NGRID, 0.0));
         std::fill(CH[1].begin(), CH[1].end(), 1.0);
         for (int idx = 0; idx < NGRID; ++idx) CH[2][idx] = 2.0 * X0[idx];
@@ -478,7 +442,6 @@ int su2_block_max_norms_impl(double beta, int btype, int r1, int r2, double *nor
                     std::vector<double> w(NGRID);
                     double s = 0.0;
                     for (int idx = 0; idx < NGRID; ++idx) {
-                        // CTH * cos(PSI - alpha) = X0*ca + X1*sa
                         double ex = std::exp(beta * (X0[idx] * ca + X1[idx] * sa));
                         w[idx] = p0[idx] * ex * W2D[idx];
                         s += w[idx];
@@ -548,7 +511,6 @@ int su2_sq4_u3_tables_impl(double beta, int n_th, int n_al, double *sq4_out_15, 
     if (n_al < 5) n_al = 37;
     constexpr int KMAX = 21;
 
-    // Precompute iv(k, beta * r) / iv(1, beta * r) for r = 0..4 and k = 0..KMAX+1
     double iv_b[KMAX + 2];
     for (int k = 0; k <= KMAX + 1; ++k) iv_b[k] = besseli_f64(k, beta);
     double u_r[5][KMAX + 1];
@@ -561,7 +523,6 @@ int su2_sq4_u3_tables_impl(double beta, int n_th, int n_al, double *sq4_out_15, 
         }
     }
 
-    // 1. sq4_c: 15 sorted 4-tuples from {3, 4, 5}
     struct T4 { int s1, s2, s3, s4; };
     std::vector<T4> t4s;
     for (int s1 = 3; s1 <= 5; ++s1)
@@ -570,7 +531,6 @@ int su2_sq4_u3_tables_impl(double beta, int n_th, int n_al, double *sq4_out_15, 
                 for (int s4 = s3; s4 <= 5; ++s4)
                     t4s.push_back({s1, s2, s3, s4});
 
-    // Precompute chi_k(th_w) for all n_th points
     std::vector<double> chis(static_cast<size_t>(n_th) * KMAX);
     for (int it = 0; it < n_th; ++it) {
         double th = (M_PI * it) / (n_th - 1);
@@ -610,7 +570,6 @@ int su2_sq4_u3_tables_impl(double beta, int n_th, int n_al, double *sq4_out_15, 
         }
     });
 
-    // 2. u3_c: 10 sorted 3-tuples from {3, 4, 5}
     struct T3 { int s1, s2, s3; };
     std::vector<T3> t3s;
     for (int s1 = 3; s1 <= 5; ++s1)
@@ -637,8 +596,6 @@ int su2_sq4_u3_tables_impl(double beta, int n_th, int n_al, double *sq4_out_15, 
         }
     }
 
-    // Precompute Chebyshev chi_d(cg) for all n_al angles & NG points? Wait: recurrence 2*cg*U_{d-1}-U_{d-2}
-    // is exact, zero-trig, zero-acos/sin, and 20x faster than sin(d*acos(cg))/sin(acos(cg))!
     pool.parallel_for(static_cast<int64_t>(t3s.size()), 1, [&](int, int64_t b0, int64_t b1) {
         for (int64_t idx = b0; idx < b1; ++idx) {
             auto t = t3s[idx];
@@ -653,9 +610,8 @@ int su2_sq4_u3_tables_impl(double beta, int n_th, int n_al, double *sq4_out_15, 
                 double Z = 0.0, A = 0.0, B = 0.0;
                 for (int g = 0; g < NG; ++g) {
                     double cg = std::clamp(ct[g] * ca + smu[g] * sa, -1.0, 1.0);
-                    // Chebyshev U_{d-1}(cg) = sin(d*acos(cg))/sin(acos(cg)) via exact 3-term recurrence!
-                    double u_prev = 1.0;       // d = 1
-                    double u_curr = 2.0 * cg;  // d = 2
+                    double u_prev = 1.0;
+                    double u_curr = 2.0 * cg;
                     double F = a3[0] * u_prev + a3[1] * u_curr;
                     double two_cg = 2.0 * cg;
                     for (int k = 2; k < KMAX; ++k) {
@@ -679,4 +635,4 @@ int su2_sq4_u3_tables_impl(double beta, int n_th, int n_al, double *sq4_out_15, 
     return 0;
 }
 
-} // namespace ymcore
+}

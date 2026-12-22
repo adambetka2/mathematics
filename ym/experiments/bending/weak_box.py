@@ -1,5 +1,3 @@
-"""Finite checks for WeakBox.md and GaussCost.md. No sampling of the YM vacuum."""
-
 from collections import defaultdict
 from itertools import pairwise, product
 from math import exp, pi, sqrt
@@ -35,8 +33,6 @@ def word(qs):
 
 
 def comm(p, q):
-    # [p,q] - 1 = (pq - qp) p^-1 q^-1. Form the tiny vector directly
-    # to avoid cancellation in the nested commutator at h = 1e-24.
     diff = np.r_[0.0, 2 * np.cross(p[1:], q[1:])]
     return one + word((diff, inv * p / (p @ p), inv * q / (q @ q)))
 
@@ -77,7 +73,6 @@ def star(x, n):
 
 
 def geometry(n):
-    # Translation and coordinate symmetry reduce the graph test to this edge.
     u = (0, 0, 0)
     e = u, 0
     v = shift(u, 0, n)
@@ -107,7 +102,6 @@ def plaquette(x, i, j, n):
 
 
 def hessian(n):
-    # Differentiate products directly along one-parameter subgroups of SU(2).
     qs = {}
     grad = defaultdict(lambda: np.zeros(3))
     H = defaultdict(lambda: np.zeros((3, 3)))
@@ -174,7 +168,6 @@ def frequencies(n, phi):
 
 
 def curl_matrix(n, phi):
-    # Independent real-space diagonalization. Form the real covariant exterior derivative.
     pts = list(product(range(n), repeat=3))
     idx = {x: j for j, x in enumerate(pts)}
     ds = []
@@ -232,7 +225,6 @@ def loops():
     assert np.linalg.norm(comm(p, q) - word((p, q, inv * p, inv * q))) < 1e-14
     n = 5
     Y = rng.normal(size=(3, n, 3)) / sqrt(n)
-    # Extra nonconstant fluctuations along the paths, of order sqrt(h).
     B = np.array([np.cross(X[(i + 1) % 3], X[(i + 2) % 3]) for i in range(3)])
     exact = np.r_[(B @ B.T).ravel(), np.linalg.det(X) * (X[0] @ X[0])]
     errors = []
@@ -265,7 +257,6 @@ def loops():
 
 
 def forest_test(n):
-    """Delete all three seams and check the remaining based cycle holonomies."""
     vertices = list(product(range(n), repeat=3))
     edges = [(x, i) for x in vertices for i in range(3) if x[i] + 1 < n]
     idx = {e: k for k, e in enumerate(edges)}

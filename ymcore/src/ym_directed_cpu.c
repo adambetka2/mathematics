@@ -1,14 +1,3 @@
-/*
- * ym_directed_cpu.c — Strict IEEE-754 Hardware Directed-Rounding CPU Kernels
- * ==========================================================================
- * Compiled as an isolated C11 translation unit with:
- *   -ffp-contract=off -frounding-math -fno-fast-math -fno-associative-math
- *
- * Uses ARM64 NEON intrinsics (float32x4_t / float64x2_t) which natively obey
- * FPCR.RMode (FE_UPWARD / FE_DOWNWARD) on Apple Silicon, verified on every
- * worker thread by ym_directed_cpu_self_test_worker().
- */
-
 #include <fenv.h>
 #include <math.h>
 #include <stddef.h>
@@ -118,9 +107,6 @@ void ym_cast_f64_to_f32_directed_range(
     fesetround(FE_TONEAREST);
 }
 
-/* ============================================================================
- * Fast ARM64 NEON 8-wide N_0-coset block SpMM (K = 192, hardware FPCR rounding)
- * ============================================================================ */
 void ym_spmm_192_coset_range_f32(
     int32_t row_start, int32_t row_end,
     int32_t st_p, int32_t rmode,
@@ -237,9 +223,6 @@ void ym_spmm_192_coset_range_f32(
     fesetround(FE_TONEAREST);
 }
 
-/* ============================================================================
- * General arbitrary-K directed SpMM fallback
- * ============================================================================ */
 void ym_spmm_perm_generic_range_f32(
     int32_t row_start, int32_t row_end,
     int32_t K, int32_t st_p, int32_t rmode,
@@ -283,9 +266,6 @@ void ym_spmm_perm_generic_range_f32(
     fesetround(FE_TONEAREST);
 }
 
-/* ============================================================================
- * Hardware-directed float64 NEON readout over [row_start, row_end)
- * ============================================================================ */
 void ym_readout_9x192_range_f32(
     int32_t row_start, int32_t row_end, int32_t rmode,
     const int32_t *ec_of_row, const float *V, double *sums_9_local) {
@@ -318,9 +298,6 @@ void ym_reduce_add_f64_directed(size_t n, int32_t rmode, const double *src, doub
     fesetround(FE_TONEAREST);
 }
 
-/* ============================================================================
- * Hardware-directed float64 NEON tail step
- * ============================================================================ */
 void ym_tail_step_range_f64(
     int32_t row_start, int32_t row_end, int32_t n_cols, int32_t rmode,
     const int32_t *indptr, const int32_t *indices, const int8_t *hp,
@@ -416,9 +393,6 @@ void ym_tail_step_range_f64(
     fesetround(FE_TONEAREST);
 }
 
-/* ============================================================================
- * Hardware FE_UPWARD Collatz-Wielandt SpMV & Ratio Upper Bound
- * ============================================================================ */
 double ym_spmv_cw_ratio_upward_range_f64(
     int32_t row_start, int32_t row_end,
     const int32_t *indptr, const int32_t *indices, const double *data,
@@ -457,9 +431,6 @@ void ym_spmv_rn_range_f64(
     }
 }
 
-/* ============================================================================
- * Hardware FE_UPWARD Directed-Rounding bn_id-Simple-Cycle DFS (m = 4..16)
- * ============================================================================ */
 
 static inline int ym_dfs_get_bit(const uint64_t *bm, int idx) {
     return (int)((bm[idx >> 6] >> (idx & 63)) & 1ULL);

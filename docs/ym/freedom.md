@@ -1,6 +1,6 @@
 # What lets a disturbance of the vacuum be cheap?
 
-20 December 2026 · [Price and anomaly](../quantum/anomaly.md) · [Electric and magnetic parts](compensation.md) · [Color cost](bending/color-cost.md) · [Lean](../../ym/lean/ym_mass_gap/freedom.lean) · [Experiments](../../ym/experiments/freedom) · [Data](../../ym/data/freedom)
+20 December 2026 · [Price and anomaly](../quantum/anomaly.md) · [Electric and magnetic parts](compensation.md) · [Color cost](bending/color_cost.md) · [Lean](../../ym/lean/MassGap/Freedom.lean) · [Experiments](../../ym/experiments/freedom) · [Data](../../ym/data/freedom)
 
 **Answer proposed here.** A disturbance can be spread over a large region at vanishing cost only if the vacuum offers it a *freedom*: a continuous change that nothing local resists. Pure gauge theory has two candidates. Electromagnetism offers the **shift** of its electric flux. A scale-invariant theory offers **rescaling**. The commutator removes the first at the level of the equations and drives the running that removes the second. The mass gap says that neither comes back at long distance. That last sentence is open.
 
@@ -10,7 +10,7 @@ Three things are established below, with different status. Two exact laws and th
 
 Work in a spatial box of side $R$ with a regulator. Let $H$ be the Hamiltonian on gauge-invariant states with vacuum $\Omega$.
 
-* **Disturbance.** An eigenstate orthogonal to $\Omega$ that local gauge-invariant readings can create. This excludes the [center flux sectors](bending/local-flux.md).
+* **Disturbance.** An eigenstate orthogonal to $\Omega$ that local gauge-invariant readings can create. This excludes the [center flux sectors](bending/local_flux.md).
 * **Cost.** $E(R)$ is the lowest energy of a disturbance above the vacuum. Put $z(R)=R\,E(R)$. This is a pure number. Dimensional analysis makes it constant when nothing sets a length.
 * **Gap.** $\liminf_{R\to\infty}E(R)>0$. Equivalently $z$ eventually grows at least linearly. Passing from boxes to infinite volume needs its own argument.
 * **Price of size.** $\mathcal P(R)=dz/d\log R$. Zero price means a disturbance can be enlarged for free.
@@ -32,20 +32,20 @@ $$
 $$
 where $K$ and $U$ are the electric and magnetic energies in units of $1/R$.
 
-*Proof.* Let $D=Y\cdot\partial_Y$ rescale the field. Then $[K,D]=2K$ and $[U,D]=-Y\cdot\partial_Y U=-(2U+W)$, because $U$ is the square of $B_1+gB_2$ and the second term has one extra power of $Y$. An eigenstate gives $[H,D]$ mean zero. ∎ [excess_balance](../../ym/lean/ym_mass_gap/freedom.lean#L68) checks this for operators on an invariant core. The commutator with $D$ is an input there. It is the calculation just given, valid for finitely many field modes. On group-valued links $B$ is not a polynomial and [the electric and magnetic split](compensation.md#1-two-exact-identities) replaces $W$ by $2(K-U)$.
+*Proof.* Let $D=Y\cdot\partial_Y$ rescale the field. Then $[K,D]=2K$ and $[U,D]=-Y\cdot\partial_Y U=-(2U+W)$, because $U$ is the square of $B_1+gB_2$ and the second term has one extra power of $Y$. An eigenstate gives $[H,D]$ mean zero. ∎ [excess_balance](../../ym/lean/MassGap/Freedom.lean) checks this for operators on an invariant core. The commutator with $D$ is an input there. It is the calculation just given, valid for finitely many field modes. On group-valued links $B$ is not a polynomial and [the electric and magnetic split](compensation.md#1-two-exact-identities) replaces $W$ by $2(K-U)$.
 
 **Price.** At a fixed number of modes, $z$ depends on size only through $g$, and Feynman–Hellmann gives $dz/d\log g=\Delta W$. Therefore
 $$
  \boxed{\;\mathcal P=\frac{dz}{d\log R}=r(R)\,\Delta W\;}                    \tag{2}
 $$
-**The price of size is the running times the excess work of the commutator.** See [price](../../ym/lean/ym_mass_gap/freedom.lean#L91). In the continuum the left side divided by $R$ is the [integrated trace anomaly](../quantum/anomaly.md#1-where-the-anomaly-enters). Equation (2) says what the anomaly is made of. Changing $R$ at a fixed number of modes also changes the resolution, so the continuum form needs the renormalized trace as discussed there.
+**The price of size is the running times the excess work of the commutator.** See [price](../../ym/lean/MassGap/Freedom.lean). In the continuum the left side divided by $R$ is the [integrated trace anomaly](../quantum/anomaly.md#1-where-the-anomaly-enters). Equation (2) says what the anomaly is made of. Changing $R$ at a fixed number of modes also changes the resolution, so the continuum form needs the renormalized trace as discussed there.
 
 **Leak.** Let $E$ obey Gauss's law and let $n$ be any color field. The flux of $E$ along $n$ out of a region $S$ is
 $$
  \boxed{\;\Phi_n(\partial S)=\sum_{e\subset S}\langle\nabla n,E\rangle_e,\qquad
  |\Phi_n|^2\le\Big(\sum_{e\subset S}|\nabla n|^2\Big)\Big(\sum_{e\subset S}|E|^2\Big).\;} \tag{3}
 $$
-See [leak](../../ym/lean/ym_mass_gap/freedom.lean#L166) and [leak_bound](../../ym/lean/ym_mass_gap/freedom.lean#L193). Flux along an axis is conserved where the axis is covariantly constant. Where it turns, the gauge field itself absorbs or supplies flux. With the best axis the first factor is $wR^{-2}\sum|n|^2$. So $\sqrt w$ bounds the share of the flux that can be lost across a region of its own size. Equation (3) concerns an axis and a field in the same configuration. Using it with a smoothed axis is an interpretation.
+See [leak](../../ym/lean/MassGap/Freedom.lean) and [leak_bound](../../ym/lean/MassGap/Freedom.lean). Flux along an axis is conserved where the axis is covariantly constant. Where it turns, the gauge field itself absorbs or supplies flux. With the best axis the first factor is $wR^{-2}\sum|n|^2$. So $\sqrt w$ bounds the share of the flux that can be lost across a region of its own size. Equation (3) concerns an axis and a field in the same configuration. Using it with a smoothed axis is an interpretation.
 
 ## 3. Tests where the answer is known
 
@@ -138,7 +138,7 @@ Two rows guard against shortcuts. Massless quarks keep the commutator, the runni
 
 Bounding $z$ from below by a multiple of $R$ is the gap itself, so it is not listed as progress. Boundedness of the return length $b_*$ of the stress pair has the same status, since $b_*\to10/\Gamma$ with $\Gamma$ the stress threshold.
 
-The first statement is the natural next target. The [color uncertainty bound](bending/color-cost.md) already forbids a cheap axis at the lattice scale. Its proof uses two plaquettes and does not see the dimension, so it cannot be the argument at scale $R$.
+The first statement is the natural next target. The [color uncertainty bound](bending/color_cost.md) already forbids a cheap axis at the lattice scale. Its proof uses two plaquettes and does not see the dimension, so it cannot be the argument at scale $R$.
 
 ## Reproduce
 

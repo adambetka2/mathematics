@@ -1,7 +1,4 @@
-# ymcore — High-Performance Rigorous Compute & Certification Engine for 4D Yang–Mills
-# Target: Apple Silicon (arm64 NEON + Accelerate AMX + Metal GPU + GMP/MPFR)
-
-CXX      := clang++
+CXX     := clang++
 CC       := clang
 HOMEBREW := /opt/homebrew/opt
 
@@ -12,13 +9,9 @@ MPFR_LIB := $(HOMEBREW)/mpfr/lib
 
 COMMON_INC := -Iinclude -I$(GMP_INC) -I$(MPFR_INC)
 
-# Standard fast C++20 flags (no -ffast-math to keep IEEE-754 predictability)
 CXXFLAGS := -std=c++20 -O3 -mcpu=apple-m1 -fPIC -Wall -Wextra -Wno-unused-parameter \
             -fno-math-errno $(COMMON_INC)
 
-# STRICT directed-rounding C11 translation unit:
-# -ffp-contract=off & -frounding-math ensure FPCR FE_UPWARD/FE_DOWNWARD is honored
-# on scalar AND ARM64 NEON vector instructions with zero FMA contraction.
 DIRECTED_CFLAGS := -std=c11 -O3 -mcpu=apple-m1 -fPIC -Wall -Wextra -Wno-unused-parameter \
                    -ffp-contract=off -frounding-math -fno-fast-math -fno-associative-math \
                    $(COMMON_INC)

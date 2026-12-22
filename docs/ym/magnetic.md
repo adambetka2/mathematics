@@ -1,6 +1,6 @@
 # Measuring the vacuum response with the magnetic force
 
-[Vacuum mechanism](vacuum.md) · [Lean calculation](../../ym/lean/ym_mass_gap/vacuum/magnetic.lean) · [Link geometry and continuum implication](../../ym/lean/ym_mass_gap/vacuum/frame.lean)
+[Vacuum mechanism](vacuum.md) · [Lean calculation](../../ym/lean/MassGap/Vacuum/Magnetic.lean) · [Link geometry and continuum implication](../../ym/lean/MassGap/Vacuum/Frame.lean)
 
 **Question.** How much of the signed vacuum contribution can we recover without knowing the derivatives of the vacuum wavefunction? We can bound it using the magnetic force and its derivatives at one time. Whether that bound suffices on the refining Wilson lattice is open.
 
@@ -13,7 +13,7 @@ $$
 \langle X_i f\rangle=-2\langle(X_i\ell) f\rangle .
 $$
 
-The [observable algebra](../../ym/lean/ym_mass_gap/vacuum/magnetic.lean) has a positive normalized expectation and real derivations commuting with $\Delta$. The derivations can fail to commute with one another. Put
+The [observable algebra](../../ym/lean/MassGap/Vacuum/Magnetic.lean) has a positive normalized expectation and real derivations commuting with $\Delta$. The derivations can fail to commute with one another. Put
 
 $$
 H=-\Delta-2D\ell\cdot D,\quad g_i=X_i\ell,\quad F_i=-X_iV .
@@ -61,7 +61,7 @@ P=\langle F_i^2\rangle,\quad J=\|DF_i\|^2,\quad
 L=(DF_i,T_i),\quad Q=\|T_i\|^2.
 $$
 
-For $J>0$ the two nonnegative determinants are $Z=JC_i-P^2$ and $Y=JQ-L^2$. The [proved bound](../../ym/lean/ym_mass_gap/vacuum/magnetic.lean) is
+For $J>0$ the two nonnegative determinants are $Z=JC_i-P^2$ and $Y=JQ-L^2$. The [proved bound](../../ym/lean/MassGap/Vacuum/Magnetic.lean) is
 
 $$
 (Dg_i,T_i)\le U_i:=\frac{PL+\sqrt{ZY}}{J},\qquad
@@ -84,13 +84,13 @@ $$
 \kappa_n\,\mathcal F_n(f)\ \ge\ r\,\langle |D f|^2\rangle_n
 $$
 
-at arbitrarily late fixed $t$ and, for each such $t$, arbitrarily fine cutoffs with positive stiffness in every tested component. With the common regulators and separated convergence, [`Final.from_magnetic`](../../ym/lean/ym_mass_gap/vacuum/frame.lean) gives $m\ge\delta$ for the supplied theory.
+at arbitrarily late fixed $t$ and, for each such $t$, arbitrarily fine cutoffs with positive stiffness in every tested component. With the common regulators and separated convergence, [`Final.from_magnetic`](../../ym/lean/MassGap/Vacuum/Frame.lean) gives $m\ge\delta$ for the supplied theory.
 
 **Open inputs.** We need the actual compact-group realization of the algebra, the vacuum and its filtered probes, their match to the continuum fields, and the inequality above. In particular we have no uniform control of the two residuals across links and scales. The spectral conclusion uses the entire neutral family. The charged equation alone never supplies it.
 
 ## A control that breaks the simplest estimate
 
-[Reproduce the calculation](../../ym/experiments/self-rotor/magnetic.py) · [Numbers](../../ym/data/self-rotor/magnetic.txt)
+[Reproduce the calculation](../../ym/experiments/self_rotor/magnetic.py) · [Numbers](../../ym/data/self-rotor/magnetic.txt)
 
 Take one isolated SU(2) Wilson square with electric energies $n(n+2)$ and potential $-bx$, where $x$ is the half-trace. The normalized first excitation divided by the positive ground state gives $f$. In the character basis, multiplication by $x$ has off-diagonal entries $1/2$. We diagonalize the resulting tridiagonal matrix and check the contact identity, the Dirichlet energy and the full signed balance against the eigenvalues. We compare 40 and 64 modes, using 128 and 256 quadrature points respectively.
 

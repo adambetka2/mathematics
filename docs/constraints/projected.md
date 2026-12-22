@@ -1,12 +1,12 @@
 # Which geometric defects can the source see?
 
-[Lean entry point](../../constraints/lean/gromov/physics/projected.lean) · [Quantifiers](../../constraints/lean/gromov/physics/projected/statement_audit.lean) · [Vacuum calculation](vacuum-modes.md) · [Earlier cost estimate](sharp-cost.md)
+[Lean entry point](../../constraints/lean/Gromov/Physics/Projected.lean) · [Quantifiers](../../constraints/lean/Gromov/Physics/Projected/StatementAudit.lean) · [Vacuum calculation](vacuum_modes.md) · [Earlier cost estimate](sharp_cost.md)
 
 Two sources can have the same size and require repairs of very different sizes. We can classify the cost of each fixed source using finitely many linear measurements, even when the allowed repairs form an infinite-dimensional space.
 
 ## A test with two unknowns
 
-Take $L(r)(a,b)=(a,ra+r^2 b)$. At zero the vector $(1,0)$ lies in the range. For every $r>0$ the unique repair of that vector is $(1,-1/r)$. Repairing $(0,1)$ costs $r^{-2}$. Only the zero source has bounded cost. [Lean checks the example.](../../constraints/lean/gromov/physics/projected/example_result.lean)
+Take $L(r)(a,b)=(a,ra+r^2 b)$. At zero the vector $(1,0)$ lies in the range. For every $r>0$ the unique repair of that vector is $(1,-1/r)$. Repairing $(0,1)$ costs $r^{-2}$. Only the zero source has bounded cost. [Lean checks the example.](../../constraints/lean/Gromov/Physics/Projected/ExampleResult.lean)
 
 What went wrong with looking at the kernel at zero? The small term $ra$ has to be cancelled by an even smaller coefficient $r^2$. The changing direction of a near symmetry matters.
 
@@ -36,12 +36,12 @@ Here cost means $\inf_{L(r)x=y}\|x\|$. Solutions can be chosen independently at 
 
 ## Proof in four steps
 
-1. [Finite codimension](../../constraints/lean/gromov/physics/projected/range.lean). Complete $A_0$ by adding finitely many columns. Forward substitution completes $T$ by adding those columns in each slot. The open mapping theorem applied to this enlarged operator gives closed range for the original one by passage to the finite-dimensional quotient.
-2. [Duality](../../constraints/lean/gromov/physics/projected/duality.lean). A prescribed vector is in a linear range exactly when every element of the transpose kernel annihilates it. Restrict those functionals to one slot. Their image gives precisely the independent conditions on that source.
-3. [Upper bound](../../constraints/lean/gromov/physics/projected/rates.lean). Choose $Tu=J_m y$ with $\|u\|\le C'\|y\|$ by open mapping. Substitution of $\sum r^i u_i$ gives $r^m y$ up to $O(r^{k+1}\|y\|)$. At $m=k$ division by $r^k$ and geometric iteration give an exact repair. Use that repair on the remainder for any other $m$, then divide by $r^m$.
-4. [Lower bound](../../constraints/lean/gromov/physics/projected/necessity.lean). If $L(r)x=y$, feed $(r^k x,r^{k-1}x,\ldots,x)$ into $T$. Its output differs from $\sum_i r^{k-i}J_i y$ by $O(r^{k+1}\|x\|)$. In the quotient by the closed range, the highest nonzero slot $j\ge m$ dominates for small $r$. The quotient norm is at least $c_y r^{k-j}$, hence at least $c_y r^{k-m}$. Compare the two bounds.
+1. [Finite codimension](../../constraints/lean/Gromov/Physics/Projected/Range.lean). Complete $A_0$ by adding finitely many columns. Forward substitution completes $T$ by adding those columns in each slot. The open mapping theorem applied to this enlarged operator gives closed range for the original one by passage to the finite-dimensional quotient.
+2. [Duality](../../constraints/lean/Gromov/Physics/Projected/Duality.lean). A prescribed vector is in a linear range exactly when every element of the transpose kernel annihilates it. Restrict those functionals to one slot. Their image gives precisely the independent conditions on that source.
+3. [Upper bound](../../constraints/lean/Gromov/Physics/Projected/Rates.lean). Choose $Tu=J_m y$ with $\|u\|\le C'\|y\|$ by open mapping. Substitution of $\sum r^i u_i$ gives $r^m y$ up to $O(r^{k+1}\|y\|)$. At $m=k$ division by $r^k$ and geometric iteration give an exact repair. Use that repair on the remainder for any other $m$, then divide by $r^m$.
+4. [Lower bound](../../constraints/lean/Gromov/Physics/Projected/Necessity.lean). If $L(r)x=y$, feed $(r^k x,r^{k-1}x,\ldots,x)$ into $T$. Its output differs from $\sum_i r^{k-i}J_i y$ by $O(r^{k+1}\|x\|)$. In the quotient by the closed range, the highest nonzero slot $j\ge m$ dominates for small $r$. The quotient norm is at least $c_y r^{k-j}$, hence at least $c_y r^{k-m}$. Compare the two bounds.
 
-[The formal conclusions](../../constraints/lean/gromov/physics/projected/codimension.lean) are `all_orders_iff`, `fixed_source`, `order_iff_jet` and `cost_codimension` in `Gromov.Physics.Projected`. Run `./verify.sh projected` in this checkout to check the expanded statements, theorem axioms and exported proofs. The script does not check the external PDE input or the Python computations.
+[The formal conclusions](../../constraints/lean/Gromov/Physics/Projected/Codimension.lean) are `all_orders_iff`, `fixed_source`, `order_iff_jet` and `cost_codimension` in `Gromov.Physics.Projected`. Run `./verify.sh projected` in this checkout to check the expanded statements, theorem axioms and exported proofs. The script does not check the external PDE input or the Python computations.
 
 ## Related mathematics
 

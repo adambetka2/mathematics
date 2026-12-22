@@ -1,0 +1,10 @@
+import MassGap.QuantumRigidity.MomentTwinsAnalytic
+
+#print axioms YMMassGap.MomentTwinsAnalytic.matching_finite_prefix_diff
+#print axioms YMMassGap.MomentTwinsAnalytic.abel_shell_integral
+#print axioms YMMassGap.MomentTwinsAnalytic.spectral_f_second_deriv
+#print axioms YMMassGap.MomentTwinsAnalytic.mass_measure_growth_bound
+#print axioms YMMassGap.MomentTwinsAnalytic.radial_biharmonic_4d
+#print axioms YMMassGap.MomentTwinsAnalytic.double_trace_log_limit
+#print axioms YMMassGap.MomentTwinsAnalytic.laplace_ratio_tendsto_edge
+#print axioms YMMassGap.MomentTwinsAnalytic.saddle_excess_identity

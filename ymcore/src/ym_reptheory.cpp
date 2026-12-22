@@ -16,9 +16,6 @@
 
 namespace ymcore {
 
-/* ============================================================================
- * Exact GMP Rational Racah-Wigner 6j^2 Evaluator (zero cancellation for any dmax!)
- * ============================================================================ */
 static inline bool tri_ok(int a, int b, int c) {
     return (((a + b + c) & 1) == 0) && (a + b >= c) && (a + c >= b) && (b + c >= a);
 }
@@ -37,7 +34,6 @@ static void eval_w6j2_gmp(int a, int b, int c, int d, int e, int f,
     int t_lo = std::max({t1, t2, t3, t4});
     int t_hi = std::min({u1, u2, u3});
 
-    // Exact rational sum s = sum_t (-1)^t (t+1)! / prod(fact)
     mpq_t sum_q, term_q, pref_q, res_q;
     mpz_t den, num;
     mpq_init(sum_q); mpq_init(term_q); mpq_init(pref_q); mpq_init(res_q);
@@ -235,10 +231,6 @@ int wigner6j_build_impl(int dmax, int exact_gmp, int32_t *idx_out_6, double *w_l
     return 0;
 }
 
-/* ============================================================================
- * Native C++20 Section 3 Certified Wigner-6j^2 Solver
- * Exact 1-to-1 mirror of push_l4.py & audit_certificate.py, ~250x faster!
- * ============================================================================ */
 
 static constexpr int MAX_DM = 16;
 static constexpr int DZ = 9;
@@ -330,13 +322,12 @@ static void apply_op_6(int dm, const Edges6 &edges, const int *esm, int n_esm, b
 struct K3Quad {
     int M;
     int dm;
-    std::vector<double> wt1;      // [M]
-    std::vector<double> ch;       // [dm * M]
-    std::vector<double> K3_wt;    // [M^3]
-    std::vector<double> psi1;     // [M^3]
-    std::vector<double> psi_s;    // [M^3]
-    std::vector<double> psi_sq;   // [M^3]
-    // 1D pre-evaluated vectors
+    std::vector<double> wt1;
+    std::vector<double> ch;
+    std::vector<double> K3_wt;
+    std::vector<double> psi1;
+    std::vector<double> psi_s;
+    std::vector<double> psi_sq;
     std::vector<double> w3_1d, q43_1d, q33_1d, q32_1d;
 
     void init(int mq, int dmax, const double *W3, const double *q43, const double *q33, const double *q32) {
@@ -373,7 +364,7 @@ struct K3Quad {
                 }
             }
         }
-        const double *chi1 = ch.data() + M; // d = 2
+        const double *chi1 = ch.data() + M;
         for (int a = 0; a < M; ++a) {
             double c0 = 0.5 * chi1[a];
             for (int b = 0; b < M; ++b) {
@@ -451,7 +442,7 @@ struct K4Pack3 {
     uint8_t em_mask;
     uint8_t tm_mask;
     double coeff;
-    std::vector<double> T_sp; // [(dm-1) * 6 * 6 * 6]
+    std::vector<double> T_sp;
     double T_ps[6 * 6 * 6];
 };
 
@@ -460,7 +451,7 @@ struct K4Pack4 {
     uint8_t tm_mask;
     double coeff;
     int n_obs;
-    std::vector<double> T4; // [n_obs * 6 * 6 * 6 * 6]
+    std::vector<double> T4;
 };
 
 static inline int count_esm(uint8_t em_mask, int m, int out_esm[3]) {
@@ -473,8 +464,6 @@ static inline int count_esm(uint8_t em_mask, int m, int out_esm[3]) {
 }
 
 static void shift_3slot_inplace(int dm, double *T_sp, double *T_ps, uint8_t tm_mask) {
-    // T_sp[s, o1, o2, o3] -> shift axes (1->triad 1, 2->triad 2, 3->triad 3)
-    // T_ps[o1, o2, o3]    -> shift axes (0->triad 1, 1->triad 2, 2->triad 3)
     auto shift_3d = [&](double *A) {
         for (int ax = 0; ax < 3; ++ax) {
             int triad = ax + 1;
@@ -576,7 +565,6 @@ static void build_k4_3slot_mask(
                     for (const auto &x3 : t3) {
                         double w = x2.w * x3.w;
                         const auto &G = x3.g;
-                        // Single-pass M3 marginal gives ALL j_obs = 1..dm-1 AND second term of v_psi!
                         tab.margin_e3(G.e[0].v, G.e[1].v, G.e[2].v, G.e[4].v, G.e[5].v, M3);
                         for (int jo = 1; jo < dm; ++jo) {
                             cg_mul_basis(dm, G.e[3].v, jo, G3o);
@@ -615,7 +603,6 @@ static void build_k4_3slot_mask(
 
 struct ObsEdit { int ek; SpinVec ev; };
 
-// sym_mode: 0=none, 1=pair01_23, 2=tri012, 3=D4
 static void build_k4_4slot_mask(
     const Wigner6jTable &tab, const double *W4,
     uint8_t em_mask, uint8_t tm_mask, uint8_t inc_mask,
@@ -723,7 +710,6 @@ static void build_k4_4slot_mask(
         }
     });
 
-    // Symmetrize
     auto idx4 = [](int a, int b, int c, int d) { return ((a * 6 + b) * 6 + c) * 6 + d; };
     if (sym_mode == 1) {
         for (int o0 = 0; o0 < 6; ++o0)
@@ -795,12 +781,10 @@ int section3_solve_impl(
     const int dm = dmax;
     const int dm1 = dm - 1;
 
-    // 1. Build Wigner 6j^2 tables (exact GMP rational -> float64)
     Wigner6jTable tab, tab_v;
     tab.build(dm, exact_gmp_6j != 0, false);
     if (use_exact_k4_std) tab_v.build(dmax_v, exact_gmp_6j != 0, false);
 
-    // 2. Bessel ratios & tails
     double u[MAX_DM] = {0.0};
     double I1 = besseli_f64(1, beta);
     for (int d = 2; d <= dm; ++d) u[d - 1] = besseli_f64(d, beta) / I1;
@@ -870,7 +854,6 @@ int section3_solve_impl(
     const double w112_43 = t112_43 / 3.0;
     const double w112_33 = t112_33 / 3.0;
 
-    // 3. K3 quadrature tables (M=32 and M=48)
     K3Quad H28, H42;
     H28.init(32, dm, W3, q43, q33, q32);
     H42.init(48, dm, W3, q43, q33, q32);
@@ -887,7 +870,6 @@ int section3_solve_impl(
         A2_22_g[a] = 0.5 * q22v;
     }
 
-    // 4. Build K4 3-slot masks
     std::vector<double> T3_11_sp, T3_10_sp, T3_01_sp, T3_00_sp;
     double T3_11_ps[216], T3_10_ps[216], T3_01_ps[216], T3_00_ps[216];
     const uint8_t EM_ALL = 0x3F, EM_013 = (1 << 0) | (1 << 1) | (1 << 3);
@@ -924,7 +906,6 @@ int section3_solve_impl(
     const double W4_L2_all = K4_W_L2_norm(EM_ALL);
     const double W4_L2_345 = K4_W_L2_norm(EM_345);
 
-    // 5. Precompute exact DMAX_V K4 std structures if enabled
     double W4_vlo[MAX_DM] = {0}, W4_vlo_sq[MAX_DM] = {0};
     double dW_L2_tot = 0.0, W4_vlo_L2 = 0.0;
     struct P1Entry { std::array<uint8_t, 6> pt; std::vector<int> nvs; };
@@ -932,7 +913,6 @@ int section3_solve_impl(
     std::vector<P1Entry> pts1;
     std::vector<P2Entry> pts2;
 
-    // General 3-slot exact DMAX_V K4 std structures for use_exact_k4_std >= 2 (rec & biv!)
     struct P1GenTerm { uint8_t e0, e1, e2, e3, e4, e5; uint8_t v0mask; };
     struct P2GenTerm { uint8_t e0, e1, e2, e3, e4, e5; uint8_t p0, p1, p2; double f2; };
     std::vector<P1GenTerm> pts1_gen;
@@ -998,9 +978,6 @@ int section3_solve_impl(
         for (auto &kv : p1m) pts1.push_back({kv.first, std::move(kv.second)});
 
         if (use_exact_k4_std >= 2) {
-            // T_1={1,2,5}, T_2={0,2,4}, T_3={0,1,3}:
-            // e0 in T2 n T3 -> (p2,p3), e1 in T1 n T3 -> (p1,p3), e2 in T1 n T2 -> (p1,p2)
-            // e3 in T3 -> p3, e4 in T2 -> p2, e5 in T1 -> p1
             for (int a : m1_arr)
                 for (int b : m2_arr)
                     for (int c : m3_arr) {
@@ -1039,7 +1016,6 @@ int section3_solve_impl(
         }
     }
 
-    // Slot helpers
     auto slot_v7 = [&](uint8_t em_mask, uint8_t tm_mask, int m, double c_always,
                        const double *a_vec, double g_val, double h_val, bool add_A, double v[6]) {
         int esm[3]; int esm_n = count_esm(em_mask, m, esm); bool tok = (tm_mask >> m) & 1;
@@ -1111,7 +1087,6 @@ int section3_solve_impl(
             }
             return p1 + p2;
         }
-        // Exact DMAX_V Wigner 6j^2 std!
         double v0 = v_all[0];
         double f_lin[MAX_DM] = {0};
         f_lin[1] = v_all[1]; f_lin[2] = v_all[2];
@@ -1159,7 +1134,6 @@ int section3_solve_impl(
         return E4_4 * (std_main + rem_L2) + sub_maj;
     };
 
-    // Exact DMAX_V Wigner 6j^2 std for EM_ALL with arbitrary 3 slot vectors (va, vb, vc)
     auto eval_k4_std_emall_3 = [&](const double va[6], const double vb[6], const double vc[6]) -> double {
         double l1 = slot_linf(va, 3, true), l2 = slot_linf(vb, 3, true), l3 = slot_linf(vc, 3, true);
         double crude = W4_L2_all * l1 * l2 * l3;
@@ -1178,7 +1152,6 @@ int section3_solve_impl(
             cg_mul_vec(dmax_v, fp[m][0], fl, fp[m][1]);
             cg_mul_vec(dmax_v, fp[m][1], fl, fp[m][2]);
         }
-        // Build edge vectors for EW (4/2) and EW2 (9/3)
         double W1_e0[4][MAX_DM], W1_e1[4][MAX_DM], W1_e2[4][MAX_DM];
         double W1_e3[2][MAX_DM], W1_e4[2][MAX_DM], W1_e5[2][MAX_DM];
         double tmp[MAX_DM];
@@ -1238,7 +1211,6 @@ int section3_solve_impl(
         return std::min(crude, std_main + rem_L2);
     };
 
-    // K3 IE specs: em_mask (3 bits for edges 0,1,2), tok, coeff
     struct K3Spec { uint8_t em; bool tok; double c; };
     const double E3_3 = E3 * E3 * E3, E3_d = -(E3 * E3 * E3 - E3 * E3);
     const std::vector<K3Spec> K3_IE_2 = {{7, true, E3_3}, {4, false, E3_d}};
@@ -1246,7 +1218,6 @@ int section3_solve_impl(
     const std::vector<K3Spec> K3_RD1_IE = {{7, true, E3_3}, {1, false, E3_d}};
     const std::vector<K3Spec> K3_RD3_IE = {{7, true, E3_3}};
 
-    // mode: 0="34", 1="33", 2="32", 3="root"
     auto eval_K3_full = [&](const K3Quad &H, const std::vector<K3Spec> &specs,
                             const double *a4_v, const double *a33_v, const double *a23_v,
                             double g4_v, double g33_v, double h4_v, double h33_v,
@@ -1306,7 +1277,6 @@ int section3_solve_impl(
         }
     };
 
-    // 6. Fixed point iteration (100 iters)
     double a4[MAX_DM], a34[MAX_DM], a33[MAX_DM], a32[MAX_DM], a23[MAX_DM], a22[MAX_DM];
     for (int j = 0; j < dm1; ++j) {
         double u2 = u[j + 1] * u[j + 1];
@@ -1395,7 +1365,6 @@ int section3_solve_impl(
     }
     res_out->converged = 1;
 
-    // 7. Build K4 4-slot root masks
     auto mk_basis_sv = [&](int idx) { SpinVec s{}; s.zero(dm); s.v[idx] = 1.0; return s; };
     SpinVec sv_chi12 = mk_basis_sv(1), sv_chi1 = mk_basis_sv(2);
     SpinVec sv_1pchi1 = mk_basis_sv(0); sv_1pchi1.v[2] = 1.0;
@@ -1440,8 +1409,6 @@ int section3_solve_impl(
                             {{{0, sv_chi12}, {2, sv_chi12}, {3, sv_chi12}, {5, sv_chi12}}}, 3, K4_D4C[0].T4);
     }
 
-    // 8. Degree-graded univariate (rc, z <= DZ) and bivariate (biv, z <= DZ, eta <= DE) recursions
-    // Helper: 1D grid polynomial multiply of vectors of length N
     auto poly1_mul = [](const std::vector<std::vector<double>> &P,
                         const std::vector<std::vector<double>> &Q, int dz) {
         size_t N = 0;
@@ -1484,13 +1451,11 @@ int section3_solve_impl(
         return out;
     };
 
-    // Univariate (rc) arrays
     double a2_3[DZ + 1][MAX_DM] = {{0}}, a2_2[DZ + 1][MAX_DM] = {{0}};
     double a3_4[DZ + 1][MAX_DM] = {{0}}, a3_3[DZ + 1][MAX_DM] = {{0}}, a3_2[DZ + 1][MAX_DM] = {{0}};
     double a4_p[DZ + 1][MAX_DM] = {{0}};
     double g4_p[DZ + 1] = {0}, g34_p[DZ + 1] = {0}, g33_p[DZ + 1] = {0};
     double h4_p[DZ + 1] = {0}, h34_p[DZ + 1] = {0}, h33_p[DZ + 1] = {0};
-    // 6 types: 0="4", 1="34", 2="33", 3="32", 4="23", 5="22"
     double W_rec_spins[6][DZ + 1][MAX_DM] = {{{0}}};
     std::vector<double> W34_rc_42(48u * 48u * 48u, 0.0), W33_rc_42(48u * 48u * 48u, 0.0);
 
@@ -1774,7 +1739,6 @@ int section3_solve_impl(
                 for (int a = 0; a < 32; ++a) rc_k2_g[a] += F2 * pr[z][a];
     }
 
-    // 9. Bivariate (z, eta) recursion
     bool has_a23b[DZ + 1][DE + 1] = {{false}}, has_a22b[DZ + 1][DE + 1] = {{false}};
     bool has_a34b[DZ + 1][DE + 1] = {{false}}, has_a33b[DZ + 1][DE + 1] = {{false}};
     bool has_a32b[DZ + 1][DE + 1] = {{false}}, has_a4b[DZ + 1][DE + 1] = {{false}};
@@ -2206,7 +2170,6 @@ int section3_solve_impl(
                     for (int a = 0; a < 32; ++a) biv_k2_g[a] += F2 * p2r[z][ei][a];
     }
 
-    // 10. Knaster-Tarski post-fixed-point operator T_w6(x*) <= x*
     double sum_h34_p = 0.0, sum_h33_p = 0.0, sum_h4_p = 0.0;
     for (int i = 0; i <= DZ; ++i) { sum_h34_p += h34_p[i]; sum_h33_p += h33_p[i]; sum_h4_p += h4_p[i]; }
 
@@ -2305,8 +2268,6 @@ int section3_solve_impl(
     res_out->kt_g4 = cur.g4; res_out->kt_g34 = cur.g34; res_out->kt_g33 = cur.g33;
     res_out->kt_h4 = cur.h4; res_out->kt_h34 = cur.h34; res_out->kt_h33 = cur.h33;
 
-    // 10B. Canonical BFS Zero-Root-Chord / Zero-First-Child-Chord / 2-Source Edge-Pin (bfs_mode >= 1)
-    // Computes 1-step noA (add_A = false at top vertex, generic withA children) tables for full, rc, and biv!
     W6State cur_noA{};
     double W_noA_full_spins[6][MAX_DM] = {{0}};
     double W_noA_rec_spins[6][DZ + 1][MAX_DM] = {{{0}}};
@@ -2328,7 +2289,6 @@ int section3_solve_impl(
     std::vector<double> W34_3_noA_28, W33_3_noA_28;
 
     if (bfs_mode >= 1) {
-        // (i) 1-step noA rc (k = 0..DZ) using generic *_p children
         std::vector<double> W34_n_rc_42(48u * 48u * 48u, 0.0), W33_n_rc_42(48u * 48u * 48u, 0.0);
         for (int k = 0; k <= DZ; ++k) {
             auto mk_s1_noA = [&](const double av[][MAX_DM]) {
@@ -2453,7 +2413,6 @@ int section3_solve_impl(
             }
         }
 
-        // (ii) 1-step noA biv (k = 0..DZ, ei = 0..DE) using generic *_b children
         auto slot_k2_biv_noA = [&](const bool has[][DE + 1], const double ab[][DE + 1][MAX_DM], int k_max) {
             std::vector<std::vector<std::vector<double>>> P(k_max + 1, std::vector<std::vector<double>>(DE + 1));
             P[0][0].assign(32, 1.0);
@@ -2656,7 +2615,6 @@ int section3_solve_impl(
             }
         }
 
-        // (iii) 1-step noA full (from KT-verified cur)
         double dps_n = 0.0, dsp_n[MAX_DM];
         eval_k4_3slot(K4_3_IE2, cur.a34, cur.g34, cur.h34, W_noA_full_spins[0], dps_n, false);
         eval_k4_3slot(K4_3_IE3, cur.a34, cur.g34, cur.h34, dsp_n, ps4_3f_noA, false);
@@ -2711,7 +2669,6 @@ int section3_solve_impl(
         }
     }
 
-    // 11. CORE 5 & M_req
     auto eval_k4_root_full = [&](const std::vector<K4Pack4> &packs, std::vector<double> &tot) {
         if (packs.empty()) { tot.assign(1, 0.0); return; }
         int n_obs = packs[0].n_obs;
@@ -2739,7 +2696,6 @@ int section3_solve_impl(
                 for (int m = 0; m < 4; ++m) slot_v7(pk.em_mask, pk.tm_mask, m, 1.0, cur.a34, cur.g34, cur.h34, addA, vs[m]);
                 add_case(pk, vs);
             } else {
-                // Canonical BFS partition by first active slot mstar in {-1, 0, 1, 2, 3}
                 double vs[4][6];
                 for (int mstar = -1; mstar < 4; ++mstar) {
                     for (int m = 0; m < 4; ++m) {
@@ -2753,7 +2709,6 @@ int section3_solve_impl(
         }
     };
 
-    // Re-evaluate rc and biv root observables when bfs_mode >= 1!
     if (bfs_mode >= 1) {
         auto eval_k4_root_rc_bfs = [&](const std::vector<K4Pack4> &packs, std::vector<double> &tot) {
             if (packs.empty()) { tot.assign(1, 0.0); return; }
@@ -2932,7 +2887,6 @@ int section3_solve_impl(
         eval_k4_root_biv_bfs(K4_D2O, biv_k4d2o);
         eval_k4_root_biv_bfs(K4_D4C, biv_k4d4c);
 
-        // K3 root rc & biv under bfs_mode 1 or 2
         auto k3_root_rc_bfs = [&](const std::vector<K3Spec> &specs, uint8_t inc_mask, std::vector<double> &out_g) {
             if (bfs_mode == 1) {
                 k3_rc_mode(H28, specs, 3, DZ, true, inc_mask, out_g, false);
@@ -3136,7 +3090,6 @@ int section3_solve_impl(
         k3_root_biv_bfs(K3_RD3_IE, (1 << 0) | (1 << 1), biv_k3d2_g);
         k3_root_biv_bfs(K3_RD3_IE, 7, biv_k3d3_g);
 
-        // K2 root rc & biv under bfs_mode 1 or 2
         rc_k2_g.assign(32, 0.0);
         biv_k2_g.assign(32, 0.0);
         if (bfs_mode == 1) {
@@ -3164,7 +3117,6 @@ int section3_solve_impl(
                 for (int ei = 0; ei <= max_eta[z]; ++ei)
                     if (!p2r[z][ei].empty()) for (int a = 0; a < 32; ++a) biv_k2_g[a] += F2 * p2r[z][ei][a];
         } else {
-            // F2 * (S32_n * (2 + S32) * (1 + S22)^2 + 1 + S22_n * (2 + S22))
             auto mk_s = [&](double c0, const double av[][MAX_DM]) {
                 std::vector<std::vector<double>> P(DZ + 1);
                 if (c0 != 0.0) P[0].assign(32, c0);
@@ -3236,7 +3188,6 @@ int section3_solve_impl(
                         double F3_n = (e0 ? f33n[a] : 0.0) + (e1 ? f33n[b] : 0.0) + (e2 ? f33n[cc] : 0.0)
                                     + (tok ? (cur_noA.g33 * H28.psi_s[off + cc] + cur_noA.h33) : 0.0);
                         double p2_all = 1.0, p2_m2 = 1.0;
-                        // Active K2 slots in reverse order for suffix product!
                         double f23v[3] = {f23[a], f23[b], f23[cc]};
                         double f23nv[3] = {f23n[a], f23n[b], f23n[cc]};
                         int e2s[3]; int ne2 = 0;
@@ -3316,7 +3267,6 @@ int section3_solve_impl(
         res_out->core_5[4] = b2 * (vb2 + std::max(0.0, vf2 - vr2)) + cl2 * (rb2 + std::max(0.0, rf2 - rr2));
     }
 
-    // W_full_spins[6][MAX_DM]
     double W_full_spins[6][MAX_DM] = {{0}};
     double dps_f = 0.0, ps4_3f = 0.0, dsp_f[MAX_DM];
     eval_k4_3slot(K4_3_IE2, cur.a34, cur.g34, cur.h34, W_full_spins[0], dps_f);
@@ -3396,7 +3346,6 @@ int section3_solve_impl(
     res_out->ok_M = (res_out->M_req[0] <= M43 && res_out->M_req[1] <= M33 &&
                      res_out->M_req[2] <= M32 && res_out->M_req[3] <= M22) ? 1 : 0;
 
-    // 12. Full 37-channel audit
     if (full_audit) {
         auto &aud = res_out->audit_37;
         const double rd3_facs[8] = {
@@ -3434,7 +3383,6 @@ int section3_solve_impl(
         aud[18] = (b4 * b4) * std::abs(biv_k4d2o[0] + std::max(0.0, full_k4d2o[0] - rc_k4d2o[0]));
         aud[19] = std::pow(b4, 4) * std::abs(biv_k4d4c[0] + std::max(0.0, full_k4d4c[0] - rc_k4d4c[0]));
 
-        // Single-observable exact K4 evaluations (parallelized across P-cores!)
         double sv4[4][6], sv4_noA[4][6], sv4_empty[4][6], sv4_first[4][6];
         for (int m = 0; m < 4; ++m) {
             slot_v7(EM_ALL, 0x0F, m, 1.0, cur.a34, cur.g34, cur.h34, true, sv4[m]);
@@ -3516,7 +3464,6 @@ int section3_solve_impl(
                 const double *ptrs[4] = {sv4_noA[0], sv4_noA[1], sv4_noA[2], sv4_noA[3]};
                 return eval_K4_single_obs_slots(inc_mask, basis_edits, false, ptrs);
             }
-            // bfs_mode >= 2: sum over 5 canonical BFS fibers mstar in {-1, 0, 1, 2, 3}
             double tot = 0.0;
             for (int mstar = -1; mstar < 4; ++mstar) {
                 const double *ptrs[4];
@@ -3554,12 +3501,11 @@ int section3_solve_impl(
             }
         });
 
-        // Sin2_43 and Sin2_33 (2-Source BFS Zero-Endpoint-Chord applies when bfs_mode >= 1)
         std::vector<double> bk3a, bk3b;
         eval_K3_full(H28, K3_IE_3, cur.a4, cur.a33, cur.a23, cur.g4, cur.g33, cur.h4, cur.h33, 0, 1 << 0, bk3a, bfs_mode == 0);
         eval_K3_full(H28, K3_IE_3, cur.a4, cur.a33, cur.a23, cur.g4, cur.g33, cur.h4, cur.h33, 1, 1 << 0, bk3b, bfs_mode == 0);
         for (int a = 0; a < 32; ++a) {
-            double mul = b3 * H28.ch[1 * 32 + a]; // note K3_IE_3 already includes E3^3!
+            double mul = b3 * H28.ch[1 * 32 + a];
             for (int b = 0; b < 32; ++b)
                 for (int c = 0; c < 32; ++c) {
                     size_t idx = (static_cast<size_t>(a) * 32 + b) * 32 + c;
@@ -3610,15 +3556,11 @@ int section3_solve_impl(
     return 0;
 }
 
-/* ============================================================================
- * Native C++20 Section 4 Gate-1 Controls (4D U(1) DFT + Abelianized SU(2))
- * ============================================================================ */
 int section4_controls_impl(double beta_su2, const double c_tup[3], ym_section4_res_t *res_out) {
     if (!res_out) return -1;
     std::memset(res_out, 0, sizeof(ym_section4_res_t));
     auto t0 = std::chrono::steady_clock::now();
 
-    // 4A: 4D U(1) DFT divergence check
     constexpr int N = 16;
     double c1[N], c3_0[N * N], c3_1[N * N], c3_2[N * N];
     double c4_e[6][N * N * N];
@@ -3643,7 +3585,7 @@ int section4_controls_impl(double beta_su2, const double c_tup[3], ym_section4_r
     for (int bi = 0; bi < 5; ++bi) {
         double u1 = besseli_f64(1, u1_betas[bi]) / besseli_f64(0, u1_betas[bi]);
         double W2[N], W3[N * N], W4[N * N * N];
-        for (int i = 0; i < N; ++i) W2[i] = 1.0; // c2 = 0
+        for (int i = 0; i < N; ++i) W2[i] = 1.0;
         for (int i = 0; i < N * N; ++i) W3[i] = (1.0 + 2.0 * u1 * c3_0[i]) * (1.0 + 2.0 * u1 * c3_1[i]) * (1.0 + 2.0 * u1 * c3_2[i]);
         for (int i = 0; i < N * N * N; ++i) {
             double p = 1.0;
@@ -3686,7 +3628,6 @@ int section4_controls_impl(double beta_su2, const double c_tup[3], ym_section4_r
         res_out->u1_iter[bi] = div_it;
     }
 
-    // 4B: Haar-matched Abelianized SU(2) continuous global failure bound (DMAX = 9, M_Q = 20)
     constexpr int DM4 = 9, MQ4 = 20;
     double u[DM4] = {1.0};
     double I1 = besseli_f64(1, beta_su2);
@@ -3873,4 +3814,4 @@ int section4_controls_impl(double beta_su2, const double c_tup[3], ym_section4_r
     return 0;
 }
 
-} // namespace ymcore
+}

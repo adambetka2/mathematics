@@ -1,9 +1,3 @@
-"""Reproducible checks for Cone.md. Standard library only.
-
-The walk check uses exact rational probabilities. The dispersion examples
-are a free field and a two-mode correlation, not Yang--Mills samples.
-"""
-
 from collections import defaultdict
 from fractions import Fraction
 from itertools import product
@@ -16,8 +10,6 @@ STEPS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 def walk_check(steps):
     probability = {(0, 0): 1}
     visits = defaultdict(int)
-    # After adding at n, scale by 4 so visits and probability are both
-    # integers with common implicit denominator 4^(n+1).
     for n in range(steps + 1):
         assert sum(probability.values()) == 4**n
         if n % 2 == 0:
@@ -43,15 +35,12 @@ def walk_check(steps):
 
 
 def grid_check():
-    # Quaternion-free exact controls. Each component of the real plane
-    # rotation is represented by a rational complex pair (3+4i)/5.
     r = Fraction(3, 5)
     q = Fraction(1, 3)
     real = [Fraction(1), r]
     for _ in range(12):
         real.append(2*r*real[-1] - real[-2])
     for s, k in product((0, 1, 7, 17), range(1, 12)):
-        # Restrict to i+j=2k. Each replacement is one sideways step.
         a = [q**((2*s+4)*k) * real[abs(i-k)] for i in range(2*k+1)]
         for _ in range(2*k):
             a = [v-u for u, v in zip(a, a[1:])]
@@ -60,8 +49,6 @@ def grid_check():
 
 
 def dispersion_check():
-    # The infinite massless lattice Green function, restricted to one
-    # momentum component. At p=0 use the limiting transfer multiplier.
     for i in range(2001):
         p = pi*i/2000
         energy = 2*asinh(abs(sin(p/2)))
@@ -87,9 +74,6 @@ def hidden():
     print("   1/a      slow mass      weight at p/a=1      next norm    spatial difference")
     for n in (4, 8, 16, 32, 64):
         a = 1/n
-        # First mode is massless at physical momentum one. Second has
-        # zero momentum, physical mass a and small initial weight a².
-        # Propagate for n physical units, then normalize.
         theta = [a, 0]
         energy = [2*asinh(sin(a/2)), a*a]
         prob = [1-a*a, a*a]

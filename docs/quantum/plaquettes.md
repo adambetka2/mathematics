@@ -1,8 +1,8 @@
 # Uniform local correction at weak coupling for a restricted source space
 
-[Three-slice currents](currents.md) · [Pressure comparison](polarization.md) · [Lean transfer estimates](../../quantum/lean/gromov/quantum/susceptibility.lean) · [Stress tests](../../quantum/experiments/currents.py)
+[Three-slice currents](currents.md) · [Pressure comparison](polarization.md) · [Lean transfer estimates](../../quantum/lean/Gromov/Quantum/Susceptibility.lean) · [Stress tests](../../quantum/experiments/currents.py)
 
-**Lean coverage.** [Spatial plaquettes](../../quantum/lean/gromov/quantum/plaquettes.lean) proves the opposite-link exclusion for periodic spatial sides of length at least three, the block counts and constants in §2, the coupling selection from the curvature budget, the current estimates, and the finite-window passage to (1) and (2). Run `./verify.sh plaquettes`. [Pressure selection](../../quantum/lean/gromov/quantum/plaquette_pressure.lean) derives the curvature budget from convexity, monotonicity and the logarithmic estimate (6). Its `correction` theorem uses these assumptions and the two covariance comparisons. Run `./verify.sh plaquette-pressure`. [Dissemination](../../quantum/lean/gromov/quantum/chessboard.lean) proves the cyclic copy argument. The Wilson reflection estimates, derivation of (6), conditional quaternion integration and differential identities giving the local gradient and divergence estimates still require proofs.
+**Lean coverage.** [Spatial plaquettes](../../quantum/lean/Gromov/Quantum/Plaquettes.lean) proves the opposite-link exclusion for periodic spatial sides of length at least three, the block counts and constants in §2, the coupling selection from the curvature budget, the current estimates, and the finite-window passage to (1) and (2). Run `./verify.sh plaquettes`. [Pressure selection](../../quantum/lean/Gromov/Quantum/PlaquettePressure.lean) derives the curvature budget from convexity, monotonicity and the logarithmic estimate (6). Its `correction` theorem uses these assumptions and the two covariance comparisons. Run `./verify.sh plaquette-pressure`. [Dissemination](../../quantum/lean/Gromov/Quantum/Chessboard.lean) proves the cyclic copy argument. The Wilson reflection estimates, derivation of (6), conditional quaternion integration and differential identities giving the local gradient and divergence estimates still require proofs.
 
 **Paper argument for review.** On the four-dimensional isotropic $SU(2)$ Wilson lattice, consider **all finite real linear combinations of centered elementary spatial plaquettes on a single time slice**. The spatial support and coefficients can change with the cutoff. The following result supplies corrections in this space along selected sequences of arbitrarily weak coupling. It also shows why the result alone cannot solve the mass gap problem.
 
@@ -17,7 +17,7 @@ Here $T$ is the physical one-step OS transfer, and $K$ is an absolute constant. 
 $$
 \|f-(I-T^b)y\|^2=\|T^b f\|^2\le\frac{K}{\delta(2b+1)}\,\|f\|^2. \tag{2}
 $$
-This is uniform in the size and shape of the spatial sum. The exact elementary estimate uses monotonicity of the first $2b+1$ moments. The [Lean development](../../quantum/lean/gromov/quantum/susceptibility.lean) also gives the stronger factor $(M-1)/(M-1+2b)$ for an integrated bound $M\ge1$. It checks the implications once the moment bound and transfer are supplied. The Wilson measure estimates are on paper.
+This is uniform in the size and shape of the spatial sum. The exact elementary estimate uses monotonicity of the first $2b+1$ moments. The [Lean development](../../quantum/lean/Gromov/Quantum/Susceptibility.lean) also gives the stronger factor $(M-1)/(M-1+2b)$ for an integrated bound $M\ge1$. It checks the implications once the moment bound and transfer are supplied. The Wilson measure estimates are on paper.
 
 For $b=\lfloor\tau/a\rfloor$ at fixed $\tau>0$ the residual tends to zero if $a=o(\delta)$. The same statement forces **all these sources with bounded equal-time norm to lose their positive-time signal**. A state formed from a time-smeared word, or by normalizing **after** propagation for a positive time, is a different test. No bound here controls the ratio of two positive-time norms for such a state. In particular (1) is compatible with a massless infrared sector.
 
@@ -96,7 +96,7 @@ The selection is simultaneous for every finite source and spatial size of its su
 
 ## 3a. A local infinitesimal correction at every weak coupling
 
-[Lean response](../../quantum/lean/gromov/quantum/plaquette_response.lean) derives the single-face variance from the exponential moment and computes an explicit common gain for the two corrections. For an exponential moment at most D the gain is 1/(25184 D s). The divergence bounds, current identification and exponential moment still have to be established for the Wilson source. Run `./verify.sh plaquette-response`.
+[Lean response](../../quantum/lean/Gromov/Quantum/PlaquetteResponse.lean) derives the single-face variance from the exponential moment and computes an explicit common gain for the two corrections. For an exponential moment at most D the gain is 1/(25184 D s). The divergence bounds, current identification and exponential moment still have to be established for the Wilson source. Run `./verify.sh plaquette-response`.
 
 For a fixed number $s\ge1$ of nonzero coefficients we can remove the coupling selection entirely. The gain below is independent of the positions, separations, lattice spacing and $\beta\ge2$.
 
@@ -143,4 +143,4 @@ $$
  \frac{\sum_{k=0}^{2bN}\langle f,T^{2w+k} f\rangle}
       {b\,\langle f,T^{2w} f\rangle}.
 $$
-A bound $C<2N$ uniform on a dense family of such normalized sources would give a strictly improving finite correction by [`finite_block`](../../quantum/lean/gromov/quantum/susceptibility.lean). Equation (1) only estimates the numerator in terms of **zero-time** variance. A light mode of arbitrarily small weight can evade this test and dominate after propagation. [The two-mode calculation](../../quantum/experiments/currents.py) gives an explicit example. The uniform estimate for surviving states, the continuum construction and nontriviality remain separate obligations.
+A bound $C<2N$ uniform on a dense family of such normalized sources would give a strictly improving finite correction by [`finite_block`](../../quantum/lean/Gromov/Quantum/Susceptibility.lean). Equation (1) only estimates the numerator in terms of **zero-time** variance. A light mode of arbitrarily small weight can evade this test and dominate after propagation. [The two-mode calculation](../../quantum/experiments/currents.py) gives an explicit example. The uniform estimate for surviving states, the continuum construction and nontriviality remain separate obligations.

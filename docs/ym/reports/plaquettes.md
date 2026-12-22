@@ -1,16 +1,16 @@
 # NEON 3 — Plaquette Correlation Length in 4D $SU(2)$ Wilson Lattice Gauge Theory
 
-This note records the exact mathematical findings, Lean formalization (`ym_mass_gap.plaquette_decay`),
+This note records the exact mathematical findings, Lean formalization (`MassGap.PlaquetteDecay`),
 counterexample classifications, failed routes, and remaining Wilson-specific obligations for
 [Sourav Chatterjee (2018), Problem 5.1](https://arxiv.org/pdf/1803.01950#page=9) in four dimensions
-and its interface with the Yang–Mills mass-gap program (`ym_mass_gap.final`).
+and its interface with the Yang–Mills mass-gap program (`MassGap.Final`).
 
 ---
 
 ## 1. Model Conventions, Tie Rules, and Quantifier Scope
 
 ### 1.1 Exact alignment with the repository's Wilson law
-In `ym/lean/ym_mass_gap/lattice/wilson4_d.lean`, the 4D $SU(2)$ Wilson action uses normalized trace
+In `ym/lean/MassGap/Lattice/Wilson4D.lean`, the 4D $SU(2)$ Wilson action uses normalized trace
 $\operatorname{normTrace}(U) = \frac{1}{2}\operatorname{Tr}(U) = U_0 \in [-1, 1]$ and Boltzmann weight
 $\exp\!\big(\beta_{\mathrm{repo}} \sum_p \operatorname{normTrace}(U_p)\big)$.
 Chatterjee's Problem 5.1 writes the action with the full trace $W(p) = \operatorname{Tr}(U_p) = 2\operatorname{normTrace}(U_p)$
@@ -145,7 +145,7 @@ Every such limit inherits time-shift invariance, site-reflection positivity, lin
 ## 4. Paper Pressure Estimate vs. Lean Consequences, Proof-Strategy Counterexamples, and Failed Routes
 
 ### 4.1 Explicit separation (`paper_susceptibility_vs_lean_consequences`)
-In `quantum/notes/plaquettes.md` and `quantum/lean/gromov/quantum/susceptibility.lean`:
+In `quantum/notes/plaquettes.md` and `quantum/lean/Gromov/Quantum/Susceptibility.lean`:
 - **Paper-only input:** the chessboard / pressure second-derivative estimate `plaquettes.md` Eq. (1)–(6) showing
   $\sum_{k \ge 0} \langle f, T^k f \rangle \le (K / \delta) \|f\|^2$ at selected weak couplings for single-slice
   spatial-plaquette combinations $f$.
@@ -187,7 +187,7 @@ Proved in `spectral_measure.lean`, `mass_gap_scaling.lean`, and `final_corollary
   cap $r_{\mathrm{edge}}(\nu) \le (C / (2N))^{1 / (2 b N)} < 1$ whenever the **propagated-state** finite-block sum
   (`plaquettes.md` §5) holds for frequently many propagation depths $w$.
 - `physical_mass_gap_of_total_propagated_susceptibility` and
-  `final_mass_gap_of_total_lattice_propagated_susceptibility` (importing `ym_mass_gap.final`) convert a uniform
+  `final_mass_gap_of_total_lattice_propagated_susceptibility` (importing `MassGap.Final`) convert a uniform
   propagated finite-block susceptibility bound across a total family $P$ (with physical rate $\ge \delta > 0$
   against an independently fixed lattice spacing $a_n \to 0$) directly into `∃ m, YMMassGap.Final.AtMass Q m ∧ δ ≤ m`.
 

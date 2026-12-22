@@ -1,4 +1,3 @@
-"""Independent shell quadratures for stress-dilation.md. No Wilson sampling."""
 from math import exp, pi, sqrt, gamma, log
 from scipy.integrate import quad
 from scipy.special import beta, kve
@@ -10,11 +9,9 @@ def check(x,y):
     assert abs(x-y) < 3e-9*max(abs(y),1e-5), (x,y)
 
 def shell(z):
-    # t^6 I4(t,m)/(240 pi), z = mt
     return exp(-z)*z**3*kve(3,z)/8 if z else 1.
 
 def signal(x,m,a):
-    # x=t^2. Average 1-exp(-a r^2/4) over the shell in energy coordinates.
     t=sqrt(x)
     return integral(lambda v: (v*(v+2*t*m))**2.5 * exp(-v-t*m)
                     * (1-exp(-a*v*(v+2*t*m)/(4*x))))/(120*x**3)
@@ -31,7 +28,6 @@ def tail(x,m,a,n):
 for t,m in [(1,0),(2,.07),(.5,2),(1,4)]:
     x=t*t
     a=x
-    # b = y^2, so the beta singularity cancels
     pure=2/beta(.5,2.5)*integral(lambda y:(1-y*y)**1.5*shell(t*m/y),0,1)
     check(pure,exp(-t*m))
     check(signal(x,m,a),p(x,m)-tail(x,m,a,1))
@@ -42,8 +38,6 @@ for t,m in [(1,0),(2,.07),(.5,2),(1,4)]:
         assert loss<=bound+1e-12
     print(f't={t:g} m={m:g} pure={pure:.10g} residual(8)={loss:.5g} bound={bound:.5g}')
 
-# Rechoose the Gaussian width at each scale. Compare the observed beta average
-# directly with the mass transform minus its gamma average.
 rho=integral(lambda u: u**2.5*exp(-u)/(1+u)**3)/gamma(3.5)
 print(f'adaptive contraction = {rho:.12f}')
 for z in (0.,.14,1.,4.):

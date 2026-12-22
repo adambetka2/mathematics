@@ -1,10 +1,3 @@
-"""Independent coefficient tests for shift-band.md.
-
-Compute LF from all incident plaquettes, sample Fourier series on a
-four-link circle and compare the highest mode. Separately test the
-least singular value of multiplication on the two-spinor factors.
-"""
-
 from itertools import product
 
 import numpy as np
@@ -83,7 +76,6 @@ def check_force(n, beta, power, rng):
     score = sum(jet(sq, u, selected, basis)[1] for sq in action)
     z = f**power * g
     dz = (power * f**(power-1) * g)[:, None, None] * df + f[:, None, None]**power * dg
-    # The unweighted Laplacian uses all three or n^2 - 1 axes.
     lap = 4 * (n*n - 1) * (power+1) * z
     if power > 1:
         lap -= power * (power-1) * f**(power-2) * g * np.sum(df**2, axis=(1, 2))

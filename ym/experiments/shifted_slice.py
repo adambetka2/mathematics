@@ -1,10 +1,3 @@
-"""The spatial curl in shift-slice.md, with independent exact and numeric checks.
-
-Use three group generators in the principal SU(2) subalgebra and the
-full adjoint representation on SU(k), then compare a literal spatial
-curl with all two-sublattice Fourier blocks on a four-cube in space.
-"""
-
 from itertools import product
 
 import numpy as np

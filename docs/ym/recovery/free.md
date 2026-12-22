@@ -62,7 +62,7 @@ This gives a concrete test for an interacting calculation. Choose trial function
 
 ## 4. Numerical cross-check
 
-[The check script](../../../ym/experiments/checks.py) integrates the point-insertion pair measure using Gauss–Laguerre quadrature in $t(E_p-m),t(E_q-m)$ and Gauss–Legendre in the relative angle. The common rotation average gives $\sin(|p+q|\sqrt t)/(|p+q|\sqrt t)$ for $|y|=1$. It checks the contracted expression against the component tensor and refines the quadrature. The best-fit trial uses a scalar multiple of (1). All numbers are illustrative quadratures.
+[The check script](../../../ym/experiments/wilson_recovery.py) integrates the point-insertion pair measure using Gauss–Laguerre quadrature in $t(E_p-m),t(E_q-m)$ and Gauss–Legendre in the relative angle. The common rotation average gives $\sin(|p+q|\sqrt t)/(|p+q|\sqrt t)$ for $|y|=1$. It checks the contracted expression against the component tensor and refines the quadrature. The best-fit trial uses a scalar multiple of (1). All numbers are illustrative quadratures.
 
 | $t$ | Ratio for $m=0$ | Ratio for $m=1$ | Relative trial error for $m=1$ |
 |---:|---:|---:|---:|

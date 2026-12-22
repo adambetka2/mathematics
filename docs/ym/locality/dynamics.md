@@ -1,6 +1,6 @@
 # A growing range of neutral correlations in the true vacuum
 
-19 December 2026 · [Energy and log vacuum](polar.md) · [Longer disturbances](packets.md) · [Lean identities](../../../ym/lean/ym_mass_gap/locality/dual.lean)
+19 December 2026 · [Energy and log vacuum](polar.md) · [Longer disturbances](packets.md) · [Lean identities](../../../ym/lean/MassGap/Locality/Dual.lean)
 
 **Paper proof for review.** On spatial SU(2) link tori of unbounded side, the two errors in a single variational comparison suffice for a quantitative Gaussian comparison in Euclidean time. The comparison uses a weak generator identity. It does not require the time evolution of a local function to stay local. We give first the general estimate and then the explicit correlation of a bounded gauge-invariant observable. The last note uses the same estimate to treat growing supports.
 
@@ -58,7 +58,7 @@ $$
  \frac1{L^2}\sum_r\langle\|e'_r\|^2\rangle
  \ \le\ E/h-\langle\operatorname{div} Z\rangle\ \le C_1 n/m^2. \tag{3}
 $$
-Indeed expand each square. The cross terms coincide and sum after division by $L^2$ to $2\langle g\cdot Z\rangle=-\langle\operatorname{div}Z\rangle$. Bound the other terms by the energy using the contractions P and $P^*$. This is the content of [dual_estimate](../../../ym/lean/ym_mass_gap/locality/dual.lean) after multiplying the fields by $\sqrt h$.
+Indeed expand each square. The cross terms coincide and sum after division by $L^2$ to $2\langle g\cdot Z\rangle=-\langle\operatorname{div}Z\rangle$. Bound the other terms by the energy using the contractions P and $P^*$. This is the content of [dual_estimate](../../../ym/lean/MassGap/Locality/Dual.lean) after multiplying the fields by $\sqrt h$.
 
 Fix a spatial center o. Take r uniformly over the $\asymp m^3$ translations with o in the middle quarter in each coordinate. Every such window is one on the cube of radius $m/10$ about o for m large, including adjacent links after decreasing the radius slightly. Denote an average in this choice and the ground law by $\mathbb E$. At *any* specified face or link,
 $$

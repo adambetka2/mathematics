@@ -57,4 +57,4 @@ uv run python -B checks.py
 uv run python -B clover_check.py
 ```
 
-[Recorded output](../../ym/data/checks.txt) covers direct matrix and Fourier calculations, noncommuting quaternion checks, solvable bridges, free-field quadratures and the Gaussian lattice reference. The numerics do not simulate the interacting Wilson law and cannot certify the analytic arguments.
+[Recorded output](../../ym/data/wilson-recovery.txt) covers direct matrix and Fourier calculations, noncommuting quaternion checks, solvable bridges, free-field quadratures and the Gaussian lattice reference. The numerics do not simulate the interacting Wilson law and cannot certify the analytic arguments.

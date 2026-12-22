@@ -1,8 +1,3 @@
-"""Free Maxwell control for the two successive Wilson stress readings.
-
-Use rational arithmetic for the six field-strength components and the
-closed form separately. Overall field normalization cancels in the ratio.
-"""
 from fractions import Fraction as Q
 from itertools import combinations, product
 from math import log

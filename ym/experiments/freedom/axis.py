@@ -1,6 +1,3 @@
-"""Colour-axis meter. In a box of R^D sites of the smoothed field, w = R^2 * lowest eigenvalue of the adjoint
-covariant Laplacian with free ends. w=0 exactly when the box carries a covariantly constant colour axis.
-Arguments: dimension L beta thermalization separation configurations seed R1 R2 ...  Needs clang, NumPy, SciPy."""
 import os,sys,subprocess,tempfile,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sla,itertools,json
 D,L,beta,nt,ns,nc,seed=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),*map(int,sys.argv[4:8]); Rs=list(map(int,sys.argv[8:]))
 N=L**D; st=[L**i for i in range(D)]
@@ -23,7 +20,6 @@ res={R:[] for R in Rs}; E={R:[] for R in Rs}; P0=[]; rng=np.random.default_rng(s
 for k in range(nc):
     for R in Rs:
         h=np.frombuffer(p.stdout.read(24)); U=np.frombuffer(p.stdout.read(16*N*D),dtype=np.float32).reshape(N,D,4)
-        # quaternion 1-Re gives action density; t^2<E> with E = (1/4)F^a F^a = 4*sum_p(1-Re) in these units
         t=R*R/32; E[R].append(4*h[2]*t*t); P0.append(h[1])
         nb=min(6 if R>6 else 10,(L//R)**D); o=[np.array(v)*R for v in itertools.product(range(L//R),repeat=D)]; rng.shuffle(o)
         res[R].append(np.mean([meter(U,R,v) for v in o[:nb]]))

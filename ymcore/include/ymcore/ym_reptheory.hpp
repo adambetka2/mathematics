@@ -7,8 +7,6 @@
 
 namespace ymcore {
 
-/* Hierarchical factored Wigner-6j^2 table for O(1)-overhead L1-cache contraction:
- * Groups nonzero tuples (j0,j1,j2,j3,j4,j5) by (j0,j1,j2) -> (j3,j4) -> (j5, w). */
 struct Wigner6jTable {
     int dm = 0;
     struct G012 { int j0, j1, j2; int beg34, end34; };
@@ -19,8 +17,7 @@ struct Wigner6jTable {
     std::vector<double>  w5;
     int64_t n_nz = 0;
 
-    // Flat CG[i][j][k] (1 if triangle & parity satisfied, 0 otherwise)
-    std::vector<double> cg; // [dm * dm * dm]
+    std::vector<double> cg;
 
     void build(int dmax, bool exact_gmp = true, bool abelianize = false);
 
@@ -46,7 +43,6 @@ struct Wigner6jTable {
         return tot;
     }
 
-    // Compute marginal vector M3[j3] = sum_{j0,j1,j2,j4,j5} w * e0*e1*e2*e4*e5 in ONE pass!
     inline void margin_e3(const double *e0, const double *e1, const double *e2,
                           const double *e4, const double *e5, double *M3_out) const noexcept {
         for (int j = 0; j < dm; ++j) M3_out[j] = 0.0;
@@ -66,7 +62,6 @@ struct Wigner6jTable {
         }
     }
 
-    // Compute marginal vector M0[j0] = sum_{j1..j5} w * e1*e2*e3*e4*e5 in ONE pass!
     inline void margin_e0(const double *e1, const double *e2,
                           const double *e3, const double *e4, const double *e5,
                           double *M0_out) const noexcept {
@@ -113,4 +108,4 @@ int section4_controls_impl(
     const double c_tup[3],
     ym_section4_res_t *res_out);
 
-} // namespace ymcore
+}

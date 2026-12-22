@@ -1,10 +1,3 @@
-"""Exact coefficient table for the ten adjoint fields.
-
-Use t and s=sqrt(r), normalizing the numerator by s^2. Each row has an
-address (mode, s-degree, t-degree). Its grade is twice the uniform exponent
-forced by its coefficient. The coordinate space consists of raw source
-moments against all monomials through total spatial degree four.
-"""
 import sympy as sp
 
 from projected_uniform import blocks, powers

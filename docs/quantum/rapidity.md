@@ -1,6 +1,6 @@
 # Measuring vacuum rigidity with spacelike displacements
 
-[Time blocks](refinement.md) · [Local spatial averages](spatial-average.md) · [Transverse stress test](../ym/bending/radius.md) · [Lean](../../quantum/lean/gromov/quantum/rapidity.lean) · [Checks](../../quantum/experiments/rapidity.py)
+[Time blocks](refinement.md) · [Local spatial averages](spatial_average.md) · [Transverse stress test](../ym/bending/radius.md) · [Lean](../../quantum/lean/Gromov/Quantum/Rapidity.lean) · [Checks](../../quantum/experiments/rapidity.py)
 
 **Continuum theorem conditional on the representation.** In a positive-energy relativistic theory, the quadratic loss in a Euclidean time block equals the average squared change under a family of spacelike translations of one fixed invariant length. We also obtain a test on **one ensemble of preparations**, at displacements of order the square root of the propagation time. It covers arbitrary spin and arbitrarily small spectral weights. The test does not require that a particular scalar operator couple to every low state.
 
@@ -30,7 +30,7 @@ $$
 $$
 This rational identity is `density` in Lean. On $p=\pm E\ne0$, $P_u$ equals $E e^u$ or $-E e^{-u}$, giving the same symmetrization by change of variables. At the origin it is identically zero. The cosine integral against the Cauchy density is $e^{-hE}$, obtained by closing the $e^{ihy}$ integral above the real axis at the pole $iE$. The joint spectral theorem now gives (1).
 
-In the language of the [vacuum calculation](vacuum-jet.md), the linear map $A_h x(u)=(e^{ihP_u}-I)x/\sqrt2$ into the weighted space of responses satisfies $A_h^*A_h=I-e^{-hH}$. On a unit tangent to the vacuum ray, half the averaged squared displacement is the coefficient of quadratic loss. For a state tangent orthogonal to the vacuum the displacement vanishes at the vacuum itself, while the tangent can move. A positive gap means the tangent response has a positive lower bound over **all** unit tangents. The [repair equivalence](../../quantum/lean/gromov/quantum/transfer.lean) then gives a bounded reduced inverse.
+In the language of the [vacuum calculation](vacuum_jet.md), the linear map $A_h x(u)=(e^{ihP_u}-I)x/\sqrt2$ into the weighted space of responses satisfies $A_h^*A_h=I-e^{-hH}$. On a unit tangent to the vacuum ray, half the averaged squared displacement is the coefficient of quadratic loss. For a state tangent orthogonal to the vacuum the displacement vanishes at the vacuum itself, while the tangent can move. A positive gap means the tangent response has a positive lower bound over **all** unit tangents. The [repair equivalence](../../quantum/lean/Gromov/Quantum/Transfer.lean) then gives a bounded reduced inverse.
 
 At a fixed $h$ the omitted right side of (1) beyond $|u|\le U$ is at most $8e^{-U}\|x\|^2/\pi$. Thus a positive lower bound on the full response is equivalent to some positive lower bound on a finite rapidity interval. For a bounded local preparation, the two translated insertions then stay in a bounded spacetime region. At $h\downarrow0$, however, a fixed finite interval contributes only $O_U(h^2)$ for $x$ in the domain of $H$. A nonzero limit after division by $h$ uses rapidities escaping to infinity. For example even a mode with $p=0$ has the Cauchy displacement law if $E>0$. This explains why replacing the integral by the single unboosted spatial derivative would lose the zero-momentum information.
 
@@ -63,7 +63,7 @@ $$
  \frac{\cos\theta}{\cos^2\theta+\tanh^2 v\sin^2\theta}
  \ \in\ [\cos\theta,1/\cos\theta].
 $$
-Apply positivity and integrate over the joint spectral measure of $\rho$. The kernel bounds are [formalized](../../quantum/lean/gromov/quantum/rapidity.lean). This proof shifts a scalar integral. It assumes no analytic continuation of the vector $B_u x_j$.
+Apply positivity and integrate over the joint spectral measure of $\rho$. The kernel bounds are [formalized](../../quantum/lean/Gromov/Quantum/Rapidity.lean). This proof shifts a scalar integral. It assumes no analytic continuation of the vector $B_u x_j$.
 
 ## 3. A square-root displacement gives the bottom of the full spectrum
 
@@ -78,7 +78,7 @@ $$
 $$
 A positive gap conversely gives this response eventually for every $\delta<1-e^{-hm}$. There is no prescribed spacing between the successful observations.
 
-Indeed (2) puts $C_n/D_n$ between $n/(n+1)$ and $(n+1)/n$ times $D_{n+1}/D_n$. The latter ratio increases by log convexity of positive moments and is at most $e^{-hm}$. If its limit were $q<e^{-hm}$ then $D_j\le q^j D_0$. Choose $q<r<e^{-hm}$. The projection onto $e^{-hH}\ge r$ in the centered sector has weight $b>0$. This gives $b r^j\le D_j$ for every $j$, a contradiction. [`Comparison.band`](../../quantum/lean/gromov/quantum/rapidity.lean) proves the subsequence conclusion directly for any such $b$, however small. The [expanded audit](../../quantum/lean/gromov/quantum/rapidity/statement_audit.lean) spells out the hypotheses.
+Indeed (2) puts $C_n/D_n$ between $n/(n+1)$ and $(n+1)/n$ times $D_{n+1}/D_n$. The latter ratio increases by log convexity of positive moments and is at most $e^{-hm}$. If its limit were $q<e^{-hm}$ then $D_j\le q^j D_0$. Choose $q<r<e^{-hm}$. The projection onto $e^{-hH}\ge r$ in the centered sector has weight $b>0$. This gives $b r^j\le D_j$ for every $j$, a contradiction. [`Comparison.band`](../../quantum/lean/Gromov/Quantum/Rapidity.lean) proves the subsequence conclusion directly for any such $b$, however small. The [expanded audit](../../quantum/lean/Gromov/Quantum/Rapidity/StatementAudit.lean) spells out the hypotheses.
 
 The factor $\sqrt{2n+1}$ serves a specific purpose. It increases the radial Euclidean separation from $nh$ to $(n+1)h$ **exactly**. For a spatial displacement fixed as $n$ grows, that increase would tend to zero. The earlier [transverse test](../ym/bending/radius.md) exploits the covariance of a particular stress component. Here the boost average supplies a comparable radial estimate for general Hilbert vectors. The price is the need to control a faithful ensemble. A measurement on one fixed noncyclic channel would give only that channel's threshold.
 

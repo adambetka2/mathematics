@@ -17,12 +17,9 @@
 
 namespace ymcore {
 
-/* ============================================================================
- * Bit-packed 7-edge canonical path key (128-bit big-endian lexicographic order)
- * ============================================================================ */
 struct Key128 {
-    uint64_t hi; // e0<<48 | e1<<32 | e2<<16 | e3
-    uint64_t lo; // e4<<32 | e5<<16 | e6
+    uint64_t hi;
+    uint64_t lo;
 
     bool operator==(const Key128 &o) const noexcept { return hi == o.hi && lo == o.lo; }
     bool operator<(const Key128 &o) const noexcept {
@@ -64,7 +61,6 @@ static inline void unpack6(const Key128 &k, uint16_t out[6]) {
     out[5] = static_cast<uint16_t>((k.lo >> 16) & 0xFFFFu);
 }
 
-// Fast open-addressed hash map Key128 -> int32_t (4M slots = 96 MB for 1.56M entries!)
 class FlatKeyMap {
 public:
     void build(const std::vector<Key128> &keys) {
@@ -105,9 +101,6 @@ private:
     std::vector<int32_t> vals_;
 };
 
-/* ============================================================================
- * Iterative Tarjan Strongly Connected Components (stack-safe for 1.56M nodes)
- * ============================================================================ */
 static void tarjan_scc(int32_t n, const std::vector<int32_t> &indptr,
                        const std::vector<int32_t> &indices,
                        std::vector<int32_t> &comp_out, int32_t &n_comps_out) {
@@ -164,17 +157,14 @@ static void tarjan_scc(int32_t n, const std::vector<int32_t> &indptr,
     n_comps_out = n_comps;
 }
 
-/* ============================================================================
- * Compile 8-wide N_0-coset block permutation tables for NEON vqtbl2q_u8
- * ============================================================================ */
 static void compile_coset_blocks(ym_symgraph_t *g) {
     const int nP = 2 * g->nG;
-    const int K = g->nG_half; // 192
+    const int K = g->nG_half;
     if (K != 192) {
         g->coset_blocks_valid = 0;
         return;
     }
-    const int nB = K / 8; // 24
+    const int nB = K / 8;
     g->blk_src.assign(static_cast<size_t>(nP) * nB, 0);
     g->blk_tbl_lo.assign(static_cast<size_t>(nP) * nB * 16, 0);
     g->blk_tbl_hi.assign(static_cast<size_t>(nP) * nB * 16, 0);
@@ -194,7 +184,7 @@ static void compile_coset_blocks(ym_symgraph_t *g) {
                     ok = false;
                     break;
                 }
-                int sub = src_c & 7; // 0..7 within the 32-byte (8-float) block
+                int sub = src_c & 7;
                 uint8_t *dst_tbl = (lane < 4) ? tlo : thi;
                 int l4 = lane & 3;
                 for (int byte = 0; byte < 4; ++byte) {
@@ -207,15 +197,11 @@ static void compile_coset_blocks(ym_symgraph_t *g) {
     g->coset_blocks_valid = ok ? 1 : 0;
 }
 
-/* ============================================================================
- * Build internal helper tables (lift_groups, ro_map, coset blocks) from core vectors
- * ============================================================================ */
 static void finalize_derived_helpers(ym_symgraph_t *g) {
     const int nE = g->nE;
     const int nG = g->nG;
     const int n_orb7 = g->n_orb7;
 
-    // 1. lift_groups grouped by (lift_gpre * 2 + e_par7)
     std::vector<std::vector<int32_t>> buckets(static_cast<size_t>(nG) * 2);
     for (int32_t i = 0; i < n_orb7; ++i) {
         int key = static_cast<int>(g->lift_gpre[i]) * 2 + static_cast<int>(g->e_par7[i]);
@@ -238,7 +224,6 @@ static void finalize_derived_helpers(ym_symgraph_t *g) {
         g->lift_groups.push_back(std::move(lg));
     }
 
-    // 2. ro_map[st_p][ej]
     std::vector<int8_t> ep_by_ec(g->n_uniq_ec);
     for (int k = 0; k < g->n_uniq_ec; ++k) ep_by_ec[k] = g->e_par[g->uniq_last_e[k]];
     for (int st_p = 0; st_p < 2; ++st_p) {
@@ -257,14 +242,10 @@ static void finalize_derived_helpers(ym_symgraph_t *g) {
         }
     }
 
-    // 3. Compile 8-wide coset SIMD tables
     compile_coset_blocks(g);
 }
 
-/* ============================================================================
- * Binary Cache Save / Load (versioned magic header)
- * ============================================================================ */
-static constexpr uint64_t YMG_MAGIC = 0x594D47344E4F3802ULL; // "YMG4NO8\x02"
+static constexpr uint64_t YMG_MAGIC = 0x594D47344E4F3802ULL;
 
 template <typename T>
 static bool write_vec(FILE *fp, const std::vector<T> &v) {
@@ -390,9 +371,6 @@ static bool load_cache(const std::string &path, ym_symgraph_t *g) {
     return ok;
 }
 
-/* ============================================================================
- * Main Builder: Hypercube [0, L-1]^4 B_4-Equivariant no-8-ALL Orbit Graph
- * ============================================================================ */
 ym_symgraph_t *symgraph_build_hypercube_no8_impl(
     int L, int mem_depth, const char *cache_dir, int reorder_bfs) {
     if (L < 3 || L > 6 || mem_depth != 7) return nullptr;
@@ -415,7 +393,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         out[0] = vi;
     };
 
-    // 1. Undirected links & plaquette adjacency (matches audit_certificate.py Section 1 link_id!)
     std::vector<int32_t> undir_id(static_cast<size_t>(nV) * 4, -1);
     int32_t n_undir = 0;
     for (int x0 = 0; x0 < L; ++x0)
@@ -459,7 +436,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         nb.erase(std::unique(nb.begin(), nb.end()), nb.end());
     }
 
-    // 2. Boundary faces & directed cl1_edges (exact same ordering as audit_certificate.py!)
     int bdirs[8][2];
     for (int mu = 0; mu < 4; ++mu) {
         bdirs[mu * 2 + 0][0] = mu; bdirs[mu * 2 + 0][1] = 0;
@@ -489,7 +465,7 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         if (ku == 2 && kv == 2) return 2;
         if (ku == 2 && kv == 3) return 3;
         if (ku == 3 && kv == 3) return 4;
-        return 5; // (3, 4)
+        return 5;
     };
 
     std::vector<std::vector<int32_t>> cl1_by_u(nV);
@@ -549,8 +525,7 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // 3. Build hyperoctahedral group B_4 (order 384)
-    struct GElem { std::array<int, 4> p; int f; }; // f is 4-bit mask (bit r = flips[r])
+    struct GElem { std::array<int, 4> p; int f; };
     std::vector<GElem> G_elems;
     G_elems.reserve(384);
     int G_id_map[24][16];
@@ -594,16 +569,15 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // Order G_p0 and G_p1 into 24 aligned 8-element left cosets of N_0 (normal subgroup!)
     const int n0_flips[8] = {0, 3, 5, 6, 9, 10, 12, 15};
     g->G_p0.resize(192);
     g->G_p1.resize(192);
     g->slot192.assign(384, -1);
     for (int pi = 0; pi < 24; ++pi) {
         int rep0 = G_id_map[pi][0];
-        int rep1 = G_id_map[pi][1]; // flip bit 0 -> odd parity
+        int rep1 = G_id_map[pi][1];
         for (int k = 0; k < 8; ++k) {
-            int nk = G_id_map[0][n0_flips[k]]; // (id, f_even[k])
+            int nk = G_id_map[0][n0_flips[k]];
             int g0 = g->mul_tab[rep0 * 384 + nk];
             int g1 = g->mul_tab[rep1 * 384 + nk];
             int slot = pi * 8 + k;
@@ -614,7 +588,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // Build perms_flat[768 * 192]
     g->perms_flat.resize(768 * 192);
     for (int h = 0; h < 384; ++h) {
         int16_t *p0 = g->perms_flat.data() + (2 * h) * 192;
@@ -625,7 +598,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // Build G_e[384 * nE]
     g->G_e.resize(static_cast<size_t>(384) * nE);
     for (int gi = 0; gi < 384; ++gi) {
         const auto &pe = G_elems[gi].p;
@@ -687,7 +659,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         g->e_stab_sz[k] = static_cast<double>(g->e_canon_gs[g->uniq_last_e[k]].size());
     }
 
-    // 4. Try binary cache!
     std::string cache_path;
     if (cache_dir && cache_dir[0] != '\0') {
         mkdir(cache_dir, 0755);
@@ -702,7 +673,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // Helper: fast pruned path canonizers
     const int16_t *Ge = g->G_e.data();
     auto canon_len = [&](const uint16_t *p, int len, uint16_t *out_best, int16_t &best_g) {
         best_g = -1;
@@ -748,7 +718,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         return pack7(out[0], out[1], out[2], out[3], out[4], out[5], out[6]);
     };
 
-    // Bitset helper for forbidden (vi, bid) nodes (n_bn <= 1024; for L=4 n_bn = 512 -> 8 uint64_t!)
     const int forb_words = (n_bn + 63) / 64;
     auto check_bit = [](const uint64_t *bits, int b) -> bool {
         return (bits[b >> 6] >> (b & 63)) & 1ULL;
@@ -757,7 +726,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         bits[b >> 6] |= (1ULL << (b & 63));
     };
 
-    // 5. Build paths5 (sequential — tiny, takes ~5 ms)
     std::vector<std::array<uint16_t, 5>> paths5_arr;
     {
         std::vector<std::vector<uint16_t>> cur;
@@ -815,9 +783,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
     FlatKeyMap st_id5;
     st_id5.build(p5_keys);
 
-    // Save compact sorted (key -> id) for init5 lookup (pack5 fits in 64+16 bits; pack as 5*12=60 bits!)
-    // For L <= 6, nE <= 10000 < 4096 (for L=4 nE=2304 < 4096; use 12 bits per edge if nE <= 4096 -> 60 bits!)
-    // Actually store a 64-bit hash/sorted pair? Better: store packed 60-bit key when nE <= 4096!
     {
         std::vector<std::pair<uint64_t, int32_t>> kv5(n_orb5);
         for (int32_t i = 0; i < n_orb5; ++i) {
@@ -835,7 +800,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // 6. Parallel paths5 -> paths6
     auto &pool = ThreadPool::instance();
     int nt = pool.num_threads();
     std::vector<Key128> paths6;
@@ -867,7 +831,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         paths6.erase(std::unique(paths6.begin(), paths6.end()), paths6.end());
     }
 
-    // 7. Parallel paths6 -> paths7
     std::vector<Key128> paths7;
     {
         std::vector<std::vector<Key128>> t_out(nt);
@@ -892,7 +855,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
             }
         });
         paths6.clear(); paths6.shrink_to_fit();
-        // Sort each thread's local vector in parallel, then merge!
         pool.parallel_for(nt, 1, [&](int, int64_t t0, int64_t t1) {
             for (int64_t t = t0; t < t1; ++t) {
                 auto &v = t_out[t];
@@ -914,7 +876,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
     FlatKeyMap st_id7;
     st_id7.build(paths7);
 
-    // 8. Parallel lift tables + 7-edge transition graph
     g->lift_oi5.resize(n_orb7);
     g->lift_gpre.resize(n_orb7);
     g->lift_srat.resize(n_orb7);
@@ -1000,9 +961,7 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // 9. Optional BFS cache-locality reordering of the n_orb7 orbits!
     if (g->reordered_bfs) {
-        // Build forward CSR briefly for BFS traversal
         std::vector<int32_t> fwd_ptr(n_orb7 + 1, 0);
         for (int64_t k = 0; k < nnz7; ++k) fwd_ptr[g->q_rows7[k] + 1]++;
         for (int32_t i = 0; i < n_orb7; ++i) fwd_ptr[i + 1] += fwd_ptr[i];
@@ -1035,7 +994,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
                 }
             }
         }
-        // Permute per-orbit arrays according to `order` (new_id -> old_id)
         auto perm_vec = [&](auto &vec) {
             auto tmp = vec;
             for (int32_t ni = 0; ni < n_orb7; ++ni) vec[ni] = tmp[order[ni]];
@@ -1057,7 +1015,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // 10. Strongly connected components (Tarjan on forward graph)
     {
         std::vector<int32_t> fwd_ptr(n_orb7 + 1, 0);
         for (int64_t k = 0; k < nnz7; ++k) fwd_ptr[g->q_rows7[k] + 1]++;
@@ -1105,7 +1062,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
         }
     }
 
-    // 11. Build transposed CSR sorted stably by dst (q_cols7) using counting sort O(nnz7)
     g->csr_indptr.assign(n_orb7 + 1, 0);
     for (int64_t k = 0; k < nnz7; ++k) g->csr_indptr[g->q_cols7[k] + 1]++;
     for (int32_t i = 0; i < n_orb7; ++i) g->csr_indptr[i + 1] += g->csr_indptr[i];
@@ -1134,9 +1090,6 @@ ym_symgraph_t *symgraph_build_hypercube_no8_impl(
     return g;
 }
 
-/* ============================================================================
- * Fast C++ init5 + Lift -> V_out (float32 with hardware directed cast) + active bitmask
- * ============================================================================ */
 int symgraph_init5_and_lift_f32(
     const ym_symgraph_t *g,
     int32_t ec_i, int32_t rmode,
@@ -1153,10 +1106,8 @@ int symgraph_init5_and_lift_f32(
     const double gfac = (rmode > 0) ? (1.0 + 1e-13) : (rmode < 0 ? (1.0 - 1e-13) : 1.0);
     const int16_t *Ge = g->G_e.data();
 
-    // V5[n_orb5 * 384] in float64 (~78 MB)
     std::vector<double> V5(static_cast<size_t>(n_orb5) * nG, 0.0);
 
-    // Lookup canonical 5-path -> oi5 via binary search in paths5_keys
     auto lookup_p5 = [&](const uint16_t p[5]) -> int32_t {
         uint64_t pk = (uint64_t(p[0]) << 48) | (uint64_t(p[1]) << 36) |
                       (uint64_t(p[2]) << 24) | (uint64_t(p[3]) << 12) | uint64_t(p[4]);
@@ -1229,7 +1180,6 @@ int symgraph_init5_and_lift_f32(
     };
     dfs5(dfs5, 1, 1.0);
 
-    // Track which oi5 rows are nonzero so lift skips 95%+ empty rows!
     std::vector<uint8_t> oi5_nz(n_orb5, 0);
     for (int32_t oi = 0; oi < n_orb5; ++oi) {
         const double *r = V5.data() + static_cast<size_t>(oi) * nG;
@@ -1242,14 +1192,12 @@ int symgraph_init5_and_lift_f32(
     const size_t n_words = (static_cast<size_t>(n_orb7) + 31) / 32;
     if (active_out) std::memset(active_out, 0, n_words * sizeof(uint32_t));
 
-    // Parallel sequential zero of V_out (10x faster than scattered per-row memset across lift_groups!)
     auto &pool = ThreadPool::instance();
     pool.parallel_for(static_cast<int64_t>(n_orb7), 8192, [&](int, int64_t r0, int64_t r1) {
         std::memset(V_out + static_cast<size_t>(r0) * 192u, 0,
                     static_cast<size_t>(r1 - r0) * 192u * sizeof(float));
     });
 
-    // Parallel lift across lift_groups (only touches nonzero oi5 rows, with hardware directed cast!)
     pool.parallel_for(static_cast<int64_t>(g->lift_groups.size()), 4, [&](int, int64_t b0, int64_t b1) {
         double tmp64[192];
         for (int64_t gi = b0; gi < b1; ++gi) {
@@ -1282,13 +1230,8 @@ int symgraph_init5_and_lift_f32(
     return 0;
 }
 
-/* ============================================================================
- * Fast Bitmask C++ Section-2G Short-Loop DFS (m = 4, 6, 8)
- * Exact mirror of audit_certificate.py lines 1556-1725, ~2000x faster!
- * ============================================================================ */
 
 static inline int sq4_tuple_idx(int a, int b, int c, int d) {
-    // Sort 4 ints in {3, 4, 5}
     int v[4] = {a, b, c, d};
     for (int i = 0; i < 4; ++i)
         for (int j = i + 1; j < 4; ++j)
@@ -1342,7 +1285,6 @@ int symgraph_short_loops_468_impl(
         return ((x0 * L + x1) * L + x2) * L + x3;
     };
 
-    // Precompute decoded 4D coordinates & L1 distances between vertices (256 x 256 -> 64 KB)
     std::vector<uint8_t> vx(nV * 4);
     for (int vi = 0; vi < nV; ++vi) {
         int t = vi;
@@ -1358,7 +1300,6 @@ int symgraph_short_loops_468_impl(
                std::abs(int(vx[a * 4 + 3]) - int(vx[b * 4 + 3]));
     };
 
-    // Fast O(1) undirected link adjacency bitmatrix (768 x 768 bits = 72 KB)
     const int nU = g->n_undir_links;
     const int u_words = (nU + 63) / 64;
     std::vector<uint64_t> adj_u_bits(static_cast<size_t>(nU) * u_words, 0);
@@ -1371,7 +1312,6 @@ int symgraph_short_loops_468_impl(
         return (adj_u_bits[static_cast<size_t>(a) * u_words + (b >> 6)] >> (b & 63)) & 1ULL;
     };
 
-    // Build transition lists tr[s] with (next_s, sw_m, sw_0)
     struct Tr { int32_t j; double sw_m; double sw_0; };
     std::vector<std::vector<Tr>> tr(nE);
     std::vector<std::vector<int32_t>> state_by_u(nV);
@@ -1395,12 +1335,10 @@ int symgraph_short_loops_468_impl(
         lam_raw[s] = lam_raw_6 ? lam_raw_6[s] : std::sqrt(std::max(0.0, lam12_s_k7[s]));
     }
 
-    // Exact bitmask port of best_indep_or_U3_bound_sq for m = 6 or 8
     auto best_indep_or_U3 = [&](const int32_t *lids, const int8_t *ss, int m) -> double {
         double p = 1.0;
         for (int i = 0; i < m; ++i) p *= lam12_s_k7[ss[i]];
         double best_sq = std::sqrt(p);
-        // Check duplicate lids
         for (int i = 0; i < m; ++i)
             for (int j = i + 1; j < m; ++j)
                 if (lids[i] == lids[j]) return best_sq;
@@ -1446,7 +1384,6 @@ int symgraph_short_loops_468_impl(
         return best_sq;
     };
 
-    // Exact bitmask port of exact_loop_ch_pair for m = 4, 6, 8
     auto exact_loop_ch = [&](const double *Fch, const double *sw_tab,
                              const int16_t *verts, const int8_t *bds, const int8_t *kvs,
                              int m, double &pa, double &pnr) {
@@ -1469,7 +1406,6 @@ int symgraph_short_loops_468_impl(
         int dc[8] = {0};
         for (int i = 0; i < m; ++i) {
             for (int j = i + 1; j < m; ++j) {
-                // Skip adjacent vertices on the cycle (i, j) in ce!
                 if (j == i + 1 || (i == 0 && j == m - 1)) continue;
                 if ((vb[i] & vb[j]) && l1_dist(verts[i], verts[j]) == 1) {
                     dc[i]++; dc[j]++;
@@ -1489,7 +1425,6 @@ int symgraph_short_loops_468_impl(
     const int vpts[4][4] = {{0, 0, 0, 0}, {1, 0, 0, 0}, {1, 1, 0, 0}, {1, 1, 1, 0}};
     const int nbs[4] = {4, 3, 2, 1};
 
-    // Build flat work list of (vt_idx, i0) pairs (~18 total) and run in parallel across P-cores!
     struct Task { int vt, i0, vpt_i, bA, bB, degA; int8_t kv0; int32_t s0; int16_t n2i_v[6]; };
     std::vector<Task> tasks;
     for (int vt = 0; vt < 4; ++vt) {
@@ -1690,7 +1625,6 @@ int symgraph_exact_cycles_dfs_impl(
         return ((x0 * L + x1) * L + x2) * L + x3;
     };
 
-    // Precompute decoded 4D coordinates & L1 distance table [nV x nV]
     std::vector<uint8_t> vx(static_cast<size_t>(nV) * 4);
     for (int vi = 0; vi < nV; ++vi) {
         int t = vi;
@@ -1710,7 +1644,6 @@ int symgraph_exact_cycles_dfs_impl(
         }
     }
 
-    // Compact bitmatrix of undirected link plaquette adjacency
     const int nU = g->n_undir_links;
     const int u_words = (nU + 63) / 64;
     std::vector<uint64_t> adj_u_bits(static_cast<size_t>(nU) * static_cast<size_t>(u_words), 0ULL);
@@ -1720,7 +1653,6 @@ int symgraph_exact_cycles_dfs_impl(
         }
     }
 
-    // Outward-rounded edge weights and CSR transition table
     std::vector<double> we_hi(nE), we_lo(nE);
     for (int i = 0; i < nE; ++i) {
         we_hi[i] = w_edge_hi[i] * (1.0 + 1e-13);
@@ -1885,4 +1817,4 @@ int symgraph_exact_cycles_dfs_impl(
     return 0;
 }
 
-} // namespace ymcore
+}

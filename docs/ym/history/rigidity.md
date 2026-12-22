@@ -1,6 +1,6 @@
 # Earlier quantum rigidity module descriptions
 
-These descriptions accompanied the original imports. Some conclusions require extra assumptions. Use the [current route guide](../quantum-rigidity.md) and check the theorem statements before using a result.
+These descriptions accompanied the original imports. Some conclusions require extra assumptions. Use the [current route guide](../quantum_rigidity.md) and check the theorem statements before using a result.
 
 1. `su_n_algebra`: First-principles construction of `su(N)` (`N ≥ 2`, specializing to
    `su(2)`, `su(3)`, `su(4)`) vs. Abelian `u(1)`, proving exact orthonormal completeness,
@@ -152,7 +152,7 @@ These descriptions accompanied the original imports. Some conclusions require ex
     strictly positive on explicit smooth 4D connections `ContDiff ℝ ∞ A` for every `g : Gauge`
     vs. identically `0` on `U(1)` and contained in every `Reference g` filtration, faithful
     fundamental `SU(2)` (`su2Fund_sized`) complex flow-shield endpoint into `Final.AtMass`,
-    and the unified 6-route master synthesis (`quantum_rigidity_master_problem`) targeting
+    and the unified 6-route master synthesis (`quantum_rigidity_problem`) targeting
     `YMMassGap.Final.Problem tables` and `ContinuumTarget.AllGroups tables` with zero hidden
     assumptions.
 24. `stripped_continuum_core`: Minimal ~5% IR-neutral continuum core stripping away all UV

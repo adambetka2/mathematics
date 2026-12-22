@@ -4,13 +4,13 @@
 
 **What limits iteration?** A strengthened estimate on every centered state rules out a surviving positive-time correlation for any scaling sequence confined to the original Wilson interval. This includes sequences approaching its upper endpoint. The finite-step theorem and this obstruction use the same infinite-volume Wilson construction.
 
-Start with [the matched step](../../ym/lean/ym_mass_gap/lattice/slab/result.lean), [the local discrepancy](../../ym/lean/ym_mass_gap/lattice/slab/sharp.lean), [the two-coupling comparison](../../ym/lean/ym_mass_gap/lattice/slab/two_couplings.lean), [the obstruction](../../ym/lean/ym_mass_gap/lattice/slab/moments.lean) and [the conditional continuum criterion](../../ym/lean/ym_mass_gap/lattice/slab/limit.lean). The declarations are in `YMMassGap.Slab`.
+Start with [the matched step](../../ym/lean/MassGap/Lattice/Slab/Result.lean), [the local discrepancy](../../ym/lean/MassGap/Lattice/Slab/Sharp.lean), [the two-coupling comparison](../../ym/lean/MassGap/Lattice/Slab/TwoCouplings.lean), [the obstruction](../../ym/lean/MassGap/Lattice/Slab/Moments.lean) and [the conditional continuum criterion](../../ym/lean/MassGap/Lattice/Slab/Limit.lean). The declarations are in `YMMassGap.Slab`.
 
 ## Setup and meaning of the scale change
 
-Use the repository's [Wilson measure](../../ym/lean/ym_mass_gap/lattice/wilson4_d.lean) with weight $\exp(\beta\sum_p P_p)$, where $P_p$ is the normalized fundamental trace. Space stays at fixed spacing. We assign a time step $a$ on one grid and $a/2$ on the other, so $n$ and $2n$ steps cover the same assigned interval $L=na$. Physical calibration beyond that identification would require additional estimates.
+Use the repository's [Wilson measure](../../ym/lean/MassGap/Lattice/Wilson4D.lean) with weight $\exp(\beta\sum_p P_p)$, where $P_p$ is the normalized fundamental trace. Space stays at fixed spacing. We assign a time step $a$ on one grid and $a/2$ on the other, so $n$ and $2n$ steps cover the same assigned interval $L=na$. Physical calibration beyond that identification would require additional estimates.
 
-The map $B$ keeps each spatial link at even time and replaces a temporal link by the ordered product of two fine links. [Block](../../ym/lean/ym_mass_gap/lattice/slab/block.lean) checks gauge covariance, time reflection, translation by two fine steps, and locality. A test supported in radius $R$ pulls back to radius at most $2R+1$. The induced expectation is $E_d^B F=E_d(F\circ B)$, with $E_d$ the infinite-volume Wilson expectation. [BlockedOS](../../ym/lean/ym_mass_gap/lattice/slab/blocked_os.lean) constructs its Osterwalder–Schrader system and identifies the connected correlations of **all** positive-time local gauge-invariant tests with the corresponding fine-grid correlations.
+The map $B$ keeps each spatial link at even time and replaces a temporal link by the ordered product of two fine links. [Block](../../ym/lean/MassGap/Lattice/Slab/Block.lean) checks gauge covariance, time reflection, translation by two fine steps, and locality. A test supported in radius $R$ pulls back to radius at most $2R+1$. The induced expectation is $E_d^B F=E_d(F\circ B)$, with $E_d$ the infinite-volume Wilson expectation. [BlockedOS](../../ym/lean/MassGap/Lattice/Slab/BlockedOS.lean) constructs its Osterwalder–Schrader system and identifies the connected correlations of **all** positive-time local gauge-invariant tests with the corresponding fine-grid correlations.
 
 The detector is the spatial $(0,1)$ plaquette $P$ at time zero. We center it separately under each measure, then divide by its own standard deviation. Its autocorrelation is
 
@@ -18,11 +18,11 @@ $$
 r_b(n)=\frac{E_b[P\,\tau_nP]-E_b[P]^2}{E_b[P^2]-E_b[P]^2}.
 $$
 
-The denominator is positive throughout $0<b<1/72$. [Plaquette](../../ym/lean/ym_mass_gap/lattice/slab/plaquette.lean) relates this formula to a unit vector in the reconstructed Hilbert space. [Continuity](../../ym/lean/ym_mass_gap/lattice/slab/continuity.lean) proves continuity in the coupling by uniform approximation with finite cubes on closed subintervals of this range.
+The denominator is positive throughout $0<b<1/72$. [Plaquette](../../ym/lean/MassGap/Lattice/Slab/Plaquette.lean) relates this formula to a unit vector in the reconstructed Hilbert space. [Continuity](../../ym/lean/MassGap/Lattice/Slab/Continuity.lean) proves continuity in the coupling by uniform approximation with finite cubes on closed subintervals of this range.
 
 ## The exact match and its limits
 
-Choose $0<c<\beta_*$, where $\beta_*$ is the explicit [one-step positivity threshold](../../ym/lean/ym_mass_gap/lattice/excitation/one_step.lean). For every integer $n\ge1$ and
+Choose $0<c<\beta_*$, where $\beta_*$ is the explicit [one-step positivity threshold](../../ym/lean/MassGap/Lattice/Excitation/OneStep.lean). For every integer $n\ge1$ and
 
 $$
 0<b\le\min\left\{c/2,\;\frac{(c^4/4096)^2}{18}\right\},
@@ -37,19 +37,19 @@ $$
 r_b(n)^2\le r_b(2n)\le(18b)^n r_b(n).
 $$
 
-The fine signal at $b$ is strictly smaller than the target. At $c$ the lower bound reaches it. [Step](../../ym/lean/ym_mass_gap/lattice/slab/step.lean) applies the intermediate value theorem. Any independently justified upper endpoint satisfying $r_b(n)\le r_c(2n)$ works in `tune`, without monotonicity.
+The fine signal at $b$ is strictly smaller than the target. At $c$ the lower bound reaches it. [Step](../../ym/lean/MassGap/Lattice/Slab/Step.lean) applies the intermediate value theorem. Any independently justified upper endpoint satisfying $r_b(n)\le r_c(2n)$ works in `tune`, without monotonicity.
 
-Write $r=r_b(n)$ and $Q=\max\{(18b)^n,(18d)^{2n}\}$. [Later](../../ym/lean/ym_mass_gap/lattice/slab/later.lean) controls subsequent samples for $k\ge0$,
+Write $r=r_b(n)$ and $Q=\max\{(18b)^n,(18d)^{2n}\}$. [Later](../../ym/lean/MassGap/Lattice/Slab/Later.lean) controls subsequent samples for $k\ge0$,
 
 $$
 |r_d(2(k+1)n)-r_b((k+1)n)|\le r(Q^k-r^k).
 $$
 
-The normalized squared residual after projecting $T^n\psi$ onto the original plaquette line is $r_b(2n)-r_b(n)^2$. [Projection](../../ym/lean/ym_mass_gap/lattice/slab/projection.lean) converts this into a comparison between the two Hilbert spaces, using an independent all-state estimate for the discarded directions. Matching one scalar does not determine the transfer operator.
+The normalized squared residual after projecting $T^n\psi$ onto the original plaquette line is $r_b(2n)-r_b(n)^2$. [Projection](../../ym/lean/MassGap/Lattice/Slab/Projection.lean) converts this into a comparison between the two Hilbert spaces, using an independent all-state estimate for the discarded directions. Matching one scalar does not determine the transfer operator.
 
 ## A sharp local error for the blocked field
 
-[Eliminate.sharp](../../ym/lean/ym_mass_gap/lattice/slab/sharp.lean) compares $E_d^B$ on a fixed region of coarse radius $R\ge1$ with a precise reference $S_{R,d}$. On a fine cube of radius $2R+3$ keep only spatial plaquettes at even times with coefficient $d$, integrate all links with the resulting Gibbs law, and apply the same map $B$. For $0<d\le1/1920000$,
+[Eliminate.sharp](../../ym/lean/MassGap/Lattice/Slab/Sharp.lean) compares $E_d^B$ on a fixed region of coarse radius $R\ge1$ with a precise reference $S_{R,d}$. On a fine cube of radius $2R+3$ keep only spatial plaquettes at even times with coefficient $d$, integrate all links with the resulting Gibbs law, and apply the same map $B$. For $0<d\le1/1920000$,
 
 $$
 \frac{d^2}{32}\le
@@ -67,13 +67,13 @@ $$
 
 The upper constant grows with $R$. The estimate applies uniformly to every test at fixed support, including tests without gauge symmetry. A growing physical smearing region in lattice units needs separate control.
 
-* [Removal](../../ym/lean/ym_mass_gap/lattice/slab/removal.lean) and [Hidden](../../ym/lean/ym_mass_gap/lattice/slab/hidden.lean) prove a bound of $80d^2$ per removed hidden link. The retained field is invariant under the center flip at that link. The linear contribution of the incident faces cancels. Iteration allows overlapping neighborhoods and arbitrary face coefficients bounded by $d$.
-* [LocalLaw](../../ym/lean/ym_mass_gap/lattice/slab/local_law.lean) identifies the surviving faces and adds the error of restricting the infinite-volume measure to the comparison cube.
-* The temporal plaquette has zero mean under the slice reference. Under blocking it becomes a $1\times2$ rectangle. Only the two orders of the two faces tiling that rectangle contribute to the quadratic coefficient. [Cover](../../ym/lean/ym_mass_gap/lattice/slab/cover.lean) proves the cancellation, [Join](../../ym/lean/ym_mass_gap/lattice/slab/join.lean) evaluates the two Haar integrals and [Series](../../ym/lean/ym_mass_gap/lattice/slab/series.lean) sums the contributions. The remainder depends on at most thirty nearby faces. This supplies the lower test.
+* [Removal](../../ym/lean/MassGap/Lattice/Slab/Removal.lean) and [Hidden](../../ym/lean/MassGap/Lattice/Slab/Hidden.lean) prove a bound of $80d^2$ per removed hidden link. The retained field is invariant under the center flip at that link. The linear contribution of the incident faces cancels. Iteration allows overlapping neighborhoods and arbitrary face coefficients bounded by $d$.
+* [LocalLaw](../../ym/lean/MassGap/Lattice/Slab/LocalLaw.lean) identifies the surviving faces and adds the error of restricting the infinite-volume measure to the comparison cube.
+* The temporal plaquette has zero mean under the slice reference. Under blocking it becomes a $1\times2$ rectangle. Only the two orders of the two faces tiling that rectangle contribute to the quadratic coefficient. [Cover](../../ym/lean/MassGap/Lattice/Slab/Cover.lean) proves the cancellation, [Join](../../ym/lean/MassGap/Lattice/Slab/Join.lean) evaluates the two Haar integrals and [Series](../../ym/lean/MassGap/Lattice/Slab/Series.lean) sums the contributions. The remainder depends on at most thirty nearby faces. This supplies the lower test.
 
 ## Why two couplings appear
 
-Write $P_s=P$ and $P_t$ for the $(0,3)$ temporal plaquette. For $0<d\le1/120$ the [infinite-volume estimates](../../ym/lean/ym_mass_gap/lattice/slab/flow.lean) give
+Write $P_s=P$ and $P_t$ for the $(0,3)$ temporal plaquette. For $0<d\le1/120$ the [infinite-volume estimates](../../ym/lean/MassGap/Lattice/Slab/Flow.lean) give
 
 $$
 |E_d^B P_s-d/4|\le256d^2,\qquad
@@ -82,25 +82,25 @@ $$
 
 For any $0<b,d\le1/8192$, at least one of the two means under the isotropic infinite-volume Wilson law at $b$ differs from its blocked target by at least $\max(b,d)/16$. This applies even to the coupling that matched the normalized time signal exactly.
 
-A concrete trial action assigns $s=d$ to spatial plaquettes and $t=d^2/4$ to temporal plaquettes. [Trial](../../ym/lean/ym_mass_gap/lattice/slab/trial.lean) uses every active face of an ordinary finite cube. [Fit.two_couplings](../../ym/lean/ym_mass_gap/lattice/slab/two_couplings.lean) bounds the two errors relative to $E_d^B$ by $512d^2$ and $60001d^3$, respectively, for every cube radius $K\ge1$ and $0<d\le1/120$. For $d\le1/16384$ its **maximum absolute error** is strictly smaller than for any infinite isotropic fit with $0<b\le1/8192$.
+A concrete trial action assigns $s=d$ to spatial plaquettes and $t=d^2/4$ to temporal plaquettes. [Trial](../../ym/lean/MassGap/Lattice/Slab/Trial.lean) uses every active face of an ordinary finite cube. [Fit.two_couplings](../../ym/lean/MassGap/Lattice/Slab/TwoCouplings.lean) bounds the two errors relative to $E_d^B$ by $512d^2$ and $60001d^3$, respectively, for every cube radius $K\ge1$ and $0<d\le1/120$. For $d\le1/16384$ its **maximum absolute error** is strictly smaller than for any infinite isotropic fit with $0<b\le1/8192$.
 
 This trial addresses two means. Its infinite-volume limit, its normalized dynamical correlation, and the remaining effective interactions are separate questions. The earlier uniform bound over all local tests concerns the **spatial slice reference**.
 
 ## What happens across scales
 
-[Tilt](../../ym/lean/ym_mass_gap/lattice/slab/tilt.lean) improves the single-link estimate by controlling both directions of a density tilt. [Sweep](../../ym/lean/ym_mass_gap/lattice/slab/sweep.lean) and [Decay](../../ym/lean/ym_mass_gap/lattice/slab/decay.lean) adapt the original Wilson comparison argument. The finite periodic covariance bound applies for $0<\beta<1/18$. We use the existing infinite-volume construction only for $0<\beta<1/72$. There the all-state bound improves from $72\beta$ to $18\beta$ per step,
+[Tilt](../../ym/lean/MassGap/Lattice/Slab/Tilt.lean) improves the single-link estimate by controlling both directions of a density tilt. [Sweep](../../ym/lean/MassGap/Lattice/Slab/Sweep.lean) and [Decay](../../ym/lean/MassGap/Lattice/Slab/Decay.lean) adapt the original Wilson comparison argument. The finite periodic covariance bound applies for $0<\beta<1/18$. We use the existing infinite-volume construction only for $0<\beta<1/72$. There the all-state bound improves from $72\beta$ to $18\beta$ per step,
 
 $$
 \|T_\beta^m v\|\le(18\beta)^m\|v\|,\qquad v\perp\Omega.
 $$
 
-The certified lattice decay exponent improves by $\log4$. Since $18\beta<1/4$ throughout this interval, centered states of bounded norm lose all signal at a fixed positive time as $a\to0$. [no_survival](../../ym/lean/ym_mass_gap/lattice/slab/moments.lean) gives the result for every approximating sequence in that interval under [Survival.Scaling](../../ym/lean/ym_mass_gap/lattice/survival.lean), including convergence at time zero and vacuum preservation. It rules out a positive-time centered state in the proposed limit even if the coupling approaches $1/72$. This is an obstruction within this family of measures and assumptions.
+The certified lattice decay exponent improves by $\log4$. Since $18\beta<1/4$ throughout this interval, centered states of bounded norm lose all signal at a fixed positive time as $a\to0$. [no_survival](../../ym/lean/MassGap/Lattice/Slab/Moments.lean) gives the result for every approximating sequence in that interval under [Survival.Scaling](../../ym/lean/MassGap/Lattice/Survival.lean), including convergence at time zero and vacuum preservation. It rules out a positive-time centered state in the proposed limit even if the coupling approaches $1/72$. This is an obstruction within this family of measures and assumptions.
 
-[Chain](../../ym/lean/ym_mass_gap/lattice/slab/chain.lean) proves that for every finite depth $N$ one may choose a positive starting coupling and match through $N$ time doublings. The common response satisfies $r\le4^{-2^N}$. Thus the seed can depend on $N$. For approximate matching the cumulative absolute drift is at least $r_0-4^{-2^N}$ if the final grid lies in the interval.
+[Chain](../../ym/lean/MassGap/Lattice/Slab/Chain.lean) proves that for every finite depth $N$ one may choose a positive starting coupling and match through $N$ time doublings. The common response satisfies $r\le4^{-2^N}$. Thus the seed can depend on $N$. For approximate matching the cumulative absolute drift is at least $r_0-4^{-2^N}$ if the final grid lies in the interval.
 
 ## A conditional test for a different trajectory
 
-[Split](../../ym/lean/ym_mass_gap/lattice/slab/split_result.lean) and [Limit](../../ym/lean/ym_mass_gap/lattice/slab/limit.lean) separate the two estimates needed for a sequence of actual OS systems. The target continuum OS system and convergence of its correlations are inputs. Take an aligned time $n_j a_j=L>0$.
+[Split](../../ym/lean/MassGap/Lattice/Slab/SplitResult.lean) and [Limit](../../ym/lean/MassGap/Lattice/Slab/Limit.lean) separate the two estimates needed for a sequence of actual OS systems. The target continuum OS system and convergence of its correlations are inputs. Take an aligned time $n_j a_j=L>0$.
 
 1. Begin with a centered Rayleigh bound $q$ on the first slab. Decompose each finer state orthogonally into a represented part and a discarded part. Compare the represented part to an equal-norm coarse state with error $e_j$, bound the discarded part by $\rho_j\le q-s_j$ with $s_j>0$, and bound the mixed matrix element by $\eta_j$ times the two norms. Completing a square costs $e_j+\eta_j^2/s_j$. If the running total including $q$ stays below some $Q<1$ with $Q>0$, the continuum semigroup satisfies the exponential bound with rate $-\log Q/L$.
 2. Keep a positive reserve in one **unnormalized** centered covariance at $L$ after summing the allowed losses. This yields a positive-time state in the limit. The covariance must use the same embeddings as the assumed scaling limit.
@@ -112,8 +112,8 @@ The concrete one-step comparison represents only the plaquette line and uses a s
 From the math directory with its pinned Lean toolchain and dependencies available, run
 
 ```sh
-lake build +ym_mass_gap.lattice.slab
+lake build +MassGap.Lattice.Slab
 ./verify.sh slab
 ```
 
-[StatementAudit](../../ym/lean/ym_mass_gap/lattice/slab/statement_audit.lean) unfolds the observables, reference action, trial action and selected conclusions. [Audit](../../ym/lean/ym_mass_gap/lattice/slab/audit.lean) covers every named theorem and lemma in this module. The verification script checks the axiom lists and replays the exported dependencies with four kernels.
+[StatementAudit](../../ym/lean/MassGap/Lattice/Slab/StatementAudit.lean) unfolds the observables, reference action, trial action and selected conclusions. [Audit](../../ym/lean/MassGap/Lattice/Slab/Audit.lean) covers every named theorem and lemma in this module. The verification script checks the axiom lists and replays the exported dependencies with four kernels.

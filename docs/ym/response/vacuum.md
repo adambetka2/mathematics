@@ -1,6 +1,6 @@
 # What the vacuum contributes
 
-[Overview](../response.md) · [Prediction](quantum.md) · [Numerical test](controls.md) · [Four dimensions](four-dimensions.md)
+[Overview](../response.md) · [Prediction](quantum.md) · [Numerical test](controls.md) · [Four dimensions](four_dimensions.md)
 
 ## A regulated quantum problem
 
@@ -110,4 +110,4 @@ $$
 
 The second coefficient is strictly positive by full support. For large $k$ at least one reading has positive signed integral. Centering and normalizing preserve its sign. The cutoff is $C^3$ and can be approximated in $C^1$ by smooth scalar cutoffs, preserving a strict inequality and gauge invariance. Choosing both values of $s$ proves the claim about $\mathcal V$. These readings may oscillate rapidly. The argument does not say which sign occurs in a low-energy mode.
 
-[Lean checks the extremum and integral arguments](../../../ym/lean/ym_mass_gap/response/signs.lean) with the two path derivatives and continuous tensor entries as inputs. [The exchange module](../../../ym/lean/ym_mass_gap/response/vacuum.lean) checks the group identities, scalar derivative algebra, free cancellation and limiting subtraction. The geometric identifications, weighted Bochner formula and compact heat expansion above are paper arguments.
+[Lean checks the extremum and integral arguments](../../../ym/lean/MassGap/Response/Signs.lean) with the two path derivatives and continuous tensor entries as inputs. [The exchange module](../../../ym/lean/MassGap/Response/Vacuum.lean) checks the group identities, scalar derivative algebra, free cancellation and limiting subtraction. The geometric identifications, weighted Bochner formula and compact heat expansion above are paper arguments.

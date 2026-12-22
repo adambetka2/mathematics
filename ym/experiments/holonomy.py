@@ -1,8 +1,3 @@
-"""Direct checks of four-link twists with 2x2 matrices and winding ranks over F2.
-
-Run with Python 3 and NumPy. No sampling of the Wilson probability distribution.
-"""
-
 from itertools import combinations, product
 from math import sqrt
 
@@ -65,7 +60,6 @@ def loops(field, faces):
 
 
 def rotate(field, edges, r):
-    # Work in the oriented cyclic order. Transport r by the original prefix.
     out = field.copy()
     prefix = I
     for i, e in enumerate(edges):

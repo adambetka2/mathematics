@@ -1,4 +1,3 @@
-"""Independent finite transfer checks for ThermalResponse.md. Run from math."""
 from fractions import Fraction as Q
 from math import exp, log, sqrt
 
@@ -14,7 +13,6 @@ def tests():
     print("Sufficient per-step covariance bound", Q(1, 3025))
     print("Physical energy constant", log(27/7))
     print("Local mean coefficient", 1/(3025*36*3**6))
-    # Exact upper bound for the full four-dimensional Wilson check on [0,1/36].
     T = 160
     bound = Q(36*3**6*16*T**8, 36**2 * 2**(T//2-1))
     assert bound < Q(1, 3025)
@@ -23,7 +21,6 @@ def tests():
 
 
 def face_weight(x, beta, mean):
-    """Solve the single-face divergence equation by integrating from the nearer tail."""
     from scipy.integrate import quad
 
     left = x <= mean
@@ -38,7 +35,6 @@ def face_weight(x, beta, mean):
 
 
 def check_faces():
-    """One link, conditional on five other staples with an arbitrary resultant."""
     x, w = roots_chebyu(160)
     c, a = np.polynomial.legendre.leggauss(100)
     X = x[:, None]
@@ -62,15 +58,12 @@ def check_faces():
 
 
 def response(t, kernel, derivative):
-    """Trace calculation of the three connected two-insertion functions.
-    Compare with a separately formed Gram matrix and eigenvalue derivatives.
-    """
     assert t % 8 == 0 and t >= 8
     d = t//8
     lam, V = np.linalg.eigh(kernel)
     assert lam.min() > -1e-12*lam.max() and lam[-2] < lam[-1]
     T = kernel/lam[-1]
-    A = derivative/lam[-1]  # divide both by the same constant at the test point
+    A = derivative/lam[-1]
     power = lambda n: np.linalg.matrix_power(T, n)
     Z = np.trace(power(t))
     mu = np.trace(A @ power(t-1))/Z
@@ -89,7 +82,6 @@ def response(t, kernel, derivative):
     U = V.T @ A @ V
     U = (U+U.T)/2
     a = np.diag(U).copy()
-    # Compute the tiny centered vacuum contribution through the excited sum.
     excess = np.sum(r[:-1]**(t-1)*(a[:-1]-a[-1]*r[:-1]))/np.sum(r**t)
     U -= np.diag((a[-1]+excess)*r)
     U[-1, -1] = -excess
@@ -108,7 +100,6 @@ def response(t, kernel, derivative):
     assert diag <= gram + 1e-14 and gram <= c0 + 1e-11
 
     w = sqrt(np.sum(r[:-1]**t)/np.sum(r**t))
-    # Sum over the excited part to avoid the difference of two near-unit numbers.
     dlog = t*excess
     slope = (1-w*w)*dlog/(2*w)
     assert 4*slope**2 <= t*t*diag + 1e-12
@@ -116,7 +107,6 @@ def response(t, kernel, derivative):
 
 
 def two_levels(turn, rate):
-    """Keep the top eigenvalue fixed, independently varying basis and ratio."""
     r = .7
     angle = .33
     c, s = np.cos(angle), np.sin(angle)
@@ -127,7 +117,6 @@ def two_levels(turn, rate):
 
 
 def square(beta, n):
-    """One open spatial SU(2) square, periodic time. Character Galerkin transfer."""
     x, weights = roots_chebyu(3*n)
     U = np.empty((n, len(x)))
     U[0] = 1.
@@ -136,7 +125,6 @@ def square(beta, n):
         U[i] = 2*x*U[i-1]-U[i-2]
     b = 2*weights/np.pi*np.exp(beta*(x-1)/2)
     F, G = (U*b) @ U.T, (U*(b*(x-1)/2)) @ U.T
-    # Four independent temporal link convolutions. Scalar factors cancel.
     j = np.arange(1, n+1)
     I = ive(j, beta)
     Ip = (ive(j-1, beta)+ive(j+1, beta))/2

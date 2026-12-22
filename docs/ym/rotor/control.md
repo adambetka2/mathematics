@@ -1,6 +1,6 @@
 # Can the rotor succeed while a singlet freezes?
 
-[Mechanism](../self-rotor.md) · [Heat bound](excursions.md) · [Lean comparison](../../../ym/lean/ym_mass_gap/self_rotor/control.lean) · [Independent check](../../../ym/experiments/self-rotor/square.py) · [Output](../../../ym/data/self-rotor/square.txt)
+[Mechanism](../self_rotor.md) · [Heat bound](excursions.md) · [Lean comparison](../../../ym/lean/MassGap/SelfRotor/Control.lean) · [Independent check](../../../ym/experiments/self_rotor/square.py) · [Output](../../../ym/data/self-rotor/square.txt)
 
 **Yes, in a nearby gauge Hamiltonian.** This control changes the spatial potential while keeping the radius-two $SU(2)$ links, electric Laplacian and the full gauge-invariant Hilbert space. It is not a counterexample to the four-dimensional Yang–Mills conjecture.
 
@@ -44,7 +44,7 @@ $$
 \qquad \operatorname{Var}_{\Psi^2} f\le4 e^{2C-G/4}.
 $$
 
-The same **unnormalized** sign becomes constant. In fact [the normalized estimate](rare.md) excludes low spectral weight even after dividing this centered sign by its standard deviation. A collective reading supported on many faces remains a separate problem. The [small-cube calculation](../bending/patch-cost.md) and [balanced-sign test](../bending/balanced-signs.md) give complementary restrictions. In particular our sign is not a viable source of a nonzero, bounded physical signal in Wilson theory.
+The same **unnormalized** sign becomes constant. In fact [the normalized estimate](rare.md) excludes low spectral weight even after dividing this centered sign by its standard deviation. A collective reading supported on many faces remains a separate problem. The [small-cube calculation](../bending/patch_cost.md) and [balanced-sign test](../bending/balanced_signs.md) give complementary restrictions. In particular our sign is not a viable source of a nonzero, bounded physical signal in Wilson theory.
 
 ## Check with a square
 

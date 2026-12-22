@@ -1,9 +1,3 @@
-"""Compact divergence trial for a conserved Gaussian improvement tensor in 4D.
-
-The spatial kernel is the first derivative of a compact radial polynomial.
-All measured quantities are continuum Gaussian integrals, not Wilson data.
-The exponentials common to the numerator and denominator are removed.
-"""
 from math import exp, pi, sqrt, log
 from scipy.integrate import quad
 from scipy.special import spherical_jn
@@ -14,14 +8,12 @@ def integral(f, end):
 
 
 def smooth_ball(q, radius):
-    """Fourier transform of (1 - |x|^2/radius^2)_+^3 on R^3."""
     z = q * radius
     return 4 * pi * radius**3 * (48 / 945 if z == 0 else
                                  48 * spherical_jn(4, z) / z**4)
 
 
 def shape(radius):
-    # g = d_1 f, and integral |grad g|^2 = integral |Laplacian f|^2 / 3.
     g2 = 48 * pi * radius * integral(lambda r: r**4 * (1-r*r)**4, 1)
     dg2 = 4*pi/(3*radius) * integral(
         lambda r: r**2 * (-18 + 60*r*r - 42*r**4)**2, 1)
@@ -29,16 +21,12 @@ def shape(radius):
 
 
 def w_avg(p):
-    # Angular mean of |exp(ip_1/2)-exp(-ip_1/2)|^2.
     if p < .03:
         return p*p*(1/3 - p*p*(1/60 - p*p*(1/2520 - p*p/181440)))
     return 2 * (1 - spherical_jn(0, p))
 
 
 def measurement(t, mass, radius=2., cutoff=90.):
-    """Return exp(mt) B, squared fraction, and its time-odd upper limit."""
-    # The radial variable x is t*(sqrt(m^2+p^2)-m), so there is no
-    # large-time subtraction and no need to resolve a shrinking peak.
     def p(x):
         return sqrt(x/t * (2*mass + x/t))
 
@@ -50,7 +38,6 @@ def measurement(t, mass, radius=2., cutoff=90.):
         return (exp(-x/2) * t * (mass+x/t) * r**4 * spherical_jn(1, r/2)
                 * smooth_ball(sqrt(t)*r, radius) / pi**2)
 
-    # Rescale integrals before quadrature to keep absolute error meaningful.
     bscale = t**(4.5 if mass else 8)
     nscale = t**(1.5 if mass else 5)
     b = integral(lambda x: signal(x)*bscale, cutoff) / bscale
@@ -67,8 +54,6 @@ def measurement(t, mass, radius=2., cutoff=90.):
 
 
 def massive_limit(mass, radius=2.):
-    # Independently integrate in scaled physical space. At late times the
-    # Poisson kernel tends to (mass/pi)^(3/2) exp(-mass |u|^2), u=x/sqrt(t).
     g2, _ = shape(radius)
     def integrand(r):
         return (r**4 * (1-(r/radius)**2)**2 *
@@ -79,11 +64,6 @@ def massive_limit(mass, radius=2.):
 
 
 def packed(t, mass, radius=2.):
-    """Translation-averaged squared response for disjoint fixed balls.
-
-    Compare f to its spatial derivative on the same packing. Spin axes are
-    aligned with the difference in the measured stress. No growing radius.
-    """
     f0 = smooth_ball(0, radius)
     f2 = 4*pi*radius**3 * integral(lambda u: u*u*(1-u*u)**6, 1)
     g2, dg2 = shape(radius)
@@ -99,7 +79,6 @@ def packed(t, mass, radius=2.):
             return value
         value *= 2*(mass+x/t)*smooth_ball(p, radius)**2
         if order == 2:
-            # Angular average of u^2 w(pu) divided by that of w(pu).
             value *= p*p * (1/3 + 4*spherical_jn(2, p)/(3*w_avg(p)) if p else 3/5)
         return value
 

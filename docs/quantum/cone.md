@@ -1,6 +1,6 @@
 # Uniform local correction of spatial differences
 
-[Refinement](refinement.md) · [Lean imports](../../quantum/lean/gromov/quantum/lattice_cone.lean) · [Statements](../../quantum/lean/gromov/quantum/lattice_cone/statement_audit.lean) · [Checks](../../quantum/experiments/cone.py)
+[Refinement](refinement.md) · [Lean imports](../../quantum/lean/Gromov/Quantum/LatticeCone.lean) · [Statements](../../quantum/lean/Gromov/Quantum/LatticeCone/StatementAudit.lean) · [Checks](../../quantum/experiments/cone.py)
 
 The obstruction in the [two-mode test](refinement.md#why-a-successful-microscopic-correction-can-miss-the-gap) is a tiny slow component that dominates after time propagation. The estimate below applies to **any physical vector**, including a vector normalized after arbitrarily long propagation. It controls spatial differences along one chosen axis. The low-momentum part that is almost unchanged by such differences remains the main problem.
 
@@ -15,7 +15,7 @@ $$
 $$
 Neither the support nor the ordinary path variance enters. Two consequences give local corrections in different senses.
 
-* If $\|x-Sx\|^2\ge d\|x\|^2$, the approximate solution $y=x$ for $I-T^{s+2}$ has squared relative residual at most $1-(d-8/(s+1))/4$. This follows from the parallelogram law and contraction on $x+Sx$. For $d=2,\ s=7$ the factor is $3/4$. The same label suffices, without any added support. See [`Tilt.repair`](../../quantum/lean/gromov/quantum/propagation.lean).
+* If $\|x-Sx\|^2\ge d\|x\|^2$, the approximate solution $y=x$ for $I-T^{s+2}$ has squared relative residual at most $1-(d-8/(s+1))/4$. This follows from the parallelogram law and contraction on $x+Sx$. For $d=2,\ s=7$ the factor is $3/4$. The same label suffices, without any added support. See [`Tilt.repair`](../../quantum/lean/Gromov/Quantum/Propagation.lean).
 * For a prescribed spatial difference $f=(I-S)z$, however small, take
   $$
     y_N=\sum_{j=0}^{N-1}T^j(I-S)z.
@@ -27,7 +27,7 @@ Neither the support nor the ordinary path variance enters. Two consequences give
   $$
   The bounds are relative to the **primitive** $z$. If it is a local gauge-invariant word, the correction uses just two spatial translates and $N$ time translates. If $aL$ is bounded in physical units, a fixed tolerance in units of $\|z\|$ requires only a fixed physical slab. The exact limiting inverse on these differences is bounded in the same units, but need not be local.
 
-The result holds for the isotropic four-dimensional Wilson action at all $\beta\ge0$. Use Haar probability and the normalized real trace in a fixed finite-dimensional unitary representation of a compact matrix group. The construction below needs only one time-space plane. For a faithful representation the [oscillating source argument](slab-angle.md#2-consequence-for-all-spatial-axes) and [mirror comparison](spatial-average.md) give the estimate simultaneously along all three axes in every translation-invariant Gibbs state. At $\beta=0$ permutation symmetry follows directly from product Haar.
+The result holds for the isotropic four-dimensional Wilson action at all $\beta\ge0$. Use Haar probability and the normalized real trace in a fixed finite-dimensional unitary representation of a compact matrix group. The construction below needs only one time-space plane. For a faithful representation the [oscillating source argument](slab_angle.md#2-consequence-for-all-spatial-axes) and [mirror comparison](spatial_average.md) give the estimate simultaneously along all three axes in every translation-invariant Gibbs state. At $\beta=0$ permutation symmetry follows directly from product Haar.
 
 ## 2. Selecting a state with two mirrors
 
@@ -43,7 +43,7 @@ $$
  =4\frac{\mathbf1_{z=0}-\Pr(X_{N+1}=z)}{G_N(0)},\qquad
  \|\Delta h_N\|_1\le 8/G_N(0). \tag{3}
 $$
-Because $h_N(0)=1$ and the neighboring defects from one are nonnegative, the vanishing Laplacian propagates convergence across any fixed number of steps. These assertions are [checked in Lean](../../quantum/lean/gromov/quantum/green.lean).
+Because $h_N(0)=1$ and the neighboring defects from one are nonnegative, the vanishing Laplacian propagates convergence across any fixed number of steps. These assertions are [checked in Lean](../../quantum/lean/Gromov/Quantum/Green.lean).
 
 Extend $h_N$ to the half-grid of projected plaquette centers by bilinear interpolation. This preserves the planar symmetries and commutes with integer translation. On each fixed offset class the $\ell^1$ estimate (3) still holds by averaging. Weight a plaquette $p$ with projected center $z_p$ and normalized real trace $P_p$ by $\exp(\beta h_N(z_p)P_p)$. Only finitely many faces have nonzero coefficient. Outside take independent Haar links. Call the law $\mu$ and denote by $\mu_d$ its translate by one planar step, using the convention that the translated profile is $h_N(z+d)$.
 
@@ -55,7 +55,7 @@ The expectations here are the **same in all four directions**. Use $1-e^u\le-u$,
 $$
   \sum_d\|v-w_d\|^2\le48\beta M^2/G_N(0). \tag{4}
 $$
-Equivalently, move the interpolation onto the face coefficients. At any planar vertex the sum of absolute coefficients is at most $6\beta M^2$. This gives exactly the input to [`Green.hellinger_bound`](../../quantum/lean/gromov/quantum/green.lean). Taking the absolute value on every first difference would lose the cancellation.
+Equivalently, move the interpolation onto the face coefficients. At any planar vertex the sum of absolute coefficients is at most $6\beta M^2$. This gives exactly the input to [`Green.hellinger_bound`](../../quantum/lean/Gromov/Quantum/Green.lean). Taking the absolute value on every first difference would lose the cancellation.
 
 Choose $M\to\infty$ and $N$ with $M^2/G_N(0)\to0$ at fixed $\beta$. Equivalently take $N\to\infty$ first at each $M$, then $M\to\infty$. Compactness on each finite set and diagonal extraction give a local limit. The limit is a Gibbs state for the homogeneous Wilson action, since every finite conditional kernel depends continuously on finitely many links and those couplings tend to $\beta$. Transverse translation invariance holds already. Equation (4) and Cauchy–Schwarz give invariance under the two remaining generators. This is a state selection, with no assertion about every Gibbs state or the order of limits in a continuum construction.
 
@@ -90,11 +90,11 @@ $$
 $$
 Indeed the decreases of $\langle u,V^i u\rangle$ are nonnegative and decreasing. The first $s+1$ pay for the last one $s+1$ times. The operator is positive, so this bounds the norm. Thus every pure $k$th difference in either direction of the grid is bounded by $M_F/(s+1)^k$ with $M_F=\max(\mathbb E|F|^2,\|x\|^2)$, from (5) and the time representation.
 
-Expand $(A-B)^{2k}=((A-I)+(I-B))^{2k}$. In each term at least $k$ differences use the same direction. Apply the pure estimate there and pay at most two for each of the other $k$ differences. The sum of the binomial coefficients is $4^k$. This gives [the grid estimate](../../quantum/lean/gromov/quantum/cone.lean)
+Expand $(A-B)^{2k}=((A-I)+(I-B))^{2k}$. In each term at least $k$ differences use the same direction. Apply the pure estimate there and pay at most two for each of the other $k$ differences. The sum of the binomial coefficients is $4^k$. This gives [the grid estimate](../../quantum/lean/Gromov/Quantum/Cone.lean)
 $$
  |(A-B)^{2k}g_k(0,0)|\le M_F\left(\frac8{s+1}\right)^k .
 $$
-The left side is exactly $\|R^k x\|^2$ for $R=(S-I)T^{s+2}$. Indeed $(S-I)^*=-S^{-1}(S-I)$ and $S,T$ commute. The sign $(-1)^k$ disappears in absolute value. The numbers $a_k=\|R^kx\|^2$ satisfy $a_k^2\le a_0a_{2k}$. Iterating this inequality at $k=1,2,4,\ldots$ removes $M_F$ and ignores any finite number of exceptional powers. This proves (1), first on each local label, then on the entire completion by continuity. The [Lean proof](../../quantum/lean/gromov/quantum/propagation.lean) makes no assertion that the two OS spaces coincide. In particular a divergence of $\mathbb E|F|^2/\|x\|^2$ with the cutoff is harmless.
+The left side is exactly $\|R^k x\|^2$ for $R=(S-I)T^{s+2}$. Indeed $(S-I)^*=-S^{-1}(S-I)$ and $S,T$ commute. The sign $(-1)^k$ disappears in absolute value. The numbers $a_k=\|R^kx\|^2$ satisfy $a_k^2\le a_0a_{2k}$. Iterating this inequality at $k=1,2,4,\ldots$ removes $M_F$ and ignores any finite number of exceptional powers. This proves (1), first on each local label, then on the entire completion by continuity. The [Lean proof](../../quantum/lean/Gromov/Quantum/Propagation.lean) makes no assertion that the two OS spaces coincide. In particular a divergence of $\mathbb E|F|^2/\|x\|^2$ with the cutoff is harmless.
 
 ## 5. Joint spectrum and the actual correction
 
@@ -107,7 +107,7 @@ $$
  \boxed{|p|\le36\pi(1-q),\qquad
   -\log q\ge\frac{\log2}{18\pi}|p| \quad(q>0).} \tag{6}
 $$
-The inequalities persist at $p=0$. They apply also to the joint spectrum of every blocked pair $S,T$, by using all multiples of the block. The [scalar Lean proof](../../quantum/lean/gromov/quantum/dispersion.lean) uses no spectral-measure regularity.
+The inequalities persist at $p=0$. They apply also to the joint spectrum of every blocked pair $S,T$, by using all multiples of the block. The [scalar Lean proof](../../quantum/lean/Gromov/Quantum/Dispersion.lean) uses no spectral-measure regularity.
 
 For that pair let $p,q$ now denote the blocked symbols. Multiply $|1-e^{ip}|\le36\pi(1-q)$ by the geometric sum and by $q^N$ to obtain (2), since $(N+1)(1-q)q^N\le1$. The sum converges on each $z$ by dominated convergence, with multiplier zero at $q=1$. The time residual is exactly $T^N(I-S)z$.
 
@@ -130,4 +130,4 @@ There is no lower mass in (6). A nearest-neighbor massless Gaussian field has $E
 
 ## Verification
 
-From `math/`, run `./verify.sh lattice-cone` and `uv run python -B quantum/experiments/cone.py`. On 16 December 2026 the [audit](../../quantum/lean/gromov/quantum/lattice_cone/audit.lean) checked 44 roots using only `propext`, `Classical.choice` and `Quot.sound`. The [statement checks](../../quantum/lean/gromov/quantum/lattice_cone/statement_audit.lean) expose the second transfer representation and the separate scalar symbol hypothesis. The script checks exact random walk and finite-difference identities, the massless dispersion and a two-mode example that escapes detection as its momentum concentrates at zero.
+From `math/`, run `./verify.sh lattice-cone` and `uv run python -B quantum/experiments/cone.py`. On 16 December 2026 the [audit](../../quantum/lean/Gromov/Quantum/LatticeCone/Audit.lean) checked 44 roots using only `propext`, `Classical.choice` and `Quot.sound`. The [statement checks](../../quantum/lean/Gromov/Quantum/LatticeCone/StatementAudit.lean) expose the second transfer representation and the separate scalar symbol hypothesis. The script checks exact random walk and finite-difference identities, the massless dispersion and a two-mode example that escapes detection as its momentum concentrates at zero.

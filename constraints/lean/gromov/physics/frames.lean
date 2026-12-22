@@ -1,6 +1,0 @@
-module
-
-public import gromov.physics.frames.system
-
-/-! Ten polynomial lapse and shift pairs. The identities with the 82-row
-table hold pointwise before integration and on the entire source space. -/

@@ -1,0 +1,8 @@
+import MassGap.QuantumRigidity.GTGChargeStar
+
+#print axioms YMMassGap.GTGEnergyChargeStarAnalytic.energy_commutator_and_closure
+#print axioms YMMassGap.GTGEnergyChargeStarAnalytic.charge_log_convex_interpolation
+#print axioms YMMassGap.GTGEnergyChargeStarAnalytic.charge_kosaki_and_feasibility
+#print axioms YMMassGap.GTGEnergyChargeStarAnalytic.su2_star_corner_and_gauss_bounds
+#print axioms YMMassGap.GTGEnergyChargeStarAnalytic.electric_wick_force_and_interference
+#print axioms YMMassGap.GTGEnergyChargeStarAnalytic.continuum_rotation_flux_and_spin2

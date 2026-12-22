@@ -1,8 +1,3 @@
-"""Check the rotational and translational Ward fluxes of two free controls.
-
-Use the Maxwell field-strength kernels and direct Wick contractions.  All
-lengths here are in units of the shell radius.  No Wilson data are used.
-"""
 from __future__ import annotations
 
 import numpy as np
@@ -21,7 +16,6 @@ LEGS = (wedge(V, E3), wedge(V, TIME), wedge(E3, TIME))
 
 
 def sphere(k=48, h=10):
-    """Average over S^3. Scalar outputs are invariant under 1-2 rotations."""
     theta = np.pi * np.arange(1, k + 1) / (k + 1)
     u, wu = np.cos(theta), 2 * np.sin(theta) ** 2 / (k + 1)
     z, wz = leggauss(h)
@@ -38,16 +32,12 @@ def propagator(x, form):
 
 
 def tensor(x, y):
-    """Cross term in -(F_al F_bl - delta_ab F_kl F_kl/4)."""
     prod = x @ y.swapaxes(-1, -2)
     trace = np.trace(prod, axis1=-2, axis2=-1)[..., None, None]
     return -prod - prod.swapaxes(-1, -2) + 0.5 * trace * np.eye(4)
 
 
 def response(t, y, degree):
-    # The legs are orthogonal on the time axis. Each term replaces
-    # one source-to-spectator contraction by the path through the stress.
-    # L has two copies of leg 1 or leg 2 with equal weight. G has all three.
     result = np.zeros((len(y), 4, 4), dtype=complex)
     for form in LEGS[:degree]:
         axis = np.sum(propagator(t * TIME, form) * form.conj()) / 2

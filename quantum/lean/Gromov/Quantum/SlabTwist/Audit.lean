@@ -1,0 +1,5 @@
+import Gromov.Quantum.SlabTwist
+
+#print axioms Gromov.Quantum.SlabAngleInteriorStarTransportTwistZero.slab_angle_and_slab_interior_bounds
+#print axioms Gromov.Quantum.SlabAngleInteriorStarTransportTwistZero.star_response_and_zero_response_bounds
+#print axioms Gromov.Quantum.SlabAngleInteriorStarTransportTwistZero.transport_and_twist_limit_identities

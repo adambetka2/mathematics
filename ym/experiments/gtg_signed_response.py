@@ -1,9 +1,3 @@
-"""Deterministic checks for stress-link-rotations.md.
-
-A stationary SU(2) product chain tests the constants. A finite interacting
-positive transfer checks the ordered finite-torus identities independently.
-Neither model is the four-dimensional gauge ensemble.
-"""
 from itertools import combinations, product
 from math import e, exp, log, sqrt
 
@@ -12,7 +6,6 @@ from scipy.special import ive
 
 
 def qdesign():
-    """Equal weights integrate quaternions through degree four on S^3."""
     q = []
     for i, j in combinations(range(4), 2):
         for u, v in product((-1, 1), repeat=2):
@@ -23,7 +16,6 @@ def qdesign():
 
 
 def left_i(q, c):
-    """Multiply by c + sqrt(1-c^2) i."""
     a, b, d, f = q.T
     return c * q + sqrt(1 - c*c) * np.array([-b, a, -f, d]).T
 
@@ -49,7 +41,6 @@ def rotors():
         assert abs(inc - 8/3*(1-c*c)*n2) < 2e-15
         a = 1 - 4*ive(2, b)/(b*ive(1, b))
         lam = a*a
-        # Z(b) = 2 I_1(b)/b. Use scaled Bessel functions at large b.
         b2 = b * sqrt(5-4*c)
         r2 = exp(b2-b) * (b/b2) * ive(1, b2)/ive(1, b)
         ratio = (inc/n2)*lam**2/((1+r2)*(1-lam**2))
@@ -61,12 +52,6 @@ def rotors():
 
 
 def finite_test(d, time, s, lag, beta, order, mark):
-    """Three cyclic coordinates, ordered updates to two of them.
-
-    The two active coordinates have a common inactive neighbor on the
-    pin. No factor sees both active coordinates there. Sum over the
-    triple (past, pin, future) after integrating out the rest.
-    """
     assert sorted(order) == [1, 2]
     assert 2 <= s and 1 <= lag <= time-2*(s-1)-1
     x = np.indices((d,)*3).reshape(3, -1).T
@@ -108,7 +93,6 @@ def finite_test(d, time, s, lag, beta, order, mark):
     errors = []
     for i in order:
         move = np.zeros(3, dtype=int)
-        # Invertible translations depending on the inactive coordinate.
         move[i] = 1
         shift = move[None, :]*np.where(x[:, :1] % 2, -1, 1)
         forward = np.ravel_multi_index(((x+shift) % d).T, (d,)*3)
@@ -137,11 +121,9 @@ def finite_test(d, time, s, lag, beta, order, mark):
         even.append(coeff[None, :, None]*total-coeff[back][None, :, None]*reverse)
         odd.append(coeff[None, :, None]*diff-coeff[back][None, :, None]*inverse)
         errors.append(abs(expect(even[-1].conj()*m)))
-        # Check the zero mean against all coordinates except this one.
         outside = np.delete(x, i, axis=1)
         bins = np.eye(d*d)[np.ravel_multi_index(outside.T, (d, d))]
         errors.append(np.max(abs(np.einsum("uxv,xg->ugv", law*even[-1], bins))))
-        # Single-pin prediction formula for an arbitrary rotation.
         amp = (power[s]*mark) @ power[time-s]
         amp -= (power[s+lag]*mark) @ power[time-s-lag]
         skew = amp @ power[time].T - power[time] @ amp.T

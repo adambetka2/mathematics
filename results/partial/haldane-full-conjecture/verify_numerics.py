@@ -1,8 +1,3 @@
-"""Reproducible numerical verification for results/haldane-full-conjecture/.
-
-Run with:
-    uv run --with numpy --with scipy python -B results/haldane-full-conjecture/verify_numerics.py
-"""
 import numpy as np
 from scipy import sparse
 from scipy.linalg import eigvalsh, expm, svd
@@ -284,7 +279,6 @@ def main():
     )
     print(f"  Spin-2 B=4 subadditive alpha_eff* = {res_s2.fun:.5f} at beta1*={res_s2.x:.3f} ({np.log(5)/res_s2.fun:.2f}x tighter than log 5)")
 
-    # Rigorous L_0=4 exact ED + E_0(8) check at D=18 (where Track 1 1/9 fails and 4-Corner 1/4 passes!)
     for D in [18.0, 20.0]:
         ev4 = []
         for twoSz in range(-16, 17, 2):
@@ -307,7 +301,6 @@ def main():
         assert best_4c <= 1.0
 
     print("\n=== 4. ZERO-PENALTY S-LEG SPIN-1 LADDER (S=2, L=4) & THREE SHARP NEGATIVE CONTROLS ===")
-    # Stoquasticity, zero-penalty maximal-spin sector locking at alpha=1, Jperp=0, and exact slope (S-1)/S = 1/2!
     H_lad, H_leg, H_cr, dig4, tz_vals = build_two_leg_spin1_ladder(4, alpha=1.0, Jperp=0.0, Jz=1.0, target_Tz=0)
     marshall = np.array([(-1.0) ** int(tz_vals[dig4[k, 1]] + tz_vals[dig4[k, 3]]) for k in range(len(dig4))])
     H_rot = (marshall[:, None] * H_lad.toarray()) * marshall[None, :]
@@ -325,7 +318,6 @@ def main():
     assert abs(ev_l[0] - ev_s2[0]) < 1e-11 and abs((ev_l[1] - ev_l[0]) - (ev_s2[1] - ev_s2[0])) < 1e-11
     assert abs(slope_1 - 0.5) < 1e-10
 
-    # Takhtajan-Babujian S=1 negative control: exact stoquasticity and 9x9 RP reflection matrix eigenvalues {1^5, 3^3, 4^1}
     Sz1, Sp1, Sm1 = spin_ops(1)
     Sdot1 = np.kron(Sz1, Sz1) + 0.5 * (np.kron(Sp1, Sm1) + np.kron(Sm1, Sp1))
     h_TB = Sdot1 - Sdot1 @ Sdot1
@@ -346,14 +338,12 @@ def main():
     assert max_off_TB <= 1e-12 and np.allclose(rp_evals, [1, 1, 1, 1, 1, 3, 3, 3, 4])
 
     print("\n=== 5. ROUND 2: OPERATOR-VALUED SCHUR RG (SPIN-2 D=0), D2 DLS RP & SPIN-2 TB CONTROL ===")
-    # 5a. Operator-Valued 2-Site Schur-Complement RG on Isotropic Spin-2 (D=0, L=8, chi=16/25):
     from scipy.linalg import eigh, solve
     from collections import defaultdict
     Sz2, Sp2, Sm2 = spin_ops(2)
     h2 = (np.kron(Sz2, Sz2) + 0.5 * (np.kron(Sp2, Sm2) + np.kron(Sm2, Sp2))).real
     H8_s2, dim8_s2, _ = build_sz_ham(2, 8, target_2Sz=0, Jz=1.0, D=0.0)
     ev8_ex = np.sort(eigsh(H8_s2, k=3, which="SA", tol=1e-11, return_eigenvectors=False))
-    # Build Sz-pure eigenbasis of 2-site Spin-2 dimer
     sz_dim_diag = np.round(np.diag(np.kron(Sz2, np.eye(5)) + np.kron(np.eye(5), Sz2))).astype(int)
     evals_l, evecs_l, sz_l = [], [], []
     for mv in sorted(set(sz_dim_diag)):
@@ -391,7 +381,6 @@ def main():
     CmD = C_s - np.diag(D_diag)
     assert eigh(CmD, eigvals_only=True)[0] > 1e-6
     h_eff = 0.5 * ((A_s - B_s @ solve(CmD, B_s.T, assume_a="pos")) + (A_s - B_s @ solve(CmD, B_s.T, assume_a="pos")).T)
-    # Exact 4-coarse-site (= L=8) Sz=0 diagonalization of h_eff
     sz_i = [int(x) for x in sz_V]
     lo_s, hi_s = min(sz_i), max(sz_i)
     bas = []
@@ -438,7 +427,6 @@ def main():
     print(f"    Certified gap LB={cert_gap_s2:.6f} vs exact {true_gap_s2:.6f} ({100*cert_gap_s2/true_gap_s2:.1f}% captured!)")
     assert cert_gap_s2 > 0.80 * true_gap_s2
 
-    # 5b. Spin-2 Takhtajan-Babujian exact stoquasticity & RP spectrum {3/2^9, 5/2^7, 5^5, 15^3, 24^1}:
     h2_p = [np.eye(25), h2, h2 @ h2, h2 @ h2 @ h2, h2 @ h2 @ h2 @ h2]
     h_tb2_12 = -3.0 * h2_p[0] + (13.0 / 4.0) * h2_p[1] + (43.0 / 72.0) * h2_p[2] - (5.0 / 36.0) * h2_p[3] - (1.0 / 24.0) * h2_p[4]
     rz2 = np.diag([1.0, -1.0, 1.0, -1.0, 1.0])
@@ -454,7 +442,6 @@ def main():
     print(f"  Takhtajan-Babujian S=2 control: max Marshall off-diag={max_off_tb2:.2e}, min(12*M_RP)={ev_rp2[0]:.4f}")
     assert max_off_tb2 <= 1e-11 and np.allclose(ev_rp2, expected_rp2, atol=1e-10)
 
-    # 5c. Exact DLS bond-RP check for temporal R_z twist on S=2:
     h2_dls = np.kron(np.eye(5), Uy2) @ h2 @ np.kron(np.eye(5), Uy2).T
     B2 = expm(-0.15 * h2_dls)
     M_b2 = B2.reshape(5, 5, 5, 5).transpose(0, 2, 1, 3).reshape(25, 25)
@@ -464,7 +451,6 @@ def main():
     assert ev_mb2[0] > 0 and comm_uy_rz < 1e-14
 
     print("\n=== 6. PHASE 3: 4D YM (2t)^3 x t BOX COLLAPSE & L0=12 SCHUR-RG + TEMPLE SPIN-2 CERTIFICATION ===")
-    # 6a. Exact rational verification of `tori_asymmetric_2t_box_criterion` (`step43`, t >= 12, Psi <= 1/1000):
     from fractions import Fraction
     rho = Fraction(18, 13)
     cs = rho * (rho - 1) / (2 - rho)
@@ -476,7 +462,6 @@ def main():
     c3 = a11 * Fraction(53, 10) + Fraction(3, 5) * Fraction(51, 50) * Fraction(1, 16) * Fraction(53, 10)
     q_max = Fraction(15625, 8 * 1995)
     assert c1 <= Fraction(23, 10) and c2 <= Fraction(53, 10) and c3 <= Fraction(25, 2) and q_max == Fraction(3125, 3192)
-    # Also exact numerical threshold on (2t)^3 x t at t >= 12 (s = 4/3):
     def step_2t(x):
         us, u2 = phi(4.0 / 3.0, x), phi(2.0, x)
         for _ in range(3):
@@ -487,10 +472,9 @@ def main():
     xc_2t = brentq(lambda x: step_2t(x) - x, 1e-12, 0.2)
     psi_2t = 2 * xc_2t - phi(2.0, xc_2t)
     print(f"  4D YM (2t)^3 x t (t>=12, s=4/3): a11=9/4, c3={float(c3):.4f}<=25/2, q_max=3125/3192={float(q_max):.5f} | "
-          f"exact Psi_crit={psi_2t:.6f} ({psi_2t/0.001:.2f}x thermal.lean on 3.375x smaller 4D volume; 8x smaller than (4t)^3!)")
+          f"exact Psi_crit={psi_2t:.6f} ({psi_2t/0.001:.2f}x Thermal.lean on 3.375x smaller 4D volume; 8x smaller than (4t)^3!)")
     assert psi_2t > 0.00129
 
-    # 6b. 2-site dimer Schur RG (chi=17/25) accuracy collapse on Spin-2 Large-D (L=4, D=8,7,6,5):
     Sz2_sq = Sz2 @ Sz2
     hJ_5 = -0.5 * (np.kron(Sp2, Sm2) + np.kron(Sm2, Sp2)) + np.kron(Sz2, Sz2)
     for D_d, err_cap in [(8.0, 2.5e-4), (6.0, 7.0e-4)]:
@@ -522,11 +506,7 @@ def main():
         print(f"  2-Site Dimer Schur RG (chi=17/25, D={D_d:.1f}, L=4): err/site={err_d:.6f} (strict lower bound >= 0!)")
         assert 0.0 <= err_d <= err_cap
 
-    # 6c. End-to-end 100% rigorous Spin-2 Large-D certification at L0=12, D=8.0 via `schur_rg_m_state_4corner_gap`:
-    # (3-site 5->3 Schur RG on 3^{12}=531,441 [459x dim compression] + full 5^{12} (Sz=0,k=0,I+,Rz+) Temple
-    #  + exact B=6 subadditive high-T tail + periodic iTEBD-MPS E0(48), E0(384)!)
     L12 = 12; D_cert = 8.0
-    # 1. Exact full 5^{12} (Sz=0, k=0, I+, Rz+) ground state + full-space residual:
     half = 6; Nh = 5 ** half
     st_h = np.arange(Nh, dtype=np.int64)
     dig_h = np.empty((Nh, half), dtype=np.int8); tmp_h = st_h.copy()
@@ -595,7 +575,6 @@ def main():
     psi12 = vec12[:, 0]; psi12 /= np.linalg.norm(psi12)
     Hpsi12 = H12_sym @ psi12
     eta12 = float(np.dot(psi12, Hpsi12)); res12 = float(np.linalg.norm(Hpsi12 - eta12 * psi12))
-    # 2. Middle-weighted 3-site 5->3 Schur RG on 3^{12}=531,441 (d_tr=7.0, w0=0.20):
     p3_12 = [25 * a + 5 * b + c for a in (1, 2, 3) for b in (1, 2, 3) for c in (1, 2, 3)]
     q3_12 = [x for x in range(125) if x not in p3_12]
     Qp5 = np.diag([1.0, 0.0, 0.0, 0.0, 1.0]); PSz2 = np.diag([0.0, 1.0, 0.0, 1.0, 0.0])
@@ -659,13 +638,11 @@ def main():
     exc12 = low12[1:]
     E1_lb12 = float(exc12[0])
     E0_lb12 = eta12 - (res12 ** 2) / (E1_lb12 - eta12)
-    # 3. Exact B=6 full Spin-2 spectrum (5^6 = 15,625) for subadditive high-T tail:
     ev6_8 = []
     for twoSz in range(-24, 25, 2):
         H6s, n6s, _ = build_sz_ham(2, 6, target_2Sz=twoSz, Jz=1.0, D=D_cert)
         if n6s > 0: ev6_8.extend(eigvalsh(H6s.toarray()))
     ev6_8 = np.sort(np.array(ev6_8))
-    # 4. Periodic iTEBD-MPS variational upper bounds on E0(48) and E0(384):
     hb8 = hJ_5 + 0.5 * D_cert * (np.kron(Sz2_sq, Id5) + np.kron(Id5, Sz2_sq))
     chi_m = 20; rng_m = np.random.default_rng(7)
     Am = rng_m.normal(size=(chi_m, 5, chi_m)) * 1e-3; Am[0, 2, 0] = 1.0; Bm = Am.copy()

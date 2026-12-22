@@ -1,9 +1,3 @@
-"""Checks for gtg-noisy-pin.md.
-
-The quaternion identities use an exact degree-four rule. The rotor uses
-scaled Bessel functions. A separate coupled circle example uses deterministic
-periodic quadrature on a finite transfer matrix. None is a 4D gap measurement.
-"""
 from math import sqrt
 
 import numpy as np
@@ -13,7 +7,6 @@ from gtg_signed_response import mixed, qdesign
 
 
 def qmul(p, q):
-    """Broadcast multiplication of unit quaternions."""
     u, v = p[..., 1:], q[..., 1:]
     a, b = p[..., :1], q[..., :1]
     return np.concatenate((a*b-(u*v).sum(axis=-1, keepdims=True),
@@ -21,7 +14,6 @@ def qmul(p, q):
 
 
 def frame():
-    """Right insertions followed by derivatives under left rotations."""
     rng = np.random.default_rng(907)
     design = qdesign()
     pairs = rng.normal(size=(11, 2, 4))
@@ -74,12 +66,6 @@ def diag_product(u, v):
 
 
 def circles(n, b, half_period=6, s=2, lag=2):
-    """Two coupled circles with observation precision b.
-
-    All expectations are computed by matrix products. For the triangular
-    bound, compute the largest eigenvalue at *each* observed pair, allowing
-    the second coefficient to use the first clean angle.
-    """
     assert 2 <= s and 1 <= lag <= half_period-2*(s-1)-1
     length = 2*half_period
     x = 2*np.pi*np.indices((n, n)).reshape(2, -1).T/n
@@ -113,7 +99,7 @@ def circles(n, b, half_period=6, s=2, lag=2):
         for f in range(2):
             diag = diag_product(B[e]*force[:, :, f], k[length-1])
             cross = diag_product(B[e] @ k[length-2], B[f].T)
-            cov[:, e, f] = 2*(diag-cross)/z  # Includes the marginal p.
+            cov[:, e, f] = 2*(diag-cross)/z
     assert np.max(abs(cov[:, 0, 1]-cov[:, 1, 0])) < 2.e-14
     assert np.min(np.linalg.eigvalsh(cov)) > -2.e-14
 

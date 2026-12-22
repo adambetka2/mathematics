@@ -13,11 +13,11 @@ $$
 \Psi_2(X+u)=\Psi_2(X)+e,\qquad \operatorname{supp}u\subset L.
 $$
 
-One can require $u$ to be small up to any prescribed finite derivative order. The input order and tolerance can depend on that request, $Y,K,L$. Examples start at $3\to22$ and $4\to46$. See [all_points](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/conclusion.lean) and [the expanded quantifiers](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/statement_audit.lean).
+One can require $u$ to be small up to any prescribed finite derivative order. The input order and tolerance can depend on that request, $Y,K,L$. Examples start at $3\to22$ and $4\to46$. See [all_points](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Conclusion.lean) and [the expanded quantifiers](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/StatementAudit.lean).
 
-A [second route](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/all_dimensions/theorem_result.lean) uses a moving normal frame, a polynomial grid and weighted descent. [Lean checks both statements together](../../../checks/integration.lean). Run `./verify.sh axis` and `./verify.sh alldimensions` to replay them.
+A [second route](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/AllDimensions/TheoremResult.lean) uses a moving normal frame, a polynomial grid and weighted descent. [Lean checks both statements together](../../../checks/Integration.lean). Run `./verify.sh axis` and `./verify.sh alldimensions` to replay them.
 
-This closes the all-points target defined in [PR 7](https://github.com/adambetka2/mathematics/pull/7) for this operator. [Gromov's questions 73–74](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=67) ask about prescribing higher forms and the least dimension for existence. This result is local openness for perturbations near a generic map. Arbitrary prescribed forms, general manifolds, all regularities and the minimum dimension for universal existence are separate questions. The earlier [lower bound](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/lower.lean) concerns differential inversion.
+This closes the all-points target defined in [PR 7](https://github.com/adambetka2/mathematics/pull/7) for this operator. [Gromov's questions 73–74](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=67) ask about prescribing higher forms and the least dimension for existence. This result is local openness for perturbations near a generic map. Arbitrary prescribed forms, general manifolds, all regularities and the minimum dimension for universal existence are separate questions. The earlier [lower bound](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Lower.lean) concerns differential inversion.
 
 ## Four tensors instead of a large prolonged matrix
 
@@ -34,7 +34,7 @@ $$
 (U_1,U_2,U_3,U_4)=(6DE,\ 12E-D^2F,\ -6DF,\ -12F).
 $$
 
-The [calculation](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/group.lean) expands all six pairings, including repeated indices. These four tensors satisfy two extra identities [by construction](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/divergence.lean),
+The [calculation](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Group.lean) expands all six pairings, including repeated indices. These four tensors satisfy two extra identities [by construction](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Divergence.lean),
 
 $$
 DU_4=2U_3,\qquad D^2U_3=6DU_2-12U_1.
@@ -44,14 +44,14 @@ At the leading order in a conormal $\xi$ this leaves $D_\xi U_4=0$ and $D_\xi^2 
 
 ## Why some direction works
 
-The [rank alternative](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/rank.lean) applies to any matrix whose entries can be varied arbitrarily by field derivations up to a space of $b$ errors. Take more than $b$ column sets, each of size at most the row count, with each directed set difference larger than $b$. Some restriction is injective.
+The [rank alternative](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Rank.lean) applies to any matrix whose entries can be varied arbitrarily by field derivations up to a space of $b$ errors. Take more than $b$ column sets, each of size at most the row count, with each directed set difference larger than $b$. Some restriction is injective.
 
 Suppose each set has a nonzero kernel vector. Choose an independent subfamily $v_i$. Arbitrary matrix variations on those vectors are possible by linear independence. Differentiating $Zv_i=0$ shows that variations of $v_i$ on their allowed supports, together with the $b$ errors, must account for all those row data. Since each support has at most as many coordinates as rows, at most $b$ further independent conditions can be imposed on the variations.
 
 * If all vectors are independent, fix a nonzero coordinate of each by rescaling. This supplies more than $b$ conditions.
 * Otherwise write a remaining vector as $\sum c_i v_i$ and take $c_a\ne0$. On the directed difference between the support allowed for $v_a$ and that of the remaining vector, the combination vanishes. The differentiated coefficients can be absorbed by rescaling the $v_i$. The projection onto that difference is surjective using the $a$ block alone. Again there are more than $b$ conditions.
 
-See [the dimension count](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/variation.lean) and [the two cases](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/dependence.lean). At a hypothetical bad prime at most $n$ entries are exceptional. Set aside a target row containing one exception if any. This leaves $b<n$ and at least $s_2+s_4$ frozen rows. The [motion theorem](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/all_points/general_n.lean) from PR 7 moves the conormal in the good axis direction while fixing these rows. Differentiating a minor with row degrees zero, one and two transfers its nonvanishing from the axis to the [actual conormal](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/moving.lean).
+See [the dimension count](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Variation.lean) and [the two cases](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Dependence.lean). At a hypothetical bad prime at most $n$ entries are exceptional. Set aside a target row containing one exception if any. This leaves $b<n$ and at least $s_2+s_4$ frozen rows. The [motion theorem](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/AllPoints/GeneralN.lean) from PR 7 moves the conormal in the good axis direction while fixing these rows. Differentiating a minor with row degrees zero, one and two transfers its nonvanishing from the axis to the [actual conormal](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Moving.lean).
 
 ## Why the symbol calculation suffices
 
@@ -62,6 +62,6 @@ f^m\partial_i u=-m f^{m-1} f_i u,\qquad
 f^{m+1}\partial_i\partial_j u=m(m+1)f^{m-1} f_i f_j u .
 $$
 
-The right sides of the two extra differential identities vanish after multiplying by $f^m$ and $f^{m+1}$ respectively. Thus the enlarged matrix kills $f^{m-1}U$. Its minor is invertible in the localization. Descend to zero, recover $E,F$, and contradict minimality. [Reduction](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/reduce.lean) and [exclusion](../../../results/gromov-higher-order-pde/lean/higher_order_pde/higher_isometric/axis/exclusion.lean) implement this in the original row module.
+The right sides of the two extra differential identities vanish after multiplying by $f^m$ and $f^{m+1}$ respectively. Thus the enlarged matrix kills $f^{m-1}U$. Its minor is invertible in the localization. Descend to zero, recover $E,F$, and contradict minimality. [Reduction](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Reduce.lean) and [exclusion](../../../results/gromov-higher-order-pde/lean/HigherOrderPDE/HigherIsometric/Axis/Exclusion.lean) implement this in the original row module.
 
 The local dependency is [PR 7 at abc22c6](https://github.com/adambetka2/mathematics/tree/abc22c63c82c99276c3cf622252cd1d452897a3a/higher-order-pde/HigherOrderPDE/HigherIsometric/AllPoints). The proof uses its general symmetry, motion and openness bridges. It bypasses the proposed weighted symbol isolation step and the special two-dimensional matrix. Run `./verify.sh axis` from the math directory.

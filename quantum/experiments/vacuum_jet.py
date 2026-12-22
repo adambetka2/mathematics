@@ -1,8 +1,3 @@
-"""Reproduce the infinitesimal vacuum tests in VacuumJet.md.
-
-Run with Python, SymPy and mpmath. Add --plot to write the figure with
-Matplotlib. The continuous spectra below are analytic test measures.
-"""
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -11,7 +6,6 @@ import sympy as sp
 
 
 def exact_checks():
-    # The Jacobian of V -> (V^T V, V^T D V) on real tangent coordinates.
     def defect(D, V):
         m, n = V.shape
         rows = []
@@ -41,12 +35,9 @@ def exact_checks():
     assert (mu * R[:, 1]).dot(mu * R[:, 1]) == mu**2 / (4 * r.dot(r))
     assert J * (sp.eye(3) - R * J) == sp.zeros(2, 3)
 
-    # Exact constrained maximum, with the norm fixed by x=(cos u,sin u).
     a, b, t = sp.symbols("a b t", positive=True)
-    # Here t is the squared projection onto the upper endpoint.
     assert sp.expand((a * (1-t) + b*t)**2 - 4*a*b*t*(1-t)
                      - (a*(1-t) - b*t)**2) == 0
-    # Finite turns. Rational parametrization avoids any trig approximations.
     sin = 2*t/(1+t**2)
     cos = (1-t**2)/(1+t**2)
     U = sp.Matrix([[cos, -sin], [sin, cos]])
@@ -54,14 +45,11 @@ def exact_checks():
     Q = F.inv() * U.T * F * U
     assert sp.factor(Q.det() - 1) == 0
     assert sp.factor(sp.trace(Q) - 2 - (b-a)**2*sin**2/(a*b)) == 0
-    # In a plane with losses 1/5 and 4/5, the smallest doubling angle has
-    # sin(theta) = sqrt(2)/3. A generalized eigenvector attains it.
     F = sp.diag(1, 4)/5
     U = sp.Matrix([[sp.sqrt(7), -sp.sqrt(2)], [sp.sqrt(2), sp.sqrt(7)]])/3
     x, = (U.T * F * U - 2*F).nullspace()
     assert sp.simplify((U*x).dot(F*U*x) - 2*x.dot(F*x)) == 0
 
-    # Uniform transfer variable on [0,1]. No spectral atom at energy zero.
     n = sp.Symbol("n", positive=True)
     G = sp.Matrix([[1, 1/(n+1)], [1/(n+1), 1/(2*n+1)]])
     K = G - sp.Matrix([[sp.Rational(1, 2), 1/(n+2)], [1/(n+2), 1/(2*n+2)]])
@@ -72,18 +60,15 @@ def exact_checks():
 
 
 def moments(r, p=8, leak=0):
-    """Moments of a shifted Gamma(p, rate=1) energy law, plus a soft tail."""
     r, leak = mp.mpf(r), mp.mpf(leak)
     assert 0 < r <= 1 and p > 0 and leak >= 0
     return lambda k: (r**k + leak) / ((1 + leak) * (1+k)**p)
 
 
 def two_times(C, n):
-    """Smallest relative correction cost in span{v,T^n v} from six moments."""
     if n < 1:
         raise ValueError("the times must be distinct")
     c0, c1, cn, cn1, c2n, c2n1 = [C(k) for k in (0, 1, n, n+1, 2*n, 2*n+1)]
-    # Normalize each column of the two-vector Gram system before taking dets.
     scale = mp.sqrt(c0 * c2n)
     g = cn / scale
     u, w, v = 1-c1/c0, (cn-cn1)/scale, 1-c2n1/c2n
@@ -101,7 +86,6 @@ def two_times(C, n):
 
 
 def late_only(C, n):
-    """At the late vector, permit arbitrary orthogonal correction directions."""
     t1 = C(2*n+1)/C(2*n)
     t2 = C(2*n+2)/C(2*n)
     return (1-t1) / (2*mp.sqrt(t2 - t1**2))

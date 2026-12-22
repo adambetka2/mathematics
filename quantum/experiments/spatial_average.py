@@ -1,13 +1,9 @@
-"""Finite checks for SpatialAverage.md. NumPy only."""
 from itertools import product
 
 import numpy as np
 
 
 def moving_mirror():
-    # A two-state ferromagnetic chain on a ring. The sources are products
-    # of two spins across a site mirror, at distance one on either side.
-    # A negative source need not give positivity across its own sites.
     n, R = 12, 3
     x = np.array(list(product((-1, 1), repeat=n)), dtype=float)
     bond = (x * np.roll(x, 1, axis=1)).sum(axis=1)
@@ -33,8 +29,6 @@ def averages(momentum, M):
 
 
 def refinement():
-    # Two local labels on a band of the free massless transfer, physical
-    # momenta integrated by midpoint quadrature. Test every combination.
     p = (np.arange(4096)+.5)/4096 * 2 - 1
     X = np.column_stack([np.ones_like(p), 1j*p])
     X /= np.linalg.norm(X, axis=0)
@@ -52,7 +46,6 @@ def refinement():
         assert np.linalg.norm(residual, 2) <= norm_mean + np.sqrt(8/(s+1)) < .5
     print(f"Two-source norm of the spatial mean {norm_mean:.6f}. One price N={N} at four meshes.")
 
-    # The common price fails on increasingly narrow low-momentum packets.
     for width in (1., .01, .0001, .000001):
         q = np.exp(-2*np.arcsinh(np.abs(np.sin(width*p/2))))
         x = X[:, 0]

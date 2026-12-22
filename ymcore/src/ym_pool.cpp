@@ -119,7 +119,6 @@ void ThreadPool::parallel_for(int64_t n, int64_t grain,
         return;
     }
     int64_t cs = std::max<int64_t>(1, grain);
-    // Keep enough chunks (~8 per thread) for dynamic load balancing without atomic contention
     int64_t max_cs = std::max<int64_t>(1, n / (nt * 8));
     if (cs > max_cs && max_cs >= 1) cs = std::max(grain, max_cs);
     if (n / cs < nt * 2) cs = std::max<int64_t>(1, n / (nt * 4));
@@ -135,7 +134,6 @@ void ThreadPool::parallel_for(int64_t n, int64_t grain,
     lk.unlock();
     cv_start_.notify_all();
 
-    // Main thread participates as tid = 0
     for (;;) {
         int64_t b = next_idx_.fetch_add(cs, std::memory_order_relaxed);
         if (b >= n) break;
@@ -170,4 +168,4 @@ void ThreadPool::run_on_all_threads(const std::function<void(int)> &fn) {
     all_fn_ = nullptr;
 }
 
-} // namespace ymcore
+}

@@ -1,4 +1,3 @@
-"""Independent finite tests for the analytic reductions. Run with uv run python -B."""
 from fractions import Fraction as F
 from math import comb, exp, sqrt, prod
 import mpmath as mp
@@ -30,7 +29,6 @@ def lens():
     a = brentq(lambda b: test(b)-.5, 0, 25)
     for b in [.05, 1, 4, a, 17]:
         assert max(abs(test(b)-q) for q in (direct_ball(b), spectral_ball(b))) < 3e-11
-    # Pure power t^-10 at finite time, R = lambda*t.
     def uv(lam):
         z = lam**2*v
         return np.sum(W*ell[:, None]*(1-(1+6*z)/(1+z)**6))
@@ -39,7 +37,6 @@ def lens():
 
 
 def hidden():
-    # Integer horizontal coordinates correspond to times j log(2).
     indices = [1, 2, 4, 8]
     c = [1]
     for j in indices:
@@ -51,12 +48,10 @@ def hidden():
     assert all(1+eps*a > F(1, 2) for a in c[1:])
     for j in indices:
         for order in range(4):
-            # x d/dx acts by the coefficient index. Covers every time jet through 3.
             assert sum(F(a*n**order, 2**(j*n)) for n, a in enumerate(c)) == 0
 
     def pair(j):
         x = F(1, 2**j)
-        # Compare band integration with the closed formula. Both omit the factor 1/t.
         d = x
         u = sum(((n > 0) + eps*a)*x**n*(1-x) for n, a in enumerate(c)) + x**len(c)
         assert u-d == eps*(1-x)*prod((1-2**k*x)**4 for k in indices)
@@ -137,7 +132,6 @@ def spin():
 
 
 def current():
-    # Exact finite Gram representations for positive atomic measures.
     for n in [1, 3, 9, 47]:
         a, t = 1./n, 2.
         E = np.array([.01, .5, 1., 8.])

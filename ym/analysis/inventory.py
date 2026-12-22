@@ -1,4 +1,3 @@
-"""Run from math. Syntactic inventory, not semantic proof dependencies."""
 from pathlib import Path
 import re,collections,hashlib,csv
 out=Path('ym/analysis')
@@ -20,7 +19,7 @@ def closure(name):
         if p not in seen:
             seen.add(p); stack.extend(imports[p])
     return seen
-roots=['ym_mass_gap.final','ym_mass_gap.final.boxes','ym_mass_gap.vacuum','ym_mass_gap.thermal','ym_mass_gap.continuum_target']
+roots=['MassGap.Final','MassGap.Final.Boxes','MassGap.Vacuum','MassGap.Thermal','MassGap.ContinuumTarget']
 graphs=[closure(k) for k in roots]
 with (out/'inventory.tsv').open('w') as f:
     w=csv.writer(f,delimiter='\t')

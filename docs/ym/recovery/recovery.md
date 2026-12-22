@@ -1,6 +1,6 @@
 # Approximate right inverses and a physical gap
 
-[Overview](../recovery.md) · [Existing survival test](../../../ym/lean/ym_mass_gap/lattice/survival.lean) · [Wider research program](../../plan/program.md)
+[Overview](../recovery.md) · [Existing survival test](../../../ym/lean/MassGap/Lattice/Survival.lean) · [Wider research program](../../plan/program.md)
 
 ## 1. Which inverse?
 
@@ -57,7 +57,7 @@ $$
 T_1=\begin{pmatrix}1/2&1/4\\1/4&1/2\end{pmatrix},\qquad
 T_2=\begin{pmatrix}1/2&1/4\\1/4&7/8\end{pmatrix}
 $$
-are positive contractions with identical correlations of the first basis vector at steps zero, one and two. Their top eigenvalues are $3/4$ and $1$. Lowering the last entry of $T_2$ slightly produces arbitrarily slow strictly positive energy without changing those measurements. In a separate three-energy example [the checks](../../../ym/experiments/checks.py) put weight $10^{-30}$ at $E=0.001$ beside unit weight at $E=1$. The ratio of consecutive difference norms looks like $e^{-2}$ at step four and like $e^{-0.002}$ at step one hundred.
+are positive contractions with identical correlations of the first basis vector at steps zero, one and two. Their top eigenvalues are $3/4$ and $1$. Lowering the last entry of $T_2$ slightly produces arbitrarily slow strictly positive energy without changing those measurements. In a separate three-energy example [the checks](../../../ym/experiments/wilson_recovery.py) put weight $10^{-30}$ at $E=0.001$ beside unit weight at $E=1$. The ratio of consecutive difference norms looks like $e^{-2}$ at step four and like $e^{-0.002}$ at step one hundred.
 
 ## 4. A comparison requiring no current
 

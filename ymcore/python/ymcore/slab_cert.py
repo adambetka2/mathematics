@@ -1,30 +1,4 @@
 #!/usr/bin/env python3
-"""
-slab_cert.py — High-Speed Certified 4D Pure-Wilson SU(2) Contraction Runner
-               on the 2D Periodic All-K_2 Slab (Z_L^2 x [0,1]^2)
-===========================================================================
-Uses the native `ymcore` C++20/C11 engine (ARM64 NEON hardware FPCR directed
-rounding + 128-bit MPFR intervals + 36-pt Gauss-Chebyshev All-K_2 Section 3
-+ mandatory Gate-1 4D Wilson U(1) negative controls).
-
-Key mathematical innovations over finite [0,3]^4 boxes (L = 4, beta = 1.045):
-  1. 2D Periodic All-K_2 Slab (Z_L^2 x [0,1]^2): ZERO K_4 corners, ZERO K_3
-     edges, ZERO triads, ZERO Wigner 6j^2, ZERO K_1 corridors, ZERO interior
-     links; exact Z_slab(L, L; beta) cancellation in wilsonTwoBoxDefect(L, t).
-  2. Z_2-Center Decoupled-Face Regime (c2 ~ 0.002): SU(2) chi_2 parity +
-     Canonical BFS (bfs_mode=2) suppress face-switching by ~80x while keeping
-     Section 3 < 1 through beta = 1.24.
-  3. Switch-Reset Single-Face Quotient (no-10-ALL / no-12-ALL) with exact
-     n_cols = 4*T^2 (576 for T=12) parity-split hardware FE_UPWARD / FE_DOWNWARD
-     propagation + 2x2 upper-triangular O(c2) cross-face CW tail bound.
-  4. Universal periodic 4 x 8 coloring verified on P=4 -> lifted to 2P=8
-     (valid for all 4 | L, hence all 12 | L) + exact Wang-Wang/Bollobas-Leader
-     chords on Z^2 x {0, 1}.
-
-Usage:
-  PYTHONPATH=ymcore/python python3 -u ymcore/python/ymcore/slab_cert.py \\
-      --beta 1.21 --depth 11 --solve-iters 4 --json-out cert_slab_121.json
-"""
 
 import argparse
 import json
@@ -53,12 +27,6 @@ from ymcore.beta_cert import (
 
 
 def exact_cm_BL_slab2x2(N_max: int = 128):
-    """
-    Exact Wang-Wang / Bollobas-Leader edge-isoperimetric chord bound on Z^2 x {0, 1}:
-      |E(S)| <= max_{0 <= a <= N} [ 2a - ceil(2*sqrt(a)) + 2(N-a) - ceil(2*sqrt(N-a)) + min(a, N-a) ]
-    Chords of a simple N-cycle: cm_BL[N] = |E(S)| - N.
-    Exact on every rectangular box (2x2, 3x2, 2x2x2, 3x2x2, 4x2x2, ...), valid for ALL L -> inf.
-    """
     cm = [0] * (N_max + 1)
     for N in range(1, N_max + 1):
         best_e = 0
@@ -72,7 +40,6 @@ def exact_cm_BL_slab2x2(N_max: int = 128):
 
 
 def build_slab_P(P: int):
-    """Build Z_P^2 x [0,1]^2 links, plaquettes, plaquette adjacency, and pairwise-disjoint I*(e) blocks."""
     verts = [(x0, x1, y, z) for x0 in range(P) for x1 in range(P) for y in range(2) for z in range(2)]
 
     def canon_e(u, v):
@@ -151,7 +118,6 @@ def build_slab_P(P: int):
                     blocks.append((lv, lo)); spec.append(("2", len(lp[lv]), len(lp[lo])))
                 else:
                     blocks.append((lo,)); spec.append(("1", len(lp[lo])))
-        # Strict Gate-8 block plaquette disjointness & self-exclusion check
         for i in range(len(blocks)):
             pi = {pid for lk in blocks[i] for pid in lp[lk]}
             for j in range(i + 1, len(blocks)):
@@ -165,11 +131,6 @@ def build_slab_P(P: int):
 
 
 def verify_universal_periodic_coloring(P: int = 4, K: int = 8):
-    """
-    Construct & explicitly verify a universal periodic 4 x K decoupling coloring on Z_P^2 x [0,1]^2
-    by verifying its periodic lift on Z_{2P}^2 x [0,1]^2 (conflict diameter <= 3 < P => valid for ALL P | L!).
-    Returns (col4_P, sub_P, specs_s).
-    """
     _, linksP, plaqsP, _, adj_qP, _, _, specs_s = build_slab_P(P)
     _, links2P, plaqs2P, _, _, I2P, st2P, _ = build_slab_P(2 * P)
 
@@ -184,7 +145,6 @@ def verify_universal_periodic_coloring(P: int = 4, K: int = 8):
     k2iP = {link_key(u, v, ax, P): i for i, (u, v, ax) in enumerate(linksP)}
     lmap = [k2iP[link_key(u, v, ax, 2 * P)] for (u, v, ax) in links2P]
 
-    # Deterministic DSATUR col4 on P=4 (seed=0 verified to yield 4 colors & K=8 lift!)
     rng = random.Random(0)
     nodes = list(range(len(linksP)))
     col4 = {}
@@ -203,12 +163,10 @@ def verify_universal_periodic_coloring(P: int = 4, K: int = 8):
                 sat[w].add(c)
     assert max(col4.values()) + 1 == 4
 
-    # Verify lifted col4 on 2P x 2P
     c4_2P = [col4[lmap[i]] for i in range(len(links2P))]
     for p in plaqs2P:
         assert len({c4_2P[lk] for lk in p}) == 4
 
-    # Quotient conflict graph projected from 2P x 2P -> P x P
     q_sadj = {c: {u: set() for u in nodes if col4[u] == c} for c in range(4)}
     for i in range(len(links2P)):
         ci = c4_2P[i]; ui = lmap[i]
@@ -269,7 +227,6 @@ def verify_universal_periodic_coloring(P: int = 4, K: int = 8):
             raise RuntimeError(f"Tabucol failed for P={P}, K={K}, c={c}")
         sub.update(sc)
 
-    # EXPLICIT DIRECT VERIFICATION ON THE LIFTED 2P x 2P TORUS (zero assumptions!)
     for i in range(len(links2P)):
         ui = lmap[i]
         ci, si = col4[ui], sub[ui]
@@ -282,7 +239,6 @@ def verify_universal_periodic_coloring(P: int = 4, K: int = 8):
 
 
 def verify_section_1_slab(beta: float, K: int = 8, n_sub_iv: int = 2400):
-    """Exact universal periodic coloring + 128-bit MPFR lp_5mom + sq4/u3 tables for Slab 2x2."""
     t0 = time.time()
     col4, sub, specs_s = verify_universal_periodic_coloring(P=4, K=K)
 
@@ -351,12 +307,10 @@ def compute_spin1_32_closed_loops_slab(
     T: int, beta: float, c2: float, M22: float, ea: float,
     g_nosw, g_sw, sw_m: float, lam1_s, lam32_s, f_ch_m_fn,
 ):
-    """Exact spin-1 (j=1) and spin-3/2 (j=3/2) closed-loop upper bounds on Z_T^2 x [0,1]^2 (verbatim beta_cert.py)."""
     I1 = float(iv(1, beta))
     u1 = float(iv(3, beta) / I1)
     u32 = float(iv(4, beta) / I1)
 
-    # Build 40*T^2 directed edges on Z_T^2 x [0,1]^2 (5760 edges for T=12)
     def vid(x0, x1, y, z):
         return (((x0 * T + x1) * 2 + y) * 2 + z)
 
@@ -441,7 +395,6 @@ def compute_spin1_32_closed_loops_slab(
         if track_cl:
             max_w_last = max(M22 * ea * u_j * (lam_d[edges[j][3]] ** 0.5) for j in in_bB)
             u_bB_sum = sum(u[j] for j in in_bB)
-            # Notice at m = m_max = 36, alpha_c is tiny (~1e-25 for spin-1!), so even dividing by c2 is < 1e-20!
             cl_tail = float(np.sum(alpha_c)) * u_bB_sum * max_w_last * f_ch_m_fn(m_max + 1) * (rt_m / (1.0 - rt_m ** 2))
         return sp + sp_tail, cl + cl_tail
 
@@ -451,13 +404,9 @@ def compute_spin1_32_closed_loops_slab(
 
 
 def compute_u1_sec2_nb_rho(beta: float):
-    """Gate-1 4D Wilson U(1) bare non-backtracking spectral radius on a single face of Slab 2x2."""
-    # On Z^2 x {0,1}: 4 planar (s=4) + 1 trans (s=5) neighbors per vertex; charge n = +-1 carries 2 * u1(beta)!
     I0 = float(iv(0, beta)); u1 = float(iv(1, beta) / I0)
     lam_u1_4 = float(iv(1, 4 * beta) / iv(0, 4 * beta)) ** 0.5
     lam_u1_5 = float(iv(1, 5 * beta) / iv(0, 5 * beta)) ** 0.5
-    # 2x2 non-backtracking matrix for (planar, trans) on a single face (zero switches, zero chords, zero mu2!):
-    # From planar: 3 planar + 1 trans; from trans: 4 planar + 0 trans.
     w4 = 2.0 * u1 * lam_u1_4
     w5 = 2.0 * u1 * lam_u1_5
     M_nb = np.array([[3.0 * w4, 4.0 * w4], [1.0 * w5, 0.0]], dtype=np.float64)
@@ -496,21 +445,18 @@ def run_slab_certification(
     print(f"  Hardware FPCR cert-cpu verified (P-cores={ymcore.num_threads()}, neon_ok={st['neon_ok']})")
     print("=" * 84, flush=True)
 
-    # Section 0: rational Peter-Weyl C_om & exact Wang-Wang/BL chords
     n_com, dt_com = verify_sharp_com_rational()
     cm_BL = exact_cm_BL_slab2x2(256)
     om1_ex = [1.0, 3.0, 18.0, 108.0, 729.0]
     om2_ex_ratio = [1.0, 2.0, 9.0]
     print(f"  [0] C_om rational verified ({n_com} cases in {dt_com:.2f}s); cm_BL[4..12]={cm_BL[4:13]}", flush=True)
 
-    # Section 1: Universal periodic 4 x 8 coloring + 128-bit MPFR lp_5mom + sq4/u3
     s1 = verify_section_1_slab(beta, K=8, n_sub_iv=n_sub_iv)
     lam = s1["lam"]; sq4_arr = s1["sq4_arr"]; u3_arr = s1["u3_arr"]
     lam12_s = {4: lam[2][4] ** 2, 5: lam[2][5] ** 2}
     lam1_s = {4: lam[3][4] ** 2, 5: lam[3][5] ** 2}
     lam32_s = {4: lam[4][4] ** 2, 5: lam[4][5] ** 2}
 
-    # Build native C++20 Slab2x2Graph (cached!)
     t_g = time.time()
     graph = ymcore.Slab2x2Graph(T=T, D=D, cache_dir=cache_dir)
     print(f"  [G] Slab2x2Graph(T={T}, D={D}): nO={graph.nO:,}, nnz={graph.nnz:,}, nnz_cw={graph.nnz_cw:,}, "
@@ -557,7 +503,6 @@ def run_slab_certification(
     final_cert = None
     try:
         for it in range(solve_iters):
-            # 2A: Exact T1 open-ear fixed point with certified post-fixed-point check
             d_ev = {}
             for s_pl in (4, 5):
                 val = sum(
@@ -602,7 +547,6 @@ def run_slab_certification(
                 eval_F_slots_exact([w1_s[4], w1_s[4], w1_s[4], w1_s[4]], [d0_4, d0_4, d0_4, d0_4], csq1),
             ]
 
-            # Exact Wang-Wang / Bollobas-Leader finite-m chord multipliers f_ch_m, f_ch_s
             def make_fch(F_arr):
                 g_r = [math.log(x) for x in F_arr]
                 rat = [0.0] * 257
@@ -620,7 +564,6 @@ def run_slab_certification(
             asymp_m, f_ch_m = make_fch(Fch_m)
             asymp_s, f_ch_s = make_fch(Fch_s)
 
-            # 2B: Exact 2-channel higher-spin (j >= 3/2) bound (verbatim beta_cert.py lines 675-740!)
             all_slot_cfgs = [(ch_1[:r] + er_1[r:], ch_0[:r] + er_0[r:]) for r in range(4)] + [(sw_1_cfg, sw_0_cfg)]
             R_s1_all = 1.0; R_inf_box = 1.0
             for s1_cfg, s0_cfg in all_slot_cfgs:
@@ -713,7 +656,6 @@ def run_slab_certification(
             if assert_ok and it == solve_iters - 1:
                 assert vis_2 < 1.0 and vis_t3 < 1.0, f"vis check failed: vis_2={vis_2}, vis_t3={vis_t3}"
 
-            # 2C: Certified FE_UPWARD Collatz-Wielandt on Slab2x2Graph (full F_loc inside!)
             sw_b = c2 * (2.0 ** (2.0 / 3.0)) * ea * u12 / 2.0
             w4 = cur_M22 * ea * u12 * lam[2][4] * lam_2ch
             w5 = cur_M22 * ea * u12 * lam[2][5] * lam_2ch
@@ -729,7 +671,6 @@ def run_slab_certification(
                 final_cert = {"beta": beta, "certified": False, "section2": {"rho_full_cw_ub": float(rho_full)}, "total_wall_sec": time.time() - t_all}
                 break
 
-            # 2D: Exact hardware FE_UPWARD short-cycle DFS (m = 4 .. exact_m_max)
             w_base = cur_M22 * ea * u12 * lam_2ch
             dfs_res = graph.exact_cycles_dfs(
                 exact_m_max, exact_indep_max,
@@ -738,10 +679,6 @@ def run_slab_certification(
                 [lam12_s[4], lam12_s[5]], lam_raw_arr, sq4_arr, u3_arr,
             )
 
-            # 2E: Hardware FPCR directed-rounding equivariant propagation!
-            #   (i) Bare m = exact_m_max+2 .. M_EXACT (rmode=+1 on q_m, rmode=-1 on q_u -> exact f_ch_m/f_ch_s split!)
-            # Note: f_ch_m(mc) already allocates at least Fch_m[0] to EVERY vertex (incl. switch vertices),
-            # so each internal switch vertex only needs the excess ratio sw_m / Fch_m[0] (>= 1)!
             sw_ex_m = max(1.0, sw_m / Fch_m[0])
             sw_ex_s = max(1.0, sw_s / Fch_s[0])
             mult_bare_m = np.array([
@@ -758,24 +695,17 @@ def run_slab_certification(
             bu_pl = graph.propagate_f32(0, m_lo_end, -1, w4, w5, mult_bare_u)
             bu_tr = graph.propagate_f32(1, m_lo_end, -1, w4, w5, mult_bare_u)
 
-            #   (ii) Full m = M_EXACT+2 .. M_Q_END (rmode=+1 with F_loc inside + FE_UPWARD split alpha_0, alpha_oth!)
             fm_pl = graph.propagate_f32(0, M_Q_END, +1, w4, w5, mult_full, u_cw=u_cw)
             fm_tr = graph.propagate_f32(1, M_Q_END, +1, w4, w5, mult_full, u_cw=u_cw)
 
-            # Assert u_lo <= v_hi at every m in exact_m_max+2 .. m_lo_end
             for mc in range(exact_m_max + 2, m_lo_end + 1, 2):
                 for key in ("sf_pl", "sf_tr", "cl_pl", "cl_tr"):
                     assert bm_pl[key][mc] >= bu_pl[key][mc] - 1e-12
                     assert bm_tr[key][mc] >= bu_tr[key][mc] - 1e-12
 
-            # Accumulate m > exact_m_max tail returns (separating pl->pl, pl->tr, tr->pl, tr->tr!)
-            # Remember closing vertex v_0 factors:
-            #   Same-face (non-switch at v_0): bare gets g_nosw[ntr] * f_ch_m(mc); full gets F_loc[ntr] * g_nosw[ntr]
-            #   Cross-face (switch at v_0, NO sw_b at root v_0): bare gets g_sw[ntr] * sw_m * f_ch_m(mc-1); full gets sw_m * g_sw[ntr]
             def sum_tail_for(bm, bu, fm, st_tr):
-                # Returns (sf_pp, sf_pt, snr_pp, snr_pt, cl_tot, clnr_tot, cw_sf_dbg, cw_cl_dbg)
                 sf_p = sf_t = snr_p = snr_t = cl_a = cl_n = 0.0
-                ntr_p = st_tr; ntr_t = st_tr + 1  # for non-switch, (st_tr=1, end_tr=1) has ntr=1 fallback
+                ntr_p = st_tr; ntr_t = st_tr + 1
                 gn_p = g_nosw[min(ntr_p, 1)]; gn_t = g_nosw[min(ntr_t, 1)]
                 fl_p = F_loc[min(ntr_p, 1)]; fl_t = F_loc[min(ntr_t, 1)]
                 gs_p = g_sw[ntr_p]; gs_t = g_sw[ntr_t]
@@ -785,12 +715,10 @@ def run_slab_certification(
                     u_st = bu["sf_tr"][mc] if mc <= m_lo_end else 0.0
                     u_cp = bu["cl_pl"][mc] if mc <= m_lo_end else 0.0
                     u_ct = bu["cl_tr"][mc] if mc <= m_lo_end else 0.0
-                    # Same-face
                     sf_p += (bm["sf_pl"][mc] * gn_p * f_m - u_sp * (f_m - f_s))
                     sf_t += (bm["sf_tr"][mc] * gn_t * f_m - u_st * (f_m - f_s))
                     snr_p += bm["sf_pl"][mc] * gn_p * f_nr
                     snr_t += bm["sf_tr"][mc] * gn_t * f_nr
-                    # Cross-face (closing switch at root v_0: sw_m on root + f_ch_m(mc-1) on remaining mc-1 vertices!)
                     cl_a += (bm["cl_pl"][mc] * gs_p * sw_m * f_nr - u_cp * (sw_m * f_nr - sw_s * f_ch_s(mc - 1)))
                     cl_a += (bm["cl_tr"][mc] * gs_t * sw_m * f_nr - u_ct * (sw_m * f_nr - sw_s * f_ch_s(mc - 1)))
                     cl_n += bm["cl_pl"][mc] * gs_p * f_nr + bm["cl_tr"][mc] * gs_t * f_nr
@@ -801,9 +729,6 @@ def run_slab_certification(
                     snr_t += fm["sf_tr"][mc] * gn_t
                     cl_a += (fm["cl_pl"][mc] * gs_p + fm["cl_tr"][mc] * gs_t) * sw_m
                     cl_n += fm["cl_pl"][mc] * gs_p + fm["cl_tr"][mc] * gs_t
-                # Infinite geometric tail m > M_Q_END (strict FE_UPWARD Collatz-Wielandt bound!)
-                # Since V[row, col] <= alpha_all * u_cw[row] for ALL (row, col) and M u_cw <= rho_full u_cw,
-                # (M^{2k} V)[row, col] <= alpha_all * rho_full^{2k} * u_cw[row] for every k >= 1 and every col!
                 alpha_all = max(fm["alpha_0_cw"], fm["alpha_oth_cw"])
                 geom0 = (rho_full ** 2) / max(1e-9, 1.0 - rho_full ** 2)
                 c0 = alpha_all * geom0
@@ -822,7 +747,6 @@ def run_slab_certification(
             sf_pp, sf_pt, snr_pp, snr_pt, cl_pl_t, clnr_pl_t, cw_sf_pl, cw_cl_pl = sum_tail_for(bm_pl, bu_pl, fm_pl, 0)
             sf_tp, sf_tt, snr_tp, snr_tt, cl_tr_t, clnr_tr_t, cw_sf_tr, cw_cl_tr = sum_tail_for(bm_tr, bu_tr, fm_tr, 1)
 
-            # 2F: Exact spin-1, spin-3/2, and d >= 5 closed-loop bounds
             sp1, cl1, sp32 = compute_spin1_32_closed_loops_slab(
                 T, beta, c2, cur_M22, ea, g_nosw, g_sw, sw_m, lam1_s, lam32_s, f_ch_m
             )
@@ -837,14 +761,11 @@ def run_slab_certification(
             pure_ge5 += 1e-12
             eh = 9.0 * sp1 + 16.0 * sp32 + 2.0 * pure_ge5
 
-            # 2G: Combine exact DFS (m <= exact_m_max) + exact algebraic 5x5 tail bounds (m > exact_m_max)
-            # In dfs_res, e0_A[0..3] are the 4 planar edges and e0_A[4] is the 1 transverse edge!
             Sf_short = dfs_res["Sf"]
             Snr_short = dfs_res["Snr"]
             cle_short = dfs_res["cle"]
             clnre_short = dfs_res["clnre"]
 
-            # Total same-face sum over all 5x5 entries (remember 0.5 factor for undirected cycle orientation!)
             Sf_tail_tot = 0.5 * (4.0 * (sf_pp + sf_pt) + (sf_tp + sf_tt))
             cle_tail_tot = 4.0 * cl_pl_t + cl_tr_t
 
@@ -856,10 +777,6 @@ def run_slab_certification(
             sw_ef = 4.0 * root_odd_fac * c2 * (2.0 ** (2.0 / 3.0)) * ea * u12 / 2.0 * sw_m * (float(np.max(g_sw)) ** 0.5)
             pc = att_pen * upg_k2
 
-            # Exact mu2_req[0] (removing 2 planar edges -> 2 pl + 1 tr left) & mu2_req[1] (removing 1 pl + 1 tr -> 3 pl left)
-            # Exact worst-case tail sums over 3-edge subsets (proved in 3-line LP):
-            #   - 2 pl + 1 tr: Snr_tail <= snr_pp + snr_pt + 0.25 * snr_tp + 0.5 * snr_tt; clnr_tail = 2*clnr_pl_t + clnr_tr_t
-            #   - 3 pl:        Snr_tail <= snr_pp;                                         clnr_tail = 3*clnr_pl_t
             snr_tail_r2_plpl = snr_pp + snr_pt + 0.25 * snr_tp + 0.5 * snr_tt
             snr_tail_r2_pltr = snr_pp
             mu2_req = [0.0, 0.0]
@@ -886,7 +803,6 @@ def run_slab_certification(
                 mu1_req[0] / cur_mu1[0], mu1_req[1] / cur_mu1[1],
             )
 
-            # Section 3: Native C++20 All-K_2 + Mandatory Gate-1 4D Wilson U(1) negative control!
             s3 = ymcore.slab2x2_section3_solve(beta, c2, cur_M22, E2_out, cl2_out, a_kp)
             u1_sec2_nb = compute_u1_sec2_nb_rho(beta)
 
@@ -979,7 +895,6 @@ def run_slab_certification(
             }
 
             if it + 1 < solve_iters:
-                # Update certified targets with 1.5% safety headroom for next iteration
                 cur_mu2 = [mu2_req[0] * 1.015 + 1e-5, mu2_req[1] * 1.015 + 1e-5]
                 cur_mu1 = [mu1_req[0] * 1.015 + 1e-5, mu1_req[1] * 1.015 + 1e-5]
                 cur_M22 = max(1.00001, s3["M22_req"] + 2e-5)
@@ -1040,7 +955,6 @@ def main():
     if args.json_out:
         out_p = pathlib.Path(args.json_out)
         out_p.parent.mkdir(parents=True, exist_ok=True)
-        # Strip large raw col4 dicts if needed or keep clean summary
         cert_save = dict(cert)
         with open(out_p, "w") as f:
             json.dump(cert_save, f, indent=2)

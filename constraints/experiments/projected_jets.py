@@ -1,13 +1,3 @@
-"""Exact adjoint Taylor systems for a shrinking ball in the vacuum family.
-
-Compute directly from the scaled Einstein adjoint. No curvature or prolongation
-matrices enter. Only the ten free affine/Killing coefficients at each power
-remain after radial integration of the Hessians. Output is symbolic evidence,
-not a Lean proof that these fields exhaust all distributional adjoint jets.
-
-Run uv run python -B constraints/experiments/projected_jets.py from the math checkout.
-"""
-
 import sympy as sp
 
 from constraint_cost import I, coords, t, term, vacuum_data, x, y, z
@@ -25,18 +15,12 @@ def free_fields(j):
 
 
 def integrate_hessian(H):
-    """Polynomial with zero value and gradient, from radial second derivatives.
-
-    On homogeneous degree m >= 2 the operation x_i x_j D_ij is m(m-1).
-    The full Hessian is checked afterwards, so no compatibility is assumed.
-    """
     poly = sp.Poly((point.T * H * point)[0], *coords)
     return sum(c * x**i * y**j * z**k / ((i+j+k) * (i+j+k-1))
                for (i, j, k), c in poly.terms() if i+j+k >= 2)
 
 
 def integrate_strain(E):
-    """Return a polynomial with the prescribed symmetric derivative if possible."""
     D = [E.diff(q) for q in coords]
     shift = E.subs(zero) * point
     for k in range(3):
@@ -52,7 +36,6 @@ def shift_action(K, Y):
 
 
 def residuals(A, sym):
-    """Distinct equations, including coefficient monomial labels."""
     result = {}
     for i in range(3):
         for j in range(i, 3):
@@ -63,7 +46,6 @@ def residuals(A, sym):
 
 
 def generate(max_order, parameter=t):
-    # Kbar = r K(r x). K[k] is the coefficient of r^k.
     K = [sp.zeros(3)] + [term(vacuum_data().subs(t, parameter), k-1)
                          for k in range(1, max_order + 1)]
     T = [sum((K[l] * K[j-l] - K[l].trace() * K[j-l] for l in range(1,j)), sp.zeros(3))
@@ -71,12 +53,10 @@ def generate(max_order, parameter=t):
     Ns, Ys = [], []
     for j in range(max_order + 1):
         u, N, Y = free_fields(j)
-        # alpha = Hess N - I Delta N + P. Trace reversal in dimension 3.
         P = sum((2 * Ns[j-k] * T[k] + shift_action(K[k], Ys[j-k])
                  for k in range(1, j+1)), sp.zeros(3))
         N += integrate_hessian(P.trace()*I/2 - P)
         N = sp.expand(N)
-        # beta = 2(I tr E - E), E = sym DY + N Kbar.
         strain = -sum((Ns[j-k]*K[k] for k in range(1,j+1)), sp.zeros(3))
         Y += integrate_strain(strain)
         Ns.append(N)
@@ -103,7 +83,6 @@ def systems(max_order=4, parameter=t):
 
 
 def projected_basis(A):
-    """Basis for leading ten coordinates of ker A, including possible tails."""
     R, pivots = A.rref()
     free = sorted(set(range(A.cols)) - set(pivots))
     basis = sp.zeros(10, len(free))

@@ -1,8 +1,3 @@
-"""Reproduce the WilsonSlabs.md constants and independent numerical tests.
-
-Run with Python, NumPy and SciPy. Only the Fraction comparisons are exact.
-No sampling, volume extrapolation or continuum construction is involved.
-"""
 from fractions import Fraction
 from math import acosh, ceil, exp, log, log1p, sqrt, tanh
 
@@ -21,7 +16,6 @@ def certificate():
     kappa = s + 8*q + delta/(1-delta)
     assert s < Fraction(41, 1000)
     assert kappa < Fraction(437, 1000)
-    # Exact control of the angular moment used in the obstruction.
     var = Fraction(1, 4)
     assert var**2 / (1-var) == Fraction(1, 12)
     print(f"Exact kappa upper bound {kappa} < 437/1000")
@@ -30,12 +24,9 @@ def certificate():
 
 
 def check_obstruction():
-    """Conservative cap and exponent bounds using rational arithmetic."""
     f = Fraction
     assert f(2*7, 22)*f(7, 5)*f(2, 3)*f(1, 1000) > f(1, 2000)
-    # The worst case among N >= 3 occurs at N = 3.
     assert f(95, 100) - f(197, 300) >= f(29, 100)
-    # A finite Taylor sum suffices for exp(8.7) > 4000.
     term = total = f(1)
     for n in range(1, 20):
         term *= f(87, 10*n)
@@ -45,7 +36,6 @@ def check_obstruction():
 
 
 def check_temporal_kernel():
-    """Check Fourier coefficients and partial character sums against S(q)."""
     print("beta_t   b       beta_s_max    q          sup(partial-1)   rate")
     for t in (0.1, 1, 10, 100, 1000, 10000):
         b = ceil(log(100)/log1p(1.5/t))
@@ -55,8 +45,6 @@ def check_temporal_kernel():
         n = np.arange(1, 25)
         ratios = ive(n + 1, t)/ive(1, t)
         assert np.all(ratios**b <= q**n * (1 + 1e-8))
-        # The maximum absolute deviation of each partial sum is attained
-        # at the identity because all character coefficients are positive.
         err = np.sum((n+1)**2 * ratios**b)
         assert err <= tail_majorant(q)
         delta = 12*(2*b-1)*s
@@ -66,7 +54,6 @@ def check_temporal_kernel():
 
 
 def check_comparison():
-    """Count all shared faces on a 3^3 torus, including wraparound."""
     side = 3
     sites = list(np.ndindex(side, side, side))
     edges = {(x, i): 3*j+i for j, x in enumerate(sites) for i in range(3)}
@@ -95,7 +82,6 @@ def check_comparison():
 
 
 def check_parity():
-    """The even/odd correlation saturates the bound on a Gaussian ring."""
     n = 64
     step = np.roll(np.eye(n), 1, axis=0)
     for rho in (.1, .5, .95, .99):

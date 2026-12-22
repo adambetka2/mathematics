@@ -1,4 +1,3 @@
-"""Finite-dimensional checks for stress-physical-score.md."""
 import numpy as np
 from scipy.special import ive, roots_chebyu
 
@@ -13,8 +12,6 @@ def skew(A):
 
 
 def check_frames(rng):
-    # Independent matrices test the product rule even when the path frames
-    # depend on both endpoints and the intervening edge.
     worst = 0.
     for _ in range(500):
         A, B, dA, dB = rng.normal(size=(4, 3, 11))
@@ -34,9 +31,6 @@ def check_frames(rng):
 
 
 def check_loop(beta, phi, nodes=192):
-    # Exact model on a cycle of four links, modulo both endpoint gauge groups.
-    # x=cos(phi), y is the real part of the future plaquette. The pushforward
-    # kernel has degree-n coefficient (I_{n+1}/I_1)^4 in SU(2) characters.
     y, weights = roots_chebyu(nodes)
     weights *= 2/np.pi
     theta = np.arccos(y)
@@ -48,7 +42,6 @@ def check_loop(beta, phi, nodes=192):
     kernel = polys@(k*chi)
     dkernel = polys@(k*dchi)
     assert np.min(kernel) > 0
-    # One spatial plaquette and one outgoing physical layer to a fixed z.
     z_angle = 1.6
     next_kernel = polys@(k*np.sin(j*z_angle)/np.sin(z_angle))
     assert np.min(next_kernel) > 0
@@ -64,8 +57,6 @@ def check_loop(beta, phi, nodes=192):
     trial = ((p*H)@S)**2/(p@H**2)
     bound = np.sin(phi)**2/(1+1/k[1])**2 * (p@(1/R))**2/(p@(1/R**2))
     assert 0 < bound <= trial*(1+1e-10) <= exact*(1+1e-9)
-    # The span of unnormalized character innovations through degree d.
-    # QR avoids inverting a (possibly very poorly conditioned) Gram matrix.
     tests = (polys[:, 1:33]-k[1:33]*chi[1:33])/R[:, None]
     root = np.sqrt(p)
     V = tests*root[:, None]

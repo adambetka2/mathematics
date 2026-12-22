@@ -1,6 +1,6 @@
 # When the free direction moves
 
-16 December 2026 · [Earlier cancellations](crossing.md) · [Wilson calculation](turning/wilson.md) · [Lean statements](../../ym/lean/ym_mass_gap/turning/statement_audit.lean) · [Verification targets](../../checks/targets.tsv)
+16 December 2026 · [Earlier cancellations](crossing.md) · [Wilson calculation](turning/wilson.md) · [Lean statements](../../ym/lean/MassGap/Turning/StatementAudit.lean) · [Verification targets](../../checks/targets.tsv)
 
 Suppose an excitation is free to align with a direction that fluctuates quantum mechanically. It can follow that direction at a kinetic cost or stay fixed at an interaction cost. Can a superposition, or many particles together, avoid both?
 
@@ -52,7 +52,7 @@ $$
 \le a(b-d)\|Px\|^2+b(a-d)\|Qx\|^2.
 $$
 
-Expand $\|(a+b-d)x-aPx-bQx\|^2\ge0$ to obtain the asserted lower bound $d\|x\|^2$ on the even part. This is a [two-projection calculation](https://link.springer.com/article/10.1007/s13373-018-0118-0). [Lean verifies the Hilbert-space inequality](../../ym/lean/ym_mass_gap/turning/angle.lean#L28) and [the even and odd comparison](../../ym/lean/ym_mass_gap/turning/rotor.lean#L68).
+Expand $\|(a+b-d)x-aPx-bQx\|^2\ge0$ to obtain the asserted lower bound $d\|x\|^2$ on the even part. This is a [two-projection calculation](https://link.springer.com/article/10.1007/s13373-018-0118-0). [Lean verifies the Hilbert-space inequality](../../ym/lean/MassGap/Turning/Angle.lean) and [the even and odd comparison](../../ym/lean/MassGap/Turning/Rotor.lean).
 
 ## The lightest state switches
 
@@ -65,7 +65,7 @@ $$
 \end{pmatrix}.
 $$
 
-The trace is $6B+2g$ and the determinant is $8Bg$. Its smaller eigenvalue is $d$ above. The two basis states are symmetric, so the lower bound is attained in the physical toy sector. [Lean checks the eigenvector](../../ym/lean/ym_mass_gap/turning/rotor.lean#L79) and [the switch](../../ym/lean/ym_mass_gap/turning/rotor.lean#L41).
+The trace is $6B+2g$ and the determinant is $8Bg$. Its smaller eigenvalue is $d$ above. The two basis states are symmetric, so the lower bound is attained in the physical toy sector. [Lean checks the eigenvector](../../ym/lean/MassGap/Turning/Rotor.lean) and [the switch](../../ym/lean/MassGap/Turning/Rotor.lean).
 
 * For $g<2B$ the pair is cheaper. As $g/B\to0$, $\Delta\sim4g/3$.
 * For $g>2B$ the single aligned excitation is cheaper. Increasing the penalty further leaves the threshold at $2B$.

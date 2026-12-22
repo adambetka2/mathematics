@@ -1,8 +1,6 @@
-"""Generate the presentation graph and check its short loops, without packages."""
 from collections import Counter
 from itertools import product
 
-# Unit order 1,i,j,k,-1,-i,-j,-k
 def mul(x,y):
     i,j=x%4,y%4
     sign=(x//4)^(y//4)^int(i!=0 and j!=0 and (i==j or j%3+1==i))

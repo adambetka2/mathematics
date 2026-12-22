@@ -1,6 +1,6 @@
 # Can small exchanges detect a spread-out excitation?
 
-[Summary](../feedback.md) · [Short-time argument](infinitesimal.md) · [Lean criterion](../../../ym/lean/ym_mass_gap/feedback/route.lean)
+[Summary](../feedback.md) · [Short-time argument](infinitesimal.md) · [Lean criterion](../../../ym/lean/MassGap/Feedback/Route.lean)
 
 The full exchange estimate contains $\exp(-2h\operatorname{osc}V)$. In a large box an estimate for $\operatorname{osc}V$ obtained by adding up all plaquettes grows with volume. This can destroy the usefulness of the estimate at any fixed $h$. We can remove this particular volume cost.
 
@@ -21,7 +21,7 @@ e^{-2hw_S} W_0(y)\le W(y)\le W_0(y),\qquad
 W_0(y)=s\,p_h(x^{-1}y)p_h(y^{-1}z),
 $$
 
-where $s$ is independent of $y$. It can include any common normalization. The argument still works after integrating exterior paths with fixed exterior middle, because the comparison is pointwise in those paths. Since $W_0(xy^{-1}z)=W_0(y)$, the common weight is at least $e^{-2hw_S}W(y)$. The [local integral theorem](../../../ym/lean/ym_mass_gap/feedback/localized.lean) gives, for any predictor $c$ independent of $y$,
+where $s$ is independent of $y$. It can include any common normalization. The argument still works after integrating exterior paths with fixed exterior middle, because the comparison is pointwise in those paths. Since $W_0(xy^{-1}z)=W_0(y)$, the common weight is at least $e^{-2hw_S}W(y)$. The [local integral theorem](../../../ym/lean/MassGap/Feedback/Localized.lean) gives, for any predictor $c$ independent of $y$,
 
 $$
 e^{-2hw_S}\int W(y)\,[u(xy^{-1}z)-u(y)]^2\,dy
@@ -48,7 +48,7 @@ $$
 \ \le\ 4h M(t).}
 $$
 
-The [Hilbert space sum](../../../ym/lean/ym_mass_gap/feedback/channels.lean) and [consequence for the detector](../../../ym/lean/ym_mass_gap/feedback/route.lean) are checked in Lean. Conditional independence for this Hamiltonian path law is a paper argument. Lean's abstract `Blocks` takes the orthogonality and individual estimates as inputs. We cannot supply arbitrary invented test data and infer anything about Yang–Mills without proving that they come from its physical law.
+The [Hilbert space sum](../../../ym/lean/MassGap/Feedback/Channels.lean) and [consequence for the detector](../../../ym/lean/MassGap/Feedback/Route.lean) are checked in Lean. Conditional independence for this Hamiltonian path law is a paper argument. Lean's abstract `Blocks` takes the orthogonality and individual estimates as inputs. We cannot supply arbitrary invented test data and infer anything about Yang–Mills without proving that they come from its physical law.
 
 ## What could break this attack?
 
@@ -60,4 +60,4 @@ $$
 \Gamma\ \ge\ e^{-2h_*w_*}\,d_*/(4h_*).
 $$
 
-For a uniform bound when removing the cutoff we would have to control the actual local weights or permit a varying $h$. The bare $w_*$ may diverge. In that case it is preferable to retain the observed minimum density in the [overlap inequality](../../../ym/lean/ym_mass_gap/feedback/overlap.lean). The displacements must also survive heat filtering, gauge averaging and the volume limit. A test that vanishes for every affordable block or one that depends on a nonphysical gauge direction fails. No positive lower bound of this kind has been proved here for continuum Yang–Mills.
+For a uniform bound when removing the cutoff we would have to control the actual local weights or permit a varying $h$. The bare $w_*$ may diverge. In that case it is preferable to retain the observed minimum density in the [overlap inequality](../../../ym/lean/MassGap/Feedback/Overlap.lean). The displacements must also survive heat filtering, gauge averaging and the volume limit. A test that vanishes for every affordable block or one that depends on a nonphysical gauge direction fails. No positive lower bound of this kind has been proved here for continuum Yang–Mills.

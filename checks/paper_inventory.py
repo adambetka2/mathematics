@@ -1,8 +1,3 @@
-"""List live paper sections and proof leads.
-
-uv run python checks/paper_inventory.py > .scratch/paper-sections.tsv
-uv run python checks/paper_inventory.py --summary
-"""
 import csv, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
@@ -68,4 +63,4 @@ if __name__ == "__main__":
         out.writerow(["path", "start", "end", "section", "lead", "Lean links in section"])
         out.writerows(rows())
     else:
-        raise SystemExit(__doc__)
+        raise SystemExit("usage: paper_inventory.py [--summary]")

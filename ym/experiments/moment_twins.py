@@ -1,4 +1,3 @@
-"""Exact finite checks for the all-order example. No external dependencies."""
 from fractions import Fraction as Q
 from itertools import product, combinations
 
@@ -6,7 +5,6 @@ axes = range(4)
 
 
 def fourth(a, b, c, d):
-    """Fourth derivative of |x|^-4 at x = (0,0,0,1)."""
     t = (a, b, c, d)
     double = (a == b and c == d) + (a == c and b == d) + (a == d and b == c)
     mixed = sum(t[i] == t[j] and all(t[k] == 3 for k in axes if k not in (i, j))
@@ -26,7 +24,6 @@ def spin_two(a, b, c, d):
 
 
 def curl(a, b, c, d):
-    """Mixed curvature derivatives of 1/(4|x|^2) at the same point."""
     def h(i, j):
         return 2*(i == j == 3) - Q(i == j, 2)
     return ((b == c)*h(a, d) - (b == d)*h(a, c)
@@ -53,8 +50,6 @@ def checks():
     a = [Q(1)]
     for j in range(1, 36):
         a.append(-2*a[-1]/(2**j-1))
-    # For a finite stopping index N, the difference does not vanish.
-    # Check the precise uncancelled boundary term and the recurrence.
     for n in range(1, 36):
         assert sum(a[:n+1]) == a[n]/2**n
         for z, k in product([Q(-1), Q(-3, 5), Q(0)], range(7)):

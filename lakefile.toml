@@ -1,4 +1,4 @@
-name = "gromov"
+name = "Gromov"
 version = "0.1.0"
 defaultTargets = ["Gromov"]
 
@@ -38,540 +38,550 @@ path = ".lake/downstream/plausible"
 name = "mathlib"
 path = ".lake/downstream/mathlib4"
 
-# Keep the original module names. Lake resolves the more specific libraries
-# below before this default source directory for Gromov and its base proof.
 [[lean_lib]]
 name = "Gromov"
-roots = ["gromov"]
+roots = ["Gromov"]
 srcDir = "results/gromov-77-microflexibility/lean"
 
 [[lean_lib]]
 name = "Curved"
 srcDir = "results/gromov-42-curved-targets/lean"
-roots = ["gromov.curved"]
+roots = ["Gromov.Curved"]
 
 [[lean_lib]]
 name = "Rigidity"
 srcDir = "results/gromov-76-cartan-rigidity/lean"
-roots = ["gromov.rigidity"]
+roots = ["Gromov.Rigidity"]
 
 [[lean_lib]]
 name = "Multiplicity"
 srcDir = "results/gromov-77-multiplicity/lean"
-roots = ["gromov.freedom"]
+roots = ["Gromov.Freedom"]
 
 [[lean_lib]]
 name = "Openness"
 srcDir = "results/de-leo-smooth-openness/lean"
 roots = [
-  "gromov.advance", "gromov.balance", "gromov.colors", "gromov.control",
-  "gromov.cut", "gromov.exact_result", "gromov.frequency", "gromov.gauge",
-  "gromov.gram", "gromov.joint", "gromov.limit", "gromov.localized",
-  "gromov.machine", "gromov.mollify", "gromov.orbit_bounds", "gromov.place",
-  "gromov.products", "gromov.quadratic", "gromov.rapid", "gromov.residual",
-  "gromov.round", "gromov.rounds", "gromov.smoothing", "gromov.stage",
-  "gromov.ties", "gromov.top_sets", "gromov.update",
+  "Gromov.Advance", "Gromov.Balance", "Gromov.Colors", "Gromov.Control",
+  "Gromov.Cut", "Gromov.ExactResult", "Gromov.Frequency", "Gromov.Gauge",
+  "Gromov.Gram", "Gromov.Joint", "Gromov.Limit", "Gromov.Localized",
+  "Gromov.Machine", "Gromov.Mollify", "Gromov.OrbitBounds", "Gromov.Place",
+  "Gromov.Products", "Gromov.Quadratic", "Gromov.Rapid", "Gromov.Residual",
+  "Gromov.Round", "Gromov.Rounds", "Gromov.Smoothing", "Gromov.Stage",
+  "Gromov.Ties", "Gromov.TopSets", "Gromov.Update",
 ]
 
 [[lean_lib]]
 name = "Methods"
 srcDir = "methods/lean"
 roots = [
-  "gromov.theory_result", "gromov.unification", "gromov.bendings", "gromov.avoid",
-  "gromov.conormal", "gromov.dimensions", "gromov.extension", "gromov.multiplier",
-  "gromov.pencil", "gromov.prime", "gromov.selection", "gromov.spencer",
+  "Gromov.TheoryResult", "Gromov.Unification", "Gromov.Bendings", "Gromov.Avoid",
+  "Gromov.Conormal", "Gromov.Dimensions", "Gromov.Extension", "Gromov.Multiplier",
+  "Gromov.Pencil", "Gromov.Prime", "Gromov.Selection", "Gromov.Spencer",
 ]
 
 [[lean_lib]]
 name = "CurvedNonlinear"
 srcDir = "results/gromov-42-smooth-targets/lean"
-roots = ["gromov.curved_nonlinear"]
+roots = ["Gromov.CurvedNonlinear"]
 
 [[lean_lib]]
 name = "LorentzianLifting"
 srcDir = "results/gromov-lorentzian-lifting/lean"
-roots = ["gromov.lorentz"]
+roots = ["Gromov.Lorentz"]
 
 [[lean_lib]]
 name = "EqualMetrics"
 srcDir = "results/gromov-78-equal-metrics/lean"
-roots = ["gromov.equal_metrics"]
+roots = ["Gromov.EqualMetrics"]
 
 [[lean_lib]]
 name = "PhysicsConstraints"
 srcDir = "constraints/lean"
-roots = ["gromov.physics"]
+roots = ["Gromov.Physics"]
 
 [[lean_lib]]
 name = "LocalDecomp"
 srcDir = "results/gromov-local-embeddings/lean"
-roots = ["gromov.local_decomp"]
+roots = ["Gromov.LocalDecomp"]
 
 [[lean_lib]]
 name = "HigherOrderPDE"
 srcDir = "results/gromov-higher-order-pde/lean"
-roots = ["higher_order_pde"]
+roots = ["HigherOrderPDE"]
 
 [[lean_lib]]
 name = "YMMassGap"
 srcDir = "ym/lean"
-roots = ["ym_mass_gap"]
+roots = ["MassGap"]
 
 [[lean_lib]]
 name = "Quantum"
 srcDir = "quantum/lean"
-roots = ["gromov.quantum"]
+roots = ["Gromov.Quantum"]
 
 [[lean_lib]]
 name = "DPColoring"
 srcDir = "results/kaul-mudrock-dp-coloring/lean"
-roots = ["dpcoloring"]
+roots = ["DPColoring"]
 
 [[lean_lib]]
 name = "YMMain"
 srcDir = "ym/main"
-roots = ["local", "routes"]
+roots = ["Local", "Routes"]
 
 [[lean_lib]]
 name = "Results"
 srcDir = "results"
-roots = ["all"]
-globs = ["all"]
+roots = ["All"]
+globs = ["All"]
 
 [[lean_lib]]
-name = "Res_ambient_diffeomorphisms"
+name = "AmbientDiffeomorphisms"
 srcDir = "results/gromov-33-ambient-diffeomorphisms/lean"
-roots = ["ambient_diffeomorphisms"]
-globs = ["ambient_diffeomorphisms.+"]
+roots = ["AmbientDiffeomorphisms"]
+globs = ["AmbientDiffeomorphisms.+"]
 
 [[lean_lib]]
-name = "Res_analytic_immersions"
+name = "AnalyticImmersions"
 srcDir = "results/gromov-2-analytic-parallelizable/lean"
-roots = ["analytic_immersions"]
-globs = ["analytic_immersions.+"]
+roots = ["AnalyticImmersions"]
+globs = ["AnalyticImmersions.+"]
 
 [[lean_lib]]
-name = "Res_analytic_targets"
+name = "AnalyticTargets"
 srcDir = "results/gromov-42-cocompact-analytic-targets/lean"
-roots = ["analytic_targets"]
-globs = ["analytic_targets.+"]
+roots = ["AnalyticTargets"]
+globs = ["AnalyticTargets.+"]
 
 [[lean_lib]]
-name = "Res_analyticity"
+name = "Analyticity"
 srcDir = "results/gromov-81a-automatic-analyticity/lean"
-roots = ["analyticity"]
-globs = ["analyticity.+"]
+roots = ["Analyticity"]
+globs = ["Analyticity.+"]
 
 [[lean_lib]]
-name = "Res_area_quantifier"
+name = "AreaQuantifier"
 srcDir = "results/chatterjee-4-1-area-quantifier/lean"
-roots = ["area_quantifier"]
-globs = ["area_quantifier.+"]
+roots = ["AreaQuantifier"]
+globs = ["AreaQuantifier.+"]
 
 [[lean_lib]]
-name = "Res_casimir_scaling"
+name = "CasimirScaling"
 srcDir = "results/hong-glueball-casimir-scaling/lean"
-roots = ["casimir_scaling"]
-globs = ["casimir_scaling.+"]
+roots = ["CasimirScaling"]
+globs = ["CasimirScaling.+"]
 
 [[lean_lib]]
-name = "Res_center_symmetry"
+name = "CenterSymmetry"
 srcDir = "results/chatterjee-center-symmetry-confinement/lean"
-roots = ["center_symmetry"]
-globs = ["center_symmetry.+"]
+roots = ["CenterSymmetry"]
+globs = ["CenterSymmetry.+"]
 
 [[lean_lib]]
-name = "Res_confinement"
+name = "FundamentalConfinement"
 srcDir = "results/wilson-su2-fundamental-confinement/lean"
-roots = ["confinement"]
-globs = ["confinement.+"]
+roots = ["FundamentalConfinement"]
+globs = ["FundamentalConfinement.+"]
 
 [[lean_lib]]
-name = "Res_continuum_quantifier"
+name = "ContinuumQuantifier"
 srcDir = "results/chatterjee-5-2-continuum-quantifier/lean"
-roots = ["continuum_quantifier"]
-globs = ["continuum_quantifier.+"]
+roots = ["ContinuumQuantifier"]
+globs = ["ContinuumQuantifier.+"]
 
 [[lean_lib]]
-name = "Res_differential_powers"
+name = "DifferentialPowers"
 srcDir = "results/gromov-45-entire-differential-powers/lean"
-roots = ["differential_powers"]
-globs = ["differential_powers.+"]
+roots = ["DifferentialPowers"]
+globs = ["DifferentialPowers.+"]
 
 [[lean_lib]]
-name = "Res_differential_waring"
+name = "DifferentialWaring"
 srcDir = "results/gromov-13-differential-waring/lean"
-roots = ["differential_waring"]
-globs = ["differential_waring.+"]
+roots = ["DifferentialWaring"]
+globs = ["DifferentialWaring.+"]
 
 [[lean_lib]]
-name = "Res_elliptic_surfaces"
+name = "EllipticSurfaces"
 srcDir = "results/gromov-55-elliptic-surfaces-bolza/lean"
-roots = ["elliptic_surfaces"]
-globs = ["elliptic_surfaces.+"]
+roots = ["EllipticSurfaces"]
+globs = ["EllipticSurfaces.+"]
 
 [[lean_lib]]
-name = "Res_equal_metrics"
+name = "EqualMetricsSurfaces"
 srcDir = "results/gromov-78-equal-metrics-surfaces/lean"
-roots = ["equal_metrics"]
-globs = ["equal_metrics.+"]
+roots = ["EqualMetrics"]
+globs = ["EqualMetrics.+"]
 
 [[lean_lib]]
-name = "Res_exact_cubes"
+name = "ExactCubes"
 srcDir = "results/gromov-28-exact-cubes/lean"
-roots = ["exact_cubes"]
-globs = ["exact_cubes.+"]
+roots = ["ExactCubes"]
+globs = ["ExactCubes.+"]
 
 [[lean_lib]]
-name = "Res_fibration"
+name = "Fibration"
 srcDir = "results/gromov-21-smooth-fibration/lean"
-roots = ["fibration"]
-globs = ["fibration.+"]
+roots = ["Fibration"]
+globs = ["Fibration.+"]
 
 [[lean_lib]]
-name = "Res_formal_realizations"
+name = "FormalRealizations"
 srcDir = "results/gromov-24-formal-realizations/lean"
-roots = ["formal_realizations"]
-globs = ["formal_realizations.+"]
+roots = ["FormalRealizations"]
+globs = ["FormalRealizations.+"]
 
 [[lean_lib]]
-name = "Res_free_surfaces"
+name = "FreeSurfaces"
 srcDir = "results/de-leo-free-surfaces-r5/lean"
-roots = ["free_surfaces"]
-globs = ["free_surfaces.+"]
+roots = ["FreeSurfaces"]
+globs = ["FreeSurfaces.+"]
 
 [[lean_lib]]
-name = "Res_free_tori"
+name = "FreeTori"
 srcDir = "results/de-leo-gromov-22-free-tori/lean"
-roots = ["free_tori"]
-globs = ["free_tori.+"]
+roots = ["FreeTori"]
+globs = ["FreeTori.+"]
 
 [[lean_lib]]
-name = "Res_gauss_extension"
+name = "GaussExtension"
 srcDir = "results/oh-tataru-yang-mills-excision/lean"
-roots = ["gauss_extension"]
-globs = ["gauss_extension.+"]
+roots = ["GaussExtension"]
+globs = ["GaussExtension.+"]
 
 [[lean_lib]]
-name = "Res_global_embedding"
+name = "GlobalEmbedding"
 srcDir = "results/yang-wang-global-isometric-embedding/lean"
-roots = ["global_embedding"]
-globs = ["global_embedding.+"]
+roots = ["GlobalEmbedding"]
+globs = ["GlobalEmbedding.+"]
 
 [[lean_lib]]
-name = "Res_globalization"
+name = "Globalization"
 srcDir = "results/gromov-54-odd-degree-globalization/lean"
-roots = ["globalization"]
-globs = ["globalization.+"]
+roots = ["Globalization"]
+globs = ["Globalization.+"]
 
 [[lean_lib]]
-name = "Res_higher_freeness"
+name = "HigherFreeness"
 srcDir = "results/de-leo-k-free-tori/lean"
-roots = ["higher_freeness"]
-globs = ["higher_freeness.+"]
+roots = ["HigherFreeness"]
+globs = ["HigherFreeness.+"]
 
 [[lean_lib]]
-name = "Res_homotopy_classes"
+name = "HomotopyClasses"
 srcDir = "results/de-leo-formal-homotopy-classes/lean"
-roots = ["homotopy_classes"]
-globs = ["homotopy_classes.+"]
+roots = ["HomotopyClasses"]
+globs = ["HomotopyClasses.+"]
 
 [[lean_lib]]
-name = "Res_jet_dimension"
+name = "JetDimension"
 srcDir = "results/gromov-74-higher-metric-dimension/lean"
-roots = ["jet_dimension"]
-globs = ["jet_dimension.+"]
+roots = ["JetDimension"]
+globs = ["JetDimension.+"]
 
 [[lean_lib]]
-name = "Res_killing_data"
+name = "KillingData"
 srcDir = "results/beig-chrusciel-schoen-killing-data/lean"
-roots = ["killing_data"]
-globs = ["killing_data.+"]
+roots = ["KillingData"]
+globs = ["KillingData.+"]
 
 [[lean_lib]]
-name = "Res_local_embedding"
+name = "LocalEmbedding"
 srcDir = "results/long-4d-local-isometric-embedding/lean"
-roots = ["local_embedding"]
-globs = ["local_embedding.+"]
+roots = ["LocalEmbedding"]
+globs = ["LocalEmbedding.+"]
 
 [[lean_lib]]
-name = "Res_minimum_width"
+name = "MinimumWidth"
 srcDir = "results/gromov-44-minimum-power-width/lean"
-roots = ["minimum_width"]
-globs = ["minimum_width.+"]
+roots = ["MinimumWidth"]
+globs = ["MinimumWidth.+"]
 
 [[lean_lib]]
-name = "Res_mixed_decomposition"
+name = "MixedDecomposition"
 srcDir = "results/gromov-58-mixed-nash-decomposition/lean"
-roots = ["mixed_decomposition"]
-globs = ["mixed_decomposition.+"]
+roots = ["MixedDecomposition"]
+globs = ["MixedDecomposition.+"]
 
 [[lean_lib]]
-name = "Res_mixed_hessian"
+name = "MixedHessian"
 srcDir = "results/de-leo-cross-free-odd-tori/lean"
-roots = ["mixed_hessian"]
-globs = ["mixed_hessian.+"]
+roots = ["MixedHessian"]
+globs = ["MixedHessian.+"]
 
 [[lean_lib]]
-name = "Res_multiplicity"
+name = "HilbertCubeMultiplicity"
 srcDir = "results/gromov-77-hilbert-cube-multiplicity/lean"
-roots = ["multiplicity"]
-globs = ["multiplicity.+"]
+roots = ["Multiplicity"]
+globs = ["Multiplicity.+"]
 
 [[lean_lib]]
-name = "Res_nash_twist"
+name = "NashTwist"
 srcDir = "results/gromov-60-entire-nash-twist/lean"
-roots = ["nash_twist"]
-globs = ["nash_twist.+"]
+roots = ["NashTwist"]
+globs = ["NashTwist.+"]
 
 [[lean_lib]]
-name = "Res_null_dust"
+name = "NullDust"
 srcDir = "results/touati-reverse-burnett-null-dust/lean"
-roots = ["null_dust"]
-globs = ["null_dust.+"]
+roots = ["NullDust"]
+globs = ["NullDust.+"]
 
 [[lean_lib]]
-name = "Res_partial_freeness"
+name = "PartialFreeness"
 srcDir = "results/de-leo-partial-freeness/lean"
-roots = ["partial_freeness"]
-globs = ["partial_freeness.+"]
+roots = ["PartialFreeness"]
+globs = ["PartialFreeness.+"]
 
 [[lean_lib]]
-name = "Res_periodic_metrics"
+name = "PeriodicMetrics"
 srcDir = "results/gromov-73-periodic-higher-metrics/lean"
-roots = ["periodic_metrics"]
-globs = ["periodic_metrics.+"]
+roots = ["PeriodicMetrics"]
+globs = ["PeriodicMetrics.+"]
 
 [[lean_lib]]
-name = "Res_quadrics"
+name = "Quadrics"
 srcDir = "results/gromov-39-quadric-targets/lean"
-roots = ["quadrics"]
-globs = ["quadrics.+"]
+roots = ["Quadrics"]
+globs = ["Quadrics.+"]
 
 [[lean_lib]]
-name = "Res_representation_topology"
+name = "RepresentationTopology"
 srcDir = "results/gromov-15-power-representation-topology/lean"
-roots = ["representation_topology"]
-globs = ["representation_topology.+"]
+roots = ["RepresentationTopology"]
+globs = ["RepresentationTopology.+"]
 
 [[lean_lib]]
-name = "Res_reverse_burnett"
+name = "ReverseBurnett"
 srcDir = "results/huneau-luk-reverse-burnett/lean"
-roots = ["reverse_burnett"]
-globs = ["reverse_burnett.+"]
+roots = ["ReverseBurnett"]
+globs = ["ReverseBurnett.+"]
 
 [[lean_lib]]
-name = "Res_section_topology"
+name = "SectionTopology"
 srcDir = "results/gromov-25-formal-section-topology/lean"
-roots = ["section_topology"]
-globs = ["section_topology.+"]
+roots = ["SectionTopology"]
+globs = ["SectionTopology.+"]
 
 [[lean_lib]]
-name = "Res_smooth_targets"
+name = "SmoothTargets"
 srcDir = "results/gromov-42-eleven-to-sixty-seven/lean"
-roots = ["smooth_targets"]
-globs = ["smooth_targets.+"]
+roots = ["SmoothTargets"]
+globs = ["SmoothTargets.+"]
 
 [[lean_lib]]
-name = "Res_split_signature"
+name = "SplitSignature"
 srcDir = "results/gromov-38-split-signature-formulas/lean"
-roots = ["split_signature"]
-globs = ["split_signature.+"]
+roots = ["SplitSignature"]
+globs = ["SplitSignature.+"]
 
 [[lean_lib]]
-name = "Res_stein_sources"
+name = "SteinSources"
 srcDir = "results/gromov-46-stein-differential-powers/lean"
-roots = ["stein_sources"]
-globs = ["stein_sources.+"]
+roots = ["SteinSources"]
+globs = ["SteinSources.+"]
 
 [[lean_lib]]
-name = "Res_strain_correction"
+name = "StrainCorrection"
 srcDir = "results/lewicka-von-karman-strain-flexibility/lean"
-roots = ["strain_correction"]
-globs = ["strain_correction.+"]
+roots = ["StrainCorrection"]
+globs = ["StrainCorrection.+"]
 
 [[lean_lib]]
-name = "Res_weighted_powers"
+name = "WeightedPowers"
 srcDir = "results/gromov-59-weighted-differential-powers/lean"
-roots = ["weighted_powers"]
-globs = ["weighted_powers.+"]
+roots = ["WeightedPowers"]
+globs = ["WeightedPowers.+"]
 
 [[lean_lib]]
-name = "Res_weighted_pullbacks"
+name = "WeightedPullbacks"
 srcDir = "results/gromov-75-weighted-pullbacks/lean"
-roots = ["weighted_pullbacks"]
-globs = ["weighted_pullbacks.+"]
+roots = ["WeightedPullbacks"]
+globs = ["WeightedPullbacks.+"]
 
 [[lean_lib]]
-name = "Res_radial_lt"
+name = "RadialLt"
 srcDir = "results/partial/lieb-thirring-radial-sharp/lean"
-roots = ["radial_lt"]
-globs = ["radial_lt.+"]
+roots = ["RadialLT"]
+globs = ["RadialLT.+"]
 
 [[lean_lib]]
-name = "Res_haldane_spin2"
+name = "HaldaneSpin2"
 srcDir = "results/partial/haldane-spin-2-chain/lean"
-roots = ["haldane_spin2"]
-globs = ["haldane_spin2", "haldane_spin2.+"]
+roots = ["HaldaneSpinTwo"]
+globs = ["HaldaneSpinTwo", "HaldaneSpinTwo.+"]
 
 [[lean_lib]]
-name = "Res_expander_cutoff"
+name = "ExpanderCutoff"
 srcDir = "results/partial/vertex-transitive-expander-cutoff/lean"
-roots = ["expander_cutoff"]
-globs = ["expander_cutoff", "expander_cutoff.+"]
+roots = ["ExpanderCutoff"]
+globs = ["ExpanderCutoff", "ExpanderCutoff.+"]
 
 [[lean_lib]]
-name = "Res_plurality_stablest"
+name = "PluralityStablest"
 srcDir = "results/partial/plurality-is-stablest/lean"
-roots = ["plurality_stablest"]
-globs = ["plurality_stablest", "plurality_stablest.+"]
+roots = ["PluralityStablest"]
+globs = ["PluralityStablest", "PluralityStablest.+"]
 
 [[lean_lib]]
-name = "Res_su2_separation"
-srcDir = "results/su2-u1-separation-102/lean"
-roots = ["su2_separation"]
-globs = ["su2_separation", "su2_separation.+"]
+name = "SU2U1Separation"
+srcDir = "results/ym-su2-u1-separation/lean"
+roots = ["SU2U1Separation"]
+globs = ["SU2U1Separation", "SU2U1Separation.+"]
 
 [[lean_lib]]
-name = "Res_haldane_full"
+name = "HaldaneFull"
 srcDir = "results/partial/haldane-full-conjecture/lean"
-roots = ["haldane_full"]
-globs = ["haldane_full", "haldane_full.+"]
+roots = ["HaldaneFull"]
+globs = ["HaldaneFull", "HaldaneFull.+"]
 
 [[lean_lib]]
-name = "Res_dp_undecidability"
+name = "DpUndecidability"
 srcDir = "results/dong-yang-dp-undecidability/lean"
-roots = ["dp_undecidability"]
-globs = ["dp_undecidability", "dp_undecidability.+"]
+roots = ["DPUndecidability"]
+globs = ["DPUndecidability", "DPUndecidability.+"]
 
 [[lean_lib]]
-name = "Res_spectral_graphs"
+name = "SpectralGraphs"
 srcDir = "results/duhamel-cazenave-spectral-graphs/lean"
-roots = ["spectral_graphs"]
-globs = ["spectral_graphs", "spectral_graphs.+"]
+roots = ["SpectralGraphs"]
+globs = ["SpectralGraphs", "SpectralGraphs.+"]
 
 [[lean_lib]]
-name = "Res_frankl_union_closed"
+name = "FranklUnionClosed"
 srcDir = "results/partial/frankl-union-closed-sets/lean"
-roots = ["frankl_union_closed"]
-globs = ["frankl_union_closed", "frankl_union_closed.+"]
+roots = ["FranklUnionClosed"]
+globs = ["FranklUnionClosed", "FranklUnionClosed.+"]
 
 [[lean_lib]]
-name = "Res_hadamard_det"
+name = "HadamardDet"
 srcDir = "results/partial/hadamard-maximal-determinant/lean"
-roots = ["hadamard_det"]
-globs = ["hadamard_det", "hadamard_det.+"]
+roots = ["HadamardDet"]
+globs = ["HadamardDet", "HadamardDet.+"]
 
 [[lean_lib]]
-name = "Res_conway99"
+name = "Conway99"
 srcDir = "results/partial/conway-99-graph/lean"
-roots = ["conway99"]
-globs = ["conway99", "conway99.+"]
+roots = ["Conway99"]
+globs = ["Conway99", "Conway99.+"]
 
 [[lean_lib]]
-name = "Res_polya_eigenvalues"
+name = "PolyaEigenvalues"
 srcDir = "results/partial/polya-dirichlet-eigenvalues/lean"
-roots = ["polya_eigenvalues"]
-globs = ["polya_eigenvalues", "polya_eigenvalues.+"]
+roots = ["PolyaEigenvalues"]
+globs = ["PolyaEigenvalues", "PolyaEigenvalues.+"]
 
 [[lean_lib]]
-name = "Res_reed_bound"
+name = "ReedBound"
 srcDir = "results/partial/reed-chromatic-bound/lean"
-roots = ["reed_bound"]
-globs = ["reed_bound", "reed_bound.statement", "reed_bound.brooks_and_small_deg"]
+roots = ["ReedBound"]
+globs = ["ReedBound", "ReedBound.Statement", "ReedBound.BrooksSmallDegree"]
 
 [[lean_lib]]
-name = "Res_km_extremal"
+name = "KmExtremal"
 srcDir = "results/kaul-mudrock-extremal-covers/lean"
-roots = ["km_extremal"]
-globs = ["km_extremal", "km_extremal.+"]
+roots = ["KmExtremal"]
+globs = ["KmExtremal", "KmExtremal.+"]
 
 [[lean_lib]]
-name = "Res_dp_kfold"
+name = "DpKfold"
 srcDir = "results/dp-kfold-color-functions/lean"
-roots = ["dp_kfold"]
-globs = ["dp_kfold", "dp_kfold.+"]
+roots = ["DPKfold"]
+globs = ["DPKfold", "DPKfold.+"]
 
 [[lean_lib]]
-name = "Res_dp_hypergraph"
+name = "DpHypergraph"
 srcDir = "results/dp-hypergraph-color-functions/lean"
-roots = ["dp_hypergraph"]
-globs = ["dp_hypergraph", "dp_hypergraph.+"]
+roots = ["DPHypergraph"]
+globs = ["DPHypergraph", "DPHypergraph.+"]
 
 [[lean_lib]]
-name = "Res_dp_signed"
+name = "DpSigned"
 srcDir = "results/dp-signed-graphs/lean"
-roots = ["dp_signed"]
-globs = ["dp_signed", "dp_signed.+"]
+roots = ["DPSigned"]
+globs = ["DPSigned", "DPSigned.+"]
 
 [[lean_lib]]
-name = "Res_dp_threshold"
+name = "DpThreshold"
 srcDir = "results/dp-threshold-complexity/lean"
-roots = ["dp_threshold"]
-globs = ["dp_threshold", "dp_threshold.+"]
+roots = ["DPThreshold"]
+globs = ["DPThreshold", "DPThreshold.+"]
 
 [[lean_lib]]
-name = "Res_dp_threshold_bridge"
+name = "DpThresholdBridge"
 srcDir = "results/dp-threshold-complexity/lean"
-roots = ["dp_threshold_bridge"]
-globs = ["dp_threshold_bridge", "dp_threshold_bridge.+"]
+roots = ["DPThresholdBridge"]
+globs = ["DPThresholdBridge", "DPThresholdBridge.+"]
 
 [[lean_lib]]
-name = "Res_dp_gtg_ym"
-srcDir = "results/dp-gtg-holonomy-ym/lean"
-roots = ["dp_gtg_ym"]
-globs = ["dp_gtg_ym", "dp_gtg_ym.+"]
+name = "DPHolonomy"
+srcDir = "results/ym-dp-holonomy/lean"
+roots = ["DPHolonomy"]
+globs = ["DPHolonomy", "DPHolonomy.+"]
 
 [[lean_lib]]
-name = "Res_ym_su2_plaquette_dobrushin"
+name = "PlaquetteDobrushin"
 srcDir = "results/ym-su2-plaquette-dobrushin/lean"
-roots = ["ym_su2_plaquette_dobrushin"]
-globs = ["ym_su2_plaquette_dobrushin"]
+roots = ["PlaquetteDobrushin"]
+globs = ["PlaquetteDobrushin"]
 
 [[lean_lib]]
-name = "Res_ym_su2_cube_dobrushin"
+name = "CubeDobrushin"
 srcDir = "results/ym-su2-cube-dobrushin/lean"
-roots = ["ym_su2_cube_dobrushin"]
-globs = ["ym_su2_cube_dobrushin"]
+roots = ["CubeDobrushin"]
+globs = ["CubeDobrushin"]
 
 [[lean_lib]]
-name = "Res_ym_dual_thomson_1loop_af"
-srcDir = "results/ym-dual-thomson-1loop-af/lean"
-roots = ["ym_dual_thomson_1loop_af"]
-globs = ["ym_dual_thomson_1loop_af"]
+name = "DualThomsonOneLoop"
+srcDir = "results/ym-dual-thomson-one-loop/lean"
+roots = ["DualThomsonOneLoop"]
+globs = ["DualThomsonOneLoop"]
 
 [[lean_lib]]
-name = "Res_ym_smallfield_peierls_uv_gap"
-srcDir = "results/ym-smallfield-peierls-uv-gap/lean"
-roots = ["ym_smallfield_peierls_uv_gap"]
-globs = ["ym_smallfield_peierls_uv_gap"]
+name = "SmallFieldPeierls"
+srcDir = "results/ym-small-field-peierls/lean"
+roots = ["SmallFieldPeierls"]
+globs = ["SmallFieldPeierls"]
 
 [[lean_lib]]
-name = "Res_ym_literal_4d_su2_mass_gap"
-srcDir = "results/ym-literal-4d-su2-mass-gap/lean"
-roots = ["ym_literal_4d"]
-globs = ["ym_literal_4d", "ym_literal_4d.+"]
+name = "StrongCouplingGap"
+srcDir = "results/ym-strong-coupling-gap/lean"
+roots = ["StrongCouplingGap"]
+globs = ["StrongCouplingGap", "StrongCouplingGap.+"]
 
 [[lean_lib]]
-name = "Res_ym_frontier_push"
-srcDir = "results/ym-frontier-push/lean"
-roots = ["ym_frontier_push"]
-globs = ["ym_frontier_push", "ym_frontier_push.+"]
+name = "Beta10235"
+srcDir = "results/ym-beta-1-0235/lean"
+roots = ["Beta10235"]
+globs = ["Beta10235", "Beta10235.+"]
 
 [[lean_lib]]
-name = "Res_ym_balaban_rg_13_18"
-srcDir = "results/ym-balaban-rg-13-18/lean"
-roots = ["ym_balaban_rg"]
-globs = ["ym_balaban_rg", "ym_balaban_rg.+"]
+name = "BalabanBlocking"
+srcDir = "results/ym-balaban-blocking/lean"
+roots = ["BalabanBlocking"]
+globs = ["BalabanBlocking", "BalabanBlocking.+"]
 
 [[lean_lib]]
-name = "Res_ym_literal_cube12_mass_gap"
-srcDir = "results/ym-literal-cube12-mass-gap/lean"
-roots = ["ym_literal_cube12"]
-globs = ["ym_literal_cube12"]
+name = "CubeGap"
+srcDir = "results/ym-cube-gap/lean"
+roots = ["CubeGap"]
+globs = ["CubeGap"]
 
 [[lean_lib]]
-name = "Res_ym_3d_decimation"
-srcDir = "results/ym-3d-decimation-frontier/lean"
-roots = ["ym_3d_decimation"]
-globs = ["ym_3d_decimation", "ym_3d_decimation.+"]
+name = "Decimation3D"
+srcDir = "results/ym-3d-decimation/lean"
+roots = ["Decimation3D"]
+globs = ["Decimation3D", "Decimation3D.+"]
+
+[[lean_lib]]
+name = "BorsukR4"
+srcDir = "results/partial/borsuk-partition-4d/lean"
+roots = ["BorsukR4.SimplexShaving"]
+globs = ["BorsukR4.+"]
+
+[[lean_lib]]
+name = "SampleCompression"
+srcDir = "results/partial/sample-compression/lean"
+roots = ["SampleCompression"]
+globs = ["SampleCompression", "SampleCompression.+"]

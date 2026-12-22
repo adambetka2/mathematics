@@ -6,6 +6,6 @@ We found no general solution in our [14 December 2026 review](../../plan/frontie
 
 ## What our methods could contribute
 
-[Local openness](../../../results/de-leo-smooth-openness/README.md) lets us correct a small error near a regular map. The missing step is to reach an arbitrary prescribed metric with enough control to preserve injectivity.
+[Local openness](../../../results/de-leo-smooth-openness/PROOF.md) lets us correct a small error near a regular map. The missing step is to reach an arbitrary prescribed metric with enough control to preserve injectivity.
 
 We would start with approximate embeddings and compare three quantities at each scale. How large is the metric error in the derivatives used by the correction theorem? How large a correction does the inverse produce in $C^1$? How large a $C^1$ change can the embedding tolerate? An improvement in metric error alone gives no control over the other two. Our first target would be a uniform estimate on a compact source without a global frame.

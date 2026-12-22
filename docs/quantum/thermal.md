@@ -1,6 +1,6 @@
 # A thermal test on two periodic boxes
 
-[Lean proof](../../quantum/lean/gromov/quantum/thermal.lean) · [Quantum framework](../../quantum/README.md) · [Transfer bounds](../../quantum/lean/gromov/quantum/transfer.lean)
+[Lean proof](../../quantum/lean/Gromov/Quantum/Thermal.lean) · [Quantum framework](../../quantum/README.md) · [Transfer bounds](../../quantum/lean/Gromov/Quantum/Transfer.lean)
 
 Fix the action, all its couplings and the lattice spacing $a$. Let $Z(s,t)$ be the partition function on a four-torus with spatial sides $s=(b,c,d)$ and time period $t$, all counted in lattice steps. Write $n^3$ for the triple $(n,n,n)$. **The open estimate** is to find an integer $t\ge3$ of bounded physical duration for which
 
@@ -8,7 +8,7 @@ $$
 \boxed{\Psi(t)=2\log Z((3t)^3,t)-\log Z((3t)^3,2t)\le 10^{-3}.}
 $$
 
-With positive transfer spectra and permutation symmetry as specified below, one such pair of boxes controls every spatial cube of side $n\ge3t$. Write $R_n$ for its transfer operator divided by its largest eigenvalue, and remove one copy of the largest eigenvalue. For every remaining eigenvalue $r$ the [formal criterion](../../quantum/lean/gromov/quantum/thermal.lean) gives
+With positive transfer spectra and permutation symmetry as specified below, one such pair of boxes controls every spatial cube of side $n\ge3t$. Write $R_n$ for its transfer operator divided by its largest eigenvalue, and remove one copy of the largest eigenvalue. For every remaining eigenvalue $r$ the [formal criterion](../../quantum/lean/Gromov/Quantum/Thermal.lean) gives
 
 $$
 r^t\le \frac{98}{125},\qquad
@@ -39,7 +39,7 @@ $$
 
 ## Extending one side
 
-Keep two spatial sides fixed and abbreviate the other spatial side by $A$, writing $X(A,t)$ and $c(A)$. For $A\ge P>t\ge3$, [`Slice.grow`](../../quantum/lean/gromov/quantum/thermal.lean) proves
+Keep two spatial sides fixed and abbreviate the other spatial side by $A$, writing $X(A,t)$ and $c(A)$. For $A\ge P>t\ge3$, [`Slice.grow`](../../quantum/lean/Gromov/Quantum/Thermal.lean) proves
 
 $$
 (P-t)X(A,t)\le A X(P,t).
@@ -105,7 +105,7 @@ $$
 C=\mathcal Z^{-1}\operatorname{Tr}(R^{n-2w-\delta}K^*R^\delta K).
 $$
 
-The latter trace is a sum of nonnegative terms in the eigenbasis. Keeping its diagonal gives $\mathcal Z C\ge |v|^2+\sum_{i>0}r_i^{n-2w}|K_{ii}|^2$. The [`slab` theorem](../../quantum/lean/gromov/quantum/thermal.lean) starts at this inequality and the convergent diagonal series for $\mu$ and $\epsilon$. Cauchy–Schwarz on the excited indices gives
+The latter trace is a sum of nonnegative terms in the eigenbasis. Keeping its diagonal gives $\mathcal Z C\ge |v|^2+\sum_{i>0}r_i^{n-2w}|K_{ii}|^2$. The [`slab` theorem](../../quantum/lean/Gromov/Quantum/Thermal.lean) starts at this inequality and the convergent diagonal series for $\mu$ and $\epsilon$. Cauchy–Schwarz on the excited indices gives
 
 $$
 |\mathcal Z\mu-v|^2

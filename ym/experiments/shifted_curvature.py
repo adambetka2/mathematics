@@ -1,10 +1,3 @@
-"""Exact coefficient checks for the two-link SU(2) estimate.
-
-Run as uv run python -B ym/experiments/shifted_curvature.py. NumPy object arrays
-contain only Python integers. The check on the whole parameter rectangle
-uses the convexity of the circular cone.
-See ../notes/wightman/shift-curvature.md for the argument.
-"""
 from collections import defaultdict
 from fractions import Fraction as F
 from math import comb, factorial as fac, lcm
@@ -13,7 +6,6 @@ import numpy as np
 
 
 class Polynomial(dict):
-    """Sparse rational polynomials in X, Y, Z, p."""
 
     def __init__(self, value=0):
         if isinstance(value, dict):
@@ -66,7 +58,6 @@ X, Y, Z, p = [Polynomial({tuple(int(i == j) for i in range(4)): F(1)})
 
 
 def pair_series():
-    # Keep total external degree 2*(i+j+k) <= 26 and p-degree <= 9.
     s = {}
     for k in range(10):
         for d in range((9-k)//2 + 1):
@@ -92,11 +83,9 @@ err = F(1, 100000)
 
 
 def cone(name):
-    """Triples (B,U,V), checking B >= sqrt(U^2+(XY-Z^2)V^2)."""
     if name == "product":
         return F(36, 100)*D - err, R, P-S
     if name == "derivatives":
-        # X >= Y, so check both partial derivatives.
         return C+E, C-E, Polynomial()
     if name == "adjacent":
         a, b0, m, l0 = F(113, 100), F(190, 1000), F(115, 1000), F(27, 10)
@@ -109,7 +98,6 @@ def cone(name):
     l = b0 + F(15, 1000)*chi
     s = F(145, 1000)
     A, B = l+3*(1-s)-a, l+6-a
-    # Upper tangent bounds to the two variance terms multiplied by D.
     u = 4 + l0/6
     v = 16 + F(13, 10)*l0
     variance = (1-1/u - F(49, 40000)*chi)*D + (LD-l0*D)*(1/(6*u*u))
@@ -121,7 +109,6 @@ def cone(name):
 
 
 def param(polys):
-    """X=25x/4, Y=Xr^2, Z=Xrt, p=h/2. Last entry also times Xr."""
     terms = defaultdict(int)
     for i, poly in enumerate(polys):
         for (u, v, w, k), coeff in poly.items():
@@ -141,7 +128,6 @@ def param(polys):
 
 
 def mat_power(n):
-    """Power coefficients to Bernstein for degree n with a common factor."""
     d = lcm(*(comb(n, i) for i in range(n+1)))
     return np.array([[comb(i, k)*(d//comb(n, k)) if i >= k else 0
                       for i in range(n+1)] for k in range(n+1)], dtype=object)
@@ -152,7 +138,6 @@ def change(t, axis, m):
 
 
 def angle(t, sign):
-    """t=sign*(1-u^2)/(1+u^2), sin=2u/(1+u^2), u in [0,1]."""
     n = t.shape[3]
     mats = [np.zeros((n, 2*n+1), dtype=object) for _ in range(2)]
     for f, m in enumerate(mats):
@@ -222,7 +207,6 @@ def incidence():
 
 
 def constants():
-    # Bound t >= 0 by truncating the exponential and a geometric tail.
     def upper(t, deg=30):
         return (sum(t**k/fac(k) for k in range(deg)) +
                 t**deg/fac(deg)/(1-t/deg))

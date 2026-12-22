@@ -11,8 +11,8 @@ Run from the math directory with its pinned Lean nightly. The existing project p
 | vacuum | 92 of 92 printed roots | Statement checks and Lean axiom audit |
 | thermal | 34 of 34 printed roots | Statement checks and Lean axiom audit |
 | torus | 70 of 70 printed roots | Statement checks and Lean axiom audit |
-| [tail.lean](../../../ym/analysis/tail.lean) | Four declarations | Standalone Lean elaboration, warnings as errors, axiom prints |
-| [transport.lean](../../../ym/analysis/transport.lean) | Three declarations | Standalone Lean elaboration, warnings as errors, axiom prints |
+| [tail.lean](../../../ym/analysis/Tail.lean) | Four declarations | Standalone Lean elaboration, warnings as errors, axiom prints |
+| [transport.lean](../../../ym/analysis/Transport.lean) | Three declarations | Standalone Lean elaboration, warnings as errors, axiom prints |
 | [q8.py](../../../ym/analysis/q8.py) | [16 rows and independent small-system checks](../../../ym/analysis/q8-results.txt) | Deterministic Decimal arithmetic, not an interval proof |
 
 The two full replays ran Lean paranoid, con-leche, con-ron and Lean default. For the three component audits I checked the list of printed names against the requested names and inspected the axiom lists. Only `propext`, `Classical.choice`, and `Quot.sound` appeared. The checks overlap in their dependencies. The counts should not be added as independent mathematical results. The component and standalone checks were not separately exported for four-kernel replay.
@@ -22,11 +22,11 @@ The two full replays ran Lean paranoid, con-leche, con-ron and Lean default. For
 ./verify.sh wightman
 for route in vacuum thermal torus; do
   for source in statement_audit audit; do
-    lake env lean --root=ym/lean -DwarningAsError=true "ym/lean/ym_mass_gap/$route/$source.lean"
+    lake env lean --root=ym/lean -DwarningAsError=true "ym/lean/MassGap/$route/$source.lean"
   done
 done
-lake env lean -DwarningAsError=true ym/analysis/tail.lean
-lake env lean -DwarningAsError=true ym/analysis/transport.lean
+lake env lean -DwarningAsError=true ym/analysis/Tail.lean
+lake env lean -DwarningAsError=true ym/analysis/Transport.lean
 uv run python ym/analysis/q8.py
 uv run python ym/analysis/inventory.py
 ```

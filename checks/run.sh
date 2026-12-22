@@ -8,21 +8,21 @@ case "$dir" in
   *) root="${dir%%/*}" ;;
 esac
 case "${3:-here}" in
-  here) statement="$dir/statement_audit.lean" ;;
-  root) statement="$root/statement_audit.lean" ;;
+  here) statement="$dir/StatementAudit.lean" ;;
+  root) statement="$root/StatementAudit.lean" ;;
   none) statement= ;;
   *) exit 2 ;;
 esac
-test -f "$dir/audit.lean"
+test -f "$dir/Audit.lean"
 lake build "+$lib"
 mkdir -p .scratch
 work=$(mktemp -d .scratch/result-audit.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 [ -z "$statement" ] || lake env lean --root="$root" -DwarningAsError=true "$statement"
-lake env lean --root="$root" -DwarningAsError=true "$dir/audit.lean" > "$work/axioms"
+lake env lean --root="$root" -DwarningAsError=true "$dir/Audit.lean" > "$work/axioms"
 cat "$work/axioms"
-uv run python checks/audit.py axioms "$dir/audit.lean" "$work/axioms"
-roots=$(awk '/^#print axioms / { print $3 }' "$dir/audit.lean")
+uv run python checks/audit.py axioms "$dir/Audit.lean" "$work/axioms"
+roots=$(awk '/^#print axioms / { print $3 }' "$dir/Audit.lean")
 lake env "$(lean --print-prefix)/bin/leanexport" "$lib" -- $roots > "$work/export"
 test -s "$work/export"
 lake check --from-export "$work/export" --paranoid

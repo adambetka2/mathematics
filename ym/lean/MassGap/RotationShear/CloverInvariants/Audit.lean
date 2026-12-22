@@ -1,0 +1,36 @@
+import MassGap.RotationShear.CloverInvariants
+
+#print axioms YMMassGap.RotationShear.lieTripleVol_cyclic
+#print axioms YMMassGap.RotationShear.lieTripleVol_ad_invariance
+#print axioms YMMassGap.RotationShear.lieGTGShear_ad_invariance
+#print axioms YMMassGap.RotationShear.lieTripleVol_zero_of_commute
+#print axioms YMMassGap.RotationShear.lieGTGShear_zero_of_commute
+#print axioms YMMassGap.RotationShear.su2_lieTripleVol_basis
+#print axioms YMMassGap.RotationShear.su3_lieTripleVol_basis
+#print axioms YMMassGap.RotationShear.su3_cartan_commute
+#print axioms YMMassGap.RotationShear.su3_cartan_invariants_zero
+#print axioms YMMassGap.RotationShear.su2Bracket_norm_sq_eq
+#print axioms YMMassGap.RotationShear.colorGram_sigma2_eq
+#print axioms YMMassGap.RotationShear.colorGram_det_eq_sq
+#print axioms YMMassGap.RotationShear.colorGram_hadamard_hierarchy
+#print axioms YMMassGap.RotationShear.colorGram_isotropic_eq
+#print axioms YMMassGap.RotationShear.su2Ad_mul
+#print axioms YMMassGap.RotationShear.su2Im_conj_eq_su2Ad
+#print axioms YMMassGap.RotationShear.su2Ad_euclInner
+#print axioms YMMassGap.RotationShear.su2Ad_bracket
+#print axioms YMMassGap.RotationShear.su2Ad_tripleVol
+#print axioms YMMassGap.RotationShear.cloverField_gaugeTransform
+#print axioms YMMassGap.RotationShear.su2ColorFrameVol_gauge_invariant
+#print axioms YMMassGap.RotationShear.su2CloverGTGShear_gauge_invariant
+#print axioms YMMassGap.RotationShear.su2TransportedComm_gauge_invariant
+#print axioms YMMassGap.RotationShear.abs_su2ColorFrameVol_le_one
+#print axioms YMMassGap.RotationShear.abs_su2CloverGTGShear_le_one
+#print axioms YMMassGap.RotationShear.su2TransportedComm_bounds
+#print axioms YMMassGap.RotationShear.su2ColorFrameVol_timeReflect_even
+#print axioms YMMassGap.RotationShear.su2CloverGTGShear_timeReflect_odd
+#print axioms YMMassGap.RotationShear.wilson4D_cloverGTGShear_expect_zero
+#print axioms YMMassGap.RotationShear.su2ColorFrameVol_spaceReflect0_even
+#print axioms YMMassGap.RotationShear.abelian_dgtg_invariants_zero
+#print axioms YMMassGap.RotationShear.exists_abelian_cloverShear_ne_zero
+#print axioms YMMassGap.RotationShear.odd_degree_zero_symmetric_corr
+#print axioms YMMassGap.RotationShear.su2_dgtg_strong_coupling_smallMean

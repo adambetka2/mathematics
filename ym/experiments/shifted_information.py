@@ -1,9 +1,3 @@
-"""Independent tests for the shift-information notes.
-
-The four-dimensional estimates in the notes are proofs on paper. The
-ring computation here has a single spatial square and any number of
-temporal steps. It checks both diagonal laws and all normalization terms.
-"""
 from math import cos, sin, log, pi
 
 import numpy as np
@@ -40,17 +34,14 @@ def characters(x, dims):
 
 
 def ring(b, s, n, theta, order, modes):
-    """Normalized SU(2) ring with time coupling b, spatial coupling s."""
     dims = np.arange(1, modes+1)
     w = (ive(dims, b)/ive(1, b))**4
-    # Magnetic weight exp(s*(tau-1)) in the character basis.
     B = ive(abs(dims[:, None]-dims), s) - ive(dims[:, None]+dims, s)
     A = np.diag(w)
     for _ in range(1, n):
         A = (A @ B)*w
         A /= np.max(A)
     assert np.max(abs(A-A.T)) < 1e-13
-    # First link shift T sends the spatial holonomy X to U X.
     t = np.arange(1, order+1)*pi/(order+1)
     x, mu = np.cos(t), 2*np.sin(t)**2/(order+1)
     z, omega = roots_legendre(order)
@@ -119,8 +110,6 @@ def tensor():
         c = np.einsum("abij,cji->abc", p, E).real/n
         gram = np.einsum("abc,abd->cd", c, c)
         np.testing.assert_allclose(gram, n*n*np.eye(n*n-1)/2, atol=1e-12)
-        # Haar integration here needs only the conjugation average of a
-        # traceless matrix. Use the n^2 unitary shift and clock matrices.
         a, b = [np.tensordot(rng.normal(size=len(E)), E, axes=1) for _ in range(2)]
         total = 0.
         for j in range(n):

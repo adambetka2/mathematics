@@ -1,6 +1,6 @@
 # How much of an excitation's cost can the vacuum cancel?
 
-19 December 2026 · [Hypothesis](rigidity.md) · [Vacuum balance](vacuum.md) · [Softening in the box size](../quantum/softening.md) · [Lean](../../ym/lean/ym_mass_gap/compensation.lean) · [Checks](../../ym/experiments/compensation.py) · [Log](../../ym/data/compensation.txt)
+19 December 2026 · [Hypothesis](rigidity.md) · [Vacuum balance](vacuum.md) · [Softening in the box size](../quantum/softening.md) · [Lean](../../ym/lean/MassGap/Compensation.lean) · [Checks](../../ym/experiments/compensation.py) · [Log](../../ym/data/compensation.txt)
 
 **Result.** Split the energy of an excitation above the vacuum into its electric and magnetic parts. On a Hamiltonian lattice both parts are exact functions of the gap and of its derivative in the coupling. In four dimensions asymptotic scaling makes the magnetic part negative and almost equal to the electric part. The vacuum rearranges its magnetic field and gives back all but the fraction $4b_0g^2$ of the electric cost. A gap at every coupling says that this fraction never reaches zero.
 
@@ -121,7 +121,7 @@ $$
 with equality for $\mu=A\,e^{-1/(2b_0s)}$.
 * **A gap that closes forces complete cancellation.** If $\mu>0$ on $(s_c,s_0]$ and $\mu\to0$ at some $s_c>0$, then for every $\delta>0$ there are couplings in $(s_c,s_0]$ with $-U>(1-\delta)K$.
 
-[rate_of_fraction, power_bound, scaling_bound and closing](../../ym/lean/ym_mass_gap/compensation/flow.lean) prove these in Lean. [hellmann_feynman, split and mass_deriv](../../ym/lean/ym_mass_gap/compensation/split.lean) prove (1) for bounded symmetric operators on a real Hilbert space and a differentiable branch of unit eigenvectors. The lattice electric operator is unbounded, so the Lean statement covers finite truncations and models. The general form of the Hellmann–Feynman theorem there, for any differentiable family of symmetric operators, is also the algebraic content of (3) when the metric moves and the measure is fixed.
+[rate_of_fraction, power_bound, scaling_bound and closing](../../ym/lean/MassGap/Compensation/Flow.lean) prove these in Lean. [hellmann_feynman, split and mass_deriv](../../ym/lean/MassGap/Compensation/Split.lean) prove (1) for bounded symmetric operators on a real Hilbert space and a differentiable branch of unit eigenvectors. The lattice electric operator is unbounded, so the Lean statement covers finite truncations and models. The general form of the Hellmann–Feynman theorem there, for any differentiable family of symmetric operators, is also the algebraic content of (3) when the metric moves and the measure is fixed.
 
 **A linear bound is needed.** The magnetic part must be bounded by a multiple of the gap itself, $-f'\le Cf$, possibly with a factor $\log(1/f)$. A bound $-f'\le Cf^{1-\kappa}$ with $\kappa>0$ allows the gap to close at a finite coupling. Perturbation theory around a gapped Hamiltonian gives bounds of the second kind, with constants that grow like a power of the correlation length. The linear form is what a marginal perturbation would give, and the action density is marginal exactly in four dimensions.
 

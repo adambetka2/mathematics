@@ -1,4 +1,3 @@
-"""Checks for VacuumBalance.md. Run from math with uv run python -B quantum/experiments/vacuum_balance.py."""
 from fractions import Fraction as Q
 from math import comb
 
@@ -12,12 +11,10 @@ else:
 
 
 def exact():
-    # Coordinates (z, p) with p = xy and z = w - p.
     pp = moment(2, 2, 0)
     zp = moment(1, 1, 1) - pp
     zz = moment(0, 0, 2) - 2*zp - pp
     assert (zz, zp, pp) == (Q(3, 16), 0, Q(1, 16))
-    # T(p) = 6p - z/2, T(w) = 9w/2.
     a, b = Q(9, 2)+Q(1, 2), -Q(1, 2)
     c, d = Q(9, 2)-6, Q(6)
     assert b*zz == c*pp
@@ -33,7 +30,6 @@ def exact():
 
 
 def one_face(s, x, weights):
-    """Character basis, with a derivative in the half-trace coordinate."""
     j = np.arange(20, dtype=float)
     diagonal = j*(j+2)
     _, vectors = eigh_tridiagonal(diagonal, np.full(len(j)-1, -s/2))
@@ -67,7 +63,6 @@ def check(s, t, matrices, order=24):
     drive = .5*z*ds[:, None, None]*dt[None, :, None]
     assert abs((mu*z*drive).sum()-3*rs*rt/8) < 1e-14
 
-    # Evaluate a finite trial, separately checking its conditional normalization.
     q = s*t
     a = q/45
     assert abs(a) < 1
@@ -78,7 +73,6 @@ def check(s, t, matrices, order=24):
     assert gzz.min() > -1e-13
     trial = (mu*(a*z*drive - a*a/4*gzz/(1+a*z))).sum()
 
-    # Free ground state from a generalized eigenproblem in x^i y^j w^k.
     gains = []
     for degree in (6, 8):
         size = comb(degree+3, 3)
@@ -87,7 +81,6 @@ def check(s, t, matrices, order=24):
         gains.append(es+et-vals[0])
     free = gains[-1]
     assert 0 < trial < free and abs(gains[0]-free) < 1e-9
-    # Evaluate the larger-loop observable independently by Haar quadrature.
     psi = np.zeros_like(z)
     powers = ((i, j, h-i-j) for h in range(degree+1) for i in range(h+1)
               for j in range(h-i+1))

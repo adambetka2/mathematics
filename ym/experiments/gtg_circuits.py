@@ -1,5 +1,3 @@
-"""Exact-model checks for gtg-circuits.md and gtg-recoupling.md. Requires mpmath, no Wilson data."""
-
 import mpmath as mp
 
 
@@ -9,7 +7,6 @@ def close(actual, expected):
 
 
 def chebyshev_coefficients(k, weight):
-    # T_i(2 weight x - 1) in ascending powers of x
     previous, current = [mp.mpf(1)], [mp.mpf(-1), 2 * weight]
     for _ in range(1, k):
         next_poly = [mp.mpf(0)] * (len(current) + 1)
@@ -58,7 +55,6 @@ def check_walk(k):
 
 
 def comparison(k, h, s, m):
-    # Continuous e^{-sE} dE on [m,infinity), orthogonal-polynomial evaluation
     z = mp.exp(m * h)
     alpha = s / h
     kernel = mp.mpf(0)
@@ -83,7 +79,6 @@ def check_minimum(k, h, s, m):
 
 
 def show_sensitivity():
-    # A two-atom control, no claim of a relativistic density.
     print("degree   log10 coefficient norm    no low atom      +1e-12 at E=0.1")
     a, eps = mp.mpf("0.75"), mp.mpf("1e-12")
     for k in (16, 256, 4096, 65536, 1048576):
@@ -102,7 +97,6 @@ def trace(matrix):
 
 
 def check_parity():
-    # Parseval in a noncommuting three-bit model with two states per block.
     size = 8
     dim = 2 * size
     matrix = mp.matrix([[mp.cos((i + 1) * (j + 3)) for j in range(dim)] for i in range(dim)])
@@ -119,7 +113,6 @@ def check_parity():
         projected_operator += trace(block**2)
     close(size * projected_scalar, scalar)
     close(size * projected_operator, operator)
-    # The dual three-dimensional grid has degree 6 and 5 onward steps.
     x = mp.mpf("0.013")
     counted = mp.fsum(6 * 5**(length - 1) * x**length for length in range(4, 100))
     close(counted, 6 * 5**3 * x**4 / (1 - 5 * x))

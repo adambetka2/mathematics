@@ -1,7 +1,3 @@
-"""Find a Lean declaration, its references, or a research note in the working tree.
-
-uv run python ym/lookup.py <query> [--uses | --notes]
-"""
 import argparse, re
 from pathlib import Path
 
@@ -18,7 +14,7 @@ def hits(query, mode):
     token = re.compile(rf"(?<!\w){re.escape(query)}(?!\w)")
     for folder in ("docs", "ym", "quantum", "results"):
         for path in sorted((ROOT / folder).rglob(suffix)):
-            if "history" in path.parts or path.name.endswith("audit.lean"):
+            if "history" in path.parts or path.name.endswith("Audit.lean"):
                 continue
             src = path.read_text()
             if q not in src.casefold():

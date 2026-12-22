@@ -2,7 +2,7 @@
 
 Analysis of the geometric obstruction at `11 → 67` (`n = 11, q = 67, slots 11 = 66, r = q - slots 11 = 1`) and across the full loss-five region `InLoss5Region` (`11 ≤ n, slots n < q, n ≤ 2(q - slots n) + 9`, covering `11 → 67`, `13 → 93`, and the loss-five boundary `n = 2r + 9, q = slots n + r, r ≥ 1`).
 
-Owns only `results/gromov-42-smooth-targets/lean/gromov/curved_nonlinear/eleven.lean` and `docs/geometry/nonlinear/eleven.md`. Keeps all shared build files, existing proofs, `Gromov.Curved.Case42 11 67`, and `Gromov.CurvedNonlinear.NonlinearCase42 11 67` completely unchanged (arbitrary smooth nondegenerate ambient pseudo-metric of any signature, single common finite-order rule on a strong Whitney-open dense family of smooth maps).
+Owns only `results/gromov-42-smooth-targets/lean/Gromov/CurvedNonlinear/Eleven.lean` and `docs/geometry/nonlinear/eleven.md`. Keeps all shared build files, existing proofs, `Gromov.Curved.Case42 11 67`, and `Gromov.CurvedNonlinear.NonlinearCase42 11 67` completely unchanged (arbitrary smooth nondegenerate ambient pseudo-metric of any signature, single common finite-order rule on a strong Whitney-open dense family of smooth maps).
 
 > **Dimension scope:** This module studies source dimension `n = 11` (`11 → 67`, Gromov Item 42). It is distinct from the 4D Lorentzian spacetime question (source dimension `n = 4`).
 

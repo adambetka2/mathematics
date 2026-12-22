@@ -1,17 +1,10 @@
-"""Solvable checks for ym/notes/freedom.md.
-Part A: spatially homogeneous SU(2) Yang-Mills on a three-sphere of radius R, gauge-invariant spin-zero states.
-  Canonical 3x3 field Y (colour x space), magnetic field B = 2Y - s g cof(Y), energies in units 1/R:
-  H = -Lap/2 + |B|^2/2.  s=1 keeps the commutator, s=0 deletes it.
-  Invariant functions depend on the signed singular values y1>y2>|y3| with volume factor prod(yi^2-yj^2).
-Part B: one flat direction with and without its zero-point price."""
 import numpy as np, scipy.linalg as la, scipy.sparse as sp, scipy.sparse.linalg as sla
 def grid(alpha,nr=70,na=44):
-    gr,wr=np.polynomial.laguerre.laggauss(nr)             # tau = alpha rho^2
+    gr,wr=np.polynomial.laguerre.laggauss(nr)
     ga,wa=np.polynomial.legendre.leggauss(na); a=(ga+1)/2; wa=wa/2
     gb,wb=np.polynomial.legendre.leggauss(na)
     T,A,B=np.meshgrid(gr,a,gb,indexing='ij'); W=wr[:,None,None]*wa[None,:,None]*wb[None,None,:]
     c=1+A*A+A*A*B*B; rho=np.sqrt(T/alpha); y1=rho/np.sqrt(c); y2=y1*A; y3=y2*B
-    # dy1dy2dy3 = y1^2 A dy1 dA dB , dy1 = drho/sqrt c , drho = dT/(2 alpha rho); weight e^{-T} kept in W
     jac=y1*y1*A/np.sqrt(c)/(2*alpha*rho)*(y1**2-y2**2)*(y1**2-y3**2)*(y2**2-y3**2)
     return [v.ravel() for v in (y1,y2,y3)],(W*jac).ravel()
 def basis(y,alpha,deg):

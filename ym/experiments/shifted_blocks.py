@@ -1,11 +1,3 @@
-"""Independent checks for ../notes/wightman/shift-anisotropic.md.
-
-The exact finite example uses a four-link square, Z2 links, and a seam
-gauge that flips the two incident links at a vertex. The dimensions are
-much smaller than in the general estimate. All rational tests use
-fractions, including the inhomogeneous-block partition identities.
-"""
-
 import itertools
 import math
 from collections import Counter, defaultdict
@@ -29,7 +21,6 @@ def constants():
 
 
 def degrees(L, M, J, shift, swap):
-    """Build the actual endpoint graph including the seam."""
     def inc(p, i, step=1):
         a = list(p)
         a[i] = (a[i] + step) % L
@@ -65,7 +56,6 @@ def degrees(L, M, J, shift, swap):
 
 
 def four_link_test():
-    """Check normalized bridges against exact elementary time evolution."""
     size = 16
     idm = np.eye(size, dtype=object)
     flip = idm[[i ^ 3 for i in range(size)]]
@@ -89,11 +79,9 @@ def four_link_test():
         assert np.array_equal(K, power(step, n))
         W = power(w @ step, n)
         assert np.array_equal(W @ flip, flip @ W)
-        # One vertical label per link and one horizontal face label.
         Wbridge = W / K - F(1)
         assert all(0 <= v <= h**n-1 for v in Wbridge.flat)
         def block(z, Wbridge=Wbridge, n=n):
-            # Includes the removed (1-eps)^4 and the four endpoint Haar masses.
             a = 1 - eps + z*eps
             return a**4 * independent([z * rho**n / a]*4) * (1+z*Wbridge)
         assert np.array_equal(block(F(1)), W)
@@ -110,7 +98,6 @@ def four_link_test():
             assert np.array_equal(P, power(w @ step, sum(lengths)))
             assert twisted < ordinary
             print(f"exact square on {lengths} blocks, 1-Zs/Z = {float(1-twisted/ordinary):.9g}")
-        # A gauge change moves the seam through any one block.
         for cut in range(len(lengths)):
             A = idm
             for i, blk in enumerate(blocks):
@@ -118,7 +105,6 @@ def four_link_test():
                 if i == cut:
                     A = A @ flip
             assert np.array_equal(A, P @ flip)
-        # A swap on two copies is one circle of twice the length.
         assert (P @ P).trace() == sum(P[i, j]*P[j, i] for i in range(size)
                                      for j in range(size))
 

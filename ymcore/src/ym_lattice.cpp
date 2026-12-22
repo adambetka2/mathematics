@@ -20,9 +20,6 @@ static inline double wrap_pi(double x) {
     return x - 3.14159265358979323846;
 }
 
-/* ============================================================================
- * 1. Lattice Topology & Checkerboard / 2x-Blocking Setup
- * ============================================================================ */
 
 ym_lat4_t *lat4_create_impl(int L0, int L1, int L2, int L3) {
     if (L0 < 2 || L1 < 2 || L2 < 2 || L3 < 2) return nullptr;
@@ -128,9 +125,6 @@ ym_lat4_t *lat4_create_impl(int L0, int L1, int L2, int L3) {
     return lat;
 }
 
-/* ============================================================================
- * 2. Initialization
- * ============================================================================ */
 
 void lat4_su2_init_cold_impl(const ym_lat4_t *lat, double *U) {
     if (!lat || !U) return;
@@ -172,11 +166,7 @@ void lat4_u1_init_hot_impl(const ym_lat4_t *lat, uint64_t seed, double *theta) {
     });
 }
 
-/* ============================================================================
- * 3. Staple Helpers & Parallel Checkerboard Heatbath / Metropolis
- * ============================================================================ */
 
-// Returns S_sum = sum_{nu != mu} (S_fwd + S_bwd) such that sum_{p ni e} Re(U_p) = Re(U_e * S_sum)
 static inline Quat su2_staple_right(const Quat *U, const ym_lat4_t *lat, int32_t s, int mu) {
     int32_t spm = lat->up[s * 4 + mu];
     Quat sum{0.0, 0.0, 0.0, 0.0};
@@ -185,9 +175,7 @@ static inline Quat su2_staple_right(const Quat *U, const ym_lat4_t *lat, int32_t
         int32_t spn = lat->up[s * 4 + nu];
         int32_t smn = lat->dn[s * 4 + nu];
         int32_t spmn = lat->dn[spm * 4 + nu];
-        // Forward: U_{s+mu,nu} * U_{s+nu,mu}^* * U_{s,nu}^*
         Quat sf = qmul(qmul(U[spm * 4 + nu], qconj(U[spn * 4 + mu])), qconj(U[s * 4 + nu]));
-        // Backward: U_{s+mu-nu,nu}^* * U_{s-nu,mu}^* * U_{s-nu,nu}
         Quat sb = qmul(qmul(qconj(U[spmn * 4 + nu]), qconj(U[smn * 4 + mu])), U[smn * 4 + nu]);
         sum.a += sf.a + sb.a;
         sum.b += sf.b + sb.b;
@@ -206,7 +194,6 @@ static inline void u1_staple_sum(const double *th, const ym_lat4_t *lat, int32_t
         int32_t spn = lat->up[s * 4 + nu];
         int32_t smn = lat->dn[s * 4 + nu];
         int32_t spmn = lat->dn[spm * 4 + nu];
-        // Plaquette angle = th[e] + phi_f, or th[e] + phi_b
         double phi_f = th[spm * 4 + nu] - th[spn * 4 + mu] - th[s * 4 + nu];
         double phi_b = -th[spmn * 4 + nu] - th[smn * 4 + mu] + th[smn * 4 + nu];
         cr += std::cos(phi_f) + std::cos(phi_b);
@@ -257,7 +244,6 @@ double lat4_su2_heatbath_impl(
     const ym_lat4_t *lat, double beta, int n_hb, int n_or, uint64_t seed, double *U_raw) {
 
     if (!lat || !U_raw) return 0.0;
-    // Copy into aligned Quat buffer for optimal cache alignment (fast for any L)
     std::vector<Quat> U(static_cast<size_t>(lat->E));
     for (int32_t e = 0; e < lat->E; ++e) {
         U[e] = {U_raw[e * 4 + 0], U_raw[e * 4 + 1], U_raw[e * 4 + 2], U_raw[e * 4 + 3]};
@@ -292,7 +278,6 @@ double lat4_su2_heatbath_impl(
                     });
                 }
             } else {
-                // Odd lattice dimension: sequential sweep preserves exact detailed balance
                 Rng rng;
                 rng.seed(seed ^ (++sweep_tag * 0x9e3779b97f4a7c15ULL));
                 for (int32_t s = 0; s < lat->V; ++s) {
@@ -308,7 +293,6 @@ double lat4_su2_heatbath_impl(
                 }
             }
         }
-        // Microcanonical overrelaxation sweeps (zero trig!)
         for (int io = 0; io < n_or; ++io) {
             for (int mu = 0; mu < 4; ++mu) {
                 if (even_dims) {
@@ -418,7 +402,6 @@ double lat4_u1_metropolis_impl(
                 }
             }
         }
-        // Exact microcanonical overrelaxation for U(1): th' = -2*phi_st - th
         for (int io = 0; io < n_or; ++io) {
             for (int mu = 0; mu < 4; ++mu) {
                 if (even_dims) {
@@ -452,9 +435,6 @@ double lat4_u1_metropolis_impl(
     return u1_avg_plaq_internal(lat, th);
 }
 
-/* ============================================================================
- * 4. Exact APE Smearing, 2x RG Blocking & Reverse-Mode AD
- * ============================================================================ */
 
 void su2_ape_step_fwd(const Quat *Uin, Quat *Uout, double *inv_r, const ym_lat4_t *lat, double alpha) {
     const double w0 = 1.0 - alpha;
@@ -492,7 +472,6 @@ void su2_ape_step_bwd(const Quat *Uin, const Quat *Uout, const double *inv_r,
     const double w0 = 1.0 - alpha;
     const double ws = alpha / 6.0;
     std::memset(gU, 0, static_cast<size_t>(lat->E) * sizeof(Quat));
-    // Scatter-add gradient across links (exact deterministic order; fast even single-threaded for L<=16)
     for (int32_t s = 0; s < lat->V; ++s) {
         for (int mu = 0; mu < 4; ++mu) {
             int32_t e = s * 4 + mu;
@@ -512,13 +491,11 @@ void su2_ape_step_bwd(const Quat *Uin, const Quat *Uout, const double *inv_r,
                 int32_t spn = lat->up[s * 4 + nu];
                 int32_t smn = lat->dn[s * 4 + nu];
                 int32_t spmn = lat->dn[spm * 4 + nu];
-                // Forward staple: A * B * C where A=U[s,nu], B=U[s+nu,mu], C=U[s+mu,nu]^*
                 int32_t eA = s * 4 + nu, eB = spn * 4 + mu, eC = spm * 4 + nu;
                 Quat A = Uin[eA], B = Uin[eB], C = qconj(Uin[eC]);
                 gU[eA] = qadd(gU[eA], qmul(gS, qconj(qmul(B, C))));
                 gU[eB] = qadd(gU[eB], qmul(qmul(qconj(A), gS), qconj(C)));
                 gU[eC] = qadd(gU[eC], qmul(qconj(gS), qmul(A, B)));
-                // Backward staple: A2 * B2 * C2 where A2=U[s-nu,nu]^*, B2=U[s-nu,mu], C2=U[s+mu-nu,nu]
                 int32_t eA2 = smn * 4 + nu, eB2 = smn * 4 + mu, eC2 = spmn * 4 + nu;
                 Quat A2 = qconj(Uin[eA2]), B2 = Uin[eB2], C2 = Uin[eC2];
                 gU[eA2] = qadd(gU[eA2], qmul(qmul(B2, C2), qconj(gS)));
@@ -567,7 +544,6 @@ void u1_ape_step_bwd(const double *th_in, const double *th_out, const double *in
     std::memset(gU_re, 0, static_cast<size_t>(lat->E) * sizeof(double));
     std::memset(gU_im, 0, static_cast<size_t>(lat->E) * sizeof(double));
 
-    // Precompute cos/sin of th_in for clean Euclidean complex AD
     std::vector<double> cr(static_cast<size_t>(lat->E)), ci(static_cast<size_t>(lat->E));
     for (int32_t e = 0; e < lat->E; ++e) {
         cr[e] = std::cos(th_in[e]);
@@ -596,14 +572,12 @@ void u1_ape_step_bwd(const double *th_in, const double *th_out, const double *in
                 int32_t spn = lat->up[s * 4 + nu];
                 int32_t smn = lat->dn[s * 4 + nu];
                 int32_t spmn = lat->dn[spm * 4 + nu];
-                // Fwd: A * B * conj(C)
                 int32_t eA = s * 4 + nu, eB = spn * 4 + mu, eC = spm * 4 + nu;
                 double bc_r = cr[eB] * cr[eC] + ci[eB] * ci[eC];
                 double bc_i = ci[eB] * cr[eC] - cr[eB] * ci[eC];
                 cmul_add(eA, gSr, gSi, bc_r, -bc_i);
                 double ac_r = cr[eA] * cr[eC] - ci[eA] * ci[eC];
-                double ac_i = -cr[eA] * ci[eC] - ci[eA] * cr[eC]; // conj(A * conj(C)) = conj(A)*C
-                // Wait: d/dB Re(conj(gS)*A*B*conj(C)) -> gS * conj(A) * C
+                double ac_i = -cr[eA] * ci[eC] - ci[eA] * cr[eC];
                 double a_conj_c_r = cr[eA] * cr[eC] + ci[eA] * ci[eC];
                 double a_conj_c_i = cr[eA] * ci[eC] - ci[eA] * cr[eC];
                 (void)ac_r; (void)ac_i;
@@ -612,16 +586,15 @@ void u1_ape_step_bwd(const double *th_in, const double *th_out, const double *in
                 double ab_i = cr[eA] * ci[eB] + ci[eA] * cr[eB];
                 cmul_add(eC, gSr, -gSi, ab_r, ab_i);
 
-                // Bwd: conj(A2) * B2 * C2
                 int32_t eA2 = smn * 4 + nu, eB2 = smn * 4 + mu, eC2 = spmn * 4 + nu;
                 double bc2_r = cr[eB2] * cr[eC2] - ci[eB2] * ci[eC2];
                 double bc2_i = cr[eB2] * ci[eC2] + ci[eB2] * cr[eC2];
                 cmul_add(eA2, gSr, -gSi, bc2_r, bc2_i);
                 double a2c2_r = cr[eA2] * cr[eC2] + ci[eA2] * ci[eC2];
-                double a2c2_i = ci[eA2] * cr[eC2] - cr[eA2] * ci[eC2]; // A2 * conj(C2)
+                double a2c2_i = ci[eA2] * cr[eC2] - cr[eA2] * ci[eC2];
                 cmul_add(eB2, gSr, gSi, a2c2_r, a2c2_i);
                 double a2b2_r = cr[eA2] * cr[eB2] + ci[eA2] * ci[eB2];
-                double a2b2_i = ci[eA2] * cr[eB2] - cr[eA2] * ci[eB2]; // A2 * conj(B2)
+                double a2b2_i = ci[eA2] * cr[eB2] - cr[eA2] * ci[eB2];
                 cmul_add(eC2, gSr, gSi, a2b2_r, a2b2_i);
             }
         }
@@ -691,9 +664,6 @@ int lat4_u1_block_2x_impl(
     return 0;
 }
 
-/* ============================================================================
- * 5. Exact Wilson + APE Soft-Pinning Action & Reverse-Mode AD Gradient
- * ============================================================================ */
 
 int lat4_su2_soft_pin_grad_impl(
     const ym_lat4_t *lat, const double *U_raw, const double *Vc_raw,
@@ -707,7 +677,6 @@ int lat4_su2_soft_pin_grad_impl(
         U0[e] = {U_raw[e * 4 + 0], U_raw[e * 4 + 1], U_raw[e * 4 + 2], U_raw[e * 4 + 3]};
     }
 
-    // 1. Wilson action & Lie-algebra gradient: S_W = -beta * sum_p Re(U_p)
     double act_w = 0.0;
     if (action_out) {
         act_w = -beta * static_cast<double>(lat->n_plaq) * su2_avg_plaq_internal(lat, U0.data());
@@ -728,7 +697,6 @@ int lat4_su2_soft_pin_grad_impl(
         });
     }
 
-    // 2. Soft-pinning term: Phi_pin = -lam * sum_{ec} Re(Vc^* * B_{ec}(U))
     double act_pin = 0.0;
     if (Vc_raw && lam != 0.0 && lat->can_block2) {
         if (n_ape < 0) n_ape = 0;
@@ -749,8 +717,6 @@ int lat4_su2_soft_pin_grad_impl(
             Quat prod = qmul(q1, q2);
             act_pin += -lam * qdot(Vc, prod);
             if (grad_out) {
-                // d/dq1 (-lam <Vc, q1 q2>) = -lam * Vc * q2^*
-                // d/dq2 (-lam <Vc, q1 q2>) = -lam * q1^* * Vc
                 gW[e1] = qadd(gW[e1], qscale(qmul(Vc, qconj(q2)), -lam));
                 gW[e2] = qadd(gW[e2], qscale(qmul(qconj(q1), Vc), -lam));
             }
@@ -794,7 +760,6 @@ int lat4_u1_soft_pin_grad_impl(
                     int32_t e = static_cast<int32_t>(s) * 4 + mu;
                     double sr, si;
                     u1_staple_sum(th, lat, static_cast<int32_t>(s), mu, sr, si);
-                    // d/dth (-beta * (cos(th)*sr - sin(th)*si)) = beta * (sin(th)*sr + cos(th)*si)
                     grad_out[e] = beta * (std::sin(th[e]) * sr + std::cos(th[e]) * si);
                 }
             }
@@ -820,7 +785,6 @@ int lat4_u1_soft_pin_grad_impl(
             act_pin += -lam * std::cos(diff);
             if (grad_out) {
                 double d_ang = lam * std::sin(diff);
-                // Convert angular grad on z = e^{i th} into Euclidean (Re, Im) grad: (-sin*d, cos*d)
                 gWr[e1] += -std::sin(thsm[e1]) * d_ang;
                 gWi[e1] +=  std::cos(thsm[e1]) * d_ang;
                 gWr[e2] += -std::sin(thsm[e2]) * d_ang;
@@ -845,9 +809,6 @@ int lat4_u1_soft_pin_grad_impl(
     return 0;
 }
 
-/* ============================================================================
- * 6. Zero-Trig Levi-Civita DeTrkLC Coupled Langevin (SU(2) & Gate-1 U(1))
- * ============================================================================ */
 
 int lat4_su2_deturck_lc_run_impl(
     const ym_lat4_t *lat, double beta, double lam, int n_ape, double alpha,
@@ -868,7 +829,6 @@ int lat4_su2_deturck_lc_run_impl(
         lat4_su2_soft_pin_grad_impl(lat, U, Vc, beta, lam, n_ape, alpha, nullptr, gU.data());
         lat4_su2_soft_pin_grad_impl(lat, W, Vc, beta, lam, n_ape, alpha, nullptr, gW.data());
 
-        // 1. Coupled Langevin step with ZERO-TRIG exact Levi-Civita parallel noise transport!
         for (int32_t e = 0; e < E; ++e) {
             Quat qu{U[e * 4 + 0], U[e * 4 + 1], U[e * 4 + 2], U[e * 4 + 3]};
             Quat qw{W[e * 4 + 0], W[e * 4 + 1], W[e * 4 + 2], W[e * 4 + 3]};
@@ -889,7 +849,6 @@ int lat4_su2_deturck_lc_run_impl(
             W[e * 4 + 0] = nqw.a; W[e * 4 + 1] = nqw.b; W[e * 4 + 2] = nqw.c; W[e * 4 + 3] = nqw.d;
         }
 
-        // 2. Exact O(E) Zwanziger-DeTurck relative gauge alignment on W (preserves exact law!)
         if (kappa_dt > 0.0) {
             const double step_g = kappa_dt * dt;
             for (int32_t s = 0; s < V; ++s) {
@@ -902,14 +861,12 @@ int lat4_su2_deturck_lc_run_impl(
                     int32_t eo = s * 4 + mu;
                     Quat qu_o{U[eo * 4 + 0], U[eo * 4 + 1], U[eo * 4 + 2], U[eo * 4 + 3]};
                     Quat qw_o{W[eo * 4 + 0], W[eo * 4 + 1], W[eo * 4 + 2], W[eo * 4 + 3]};
-                    // Maximize Re(g_s W_eo U_eo^*) -> grad wrt g_s = Im(W_eo U_eo^*)
                     Quat ro = qmul(qw_o, qconj(qu_o));
                     dx -= ro.b; dy -= ro.c; dz -= ro.d;
 
                     int32_t ei = lat->dn[eo] * 4 + mu;
                     Quat qu_i{U[ei * 4 + 0], U[ei * 4 + 1], U[ei * 4 + 2], U[ei * 4 + 3]};
                     Quat qw_i{W[ei * 4 + 0], W[ei * 4 + 1], W[ei * 4 + 2], W[ei * 4 + 3]};
-                    // Maximize Re(W_ei g_s^* U_ei^*) = Re(g_s^* U_ei^* W_ei)
                     Quat ri = qmul(qconj(qu_i), qw_i);
                     dx += ri.b; dy += ri.c; dz += ri.d;
                 }
@@ -1001,9 +958,6 @@ int lat4_u1_deturck_lc_run_impl(
     return 0;
 }
 
-/* ============================================================================
- * 7. Observables: Plaquette, Dislocations, Polyakov, 0++/2++ Correlators, Wilson Loops
- * ============================================================================ */
 
 int lat4_su2_observables_impl(
     const ym_lat4_t *lat, const double *U_raw, ym_lat_obs_t *obs_out,
@@ -1018,7 +972,6 @@ int lat4_su2_observables_impl(
     const int32_t L0 = lat->L[0], L1 = lat->L[1], L2 = lat->L[2], L3 = lat->L[3];
     const int32_t V3 = L1 * L2 * L3;
 
-    // 1. Plaquette average, negative-plaquette fraction, spatial/temporal split, and time-slice 0++/2++
     std::vector<double> slice_0pp(static_cast<size_t>(L0), 0.0);
     std::vector<double> slice_2pp(static_cast<size_t>(L0), 0.0);
     double sum_all = 0.0, sum_sp = 0.0, sum_tp = 0.0;
@@ -1051,13 +1004,12 @@ int lat4_su2_observables_impl(
                     }
                 }
                 s0pp += (p12 + p13 + p23);
-                s2pp += (p12 - p13); // 2++ E-channel shear
+                s2pp += (p12 - p13);
             }
         slice_0pp[x0] = s0pp / static_cast<double>(V3);
         slice_2pp[x0] = s2pp / static_cast<double>(V3);
     }
 
-    // 2. Polyakov loop along axis 0
     std::vector<double> poly3(static_cast<size_t>(V3), 0.0);
     double poly_sum = 0.0;
     for (int x1 = 0; x1 < L1; ++x1)
@@ -1232,7 +1184,6 @@ int lat4_su2_wilson_loops_impl(
             for (int64_t s = s0; s < s1; ++s) {
                 for (int mu = 0; mu < 4; ++mu) {
                     for (int nu = mu + 1; nu < 4; ++nu) {
-                        // Compute both (R along mu, T along nu) and if R != T also (T along mu, R along nu)
                         int reps = (R == T) ? 1 : 2;
                         for (int rep = 0; rep < reps; ++rep) {
                             int d1 = (rep == 0) ? R : T;
@@ -1299,4 +1250,4 @@ int lat4_u1_wilson_loops_impl(
     return 0;
 }
 
-} // namespace ymcore
+}

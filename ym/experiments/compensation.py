@@ -1,16 +1,4 @@
 #!/usr/bin/env -S uv run python
-"""How much of an excitation's electric cost can the vacuum cancel?
-
-Checks for ym/notes/compensation.md. Every section prints the two sides of an
-identity or the value of a control. Nothing here is evidence about
-four-dimensional Yang-Mills beyond the stated finite models.
-
-  A  one SU(2) plaquette: energy split and coupling derivative
-  B  circle: softening of the gap equals the strain of the vacuum flow
-  C  two-dimensional torus: the same identity for two different flow fields
-  D  transverse-field Ising ring: cancellation becomes complete at criticality
-  E  large-N rotor chain: asymptotically free, cancellation never complete
-"""
 import numpy as np
 from scipy.linalg import eigh
 from scipy.optimize import brentq
@@ -24,10 +12,6 @@ def header(s):
     print("=" * 72)
 
 
-# ---------------------------------------------------------------------------
-# A. One SU(2) plaquette in the character basis.
-#    W(lam) = E + lam * B,  E chi_j = 4 j (j+1) chi_j,  B = 4 - 2 chi_{1/2}.
-# ---------------------------------------------------------------------------
 def plaquette(lam, n=200):
     j = np.arange(n) / 2.0
     E = np.diag(4.0 * j * (j + 1.0))
@@ -62,13 +46,7 @@ def section_a():
     return worst
 
 
-# ---------------------------------------------------------------------------
-# B. Circle. Two families of measures:
-#    (i)  Gibbs family       nu = exp(-lam V) / Z
-#    (ii) ground-state family nu = Omega^2 for H = -d^2/dx^2 + lam V
-#    Gap of the Dirichlet form int h'^2 dnu.  Flow field: (v nu)' = -d nu/d lam.
-# ---------------------------------------------------------------------------
-N1 = 301                                    # odd: no Nyquist mode
+N1 = 301
 X1 = 2 * np.pi * np.arange(N1) / N1
 DX1 = 2 * np.pi / N1
 K1 = np.fft.fftfreq(N1, d=1.0 / N1)
@@ -83,7 +61,6 @@ def d1(u):
 
 
 def antiderivative1(u):
-    """Mean-zero periodic antiderivative of a mean-zero function."""
     uh = np.fft.fft(u)
     out = np.zeros_like(uh)
     nz = K1 != 0
@@ -91,7 +68,7 @@ def antiderivative1(u):
     return np.real(np.fft.ifft(out))
 
 
-D1 = np.column_stack([d1(e) for e in np.eye(N1)])   # differentiation matrix
+D1 = np.column_stack([d1(e) for e in np.eye(N1)])
 
 
 def gibbs1(lam):
@@ -109,8 +86,7 @@ def ground1(lam):
 
 
 def dirichlet_gap1(nu):
-    """Smallest nonzero eigenvalue of int h'^2 dnu on L^2(nu), with eigenfunction."""
-    A = D1.T @ (nu[:, None] * D1)               # int h' k' dnu, up to DX1
+    A = D1.T @ (nu[:, None] * D1)
     A = 0.5 * (A + A.T)
     s = 1.0 / np.sqrt(nu)
     w, v = eigh(A * s[:, None] * s[None, :], subset_by_index=[0, 1])
@@ -120,7 +96,7 @@ def dirichlet_gap1(nu):
 
 
 def strain_side1(nu, dnu, h, c=0.0):
-    flux = -antiderivative1(dnu) + c            # v nu, any constant c allowed
+    flux = -antiderivative1(dnu) + c
     v = flux / nu
     hp = d1(h)
     return -2.0 * (d1(v) * hp**2 * nu).sum() * DX1
@@ -164,12 +140,7 @@ def section_b():
     return worst
 
 
-# ---------------------------------------------------------------------------
-# C. Two-dimensional torus, Gibbs family. Two flow fields with the same
-#    divergence: the gradient field and the gradient field plus a
-#    nu-divergence-free field. Both must give f'.
-# ---------------------------------------------------------------------------
-N2 = 37                                     # odd: no Nyquist mode
+N2 = 37
 G2 = 2 * np.pi * np.arange(N2) / N2
 XX, YY = np.meshgrid(G2, G2, indexing="ij")
 DA = (2 * np.pi / N2) ** 2
@@ -195,7 +166,6 @@ def gibbs2(lam):
 
 
 def generator2(nu):
-    """Matrix of L u = -(1/nu) div(nu grad u) in the Fourier-collocation basis."""
     n = N2 * N2
     L = np.zeros((n, n))
     for a in range(n):
@@ -227,8 +197,7 @@ def section_c():
         h_ = 1e-4
         fp = (gap_and_mode(lam + h_)[0] - gap_and_mode(lam - h_)[0]) / (2 * h_)
         V = potential2(XX, YY)
-        src = V - (V * nu).sum() * DA          # d log nu / d lam = -(V - <V>)
-        # gradient field v = grad u with  div_nu v = -L u = V - <V>
+        src = V - (V * nu).sum() * DA
         u = np.linalg.lstsq(L, -src.reshape(-1), rcond=None)[0].reshape(N2, N2)
         vx, vy = dx2(u), dy2(u)
         hx, hy = dx2(h), dy2(h)
@@ -238,14 +207,11 @@ def section_c():
             sxy = 0.5 * (dy2(vx) + dx2(vy))
             return -2.0 * ((sxx * hx**2 + 2 * sxy * hx * hy + syy * hy**2) * nu).sum() * DA
         s_grad = strain(vx, vy)
-        # add w = (1/nu) * rot(psi): div(nu w) = 0
         psi = np.sin(XX + YY) + 0.5 * np.cos(2 * XX - YY)
         wx, wy = dy2(psi) / nu, -dx2(psi) / nu
         s_rot = strain(vx + 0.2 * wx, vy + 0.2 * wy)
         worst = max(worst, abs(fp - s_grad) / abs(fp), abs(fp - s_rot) / abs(fp))
         print(f"{lam:6.2f} {f:12.8f} {fp:17.8f} {s_grad:16.8f} {s_rot:15.8f}")
-        # force-balance form: with P = -V,  f' = int h <grad h, grad V> dnu
-        #                                     = (1/2) int h^2 (lam |grad V|^2 - Lap V) dnu
         Vx, Vy = dx2(V), dy2(V)
         lapV = dx2(Vx) + dy2(Vy)
         fb1 = (h * (hx * Vx + hy * Vy) * nu).sum() * DA
@@ -257,10 +223,6 @@ def section_c():
     return worst
 
 
-# ---------------------------------------------------------------------------
-# D. Transverse-field Ising ring: W = sum (1 - X_i) + lam sum (1 - Z_i Z_{i+1}).
-#    Infinite chain: gap 2(1 - lam), so K = 2 and U = -2 lam.
-# ---------------------------------------------------------------------------
 def ising(lam, n=14):
     from scipy.sparse import coo_matrix, diags
     from scipy.sparse.linalg import eigsh
@@ -297,12 +259,6 @@ def section_d():
     print("Infinite chain: K = 2, U = -2 lam, surviving fraction 1 - lam -> 0.")
 
 
-# ---------------------------------------------------------------------------
-# E. Large-N rotor chain H = (g^2/2) sum L_i^2 - (1/g^2) sum n_i.n_{i+1},
-#    t = g^2 N fixed. Gap equation:
-#        int_{-pi}^{pi} dk/(2 pi)  1/sqrt(m^2 + 4 sin^2(k/2)) = 2/t .
-#    Then (K-U)/(K+U) = d log m / d log t  (coupling derivative of the gap).
-# ---------------------------------------------------------------------------
 def lhs(m):
     val, _ = quad(lambda k: 1.0 / np.sqrt(m * m + 4 * np.sin(k / 2) ** 2),
                   0.0, np.pi, limit=400, points=[0.0])
@@ -321,7 +277,7 @@ def section_e():
         lm = gap_largeN(t)
         h = 1e-4
         dl = (gap_largeN(t * (1 + h)) - gap_largeN(t * (1 - h))) / (2 * h)
-        r = dl                                   # (K-U)/(K+U)
+        r = dl
         print(f"{t:8.2f} {np.exp(lm):14.6e} {8*np.exp(-2*np.pi/t):15.6e} {dl:14.5f} "
               f"{(r-1)/(r+1):9.5f} {2/(1+r):9.5f} {t/np.pi:8.5f}")
     print("The surviving fraction f/K tends to t/pi: small, positive for every t > 0.")
@@ -337,7 +293,6 @@ def section_e():
         m = np.exp(lm)
         h = 1e-4
         r = (gap_largeN(t * (1 + h)) - gap_largeN(t * (1 - h))) / (2 * h)
-        # check the rate against a difference quotient of the variances
         def logvar(tt, k):
             mm = np.exp(gap_largeN(tt))
             return np.log(tt) - 0.5 * np.log(mm * mm + 4 * np.sin(k / 2) ** 2)
@@ -348,11 +303,6 @@ def section_e():
     print("every volume, and the lowest mode loses exactly twice its stretching.")
 
 
-# ---------------------------------------------------------------------------
-# F. The variational inequality. E0 is concave in lam, and the excited state
-#    at lam is a trial state for the vacuum at lam + d:
-#        <B>_0(lam) - <B>_1(lam)  <=  f(lam)/d + [ <B>_0(lam) - <B>_0(lam+d) ].
-# ---------------------------------------------------------------------------
 def ising_means(lam, n=12):
     from scipy.sparse import coo_matrix, diags
     from scipy.sparse.linalg import eigsh
@@ -399,13 +349,6 @@ def section_f():
     return ok
 
 
-# ---------------------------------------------------------------------------
-# G. The vacuum term of the balance as a strain. The field -grad log(rho)
-#    carries rho along the heat flow, and its strain is -2 Hess(l), l = log psi.
-#    Flat torus, kappa = 1, no curvature:
-#       d/ds gap(e^{s Lap} rho) at s = 0  =  4 int Hess l (grad h, grad h) drho
-#                                         =  -2 m^2 + 2 int |Hess h|^2 drho .
-# ---------------------------------------------------------------------------
 def section_g():
     header("G. Balance: the vacuum term is the strain of the heat flow of the vacuum")
     n = N2 * N2
@@ -451,7 +394,6 @@ def section_g():
         hxx, hyy, hxy = dx2(hx), dy2(hy), dx2(hy)
         bend = ((hxx**2 + 2 * hxy**2 + hyy**2) * rho).sum() * DA
         bal = -2 * f**2 + 2 * bend
-        # mean of Hess l is -2 <grad l (x) grad l>; split the strain accordingly
         mean_xx = (lxx * rho).sum() * DA
         mean_yy = (lyy * rho).sum() * DA
         mean_xy = (lxy * rho).sum() * DA

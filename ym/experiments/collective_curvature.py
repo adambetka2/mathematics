@@ -1,8 +1,3 @@
-"""Rational SU(2) certificate for the collective estimate at beta <= 0.51.
-Run uv run python -B ym/experiments/collective_curvature.py without -O.
-Reuses the original series, incidence enumeration and Bernstein transforms.
-"""
-
 from fractions import Fraction as F
 from math import factorial as fac
 
@@ -65,8 +60,6 @@ def trial(name):
 
 def verify(name):
     polynomials = trial(name)
-    # param uses Xmax=25/4, bmax=1/2. Rescale also the explicit
-    # sqrt(XY-Z²) in the last coordinate, which is not in the polynomial.
     scaled = tuple(
         Polynomial(
             {

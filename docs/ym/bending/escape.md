@@ -1,6 +1,6 @@
 # Can the field reconcile the two freedoms at arbitrarily low energy?
 
-16 December 2026 · [Competition](competition.md) · [Vacuum current](inertia.md) · [Long paths](thin-loops.md) · [Continuum stress test](soft-stress.md)
+16 December 2026 · [Competition](competition.md) · [Vacuum current](inertia.md) · [Long paths](thin_loops.md) · [Continuum stress test](soft_stress.md)
 
 **Falsification attempt on paper.** A frozen polarization can be stiff even when the degrees of freedom producing the stiffness are unstable. In a quantum vacuum an even subtler escape is possible. A wavefunction can change its relative sign between two large regions, putting nearly all of its gradient where the vacuum probability is tiny. Does the field have enough independent ways to do this to make a local excitation?
 
@@ -10,7 +10,7 @@ Here are two tests that allow the entire quantum field to move. The first turns 
 
 ## 1. What a successful escape must remember
 
-Use the finite cubic SU(2) Hamiltonian and positive ground state of [Vacuum geometry](vacuum-geometry.md). Include the energy unit $\kappa$ in the generator. Work either with all vertex-gauge-invariant functions or also impose invariance under the three center seam flips of [Weak box](weak-box.md). Denote the latter sector by $+$. The ground-state transform is
+Use the finite cubic SU(2) Hamiltonian and positive ground state of [Vacuum geometry](vacuum_geometry.md). Include the energy unit $\kappa$ in the generator. Work either with all vertex-gauge-invariant functions or also impose invariance under the three center seam flips of [Weak box](weak_box.md). Denote the latter sector by $+$. The ground-state transform is
 $$
  A=\Psi^{-1}(H-E_0)\Psi,\qquad d\rho=\Psi^2\,dU,\qquad
  Q(f)=\langle f,Af\rangle_\rho=\kappa\int|\nabla f|^2\,d\rho .
@@ -26,7 +26,7 @@ Then the [reversible Cheeger inequality](https://www.ams.org/journals/tran/1988-
 $$
  \boxed{h_t^2/2\ \le\ 1-e^{-t\Delta}\ \le\ 2h_t.} \tag{1}
 $$
-This applies also to the [Wilson transfer matrix](../../quantum/wilson-slabs.md) at a whole number of steps with its own energy convention.
+This applies also to the [Wilson transfer matrix](../../quantum/wilson_slabs.md) at a whole number of steps with its own energy convention.
 
 For clarity, let $J(dx,dy)=\rho(dx)T_t(x,dy)$ and $D_t(f)=\tfrac12\int(f(x)-f(y))^2dJ$. The Rayleigh quotient on an indicator after centering proves the upper bound. For the other direction subtract a median of a real trial function and take its positive and negative parts. The sum of their squared norms is at least the original variance. Their two costs sum to at most the original cost. For either part $u\ge0$, integrate the crossing probabilities of its level sets to get
 $$
@@ -108,14 +108,14 @@ Indeed $\tfrac12\mathbb E|f^2-1|\le\tfrac12\||f|-1\|_2\||f|+1\|_2=\sqrt{\operato
 
 ## 3. What happened when we tried to build them?
 
-* **Nearly flat fields.** The [fixed-box calculation](weak-box.md) proposes seven exponentially cheap sign changes in units of $\kappa$ and a much larger neutral gap. This is precisely the one-sign-per-character possibility. Its [growing-box extension](growing-box.md) assumes $N^{84}/\sqrt b$ small. The bound does not reach logarithmic tuning of the coupling. Those asymptotic papers require independent review. Equations (1)–(3) above are independent of them.
-* **Arbitrary thin tubes at fixed coupling.** Let $f$ change sign across a seam, and let $g$ of the same character have disjoint support in the links of that seam. For each of the $N$ parallel seams let $S_i$ be the links there used by $f$, assuming $g$ uses none of those links. Moving the seam is a vertex gauge transformation. Thus $fg$ is odd under flipping precisely $S_i$ with the other variables fixed. Its conditional Haar mean on those links is zero. By [the one-link oscillation bound](gauss-cost.md) the conditional density ratio on $S_i$ is at most $\exp(4\pi^2\sqrt{b/2}\,|S_i|)$ by varying one link at a time. Product Haar has gap $3/4$. Summing over the disjoint cuts gives
+* **Nearly flat fields.** The [fixed-box calculation](weak_box.md) proposes seven exponentially cheap sign changes in units of $\kappa$ and a much larger neutral gap. This is precisely the one-sign-per-character possibility. Its [growing-box extension](growing_box.md) assumes $N^{84}/\sqrt b$ small. The bound does not reach logarithmic tuning of the coupling. Those asymptotic papers require independent review. Equations (1)–(3) above are independent of them.
+* **Arbitrary thin tubes at fixed coupling.** Let $f$ change sign across a seam, and let $g$ of the same character have disjoint support in the links of that seam. For each of the $N$ parallel seams let $S_i$ be the links there used by $f$, assuming $g$ uses none of those links. Moving the seam is a vertex gauge transformation. Thus $fg$ is odd under flipping precisely $S_i$ with the other variables fixed. Its conditional Haar mean on those links is zero. By [the one-link oscillation bound](gauss_cost.md) the conditional density ratio on $S_i$ is at most $\exp(4\pi^2\sqrt{b/2}\,|S_i|)$ by varying one link at a time. Product Haar has gap $3/4$. Summing over the disjoint cuts gives
 $$
  Q(fg)\ge\frac{3\kappa}{4}\sum_i
  e^{-4\pi^2\sqrt{b/2}\,|S_i|}\,\|fg\|_\rho^2 .
 $$
   Assume the product is in the form domain. Centering can only decrease its squared norm. This excludes arbitrary internal dressing of disjoint tubes of width $|S_i|=o(\log N)$ at fixed $b,\kappa$. The exponential comparison deteriorates at weak coupling.
-* **Long bare transporters at weak coupling.** The [conditional holonomy estimate](thin-loops.md) treats arbitrary functions of all straight parallel windings, including sign products, and of entire coarse grids of thin transporters. For the stated refinements they lose their normalized overlap with every bounded-energy interval. This uses all the links of the interacting vacuum. It leaves broad dressings and normalized states prepared over positive physical time open.
+* **Long bare transporters at weak coupling.** The [conditional holonomy estimate](thin_loops.md) treats arbitrary functions of all straight parallel windings, including sign products, and of entire coarse grids of thin transporters. For the stated refinements they lose their normalized overlap with every bounded-energy interval. This uses all the links of the interacting vacuum. It leaves broad dressings and normalized states prepared over positive physical time open.
 
 These exclusions do not guarantee that *all* invariant events fail the persistence test. A possible escape is a collective neutral event depending on a broad distribution of paths at many scales, with no separately visible color string. A second is a rare region of configuration space with an even rarer boundary. Excluding either by an average over typical configurations would need a further argument.
 
@@ -146,7 +146,7 @@ What breaks in SU(2)? A linear Fourier component of an adjoint magnetic field is
 
 ## 4. A test independent of the lattice coordinates
 
-[Soft stress](soft-stress.md) derives a decreasing sequence of upper bounds on the **squared** stress threshold from a single positive Euclidean time at nonzero spatial momentum. Under the [total translation and locality assumptions](prior-art.md), it tends to zero exactly when the physical sector is gapless. This removes the need to guess which field shape exploits the competing freedoms. The missing input is a bound on the sequence from the actual Yang–Mills dynamics.
+[Soft stress](soft_stress.md) derives a decreasing sequence of upper bounds on the **squared** stress threshold from a single positive Euclidean time at nonzero spatial momentum. Under the [total translation and locality assumptions](prior_art.md), it tends to zero exactly when the physical sector is gapless. This removes the need to guess which field shape exploits the competing freedoms. The missing input is a bound on the sequence from the actual Yang–Mills dynamics.
 
 ## 5. Does solving this give quantum gravity?
 

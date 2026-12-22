@@ -1,4 +1,3 @@
-"""Run uv run python check.py [path/to/preuves_spectrales.zip]. Requires numpy and networkx."""
 import csv
 import hashlib
 import io
@@ -67,7 +66,6 @@ def test(g, formulas):
            'large-2 eigen laplac Adj':l[-2], 'sum eigen laplac Adj':sum(l)}
     assert abs(np.trace(A@B)-2*R)<1e-8
     assert 2*R <= math.sqrt(r*sum(l))+1e-8
-    # The stronger q bound and the exact sum of squares in the note.
     T = d.sum()
     w = np.sqrt(np.outer(d,d))
     W = (A*w).sum()

@@ -1,8 +1,3 @@
-"""Reproduce the exact Gram and Macaulay calculations using SymPy.
-
-Run from any directory. This compares the integer quartic witnesses with the
-checked Lean source without writing files. Lean does not call this script.
-"""
 from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 
@@ -60,7 +55,7 @@ def encode(poly, d=4):
 
 
 def check_certificates():
-    source = Path(__file__).parent / "lean/local_embedding/macaulay.lean".read_text()
+    source = (Path(__file__).parent / "lean/LocalEmbedding/Macaulay.lean").read_text()
 
     def check(name, terms):
         assert f"def {name} : Poly :=\n  {encode(terms)}\n" in source, name

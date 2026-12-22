@@ -1,6 +1,6 @@
 # A finite interval for the signed vacuum Hessian
 
-This is a paper proof at fixed Hamiltonian cutoff. The [Lean file](../../ym/lean/ym_mass_gap/vacuum/endpoint.lean) checks the scalar comparison, a differentiated ground-state identity, the cost of the time cutoff and the implication for an arbitrary filtered probe under the stated heat-flow hypotheses. The geometric and diffusion constructions below are on paper. The signed inequality inside the interval remains open.
+This is a paper proof at fixed Hamiltonian cutoff. The [Lean file](../../ym/lean/MassGap/Vacuum/Endpoint.lean) checks the scalar comparison, a differentiated ground-state identity, the cost of the time cutoff and the implication for an arbitrary filtered probe under the stated heat-flow hypotheses. The geometric and diffusion constructions below are on paper. The signed inequality inside the interval remains open.
 
 ## 1. Estimate
 
@@ -99,7 +99,7 @@ $$
  YZ\ell(x)=-\int_0^\infty e^{-2\lambda s}P^*_s(YZV)(x)ds+
            \operatorname{Cov}_x^*(J_Y,J_Z).} \tag{5}
 $$
-Indeed $(-\mathcal L_*+\lambda)Y\ell=F_Y$. Put $B=YZ\ell+Y\ell\,Z\ell$. The [product correction](../../ym/lean/ym_mass_gap/vacuum/endpoint.lean) cancels both quadratic derivative terms and gives
+Indeed $(-\mathcal L_*+\lambda)Y\ell=F_Y$. Put $B=YZ\ell+Y\ell\,Z\ell$. The [product correction](../../ym/lean/MassGap/Vacuum/Endpoint.lean) cancels both quadratic derivative terms and gives
 $$
  (-\mathcal L_*+2\lambda) B=-YZV+F_Y Z\ell+F_Z Y\ell .
 $$
@@ -122,7 +122,7 @@ $$
  \le K+2\int\!\int_0^T P_s(YZV)(x)ds\,d\rho(x)
        -\frac{\delta+\epsilon}{\kappa}Q. \tag{6}
 $$
-The [probe implication](../../ym/lean/ym_mass_gap/vacuum/endpoint.lean) gives $B_n+\kappa_n M_n/2+V_n\ge\delta M_n$ with the original normalization. Equation (6) is the missing signed estimate. Neither the finite time support of the measurement nor the suppression of the terminal Hessian proves it. A realization of the Hamiltonian cutoffs on the intended continuum probes is needed as well. The Wilson transfer at nonzero temporal spacing has a different generator.
+The [probe implication](../../ym/lean/MassGap/Vacuum/Endpoint.lean) gives $B_n+\kappa_n M_n/2+V_n\ge\delta M_n$ with the original normalization. Equation (6) is the missing signed estimate. Neither the finite time support of the measurement nor the suppression of the terminal Hessian proves it. A realization of the Hamiltonian cutoffs on the intended continuum probes is needed as well. The Wilson transfer at nonzero temporal spacing has a different generator.
 
 ## 7. Scope of the formal check
 

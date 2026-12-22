@@ -1,12 +1,3 @@
-"""Fixed-source moment counts from the full Taylor equations.
-
-For a polynomial adjoint jet v(r) through k, the observable at exponent m
-is v[k-m], not just the constant coefficient of a shorter jet. The two
-projections differ already at m=2 in this vacuum example.
-
-The calculation uses rational arithmetic. It does not import the connection
-matrix or the rank of the curvature test. Run with Python and SymPy.
-"""
 import sympy as sp
 
 from constraint_cost import adjoint, coords, term, vacuum_data, x, y, z
@@ -19,7 +10,6 @@ def check(ok, msg):
 
 
 def fields_to_matrix(fields, variables):
-    """Coefficient extractor using (component,x,y,z powers) as row labels."""
     forms = {(i, *mon): c for i, p in enumerate(fields)
              for mon, c in sp.Poly(p, *coords).terms() if c}
     M, rhs = sp.linear_eq_to_matrix(list(forms.values()), variables)
@@ -62,17 +52,10 @@ def projected(k, parameter, verify=False):
 
 
 def direct_check(k, parameter, fields, variables, columns):
-    """Verify all free jets at once by substitution into the original adjoint.
-
-    Check by powers of the radius in the polynomial ring, independently of
-    the radial integration and the equations used for rank. Higher orders
-    are immaterial since the derivatives here are spatial.
-    """
     from constraint_cost import t
     radius = sp.Symbol("r")
     K = sum((radius**i * term(vacuum_data().subs(t, parameter), i-1)
              for i in range(1, k+1)), sp.zeros(3))
-    # Split the kernel columns into field polynomials for direct substitution.
     for j in range(columns.cols):
         mapping = dict(zip(variables, columns[:, j]))
         v = sum((radius**i * F.xreplace(mapping) for i, F in enumerate(fields)),
@@ -108,8 +91,6 @@ def verify_center(spaces):
     labels, F = fields_to_matrix(fields[0], vs)
     leading_computed = list(field_basis(labels, F*sp.Matrix.hstack(*A.nullspace())))
     check(equal_span(leading_computed, leading), "six leading tests")
-    # rho = partial_y psi for a bump of integral 1. Its pairing with each
-    # affine lapse is minus its y-derivative. Shift data vanish identically.
     def pair(v):
         return -sp.diff(v[0], y)
     check(all(pair(v) == 0 for v in leading), "counterexample must pass the leading test")
@@ -137,10 +118,6 @@ def report():
 
 
 def verify_nonzero():
-    """No exceptional real values away from t=0. A nonzero polynomial minor
-    certifies each lower bound. Generic rank over QQ(t) supplies the upper
-    bound since every larger minor then vanishes as an identity.
-    """
     from constraint_cost import t
     variables, fields, A = equations(3, t)
     active = [j for j in range(len(variables)) if not A[:,j].is_zero_matrix]
@@ -158,7 +135,6 @@ def verify_nonzero():
         cols = list(W[rows,:].subs(t,1).rref()[1])
         pivot = sp.factor(W[rows,cols].det(method="domain-ge"))
         check(len(rows) == rank and sp.expand(pivot-determinant) == 0, "observable pivot")
-        # Work over a fraction field, independently of any sample value.
         check(sp.polys.matrices.DomainMatrix.from_Matrix(W).to_field().rank() == rank,
               "generic rank exceeds claimed bound")
         print(f"  m={m}, rank {rank}, minor {pivot}")

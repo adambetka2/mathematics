@@ -1,6 +1,6 @@
 # What exact measurements cannot determine
 
-[Map](results.md) · [Lean statement checks](../../../ym/lean/ym_mass_gap/identifiability/statement_audit.lean) · [Exact arithmetic example](../../../ym/experiments/bending/bench.py)
+[Map](results.md) · [Lean statement checks](../../../ym/lean/MassGap/Identifiability/StatementAudit.lean) · [Exact arithmetic example](../../../ym/experiments/bending/bench.py)
 
 A positive signal can hide an arbitrarily light sector even if the measuring instrument has no rounding error. Here the reference signal is fixed **before** the experimenter chooses any measurements.
 
@@ -19,7 +19,7 @@ $$
 U^{(j)}(s)=D_g^{(j)}(s)\quad(s\text{ sampled},\ 0\le j\le k).
 $$
 
-The reference has no atoms either. Both measures can have infinite total mass and are integrable against every positive-time exponential. [Layers](../../../ym/lean/ym_mass_gap/identifiability/layers.lean) constructs such measures directly on the real energy line. [Jets](../../../ym/lean/ym_mass_gap/identifiability/jets.lean) proves the simultaneous statement.
+The reference has no atoms either. Both measures can have infinite total mass and are integrable against every positive-time exponential. [Layers](../../../ym/lean/MassGap/Identifiability/Layers.lean) constructs such measures directly on the real energy line. [Jets](../../../ym/lean/MassGap/Identifiability/Jets.lean) proves the simultaneous statement.
 
 ## Construction
 
@@ -39,7 +39,7 @@ Every sampled time is a zero of high order. Since $(1-e^{-gt})/t\le g$, the unif
 
 ## The measurement rule can adapt
 
-[Plan.blind](../../../ym/lean/ym_mass_gap/identifiability/adaptive.lean) models a well-founded deterministic tree. Each node may request an arbitrary positive real time and derivative order, and branch on the exact real answer. The depth need not have a uniform bound. Run it on $D_g$ and record only the finite branch it takes. Choose the gapless measure to match all jets used on that branch. It follows the very same branch and returns the very same answer, in any output type.
+[Plan.blind](../../../ym/lean/MassGap/Identifiability/Adaptive.lean) models a well-founded deterministic tree. Each node may request an arbitrary positive real time and derivative order, and branch on the exact real answer. The depth need not have a uniform bound. Run it on $D_g$ and record only the finite branch it takes. Choose the gapless measure to match all jets used on that branch. It follows the very same branch and returns the very same answer, in any output type.
 
 This excludes a universal finite decision procedure on the stated class. A special signal can still be rigid, for example through equality in a positivity inequality. The result also leaves open algorithms with structural information about the Hamiltonian, infinite observations, or bounds on arbitrary states. The constructed spectra have no asserted Yang–Mills realization.
 

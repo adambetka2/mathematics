@@ -16,9 +16,6 @@
 
 namespace ymcore {
 
-/* ============================================================================
- * 1. Apple Accelerate AMX Dense Eigensolvers & Rigorous Certified Enclosures
- * ============================================================================ */
 
 int spec_sym_eig_f64_impl(
     int32_t n, const double *A_rowmajor,
@@ -26,7 +23,6 @@ int spec_sym_eig_f64_impl(
     double *cert_radii_out) {
 
     if (n <= 0 || !A_rowmajor || !evals_out) return -1;
-    // LAPACK column-major copy of symmetric A (A == A^T so row-major == col-major!)
     std::vector<double> workA(A_rowmajor, A_rowmajor + static_cast<size_t>(n) * n);
     __LAPACK_int N = n, lda = n, info = 0;
     char jobz = (evecs_rowmajor_out || cert_radii_out) ? 'V' : 'N';
@@ -46,19 +42,14 @@ int spec_sym_eig_f64_impl(
             work.data(), &lwork, iwork.data(), &liwork, &info);
     if (info != 0) return -3;
 
-    // workA columns are orthonormal eigenvectors v_j (workA[j*n + i] = (v_j)_i)
     if (evecs_rowmajor_out) {
-        // Store eigenvectors as columns of evecs_rowmajor_out: V[i, j] = (v_j)_i
         for (int32_t i = 0; i < n; ++i)
             for (int32_t j = 0; j < n; ++j)
                 evecs_rowmajor_out[static_cast<size_t>(i) * n + j] = workA[static_cast<size_t>(j) * n + i];
     }
 
-    // Rigorous Bauer-Fike / Krylov-Bogolyubov residual radius:
-    // For any symmetric A and unit vector v_j, dist(lam_j, spec(A)) <= ||A v_j - lam_j v_j||_2 / ||v_j||_2.
     if (cert_radii_out) {
         const double eps_mach = 2.2204460492503131e-16;
-        // Compute ||A||_F for rigorous rounding margin
         double frob2 = 0.0;
         for (size_t k = 0; k < static_cast<size_t>(n) * n; ++k) frob2 += A_rowmajor[k] * A_rowmajor[k];
         double frob_A = std::sqrt(frob2);
@@ -124,7 +115,6 @@ int spec_cert_spd_f64_impl(
     int32_t *is_spd_out, double *cert_lam_min_lb_out, double *frob_err_ub_out) {
 
     if (n <= 0 || !A_rowmajor || !is_spd_out) return -1;
-    // Form S = A - shift_mu * I (column-major == row-major since symmetric)
     std::vector<double> L(static_cast<size_t>(n) * n);
     for (int32_t i = 0; i < n; ++i)
         for (int32_t j = 0; j < n; ++j) {
@@ -144,13 +134,10 @@ int spec_cert_spd_f64_impl(
         return 0;
     }
 
-    // Zero strict upper triangle of L (column-major: j > i)
     for (int32_t j = 0; j < n; ++j)
         for (int32_t i = 0; i < j; ++i)
             L[static_cast<size_t>(j) * n + i] = 0.0;
 
-    // Rigorous residual ||L L^T - (A - mu I)||_F using Weyl's inequality:
-    // Since L L^T >= 0 exactly in R and A - mu I = L L^T + E, lam_min(A) >= mu - ||E||_F!
     double err2 = 0.0, normL2 = 0.0;
     for (size_t k = 0; k < L.size(); ++k) normL2 += L[k] * L[k];
     const double eps_mach = 2.2204460492503131e-16;
@@ -223,9 +210,6 @@ int spec_dobrushin_cert_dense_f64_impl(
     return 0;
 }
 
-/* ============================================================================
- * 2. Matrix-Free Full-Reorthogonalized Lanczos & Conjugate Gradient
- * ============================================================================ */
 
 static void lanczos_symmetric_op(
     int32_t n,
@@ -262,7 +246,6 @@ static void lanczos_symmetric_op(
         for (int32_t i = 0; i < n; ++i) ak += qk[i] * w[i];
         alpha[k] = ak;
 
-        // Full double modified Gram-Schmidt reorthogonalization (eliminates ghost Ritz values!)
         for (int pass = 0; pass < 2; ++pass) {
             for (int32_t j = 0; j <= k; ++j) {
                 const double *qj = Q.data() + static_cast<size_t>(j) * n;
@@ -286,7 +269,6 @@ static void lanczos_symmetric_op(
         }
     }
 
-    // Solve m x m tridiagonal matrix T via Accelerate dsyevd_
     std::vector<double> T(static_cast<size_t>(m) * m, 0.0);
     for (int32_t i = 0; i < m; ++i) {
         T[static_cast<size_t>(i) * m + i] = alpha[i];
@@ -301,7 +283,6 @@ static void lanczos_symmetric_op(
     lam_min_out = evals[0];
     lam_max_out = evals[m - 1];
 
-    // Reconstruct extreme Ritz vectors and compute EXACT residuals ||A v - lam v||_2!
     auto check_ritz = [&](int32_t ridx, std::vector<double> *save_v) -> double {
         std::vector<double> v(static_cast<size_t>(n), 0.0), Av(static_cast<size_t>(n), 0.0);
         for (int32_t k = 0; k < m; ++k) {
@@ -405,9 +386,6 @@ int spec_cg_csr_f64_impl(
     return 0;
 }
 
-/* ============================================================================
- * 3. Exact Nonlinear Levi-Civita Conditional Hessian (SU(2) vs Gate-1 U(1))
- * ============================================================================ */
 
 static void su2_gauge_div_sym(const Quat *U, const double *v, double *omega, const ym_lat4_t *lat) {
     const int32_t V = lat->V;
@@ -495,8 +473,6 @@ int spec_su2_cond_hessian_impl(
         U[e] = {U_raw[e * 4 + 0], U_raw[e * 4 + 1], U_raw[e * 4 + 2], U_raw[e * 4 + 3]};
     }
 
-    // Rescaled action S_unit = S / beta = S_W(beta=1) + (lam/beta) * Phi_pin
-    // So Bakry-Emery operator on S^3 (Ric = 2) is H_BE = (2/beta)*I + H_LC(S_unit)
     const double lam_unit = lam / beta;
     const double ric_over_beta = 2.0 / beta;
 
@@ -529,7 +505,6 @@ int spec_su2_cond_hessian_impl(
         for (int32_t e = 0; e < E; ++e) {
             double vx = v[e * 3 + 0], vy = v[e * 3 + 1], vz = v[e * 3 + 2];
             double gx = g0[e * 3 + 0], gy = g0[e * 3 + 1], gz = g0[e * 3 + 2];
-            // Exact Levi-Civita connection +(v x grad S_unit) cancels skew Lie-bracket piece!
             double cx = vy * gz - vz * gy;
             double cy = vz * gx - vx * gz;
             double cz = vx * gy - vy * gx;
@@ -542,7 +517,6 @@ int spec_su2_cond_hessian_impl(
 
     auto proj = [&](double *v) { su2_proj_hor(U.data(), v, lat); };
 
-    // Live symmetry self-test: |<x, H y> - <H x, y>| / (||x|| ||H y||)
     {
         Rng rng;
         rng.seed(seed ^ 0x55AA1234ULL);
@@ -566,14 +540,12 @@ int spec_su2_cond_hessian_impl(
                          res_out->res_min, res_out->res_max);
     res_out->strictly_convex = ((res_out->lam_min_hor - res_out->res_min) > 0.0) ? 1 : 0;
 
-    // Optional gauge-invariant power iteration for theta_BE = lam_max(F^* H_BE^{-2} F)
     if (compute_theta && res_out->strictly_convex) {
         const int32_t Ec = lat->Ec, Ec3 = Ec * 3;
         std::vector<Quat> Vc(static_cast<size_t>(Ec));
         for (int32_t ec = 0; ec < Ec; ++ec) {
             Vc[ec] = {Vc_raw[ec * 4 + 0], Vc_raw[ec * 4 + 1], Vc_raw[ec * 4 + 2], Vc_raw[ec * 4 + 3]};
         }
-        // Apply F: coarse tangent xi [Ec3] -> fine horizontal vector (d/ds|_{0} grad_U Phi_pin(U, Vc e^{s xi}))
         auto apply_F = [&](const double *xi, double *f_out) {
             double xn2 = 0.0;
             for (int32_t i = 0; i < Ec3; ++i) xn2 += xi[i] * xi[i];
@@ -592,8 +564,6 @@ int spec_su2_cond_hessian_impl(
             for (int32_t i = 0; i < E3; ++i) f_out[i] = (gp[i] - gm[i]) * inv2e;
             proj(f_out);
         };
-        // Adjoint F^*: fine vector w [E3] -> coarse tangent [Ec3] via exact directional derivative of <Vc, B(U)>!
-        // Note: <w, F xi> = d/dt|_{t=0} d/ds|_{s=0} Phi_pin(U e^{t w}, Vc e^{s xi})!
         auto apply_FT = [&](const double *w, double *xi_out) {
             double wn2 = 0.0;
             for (int32_t i = 0; i < E3; ++i) wn2 += w[i] * w[i];
@@ -722,7 +692,6 @@ int spec_u1_cond_hessian_impl(
 
     const int32_t E = lat->E;
     const double lam_unit = lam / beta;
-    // Gate-1 contrast: U(1) = S^1 is FLAT (Ric = 0!)
     std::vector<double> tp(static_cast<size_t>(E)), gp(static_cast<size_t>(E)), gm(static_cast<size_t>(E));
 
     auto proj = [&](double *v) { u1_proj_hor(v, lat); };
@@ -765,9 +734,6 @@ int spec_u1_cond_hessian_impl(
     return 0;
 }
 
-/* ============================================================================
- * 4. Zero-MC 4D Infinite-Volume Floquet-Bloch UV Dispersion Solver
- * ============================================================================ */
 
 using Cplx = std::complex<double>;
 
@@ -797,8 +763,6 @@ int spec_bloch_uv_dispersion_impl(
     if (Nk < 2 || !res_out) return -1;
     auto t0 = std::chrono::steady_clock::now();
 
-    // Build all momenta in [-pi/2, pi/2]^4 (exploit parity symmetry k_mu >= 0 -> 16x fewer points!)
-    // On [0, pi/2], grid points k_j = (pi/2) * j / (Nk - 1) for j = 0 .. Nk - 1
     std::vector<std::array<double, 4>> klist;
     klist.reserve(static_cast<size_t>(Nk) * Nk * Nk * Nk);
     for (int i0 = 0; i0 < Nk; ++i0)
@@ -830,7 +794,6 @@ int spec_bloch_uv_dispersion_impl(
             }
             auto sh_site = [](int s, int mu) -> int { return s ^ (1 << (3 - mu)); };
 
-            // 1. 96 x 64 curl d_k (row-major [p * 64 + e])
             std::fill(d_curl.begin(), d_curl.end(), Cplx(0.0, 0.0));
             int p = 0;
             for (int s = 0; s < 16; ++s)
@@ -846,7 +809,6 @@ int spec_bloch_uv_dispersion_impl(
                     }
                 }
 
-            // 2. 15 x 64 residual gauge divergence D_nc (sites s = 1..15)
             std::fill(D_nc.begin(), D_nc.end(), Cplx(0.0, 0.0));
             for (int s = 1; s < 16; ++s) {
                 for (int mu = 0; mu < 4; ++mu) {
@@ -856,7 +818,6 @@ int spec_bloch_uv_dispersion_impl(
                 }
             }
 
-            // 3. Linearized APE smearing matrix S_tot = (S_one)^n_ape
             std::fill(S_tot.begin(), S_tot.end(), Cplx(0.0, 0.0));
             for (int i = 0; i < 64; ++i) S_tot[i * 64 + i] = 1.0;
             if (n_ape > 0 && alpha > 0.0) {
@@ -889,7 +850,6 @@ int spec_bloch_uv_dispersion_impl(
                 }
             }
 
-            // 4. Coarse 4 x 64 blocking operator B_k = B_straight * S_tot
             std::fill(B_str.begin(), B_str.end(), Cplx(0.0, 0.0));
             for (int mu = 0; mu < 4; ++mu) {
                 int smu = sh_site(0, mu);
@@ -904,13 +864,12 @@ int spec_bloch_uv_dispersion_impl(
                     for (int j = 0; j < 64; ++j) B_k[mu * 64 + j] += a * S_tot[k * 64 + j];
                 }
 
-            // 5. Hard blocking Jacobian: theta_hard(k) = 1 / lam_min(B_k B_k^*) (4 x 4 Hermitian)
             std::fill(BB.begin(), BB.end(), Cplx(0.0, 0.0));
             for (int i = 0; i < 4; ++i)
                 for (int j = 0; j < 4; ++j) {
                     Cplx s(0.0, 0.0);
                     for (int e = 0; e < 64; ++e) s += B_k[i * 64 + e] * std::conj(B_k[j * 64 + e]);
-                    BB[j * 4 + i] = s; // col-major
+                    BB[j * 4 + i] = s;
                 }
             hermitian_eig_zheevd(4, BB, evals4, false);
             if (evals4[0] > 1e-14) {
@@ -918,8 +877,6 @@ int spec_bloch_uv_dispersion_impl(
                 if (th_k > loc_th) loc_th = th_k;
             }
 
-            // 6. Full conditional Hessian H = d_k^* d_k + D_nc^* D_nc + lam * B_k^* B_k (64 x 64 col-major)
-            // Note: gauge-fixing term D_nc^* D_nc gives exact horizontal spectrum on 15/16 orthogonal complement!
             std::fill(H.begin(), H.end(), Cplx(0.0, 0.0));
             for (int i = 0; i < 64; ++i) {
                 for (int j = i; j < 64; ++j) {
@@ -934,9 +891,6 @@ int spec_bloch_uv_dispersion_impl(
             hermitian_eig_zheevd(64, H, evals64, true);
             if (evals64[0] < loc_c0) loc_c0 = evals64[0];
 
-            // 7. Exact soft-pinning Dirichlet factor theta_soft(k) = lam^2 * lam_max(B_k H^{-2} B_k^*) (4 x 4!)
-            // Using eigendecomposition H = V diag(evals64) V^* (H[:, m] is eigenvector m):
-            // Let M[mu, m] = (B_k V)[mu, m] / evals64[m]. Then B_k H^{-2} B_k^* = M M^*!
             if (evals64[0] > 1e-12) {
                 Cplx M[4][64];
                 for (int mu = 0; mu < 4; ++mu)
@@ -973,9 +927,6 @@ int spec_bloch_uv_dispersion_impl(
     return 0;
 }
 
-/* ============================================================================
- * 5. Universal Graph Riemannian Submersion Laplacian & W^(2) Dual-Thomson Bloch c_1
- * ============================================================================ */
 
 static inline void w2_qad_conj_mat3(Quat q, double R[9]) {
     double a = q.a, b = -q.b, c = -q.c, d = -q.d;
@@ -1008,7 +959,6 @@ static inline void w2_mat3_mul(const double A[9], const double B[9], double C[9]
                          + A[i * 3 + 2] * B[2 * 3 + j];
 }
 
-// Single-threaded APE forward/backward helpers safe for calling inside ThreadPool worker tasks
 static void w2_ape_step_fwd_seq(const Quat *Uin, Quat *Uout, double *inv_r, const ym_lat4_t *lat, double alpha) {
     const int32_t V = lat->V;
     const double w0 = 1.0 - alpha, ws = alpha / 6.0;
@@ -1260,7 +1210,6 @@ int spec_submersion_d_sym_f64_impl(
     if (info != 0) return -3;
     dpotri_(&uplo, &N, G.data(), &lda, &info);
     if (info != 0) return -4;
-    // Symmetrize (LAPACK fills upper triangle of col-major == lower triangle of row-major)
     for (int32_t j = 0; j < N_sym; ++j)
         for (int32_t i = 0; i < j; ++i)
             G[static_cast<size_t>(i) * N_sym + j] = G[static_cast<size_t>(j) * N_sym + i];
@@ -1339,7 +1288,6 @@ int spec_w2_bloch_c1_terms_impl(
         w2 += Wstar_sc[e] * Wstar_sc[e];
     }
 
-    // Compute baseline R0_tvp once
     double R0_tvp = 0.0;
     {
         std::vector<Quat> U(static_cast<size_t>(E));
@@ -1594,8 +1542,6 @@ int spec_w2_bloch_cf2_m12_block_impl(
             cf2 += mab * mab * (1.0 / ev_k[a] + 1.0 / ev_k[b]);
         }
 
-    // Exact cubic coupling c_R1_m12 = 2 * sum_a (1/ev_a) * d^3 [R_1 - R_0] / (dt ds^2)
-    // where W_1(0, +sv q_a, 0) has slice gradient (0, 0, sv * sum_b M12[a,b] Q_k[b]).
     const int nt = ThreadPool::instance().num_threads();
     std::vector<double> t_cm12(static_cast<size_t>(nt), 0.0);
     ThreadPool::instance().parallel_for(n_modes, 1, [&](int tid, int64_t a0, int64_t a1) {
@@ -1685,4 +1631,4 @@ int spec_w2_ape_batch_eval_impl(
     return 0;
 }
 
-} // namespace ymcore
+}

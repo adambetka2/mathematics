@@ -1,8 +1,3 @@
-"""Independent infinite-lattice Gaussian reference. Python, NumPy and SciPy.
-
-Compute the Wick contractions from real lattice Green functions. This checks
-tensor signs and normalizations. It does not sample a Wilson ensemble.
-"""
 from functools import lru_cache
 from itertools import combinations
 from math import pi
@@ -24,7 +19,6 @@ stress -= np.einsum("ij,ab->ijab", E/4., np.einsum("iiab->ab",stress))
 
 
 def wick(K):
-    # Two cross pairings, three independent colors.
     return 6*np.einsum("i,j,ijab,ijab", sign, sign, stress, K @ stress @ K.T)
 
 
@@ -45,7 +39,6 @@ def leading_C3(z):
 
 
 def gaussian_calculator(n, maxdist, *, return_curl=False):
-    # For -Delta = sum (2 - shift - inverse shift), the heat kernel factors.
     u, wt = roots_legendre(n)
     v = (1+u)/2
     t = (v/(1-v))**2
@@ -53,8 +46,6 @@ def gaussian_calculator(n, maxdist, *, return_curl=False):
     modes = np.arange(maxdist+8, dtype=float)[:,None]
     x = 2*t
     table = ive(modes, np.minimum(x, 1e8)[None,:])
-    # Some implementations of ive return NaN at arguments above 1e9.
-    # Here order^2 / argument < 0.0005, so use four asymptotic terms.
     tail = x > 1e8
     arg = x[None,tail]
     term = np.ones((len(modes), len(arg[0])))
@@ -75,8 +66,6 @@ def gaussian_calculator(n, maxdist, *, return_curl=False):
         return green(tuple(sorted(abs(x))))
 
     def lattice_K(z):
-        # Each curl is a centered derivative transverse to a link averaged
-        # across the two half-link offsets along that link.
         out = np.zeros((6,6))
         for a,(i,j) in enumerate(forms):
             for b,(k,l) in enumerate(forms):

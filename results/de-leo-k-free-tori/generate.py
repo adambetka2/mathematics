@@ -1,4 +1,3 @@
-"""Generate Lean polynomial matrix data from exact Fourier arrays."""
 from pathlib import Path
 import curves
 import order7
@@ -6,17 +5,16 @@ from itertools import chain
 
 def emit(name,rows,offset):
     n=len(rows)
-    with Path(name+'.lean').open('w') as f:
+    with Path(name[0].upper()+name[1:]+'.lean').open('w') as f:
         print('''module
-public import higher_freeness.certifier
+public import HigherFreeness.Certifier
 
 @[expose] public section
 namespace Wave3.HigherFreeness
 open Certifier
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 8000''',file=f)
-        print(f'\n/-- Each row multiplied by the unit-circle phase u^{offset}. -/',file=f)
-        print(f'def {name} : Table {n} := fun i j => match i.val, j.val with',file=f)
+        print(f'\ndef {name} : Table {n} := fun i j => match i.val, j.val with',file=f)
         for i,row in enumerate(rows):
             for j,p in enumerate(row):
                 assert min(p)>=-offset and max(p)<=offset

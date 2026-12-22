@@ -1,4 +1,3 @@
-"""Checks of the estimates in Softening.md. Requires Python 3 and NumPy."""
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import product
@@ -8,7 +7,6 @@ import numpy as np
 
 
 def constants():
-    # The upper limits on U are rational enclosures for 1-sqrt(1-16*b/3).
     def majorant(b, u, denom):
         assert 0 < u < denom
         assert (1-u)**2 < 1-F(16, 3)*b
@@ -34,7 +32,6 @@ def constants():
 
 
 def geometry(n):
-    """Bit masks for all unoriented elementary face boundaries."""
     edges, masks, byedge = {}, [], defaultdict(set)
     index = {}
     for x in product(range(n), repeat=3):
@@ -67,8 +64,6 @@ def connected(n):
     root = index[(0, 0, 0), 2]
     near = adjacent[root]
     two = set.union(*(adjacent[f] for f in near)) - near - {root}
-    # Enumerate unordered multisets of k insertions with edge-connected union
-    # including a marked input. The output is forced by the parity of that union.
     layer = {()}
     census = {}
     for k in range(1, 5):
@@ -92,8 +87,6 @@ def connected(n):
             assert k % 2 == 0 and d <= k//2
             counts[d] += 1
         census[k] = len(layer), tuple(counts[i] for i in range(3))
-    # A periodic row, two copies of each face, saturates the cut count.
-    # This proves the incidence pattern is allowed, not that its amplitude survives.
     row = [index[(i, 0, 0), 2] for i in range(n)]*2
     assert len(row)-2 == 2*n-2
     used = Counter()
@@ -114,7 +107,6 @@ def connected(n):
 
 
 def band(n):
-    # Bloch adjacency in face-center coordinates. It only tests order two.
     x = np.arange(n)*2*pi/n
     p = np.stack(np.meshgrid(x, x, x, indexing="ij"), axis=-1).reshape(-1, 3)
     half = np.cos(p/2)
@@ -133,11 +125,9 @@ def band(n):
 
 def counterexamples():
     for last in (64, 256, 1024, 4096):
-        # Remove the constant mode of a free periodic chain.
         omega = [2*sin(pi/n) for n in range(6, last+1, 2)]
         drops = sum(max(log(x/y), 0) for x, y in zip(omega, omega[1:]))
         assert abs(drops-log(omega[0]/omega[-1])) < 1e-12
-        # A convergent positive energy, sampled at alternating extrema of sine.
         f = [(-1)**k/(4*(1+pi*(k+0.5))) for k in range(last)]
         oscillating = sum(max(x-y, 0) for x, y in zip(f, f[1:]))
         print(f"cutoff {last:4d}  acoustic log loss {drops:.6f}  "
@@ -145,7 +135,6 @@ def counterexamples():
 
 
 def feedback():
-    """Two coupled directions. At saturation the relative loss still diverges."""
     m, b = 1.0, 3.0
     print("Two directions: strength, log length, energy, trace ratio, cumulative log loss")
     for gamma in (0.9, 1.0):

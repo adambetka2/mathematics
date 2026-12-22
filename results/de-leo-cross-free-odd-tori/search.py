@@ -1,4 +1,3 @@
-"""Exact integer certificate for the leading mixed Hessian determinant on T³ × T³."""
 from itertools import permutations
 from sympy import Matrix, ilcm
 

@@ -1,4 +1,3 @@
-"""Finite Gibbs check. Run with uv run python -B quantum/experiments/locality_check.py (NumPy)."""
 from itertools import product
 from math import comb, isqrt
 
@@ -36,7 +35,6 @@ def main():
     L = spins[:, n//2]
     for N in (4, 9, 32, 100):
         d = isqrt(N)
-        # Chebyshev recurrence and its polynomial quotient (1-T_j)/(1-x).
         T, B = [np.ones_like(x), x], [np.zeros_like(x), np.ones_like(x)]
         for j in range(1, N):
             T.append(2*x*T[j]-T[j-1])
@@ -50,7 +48,6 @@ def main():
         assert S.min() >= -1e-10 and np.max(S-1+x**N) < 1e-10
         X = (U @ (poly * (U.T @ (root*L))))/root
         Z = X-Q@X
-        # A round reads at most one extra neighbor in either direction.
         for i in range(n):
             flip = np.arange(len(spins)) ^ (1 << (n-1-i))
             if abs(i-n//2) >= d:

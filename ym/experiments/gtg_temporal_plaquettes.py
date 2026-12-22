@@ -1,9 +1,3 @@
-"""Deterministic checks for the temporal plaquette and stress shell formulas.
-
-No gauge configurations are sampled from a Yang-Mills measure. The matrix
-examples check identities at individual inputs. The shell checks use positive
-model spectra with independently specified edges.
-"""
 from __future__ import annotations
 
 import math
@@ -31,8 +25,6 @@ def advance(u: np.ndarray) -> np.ndarray:
 
 
 def read(u: np.ndarray) -> np.ndarray:
-    # A commutator and a signed combination of orientations. The latter is
-    # only a test polynomial. It is not a calibrated physical stress lift.
     p, q = plaq(u, 0, 1), plaq(u, 0, 2)
     tr = lambda a: a.trace(axis1=-2, axis2=-1).real / a.shape[-1]
     return np.stack([1 - tr(p @ q @ dagger(p) @ dagger(q)),
@@ -54,10 +46,6 @@ def gauge_check(n: int) -> float:
 
 
 def shell(x: float) -> tuple[float, float]:
-    """Return t^2 Q for one shell with x=tm and a cancellation residual.
-
-    Substitute tE=x+s and drop the common exponential exp(-x).
-    """
     def radial(j: int, power: int) -> float:
         def integrand(s: float) -> float:
             return (math.exp(-s) * (s + x)**j * (s*(s + 2*x))**(power/2))
@@ -74,7 +62,6 @@ def shell(x: float) -> tuple[float, float]:
 
 
 def stencil_check() -> float:
-    # Both orientations of relative transfer modes occur at finite period.
     ratios = np.array([0.71, 0.99, 1.0, 1.012, 1.27])
     w = np.array([0.14, 0.27, 0.10, 0.20, 0.29])
     err = 0.0
@@ -94,8 +81,6 @@ def stencil_check() -> float:
 
 
 def mixture(t: float, pole: bool) -> float:
-    # P = t^-8 for a continuous density proportional to m dm.
-    # An additional null pole contributes t^-6 to P and zero to the numerator.
     def moment(k: int) -> float:
         return math.fsum(math.prod(range(a, a+k)) * t**(-a-k)
                          for a in ((6, 8) if pole else (8,)))
@@ -107,11 +92,6 @@ def mixture(t: float, pole: bool) -> float:
 
 
 def curl_control(s: float, t: float, n: int, smear: bool = True) -> float:
-    """Return t² times the measured curl excess for dν₂=m^(s-1) dm.
-
-    Use tE and x=r²/E² as integration coordinates. The unsmeared law
-    becomes a product of gamma(8+s) and beta(7/2,1+s/2) distributions.
-    """
     e, we = roots_genlaguerre(n, 7+s)
     z, wx = roots_jacobi(n, s/2, 2.5)
     x = (z+1)/2
@@ -122,7 +102,6 @@ def curl_control(s: float, t: float, n: int, smear: bool = True) -> float:
         a, wa = roots_legendre(n)
         a = (a+1)/2
         wa *= a**2 * np.exp(-1/(1-a*a))
-        # Fourier transform of a fixed compact smooth radial bump.
         arg = np.sqrt(r2)[..., None]*a/(math.pi*t)
         w *= (np.sinc(arg) @ (wa/wa.sum()))**2
     w /= w.sum()
@@ -137,11 +116,6 @@ def curl_control(s: float, t: float, n: int, smear: bool = True) -> float:
 
 
 def sparse_shells(n: int) -> tuple[float, float, float]:
-    """The very sparse spectrum in section 7 of the curl note, without smearing.
-
-    Compute logs so both the large spacings and tiny mass weights fit.
-    The kernel divided by its value at zero is u³ K₃(u) / 8.
-    """
     ml = [-8*math.log(2)]
     for j in range(2, n+7):
         ml.append(2*ml[-1] + j/2*math.log(2))
@@ -149,10 +123,10 @@ def sparse_shells(n: int) -> tuple[float, float, float]:
     shift = []
     for j, lm in enumerate(ml, 1):
         lu = tlog + lm
-        if lu > 19:  # exponential suppression exceeds all displayed scales
+        if lu > 19:
             continue
         if lu < -20:
-            lk = 0.  # the small-u error is of order u²
+            lk = 0.
         else:
             u = math.exp(lu)
             lk = 3*lu + math.log(kve(3, u)/8) - u

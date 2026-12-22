@@ -1,0 +1,114 @@
+import Gromov.Quantum
+
+#print axioms Gromov.Quantum.dim_herm
+#print axioms Gromov.Quantum.dimension
+#print axioms Gromov.Quantum.coordinates
+#print axioms Gromov.Quantum.expectation
+#print axioms Gromov.Quantum.traceless
+#print axioms Gromov.Quantum.margin
+#print axioms Gromov.Quantum.state_ball
+#print axioms Gromov.Quantum.factor
+#print axioms Gromov.Quantum.splitting
+#print axioms Gromov.Quantum.relative_test
+#print axioms Gromov.Quantum.recovery
+#print axioms Gromov.Quantum.rigidity
+#print axioms Gromov.Quantum.bending
+#print axioms Gromov.Quantum.count
+#print axioms Gromov.Quantum.underdetermined
+#print axioms Gromov.Quantum.prescribe
+#print axioms Gromov.Quantum.zero_weight
+#print axioms Gromov.Quantum.face_ball
+#print axioms Gromov.Quantum.exposed_recovery
+#print axioms Gromov.Quantum.state_unitary
+#print axioms Gromov.Quantum.matrix_conjugate
+#print axioms Gromov.Quantum.pulse
+#print axioms Gromov.Quantum.heisenberg
+#print axioms Gromov.Quantum.blind_iff
+#print axioms Gromov.Quantum.experiment
+
+#print axioms Gromov.Quantum.Fibres.dichotomy
+#print axioms Gromov.Quantum.Fibres.scalarSectors_iff
+#print axioms Gromov.Quantum.Fibres.reading_scalar
+#print axioms Gromov.Quantum.Fibres.PathCode.finite
+#print axioms Gromov.Quantum.Fibres.PathCode.matrix_units
+#print axioms Gromov.Quantum.Fibres.PathCode.no_strong_lift
+#print axioms Gromov.Quantum.Fibres.PathCode.rotation
+#print axioms Gromov.Quantum.Fibres.compression_eq
+#print axioms Gromov.Quantum.Fibres.intrinsic_zero
+#print axioms Gromov.Quantum.Fibres.PathCode.permanent
+
+#print axioms Gromov.Quantum.Commutant.response_deriv
+#print axioms Gromov.Quantum.Commutant.mobile_iff_not_rigid
+#print axioms Gromov.Quantum.Commutant.local_bend
+#print axioms Gromov.Quantum.Commutant.IsState.transport_unitary
+#print axioms Gromov.Quantum.Commutant.Qubit.ground_state
+#print axioms Gromov.Quantum.Commutant.Qubit.mobile_X
+#print axioms Gromov.Quantum.Commutant.Qubit.Y_response
+#print axioms Gromov.Quantum.Commutant.Qubit.rigid_XP
+#print axioms Gromov.Quantum.Commutant.Qubit.equal_readings_XP
+
+#print axioms Gromov.Quantum.Prolongation.invariant_criterion
+#print axioms Gromov.Quantum.Prolongation.all_invariant
+#print axioms Gromov.Quantum.Prolongation.plateau
+#print axioms Gromov.Quantum.Prolongation.plateau_of_dimension
+#print axioms Gromov.Quantum.Prolongation.exists_plateau
+#print axioms Gromov.Quantum.Prolongation.finite_stopping
+#print axioms Gromov.Quantum.Prolongation.finite_test
+#print axioms Gromov.Quantum.Prolongation.finite_selection
+#print axioms Gromov.Quantum.Prolongation.Shift.nullity
+#print axioms Gromov.Quantum.Prolongation.Shift.complete
+#print axioms Gromov.Quantum.Prolongation.Shift.depth_sharp
+#print axioms Gromov.Quantum.Prolongation.Shift.count_sharp
+
+#print axioms Gromov.Quantum.Cycle.shift_apply
+#print axioms Gromov.Quantum.Cycle.entries
+#print axioms Gromov.Quantum.Cycle.complete
+#print axioms Gromov.Quantum.Cycle.depth_sharp
+#print axioms Gromov.Quantum.Cycle.nullity
+#print axioms Gromov.Quantum.Cycle.count_sharp
+
+#print axioms Gromov.Quantum.Minimax.minimax
+#print axioms Gromov.Quantum.Minimax.optimal
+#print axioms Gromov.Quantum.Minimax.noisy_minimax
+#print axioms Gromov.Quantum.Minimax.noisyRadius_le_iff
+#print axioms Gromov.Quantum.Minimax.state_minimax
+
+#print axioms Gromov.Quantum.Boundary.population_eq
+#print axioms Gromov.Quantum.Boundary.pinned
+#print axioms Gromov.Quantum.Boundary.modulus
+#print axioms Gromov.Quantum.Boundary.extremes
+#print axioms Gromov.Quantum.Boundary.sharp
+
+#print axioms Gromov.Quantum.Transfer.coercive_iff_repairs
+#print axioms Gromov.Quantum.Transfer.coercive_iff_inverse
+#print axioms Gromov.Quantum.Transfer.obstruction
+#print axioms Gromov.Quantum.Transfer.continuous_iff_block
+#print axioms Gromov.Quantum.Transfer.continuous_iff_repairs
+#print axioms Gromov.Quantum.Transfer.continuous_of_cutoff_repairs
+#print axioms Gromov.Quantum.Transfer.cylinder_repairs_iff
+#print axioms Gromov.Quantum.Transfer.wilson4D_inverse
+#print axioms Gromov.Quantum.Transfer.wilson4D_inverse_sharp
+
+#print axioms Gromov.Quantum.VacuumJet.expand
+#print axioms Gromov.Quantum.VacuumJet.vacuum
+#print axioms Gromov.Quantum.VacuumJet.right_inverse
+#print axioms Gromov.Quantum.VacuumJet.regular_iff
+#print axioms Gromov.Quantum.VacuumJet.least_norm
+#print axioms Gromov.Quantum.VacuumJet.fixed_length_price
+#print axioms Gromov.Quantum.VacuumJet.slope_iff_ratio
+#print axioms Gromov.Quantum.VacuumJet.floor_of_slope
+#print axioms Gromov.Quantum.VacuumJet.slope_of_floor
+#print axioms Gromov.Quantum.VacuumJet.continuum
+#print axioms Gromov.Quantum.VacuumJet.wilson
+#print axioms Gromov.Quantum.VacuumJet.wilson_sharp
+#print axioms Gromov.Quantum.VacuumJet.cylinder
+#print axioms Gromov.Quantum.NeutralPurity.opposite_twist_floor
+#print axioms Gromov.Quantum.NeutralPurity.opposite_twist_action_floor
+#print axioms Gromov.Quantum.NeutralPurity.diagTrace_eq_pfaffian
+#print axioms Gromov.Quantum.NeutralPurity.diagTrace_swap
+#print axioms Gromov.Quantum.NeutralPurity.sum_odd_sector_eq
+#print axioms Gromov.Quantum.NeutralPurity.diagTrace_le_neutral_add_seven
+#print axioms Gromov.Quantum.NeutralPurity.seven_sharp
+#print axioms Gromov.Quantum.NeutralPurity.neutral_purity_gap_sharp
+#print axioms Gromov.Quantum.NeutralPurity.cylTwist_sector
+#print axioms Gromov.Quantum.NeutralPurity.single_cylinder_counterexample

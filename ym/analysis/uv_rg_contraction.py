@@ -1,41 +1,4 @@
 #!/usr/bin/env python3
-"""
-Explicit-constant infinite-volume 4D SU(2) b = 2 UV-RG contraction, multi-step
-induction, 2-loop asymptotic scaling, and compact-S^3 D_4 star verifier.
-
-What this script verifies deterministically (zero Monte Carlo, zero GKS):
-  section 1: Exact 4D Balaban b = 2 vector gauge and ghost fluctuation
-             propagators on L = 8^4 and L = 12^4 (kappa = 12, alpha_gf = 1,
-             w_ape = 0.02), maximized over all 64 (sublattice-origin, dir)
-             pairs: uniform spectral gap min_eig = 2.0, coarse gauge
-             invariance, sublattice-max C_0, ||C_aa||_1, ||K_F||_1,
-             ||C_aa d^*||_1, and exact Gaussian Wick norms plaq_rms and
-             6-plaquette link6_rms.
-  section 2: Exact 4D lattice 1-loop background-field asymptotic freedom
-             shift on constant-flux tori L -> 2L (L = 4..16): verifies SU(2)
-             non-Abelian shift converges to -11/(3*pi^2)*ln(2) = -0.257512
-             while 4D U(1) step shift decays as O(1/L^2) -> 0.
-  section 3: Non-perturbative exact S^3 quaternion coercivity theorem
-             8*(1 - cos th_p) >= (1 - eps)*c_mid^2*|da|^2 - ((1-eps)/eps)*gam*sum|a_k|^2
-             (zero BCH series truncation, zero empirical constants), exact
-             4-cube Bianchi stability E_B(th) >= 1.80*delta, and explicit
-             single-step infinite-volume UV-RG closure thresholds beta_*.
-  section 4: 3-component multi-step infinite-volume UV-RG induction
-             (beta_k, c_{6,k}, eps_k) -> (beta_{k+1}, c_{6,k+1}, eps_{k+1})
-             closing at beta_*_ind <= 200 (SU(2) flows strictly downward from
-             beta_0 = 5000 to beta_*_ind while 4D U(1) stalls), exact 2-loop
-             asymptotic scaling sandwich 2^{-K(beta_0)} = Theta(Lambda(beta_0))
-             up to beta_0 = 50000, and exact 4D free-lattice OS variational
-             correlator constant.
-  section 5: Exact compact-S^3 D_4 star reductions C_0 (K_{2,2,2,2}) and
-             C_1 (K_{4,4}), Z^4 (L = 8) forest coloring, exact 7-link 4D star
-             real-beta electric-flux Dobrushin sensitivity (SU(2) vs U(1)),
-             and exact 4D 16-cell Z_2 center-vortex free energy F_vortex(beta).
-
-Scope: proves explicit infinite-volume UV-RG constants on [beta_*_ind, inf)
-and exact finite-star compact-S^3 reductions; does not close the intermediate
-non-perturbative crossover window [beta_IR, beta_*_ind].
-"""
 
 from collections import defaultdict
 import itertools
@@ -46,7 +9,6 @@ from scipy.special import erfc, iv, ive
 
 
 def build_balaban_operators(L, kappa=12.0, alpha_gf=1.0, w_ape=0.02):
-    """Assemble momentum-space 4D Balaban b = 2 operators on L^4."""
     M = L // 2
     aliases = np.array([[(idx >> d) & 1 for d in range(4)] for idx in range(16)], dtype=np.float64)
     grid = np.stack(np.meshgrid(*([np.arange(M)] * 4), indexing="ij"), axis=-1).reshape(-1, 4)
@@ -78,7 +40,6 @@ def build_balaban_operators(L, kappa=12.0, alpha_gf=1.0, w_ape=0.02):
             d_curl[:, 6 * l + p_idx, 4 * l + nu] = d_op[:, l, mu]
             d_curl[:, 6 * l + p_idx, 4 * l + mu] = -d_op[:, l, nu]
 
-    # Gauge-covariant 1-step APE smearing S_ape = I - w_ape * d^* d preserves Q1 @ D == 0.5 d^(2) Q0.
     q1 = q1_str @ (np.eye(64)[None, :, :] - w_ape * dd_star_d)
     d_star = np.conj(np.swapaxes(d_mat, 1, 2))
     gf = d_mat @ i_m_p0 @ d_star
@@ -114,7 +75,6 @@ def build_balaban_operators(L, kappa=12.0, alpha_gf=1.0, w_ape=0.02):
 
 
 def eval_propagator_sublattice_max(ops, m_inv, compute_l1=True):
-    """Exact real-space norms maximized over all 64 (sublattice-origin, dir) pairs."""
     L = ops["L"]
     M = ops["M"]
     e_sub = ops["e_sub"]
@@ -153,8 +113,6 @@ def eval_propagator_sublattice_max(ops, m_inv, compute_l1=True):
         out[d] = (out[d] + s) % L
         return out
 
-    # Exact correlated Gaussian Wick L^2 norms of single-plaquette cubic gradient
-    # dV_3^{(p)}/dphi_0 and full 6-plaquette link gradient sum_{p ni e} dV_3^{(p)}/dphi_e.
     plaq_rms_max = 0.0
     link6_rms_max = 0.0
     for r0_idx in range(16):
@@ -223,7 +181,6 @@ def verify_section_1_propagator(kappa=12.0, alpha_gf=1.0, w_ape=0.02):
     c0_8, l1_8, pr_8, l6_8 = eval_propagator_sublattice_max(ops8, c_aa8, compute_l1=True)
     c0_12, l1_12, pr_12, l6_12 = eval_propagator_sublattice_max(ops12, c_aa12, compute_l1=True)
 
-    # Exact sublattice-max ||K_F||_1 and ||C_aa d^*||_1 on L = 12 (over all 16 sublattice origins)
     L, M, e_sub = ops12["L"], ops12["M"], ops12["e_sub"]
     k_f = ops12["d_curl"] @ c_aa12 @ np.conj(np.swapaxes(ops12["d_curl"], 1, 2))
     kf_grid = k_f.reshape(M, M, M, M, 16, 6, 16, 6)
@@ -356,7 +313,6 @@ def verify_section_2_1loop_af():
 
 
 def eval_m_coerc_norms(ops, logdet_h, lam, a_abs):
-    """Evaluate coercive reference operator M_exact = lam*d^*d + GF + kappa*Q1^*Q1 - a_abs*I."""
     eye64 = np.eye(64, dtype=np.complex128)[None, :, :]
     m_op = lam * ops["dd_star_d"] + (1.0 / ops["alpha_gf"]) * ops["gf"] + ops["kappa"] * ops["q1s_q1"] - a_abs * eye64
     ev = np.linalg.eigvalsh(m_op)
@@ -372,12 +328,6 @@ def eval_m_coerc_norms(ops, logdet_h, lam, a_abs):
 
 def verify_section_3_coercivity_and_uv_threshold(prop):
     print("\nsection 3: exact non-perturbative S^3 quaternion coercivity and single-step UV beta_*")
-    # 3A: Deterministic verification of the exact S^3 quaternion coercivity inequality:
-    #   For U_p = U_0 U_1 U_2^{-1} U_3^{-1} with U_k = exp(i a_k . sigma / 2) and |a_k| <= a_max < pi:
-    #     8*(1 - cos th_p) = 4*||q_0 q_1 - q_3 q_2||^2 >= 4*|v_p|^2 = |c_mid*da + R_p|^2
-    #       >= (1 - eps)*c_mid^2*|da|^2 - ((1 - eps)/eps)*gam(a_max)*sum_{k=0}^3 |a_k|^2,
-    #   where c_min = sin(a_max)/a_max, c_mid = (1 + c_min)/2, and
-    #   gam(a_max) = (sin(a_max/2) + (1 - c_min))^2.
     def qmul(q1, q2):
         w1, x1, y1, z1 = q1
         w2, x2, y2, z2 = q2
@@ -394,7 +344,6 @@ def verify_section_3_coercivity_and_uv_threshold(prop):
             return np.array([1.0, 0.5 * a[0], 0.5 * a[1], 0.5 * a[2]])
         return np.array([math.cos(0.5 * n), *(math.sin(0.5 * n) * a / n)])
 
-    # Deterministic 6-axis direction bank (octahedral + diagonal axes) for zero-RNG stress check
     dirs = [
         np.array([1.0, 0.0, 0.0]),
         np.array([0.0, 1.0, 0.0]),
@@ -422,7 +371,6 @@ def verify_section_3_coercivity_and_uv_threshold(prop):
     print(f"  exact S^3 quaternion coercivity verified deterministically (1,296 axis configs x 3 radii, min_gap >= 0)")
     print(f"  exact 4-cube Bianchi stability ratio E_B(th)/(1-cos th) on (0, pi]: min = {min_eb:.6f} >= 1.800000")
 
-    # 3B: Explicit single-step infinite-volume UV-RG contraction thresholds using exact L=12 ||C_aa||_1
     ops8 = prop["ops8"]
     ops12 = prop["ops12"]
     logdet_h8 = float(np.sum(np.log(np.linalg.eigvalsh(ops8["h_bal"]))))
@@ -472,7 +420,6 @@ def verify_section_3_coercivity_and_uv_threshold(prop):
             print(f"  {beta:4d} | ---  |  ---  | ---  |  ---  |  ---   |  ---  |  >0.50   |    ---     |    ---     |    ---")
             continue
         p_a, a0, eps, lam, a_abs, mn_e, c0_m, pr_m, l6_m, det1, wlf = found
-        # Cross-verify exact L=12^4 coercive operator at the critical beta = 97, 100 thresholds
         if beta in (97, 100):
             mn_e, c0_m, pr_m, l6_m, det1 = eval_m_coerc_norms(ops12, logdet_h12, lam, a_abs)
         m1_link = math.e * c_l1 * det1 * (l6_m / math.sqrt(beta))
@@ -504,10 +451,6 @@ def verify_section_4_multistep_and_scaling(prop, s3_info):
     th_grid = np.linspace(0.0, math.pi, 2001)
     wt_s3 = (2.0 / math.pi) * (np.sin(th_grid) ** 2) * (math.pi / 2000.0)
 
-    # Exact 2-loop SU(2) b = 2 step coefficients:
-    #   beta_0 = 11 / (24*pi^2), beta_1 = 17 / (96*pi^4), beta = 4 / g^2
-    #   d(beta)/d(ln b) = -11/(3*pi^2) - (17/(3*pi^4))/beta
-    #   Universal 2-loop exponent: beta_1 / (2*beta_0^2) = 51/121.
     b0_step = (11.0 / (3.0 * (math.pi ** 2))) * math.log(2.0)
     b1_step = (17.0 / (3.0 * (math.pi ** 4))) * math.log(2.0)
     exp_2l = (b1_step / math.log(2.0)) / ((b0_step / math.log(2.0)) ** 2)
@@ -559,7 +502,6 @@ def verify_section_4_multistep_and_scaling(prop, s3_info):
             continue
         p_a, m2, r_lf, tot_r, lam, a_abs = best
         if beta == 200:
-            # Cross-verify beta = 200 inductive floor on exact L = 12^4 coercive operator
             _, c0_m, pr_m, _, det1 = eval_m_coerc_norms(ops12, logdet_h12, lam, a_abs)
             g_v4 = 6.0 * (c0_m ** 1.5) / beta
             m2 = math.e * (6.0 * c_l1) * (det1 ** 2) * (2.0 * (pr_m ** 2) / beta + g_v4)
@@ -574,9 +516,7 @@ def verify_section_4_multistep_and_scaling(prop, s3_info):
         print(f"  {beta:4d} | {p_a:4.2f} | {m2:6.4f} | {r_lf:7.4f} | {tot_r:9.5f} | {eps_fp:6.4f} | {net_db:+13.5f} | {ok}")
     assert beta_ind is not None and beta_ind <= 200
 
-    # Deterministic multi-step flow verification: SU(2) flows beta_0 = 5000 -> beta_ind inside trapping cone
-    # while 4D U(1) (zero dim-4 beta function, only O(1/beta^2) irrelevant drift) stalls near beta_0.
-    c_rem = step_cache[200] * (200.0 ** 2)  # exact upper envelope R(beta) <= c_rem / beta^2 for beta >= 200
+    c_rem = step_cache[200] * (200.0 ** 2)
     assert c_rem / (500.0 ** 2) >= step_cache[500]
 
     def run_flow(beta0, su2=True):
@@ -590,7 +530,6 @@ def verify_section_4_multistep_and_scaling(prop, s3_info):
             if su2:
                 b_next = b - b0_step - b1_step / b + rem
             else:
-                # 4D U(1): zero 1-loop & 2-loop beta function; only dim-8 Parisi shift O(1/beta^2)
                 b_next = b - 0.5 * rem
                 if abs(b_next - b) < 1e-10 or steps >= 25000:
                     break
@@ -609,13 +548,9 @@ def verify_section_4_multistep_and_scaling(prop, s3_info):
     print(f"    SU(2): reaches beta_*_ind={beta_ind} in K={k_su2} steps (beta_end={b_end_su2:.2f}, max_eps={max_eps_su2:.5f}, c6_end={c6_end:.3f})")
     print(f"    U(1) : stalls at beta={b_end_u1:.4f} after {k_u1} steps (no dim-4 asymptotic freedom)")
 
-    # Exact 2-loop asymptotic scaling sandwich up to beta_0 = 50,000:
-    #   2^{-K(beta_0)} / [ beta_0^{51/121} * exp(-(3*pi^2/11)*beta_0) ] -> finite positive constant.
-    #   Compute log2(2^{-K}) - log2(Lambda(beta_0)) = -K + (3*pi^2/(11*ln2))*beta_0 - (51/121)*log2(beta_0).
     diffs = []
     for b0 in (1000, 5000, 20000, 50000):
         k_hi, _, _, _ = run_flow(float(b0), su2=True)
-        # Compare against exact 2-loop trajectory (rem = 0):
         b = float(b0)
         k_2l = 0
         while b > beta_ind:
@@ -629,7 +564,6 @@ def verify_section_4_multistep_and_scaling(prop, s3_info):
         print(f"    beta_0={b0:5d}: K_hi={k_hi:6d}, remainder drift (K_hi - K_2l)={dk:4d}, log2(2^-K / Lambda)={l2r:+.4f}")
     assert abs(diffs[-1][2] - diffs[-2][2]) <= 3 and abs(diffs[-1][3] - diffs[-2][3]) < 1.5
 
-    # Exact 4D free-lattice 1-step spatial plaquette correlator ratio (OS variational upper bound constant)
     Lf = 12
     k1d = 2.0 * np.pi * np.arange(Lf) / Lf
     k0, k1, k2, k3 = np.meshgrid(k1d, k1d, k1d, k1d, indexing="ij")
@@ -644,7 +578,6 @@ def verify_section_4_multistep_and_scaling(prop, s3_info):
 
 def verify_section_5_compact_d4_and_vortex():
     print("\nsection 5: compact-S^3 D_4 stars, real-beta 7-link Dobrushin response, and 16-cell Z_2 vortex")
-    # 5A: Exact Z^4 (L = 8) geometry: K = 2 link-disjointness and K = 8 2D-plane forest coloring
     L = 8
 
     def color_d4(x):
@@ -743,8 +676,6 @@ def verify_section_5_compact_d4_and_vortex():
                 assert len(es) - len(verts) + comps == 0
     print("  Z^4 (L=8) verified: C_0 and C_1 are K=2 link-disjoint and K=8 zero-cycle forests in all 64 2D planes")
 
-    # 5B: Exact 2D HS reduction for C_0 (K_{2,2,2,2}), exact 3D reduction for C_1 (K_{4,4}),
-    # exact 7-link real-beta electric-flux Dobrushin sensitivity, and 16-cell Z_2 vortex free energy.
     ga, gw = np.polynomial.legendre.leggauss(48)
     al = 0.25 * math.pi * (ga + 1.0)
     wa = 0.25 * math.pi * gw
@@ -806,7 +737,6 @@ def verify_section_5_compact_d4_and_vortex():
         ) / z_tot
         s_c0_su2 = (0.25 * beta * ex - 0.25 * (beta ** 2) * ey2) - beta
 
-        # Exact 7-link star real-beta electric-flux Dobrushin sensitivity (SU(2))
         c2a = ca[None, :] ** 2
         s2a = sa[None, :] ** 2
         mp = np.sum(ek * (c2a * c2 - s2a * (1.0 - c2) / 3.0), axis=1) / i0
@@ -820,10 +750,6 @@ def verify_section_5_compact_d4_and_vortex():
         s_adj = beta * float(np.sum(wb * (dt * (m1 ** 2))))
         ds_su2 = 2.0 * abs(s_1sh) + 8.0 * abs(s_adj) + abs(s_opp)
 
-        # Exact 1-plaquette Z_2 flip free energy F_vort = -ln E_{C_0}[exp(-2*beta * u_{+0}.u_{+1})]:
-        # Conditional on R = r e_0, integrating out u_- in S^3 gives 1D marginal weight
-        # W(x; r) = exp(r*x - beta) * (2*I_1(v)/v) with v = sqrt(r^2 + beta^2 - 2*beta*r*x),
-        # and azimuthal S^2 averaging of u_{+0}^perp . u_{+1}^perp gives sinh(2*beta*s0*s1)/(2*beta*s0*s1).
         if beta <= 10.0:
             gx, gxw = np.polynomial.legendre.leggauss(32)
             x_g = gx

@@ -1,9 +1,3 @@
-"""Independent finite tests for the blocked thermal calculation.
-
-One real-space Bloch block with a rooted-tree constraint versus
-the gauge-free alias formula. Then sample the lattice shape before
-and after exact integration of a linear block. No statistical inputs.
-"""
 from functools import cache
 from itertools import product
 
@@ -19,7 +13,6 @@ def verify(error, tolerance=5e-10):
 
 
 def bloch(m, p):
-    """Literal link and vertex maps in one cell with four Bloch phases."""
     h = m // 2
     sites = list(product(range(-h, h+1), repeat=4))
     ids = {x: i for i, x in enumerate(sites)}
@@ -48,7 +41,6 @@ def bloch(m, p):
                 w, a = edge(x+t*axes[j], j)
                 avg[j, a] += w/nv
 
-        # A particular order of paths suffices for the gauge correction.
         y = np.zeros(4, int)
         for j in range(4):
             for _ in range(abs(x[j])):
@@ -127,7 +119,6 @@ def offsets(m):
 
 
 def diagonal(m, p, massless):
-    """One contribution to the diagonal covariance modulo gradients."""
     q = (p[:, None, :]+2*pi*offsets(m)[None, :, :])/m
     b = (np.sinc(m*q/(2*pi))/np.sinc(q/(2*pi)))**2
     weights = np.prod(b, axis=-1)/m**2
@@ -174,7 +165,6 @@ def report():
         for r in ([2, 4, 6, 8, 10, 12, 16, 20, 24] if m == 3 else [2, 4, 6, 8]):
             x = xi(m*r)
             y = np.sum(sampled(m, r, r//2)-sampled(m, r, 0), dtype=np.longdouble)
-            # A finite-grid envelope only, separate from the strip proof.
             verify(x-y, np.exp(-r/2))
             print(f"{m:2d} {r:4d}    {x:.11f}   {y:.11f}   {x-y:+.4e}     {xi(r):.11f}")
 

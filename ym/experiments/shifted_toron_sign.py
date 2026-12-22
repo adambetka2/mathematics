@@ -1,10 +1,3 @@
-"""Integer certificate for the SU(2) shape sign in shift-toron-sign.md.
-
-No transcendental evaluations. Distance rounding is outwards. Constants
-for 3.14159 < pi < 3.14160 and for the sums outside two finite cubes are
-checked as well. A failed assertion invalidates the certificate.
-"""
-
 from fractions import Fraction as F
 from functools import cache
 from itertools import product
@@ -25,7 +18,6 @@ def ceildiv(x, y):
 
 
 def pi_check():
-    # Machin's identity with the alternating-series bracket on arctan.
     def atan(k, n):
         return sum(F((-1)**j, (2*j+1)*k**(2*j+1)) for j in range(n))
     assert F(P0, B) < 16*atan(5, 6) - 4*atan(239, 5)
@@ -33,7 +25,6 @@ def pi_check():
 
 
 def low(num, den):
-    # floor through the lower bound (1-x/2^K)^(2^K).
     d = den << K
     assert 0 <= num < d
     q = S - ceildiv(S*num, d)
@@ -43,7 +34,6 @@ def low(num, den):
 
 
 def high(num, den):
-    # ceiling through the upper bound (1+x/2^K)^(-2^K).
     d = den << K
     assert num >= 0
     q = ceildiv(S*d, d+num)
@@ -59,14 +49,10 @@ def A(q):
 
 def constants():
     pi_check()
-    # K beyond the cube of radius 2 in max norm.
-    # The ratio of shell bounds is at most (4/3)^2 exp(-2 pi).
     a = high(5*P0, B)
     v = high(2*P0, B)
     assert F(16*v, 9*S) <= F(1, 200)
     assert 4*(24*9+2)*A(a)*F(200, 199) < F(1, 6000)
-    # H beyond the cube of radius 3. At most 13 m^2 terms with
-    # positive first index, times m^2 times A(exp(-(2m-1)pi)).
     assert F(625*v, 256*S) <= F(1, 200)
     total = 13*4**4*A(high(7*P0, B))*F(200, 199)
     den = 0
@@ -103,7 +89,6 @@ def growth(k):
 
 
 def excess_bound(a, b):
-    # Upper bound on K over x_i/pi in [a_i/D,b_i/D].
     ds = [[max(0, 2*r*D+l, -2*r*D-u)**2 for r in (-2, -1, 0, 1, 2)]
           for l, u in zip(a, b)]
     f, g, h = ds
@@ -113,7 +98,6 @@ def excess_bound(a, b):
 def check_box(a, step):
     b = tuple(i+step for i in a)
     k = excess_bound(a, b)
-    # If |x| <= 1 the elementary quadratic bounds apply.
     if P1**2*sum(i*i for i in b) <= (B*D)**2 and 5*k <= S:
         return True
     q = q_upper(sum(i*i for i in a))

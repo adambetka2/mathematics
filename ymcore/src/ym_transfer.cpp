@@ -15,9 +15,6 @@ struct ym_transfer_ctx_s {
 
 namespace ymcore {
 
-/* ============================================================================
- * CPU NEON Hardware-Directed Equivariant Propagation Session
- * ============================================================================ */
 int cpu_propagate_192_session(
     const ym_symgraph_t *g,
     int32_t M_exact,
@@ -145,7 +142,6 @@ int cpu_propagate_192_session(
             }
         }
 
-        // Final max/min projection & v_mix across 8 P-cores
         int32_t st_p_end = (g->e_par[ec] ^ (M_exact - 1)) & 1;
         std::vector<double> t_sp(nt, 0.0), t_vs(nt, 0.0);
         const int8_t *ep7 = g->e_par7.data();
@@ -189,9 +185,6 @@ int cpu_propagate_192_session(
     return 0;
 }
 
-/* ============================================================================
- * Parallel Collatz-Wielandt Spectral Radius Bound (with hardware FE_UPWARD!)
- * ============================================================================ */
 int collatz_wielandt_f64_impl(
     int32_t n_rows,
     const int32_t *indptr, const int32_t *indices, const double *data,
@@ -259,7 +252,6 @@ int collatz_wielandt_f64_impl(
         if (rmx - rmn < tol) break;
     }
 
-    // Final certified Collatz-Wielandt upper bound max((M u)_i / u_i) under hardware FE_UPWARD!
     std::fill(t_rmax.begin(), t_rmax.end(), 0.0);
     pool.parallel_for(n_rows, 16384, [&](int tid, int64_t r0, int64_t r1) {
         double rmx;
@@ -288,9 +280,6 @@ int collatz_wielandt_f64_impl(
     return 0;
 }
 
-/* ============================================================================
- * Hardware-Directed Tail Propagation Session (float64 NEON + fused R_orb7 readout)
- * ============================================================================ */
 int propagate_tail_f64_session_impl(
     const ym_symgraph_t *g,
     int32_t M_exact, int32_t M_q_end, int32_t rmode,
@@ -301,7 +290,7 @@ int propagate_tail_f64_session_impl(
     if (!g || M_q_end < M_exact) return -1;
     const int32_t n_rows = g->n_orb7;
     const int64_t nnz = g->nnz7;
-    const int32_t n_ec = g->n_uniq_ec; // 9
+    const int32_t n_ec = g->n_uniq_ec;
     const double gfac = (rmode > 0) ? (1.0 + 1e-14) : (rmode < 0 ? (1.0 - 1e-14) : 1.0);
 
     auto &pool = ThreadPool::instance();
@@ -335,8 +324,6 @@ int propagate_tail_f64_session_impl(
         std::swap(cur1, nxt1);
 
         if ((m_cur & 1) == 0) {
-            // Fused parallel R_orb7 @ X0 and R_orb7 @ X1:
-            // Note (R_orb7 @ X).T[src_ec, dst_ec] = stab[dst_ec] * sum_{row: ec_of_row[row]==dst_ec} X[row, src_ec]
             std::fill(t_r0.begin(), t_r0.end(), 0.0);
             std::fill(t_r1.begin(), t_r1.end(), 0.0);
             pool.parallel_for(n_rows, 16384, [&](int tid, int64_t r0, int64_t r1) {
@@ -375,7 +362,6 @@ int propagate_tail_f64_session_impl(
         }
     }
 
-    // Ensure final state lands back in X0_inout / X1_inout
     if (cur0 != X0_inout) {
         std::memcpy(X0_inout, cur0, static_cast<size_t>(n_rows) * n_ec * sizeof(double));
         std::memcpy(X1_inout, cur1, static_cast<size_t>(n_rows) * n_ec * sizeof(double));
@@ -383,7 +369,7 @@ int propagate_tail_f64_session_impl(
     return 0;
 }
 
-} // namespace ymcore
+}
 
 extern "C" {
 
@@ -447,4 +433,4 @@ int ym_propagate_192_session(
         ex_readout_out, X0_out, X1_out, mix_rs_out, wall_sec_out);
 }
 
-} // extern "C"
+}

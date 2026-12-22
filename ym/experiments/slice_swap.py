@@ -1,9 +1,3 @@
-"""Finite cross-checks for the Wilson slice exchange calculation.
-
-Run from the root with OPENBLAS_NUM_THREADS=1 uv run python -B ym/experiments/slice_swap.py
-The cube integration and parity enumeration use exact arithmetic. The Fourier
-and open-projection checks use double precision and do not prove a limit.
-"""
 from fractions import Fraction
 from itertools import combinations, product
 import numpy as np
@@ -27,7 +21,6 @@ def incident(edge):
 
 
 def completions(seed, limit=6):
-    """Complete distinct prescribed faces to a mod-2 cycle on Z^4."""
     seen, cycles = set(), set()
 
     def rec(faces, odd):
@@ -51,13 +44,11 @@ def completions(seed, limit=6):
 
 
 def quat_mul(x, y):
-    """Signed quaternion basis units, numbered ±1, ±2, ±3, ±4."""
     table = ((1, 2, 3, 4), (2, -1, 4, -3), (3, -4, -1, 2), (4, 3, -2, -1))
     return table[abs(x)-1][abs(y)-1] * (1 if x*y > 0 else -1)
 
 
 def cube_integral(faces):
-    """Tree gauge. Every surviving quaternion appears exactly twice."""
     edges = [e for p in faces for e in face_edges(p)]
     assert len(set(edges)) == 12 and all(edges.count(e) == 2 for e in edges)
     parent, tree, free = {}, {}, []
@@ -108,7 +99,6 @@ def fourier(b):
     h = np.arange(b)
     s = 2 - 2*np.cos(2*np.pi*h/b)
     a = s[:, None] + s[None, :]
-    # Do not allocate a four-dimensional mesh for the larger checks.
     k = 0.
     for u in s:
         for v in s:
@@ -121,7 +111,6 @@ def fourier(b):
 
 def open_cube(b):
     vertices = list(product(range(b), repeat=4))
-    # Fix the path from the low corner that increments axes in order.
     ed = [(x, i) for x in vertices for i in range(4)
           if x[i]+1 < b and any(x[j] for j in range(i+1, 4))]
     index = {e: k for k, e in enumerate(ed)}

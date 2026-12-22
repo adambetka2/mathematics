@@ -1,5 +1,3 @@
-"""Checks for ColorCost.md and PatchCost.md. No sampling of the full vacuum."""
-
 from itertools import combinations, product
 from math import pi, sqrt
 
@@ -13,11 +11,6 @@ rng = np.random.default_rng(873612)
 
 
 def signed_frame():
-    """A nonconstant exact vacuum for a one-link auxiliary potential.
-
-    Compute both sides directly from the differential operators. Integrate
-    the polynomial coefficients times exp(2 ell) by S^3 cubature.
-    """
     q = sp.Matrix(sp.symbols("q:4"))
     a, b, c, d = q
     v = sp.Matrix([[-b, a, -d, c], [-c, d, a, -b], [-d, -c, b, a]]) / 2
@@ -90,7 +83,6 @@ def signed_frame():
 
 
 def torus(n=5):
-    """Build the actual curved derivative and covariant differences."""
     sites = list(product(range(n), repeat=3))
     links = [(x, i) for x in sites for i in range(3)]
     index = {x: i for i, x in enumerate(links)}
@@ -178,7 +170,6 @@ def torus(n=5):
 
 
 def one_face():
-    """Four independent links, physical spectrum from the exact character recursion."""
     print("One square, scaled physical gap and scaled vacuum energy")
     print("  b          gap/sqrt(b)       ground/sqrt(b)")
     for b in [1, 16, 256, 4096, 65536, 1048576]:

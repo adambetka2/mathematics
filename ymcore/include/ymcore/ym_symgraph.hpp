@@ -22,21 +22,18 @@ struct ym_symgraph_s {
     int32_t reordered_bfs = 0;
     int32_t loaded_from_cache = 0;
 
-    // Transposed CSR (shape n_orb7 x n_orb7)
     std::vector<int32_t> csr_indptr;
     std::vector<int32_t> csr_indices;
     std::vector<int16_t> csr_ep_base;
     std::vector<int8_t>  csr_hp;
     std::vector<int32_t> ord_dst;
 
-    // Original edge-list arrays [nnz7]
     std::vector<int32_t> q_rows7;
     std::vector<int32_t> q_cols7;
     std::vector<int16_t> q_se7;
     std::vector<int8_t>  q_sw7;
     std::vector<int16_t> q_gc7;
 
-    // Per-orbit7 arrays [n_orb7]
     std::vector<int32_t> lift_oi5;
     std::vector<int16_t> lift_gpre;
     std::vector<double>  lift_srat;
@@ -49,46 +46,42 @@ struct ym_symgraph_s {
     std::vector<int32_t> ec_of_row_i32;
     std::vector<int8_t>  e_par7;
 
-    // SCC data
     std::vector<int8_t>  in_scc7;
     std::vector<int32_t> scc_idx7;
     std::vector<int8_t>  edge_ok7;
     std::vector<int32_t> r_scc7;
     std::vector<int32_t> c_scc7;
 
-    // Group & edge tables
-    std::vector<int16_t> perms_flat;     // [2*nG * nG_half]
-    std::vector<int16_t> G_e;            // [nG * nE]
-    std::vector<int16_t> mul_tab;        // [nG * nG]
-    std::vector<int16_t> inv_tab;        // [nG]
-    std::vector<int8_t>  g_par;          // [nG]
-    std::vector<int16_t> slot192;        // [nG]
-    std::vector<int16_t> G_p0;           // [nG_half]
-    std::vector<int16_t> G_p1;           // [nG_half]
-    std::vector<int8_t>  e_par;          // [nE]
-    std::vector<int32_t> uniq_last_e;    // [n_uniq_ec]
-    std::vector<int32_t> e_orb_idx;      // [nE]
-    std::vector<int8_t>  e_req_par;      // [nE]
-    std::vector<double>  e_stab_sz;      // [n_uniq_ec]
-    std::vector<int8_t>  e_ku;           // [nE]
-    std::vector<int8_t>  e_kv;           // [nE]
-    std::vector<int8_t>  e_lt;           // [nE]
-    std::vector<int8_t>  e_spl;          // [nE]
-    std::vector<int16_t> e_u;            // [nE]
-    std::vector<int16_t> e_v;            // [nE]
-    std::vector<int8_t>  e_bd;           // [nE]
-    std::vector<int16_t> e_b6;           // [nE]
-    std::vector<int16_t> e_b7;           // [nE]
-    std::vector<int32_t> e_undir_lid;    // [nE]
+    std::vector<int16_t> perms_flat;
+    std::vector<int16_t> G_e;
+    std::vector<int16_t> mul_tab;
+    std::vector<int16_t> inv_tab;
+    std::vector<int8_t>  g_par;
+    std::vector<int16_t> slot192;
+    std::vector<int16_t> G_p0;
+    std::vector<int16_t> G_p1;
+    std::vector<int8_t>  e_par;
+    std::vector<int32_t> uniq_last_e;
+    std::vector<int32_t> e_orb_idx;
+    std::vector<int8_t>  e_req_par;
+    std::vector<double>  e_stab_sz;
+    std::vector<int8_t>  e_ku;
+    std::vector<int8_t>  e_kv;
+    std::vector<int8_t>  e_lt;
+    std::vector<int8_t>  e_spl;
+    std::vector<int16_t> e_u;
+    std::vector<int16_t> e_v;
+    std::vector<int8_t>  e_bd;
+    std::vector<int16_t> e_b6;
+    std::vector<int16_t> e_b7;
+    std::vector<int32_t> e_undir_lid;
 
-    // Internal helper structures for init5, lift, readout & short-loop DFS
     std::vector<std::vector<std::pair<int32_t, int8_t>>> adj_top;
     std::vector<std::vector<int16_t>> e_canon_gs;
     std::vector<std::vector<int16_t>> stabs5;
-    std::vector<uint64_t> paths5_keys;   // sorted 5-path canonical keys -> oi5 via binary search or hash
+    std::vector<uint64_t> paths5_keys;
     std::vector<int32_t>  paths5_ids;
 
-    // Lift groups: grouped by (lift_gpre * 2 + e_par7)
     struct LiftGroup {
         int8_t ep;
         std::vector<int32_t> idx;
@@ -98,22 +91,17 @@ struct ym_symgraph_s {
     };
     std::vector<LiftGroup> lift_groups;
 
-    // Readout map: ro_map[st_p][ej] -> (o_j, list of slot192 indices)
     struct RoEntry {
         int32_t o_j;
         std::vector<int16_t> slots;
     };
     std::vector<RoEntry> ro_map[2];
 
-    // Precompiled 8-wide coset block permutation tables for NEON SIMD!
-    // For pid in 0..767, blk_dst[pid][b] is the source 8-float block index (0..23)
-    // and blk_lane[pid][b][0..7] is the intra-block lane permutation (0..7).
     int32_t coset_blocks_valid = 0;
-    std::vector<uint8_t> blk_src;        // [768 * 24]
-    std::vector<uint8_t> blk_tbl_lo;     // [768 * 24 * 16] byte-shuffle table for vqtbl2q_u8 (low 4 floats)
-    std::vector<uint8_t> blk_tbl_hi;     // [768 * 24 * 16] byte-shuffle table for vqtbl2q_u8 (high 4 floats)
+    std::vector<uint8_t> blk_src;
+    std::vector<uint8_t> blk_tbl_lo;
+    std::vector<uint8_t> blk_tbl_hi;
 
-    // Undirected link plaquette-adjacency for short-loop DFS (n_undir_links = 768 for L=4)
     int32_t n_undir_links = 0;
     std::vector<std::vector<int32_t>> adj_q_undir;
 };
@@ -167,4 +155,4 @@ int symgraph_exact_cycles_dfs_impl(
     ym_short_loop_res_t out_4[4],
     int64_t *total_hits_out);
 
-} // namespace ymcore
+}

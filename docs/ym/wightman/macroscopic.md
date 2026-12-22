@@ -1,6 +1,6 @@
 # The macroscopic opposite-slice bound
 
-[Angular calibration and spectral transfer](angular-calibration.md) · [Lean package](../../../ym/lean/ym_mass_gap/opposite.lean) · [Statement checks](../../../ym/lean/ym_mass_gap/opposite/statement_audit.lean) · [Microscopic resolution](opposite-bounds.md) · [Physical calibration](thermal-calibration.md)
+[Angular calibration and spectral transfer](angular_calibration.md) · [Lean package](../../../ym/lean/MassGap/Opposite.lean) · [Statement checks](../../../ym/lean/MassGap/Opposite/StatementAudit.lean) · [Microscopic resolution](opposite_bounds.md) · [Physical calibration](thermal_calibration.md)
 
 **Status.** The full measurement bound is proved for the SU(2) Wilson family at fixed $0<\beta<1/18$ and sufficiently large lattice separations. At arbitrary coupling we have a sufficient estimate in terms of local link updates, a limitation of worst-case updates and an independent estimate from signed changes of pressure. The required upper bound on the refining family remains open.
 
@@ -10,11 +10,11 @@ m_i=\mathbb E M_i(X)=\mathbb E M_i(Y),\qquad
 p_{ij}=\mathbb E[M_i(X)M_j(Y)],\qquad q_{ij}=m_i m_j,
 \qquad B_M=\sum_{ij}\frac{(p_{ij}-q_{ij})^2}{p_{ij}+q_{ij}},
 $$
-with zero terms for empty cells. The [marked integral](../../../ym/lean/ym_mass_gap/opposite/marked.lean) identifies these quantities in the full Wilson law with the two-slice slab calculation. The required test for one sufficiently fine product mesh is $B_M\le1/4096$.
+with zero terms for empty cells. The [marked integral](../../../ym/lean/MassGap/Opposite/Marked.lean) identifies these quantities in the full Wilson law with the two-slice slab calculation. The required test for one sufficiently fine product mesh is $B_M\le1/4096$.
 
 ## 1. Subtract the part the other slice cannot see
 
-[One side](../../../ym/lean/ym_mass_gap/opposite/residual.lean) · [Both sides](../../../ym/lean/ym_mass_gap/opposite/bilateral.lean)
+[One side](../../../ym/lean/MassGap/Opposite/Residual.lean) · [Both sides](../../../ym/lean/MassGap/Opposite/Bilateral.lean)
 
 Write $\Gamma_e$ for conditional expectation over one link given all others, using its exact Wilson weight. Choose a set $A$ of links off $Y$. For arbitrary bounded measurable functions $f_{ie}$ define
 $$
@@ -67,7 +67,7 @@ Coarsening the near outcomes also preserves the lower bound. This tests the prop
 
 ## 2. A proved regime for the complete measurement
 
-[Weighted covariance](../../../ym/lean/ym_mass_gap/opposite/posterior.lean) · [Slice count](../../../ym/lean/ym_mass_gap/opposite/slice_sweep.lean) · [Aggregation](../../../ym/lean/ym_mass_gap/opposite/aggregate.lean) · [Constants](../../../ym/lean/ym_mass_gap/opposite/regime.lean)
+[Weighted covariance](../../../ym/lean/MassGap/Opposite/Posterior.lean) · [Slice count](../../../ym/lean/MassGap/Opposite/SliceSweep.lean) · [Aggregation](../../../ym/lean/MassGap/Opposite/Aggregate.lean) · [Constants](../../../ym/lean/MassGap/Opposite/Regime.lean)
 
 For $0<\beta<1/18$ set
 $$
@@ -75,7 +75,7 @@ $$
  s=\frac{(1-18\beta)(1-2\beta)}{\beta(1+6\beta)},\quad
  r=\log\frac{2+s+\sqrt{s(s+4)}}2.
 $$
-The [two types of links](../../../ym/lean/ym_mass_gap/feedback/law.lean) give the balance equations $6\beta(1+\ell)=1$ and
+The [two types of links](../../../ym/lean/MassGap/Feedback/Law.lean) give the balance equations $6\beta(1+\ell)=1$ and
 $\beta[12\ell+4+(\ell+2)(e^r+e^{-r})]=\ell$. The link influence row sum is bounded by $18\beta$. In a sweep that holds $Y$ fixed, the weighted variation cannot increase, and the variation away from $Y$ can be driven to zero. The weight dominates one at $Y$ and is bounded on $X$ by $2(\ell+2)e^{-r(t-1)}$. If $|u|\le1$ and $v\ge0$, integrate the remaining oscillation against $v(Y)$. There are at most $3(6t)^3$ spatial links on $X$, each with variation at most two. This gives
 $$
  \operatorname{Cov}(u(X),v(Y))\le
@@ -97,7 +97,7 @@ The same test eventually holds at every fixed coupling in the open interval $0<\
 
 ## 3. Why sharpening this worst-case row cannot finish the argument
 
-[Conditional law and row obstruction](../../../ym/lean/ym_mass_gap/opposite/local_limit.lean)
+[Conditional law and row obstruction](../../../ym/lean/MassGap/Opposite/LocalLimit.lean)
 
 Let $a$ be the normalized SU(2) trace and $m(b)=\int a e^{ba}/\int e^{ba}$ under Haar. For real $x$,
 $$
@@ -111,9 +111,9 @@ The geometric realization is a paper observation. On a periodic lattice of all s
 
 ## 4. A separate signed pressure estimate
 
-[Force](../../../ym/lean/ym_mass_gap/opposite/macroscopic.lean) · [Powers](../../../ym/lean/ym_mass_gap/opposite/power.lean) · [Iteration](../../../ym/lean/ym_mass_gap/opposite/balance.lean)
+[Force](../../../ym/lean/MassGap/Opposite/Macroscopic.lean) · [Powers](../../../ym/lean/MassGap/Opposite/Power.lean) · [Iteration](../../../ym/lean/MassGap/Opposite/Balance.lean)
 
-Set $P_t(b)=81\log Z_{(2t)^4}(b)-\log Z_{(6t)^4}(b)$. In the Lean Wilson namespace this is $P(2t,b)$. Let $V_n$ be the mean squared component of the six-staple quaternion perpendicular to its link, averaged over the $4n^4$ links on the symmetric torus. The [Schwinger–Dyson identity](../../../ym/lean/ym_mass_gap/master_assembly/su2_schwinger_dyson.lean) gives
+Set $P_t(b)=81\log Z_{(2t)^4}(b)-\log Z_{(6t)^4}(b)$. In the Lean Wilson namespace this is $P(2t,b)$. Let $V_n$ be the mean squared component of the six-staple quaternion perpendicular to its link, averaged over the $4n^4$ links on the symmetric torus. The [Schwinger–Dyson identity](../../../ym/lean/MassGap/RouteAssembly/SU2SchwingerDyson.lean) gives
 $$
  F(n,b)=27bn^4(V_n(b)-V_{3n}(b)),\quad
  P_t'(b)=F(2t,b),\qquad B_M\le4 P_t(b)\quad(t\ge3).

@@ -1,10 +1,3 @@
-"""Direct tests of the Wilson path brackets in shift-link-groups.md.
-
-Compute the bracket in the original three independent link variables.
-Test the contraction, mixed face derivatives, projections, and incidence.
-The full signed estimates are analytic.
-"""
-
 from itertools import combinations
 
 import numpy as np
@@ -43,7 +36,6 @@ def models():
     a = adjoint(s)
     yield "SO(3)", a
     yield "SU(2) rep 2+3+1", [block_diag(x, y, 0) for x, y in zip(s, a)]
-    # Lie algebra sp(2) in complex dimension 4.
     A = list(basis_su(2)) + [1j * np.eye(2)]
     S = [
         np.array([[1, 0], [0, 0]]),
@@ -88,7 +80,6 @@ def three(g, rng):
     )
     u = np.array([expm(random_color()) for _ in range(3)])
 
-    # Directional derivative against each of the three left velocities.
     def field(v, u):
         x, y, z = np.moveaxis(u, -3, 0)
         return np.stack(
@@ -108,7 +99,6 @@ def three(g, rng):
         )
 
     v, w = matrix, a @ matrix
-    # Invariant fields with left velocities contribute a minus sign.
     bracket = (move(v, w) - move(w, v) - comm(field(v, u), field(w, u))).sum(0)
     x, y, _ = u
     p, q, r = bracket
@@ -118,8 +108,6 @@ def three(g, rng):
     expected = weights[:, None, None] * a
     error = np.max(abs(expected - observed))
     assert error < 3e-7
-    # Rank of all mixed readings across the face. First and second
-    # derivatives can fail for a reducible representation. Include more.
     basis = g
     rank = 0
     p, q = expm(random_color()), expm(random_color())
@@ -154,8 +142,6 @@ def incidence(n):
 
     dirs = [s * i for i in range(1, 5) for s in (-1, 1)]
     x = (0, 0, 0, 0)
-    # Check all signs and all orientations of the shared edge, including
-    # translated stencils that wrap through the coordinate cut.
     count = 0
     for d in dirs:
         y = offset(x, d)

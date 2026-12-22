@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""
-test_ymcore.py — End-to-End Rigor, Soundness & Parity Test Suite for `ymcore`
-=============================================================================
-Verifies:
-  1. Hardware directed rounding self-test (ARM64 scalar + NEON + Metal GPU if available).
-  2. MPFR 128-bit interval Bessel I_d(x) enclosure against mpmath.iv.
-  3. Exact GMP rational Wigner 6j^2 table parity against Section 3 reference (certificate_1022.json).
-  4. Section 4 Gate-1 controls (U(1) divergence + Abelianized K4&K3 > 1) bit-exact parity.
-  5. SymGraph binary cache consistency & BFS-reordering spectral invariance.
-  6. CPU cert-cpu vs Metal cert-gpu vs explore single-session soundness enclosure (lo <= explore <= hi).
-  7. Lean 4 certificate exporter rational soundness & Gate-1 enforcement guard.
-"""
 
 import json
 import math
@@ -34,7 +22,7 @@ class TestYmcoreRigor(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         ymcore.init(0)
-        cls.cert_1022_path = _REPO / "results" / "su2-u1-separation-102" / "certificate_1022.json"
+        cls.cert_1022_path = _REPO / "results" / "ym-su2-u1-separation" / "certificate_1022.json"
         with open(cls.cert_1022_path) as f:
             cls.ref_1022 = json.load(f)
 
@@ -58,7 +46,6 @@ class TestYmcoreRigor(unittest.TestCase):
                 self.assertGreaterEqual(hi, ref_hi * (1.0 - 1e-14))
                 self.assertLessEqual(lo, hi)
 
-        # Also check ratio table enclosure at beta = 1.022 (indexed 0..d_max inclusive, u[1] == 1.0)
         u_lo, u_hi = ymcore.mpfr_bessel_ratios_iv(1.022, d_max=15)
         self.assertEqual(len(u_lo), 16)
         self.assertTrue(np.all(u_lo <= u_hi))
@@ -116,7 +103,6 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertEqual(g_raw.nnz7, g_bfs.nnz7)
             self.assertEqual(g_raw.n_scc7, g_bfs.n_scc7)
 
-            # Spectral radius of uniform-weight SCC matrix must be identical under BFS reordering!
             def scc_rho(g):
                 w = np.full(g.nnz_scc7, 0.1, dtype=np.float64)
                 M = csr_matrix((w, (g.c_scc7, g.r_scc7)), shape=(g.n_scc7, g.n_scc7)).tocsr()
@@ -131,7 +117,6 @@ class TestYmcoreRigor(unittest.TestCase):
             g_raw.close()
 
     def test_06_spmm_soundness_enclosure_cpu_and_metal(self):
-        """Verify certified lower <= explore <= certified upper on real B_4 graph (M_exact=10)."""
         cache_dir = str(_REPO / ".scratch" / "ymcore_cache")
         g = ymcore.SymGraph.hypercube_no8(4, 7, cache_dir=cache_dir, reorder_bfs=True)
         try:
@@ -158,12 +143,10 @@ class TestYmcoreRigor(unittest.TestCase):
                 ex_gpu_hi, X0_gh, X1_gh, _, _ = tx_gpu.propagate_192(10, +1, "cert-gpu", q_dat, lw, w_e, sw_b)
                 tx_gpu.close()
 
-                # Strict enclosure: cert-gpu lo <= explore <= cert-gpu hi AND cert-gpu lo <= cert-cpu hi
                 self.assertGreaterEqual(float(np.min(ex_gpu_ex[10] - ex_gpu_lo[10])), 0.0)
                 self.assertGreaterEqual(float(np.min(ex_gpu_hi[10] - ex_gpu_ex[10])), 0.0)
                 self.assertGreaterEqual(float(np.min(ex_gpu_hi[10] - ex_cpu_lo[10])), 0.0)
                 self.assertGreaterEqual(float(np.min(ex_cpu_hi[10] - ex_gpu_lo[10])), 0.0)
-                # Tightness check: GPU 1-ULP enclosure agrees with CPU hardware FPCR to 5+ digits!
                 rel_gap = float(np.max(ex_gpu_hi[10] - ex_gpu_lo[10])) / float(np.max(ex_gpu_hi[10]))
                 self.assertLess(rel_gap, 1e-4)
         finally:
@@ -181,14 +164,12 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertIn("theorem cert_bounds_valid", txt)
             self.assertIn("norm_num", txt)
 
-            # Verify Gate-1 guard rejects a fake Abelianized contraction <= 1.0
             bad = json.loads(json.dumps(summary))
             bad["controls"]["global_inf_ab43"] = 0.99
             with self.assertRaises((AssertionError, RuntimeError)):
                 enforce_gate1_controls(bad)
 
     def test_08_lattice_ad_grad_su2_and_u1_vs_fd(self):
-        """Verify reverse-mode AD soft-pinning gradient (APE2) matches central FD to < 1e-8 for SU(2) & U(1)."""
         lat = ymcore.Lattice4D(4)
         try:
             U = lat.su2_hot(seed=42)
@@ -196,7 +177,6 @@ class TestYmcoreRigor(unittest.TestCase):
             Vc = lat.su2_block_2x(U, n_ape=2, alpha=0.30)
             _, grad = lat.su2_soft_pin_grad(U, beta=2.4, Vc=Vc, lam=12.0, n_ape=2, alpha=0.30)
 
-            # Check 6 links x 3 Lie directions via 4th-order central finite differences (eliminates O(eps^2) truncation!)
             eps = 1e-4
             max_err = 0.0
             for e in (0, 5, 17, 63, 128, 311):
@@ -218,7 +198,6 @@ class TestYmcoreRigor(unittest.TestCase):
                     max_err = max(max_err, abs(fd - grad[e, a]))
             self.assertLess(max_err, 1e-8, f"SU(2) APE2 AD grad mismatch: {max_err}")
 
-            # Gate-1 U(1) exact APE2 AD check
             th = lat.u1_hot(seed=77)
             lat.u1_metropolis(th, beta=1.2, n_sweeps=6, n_or=2, seed=78)
             thc = lat.u1_block_2x(th, n_ape=2, alpha=0.30)
@@ -236,7 +215,6 @@ class TestYmcoreRigor(unittest.TestCase):
             lat.close()
 
     def test_09_lattice_mc_deturck_observables_and_metal(self):
-        """Verify SU(2)/U(1) Monte Carlo plaquette, Wilson loops, DeTrkLC contraction, and Metal GPU heatbath."""
         lat = ymcore.Lattice4D(4)
         try:
             U = lat.su2_cold()
@@ -250,12 +228,10 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertGreater(wl[(1, 1)], wl[(1, 2)])
             self.assertGreater(wl[(1, 2)], wl[(2, 2)])
 
-            # Zero-trig DeTrkLC coalescence in strong coupling (beta = 1.1 -> rapid contraction!)
             U1 = lat.su2_hot(seed=11); W1 = lat.su2_hot(seed=22)
             dist = lat.su2_deturck_lc_run(U1, W1, beta=1.1, dt=0.02, n_steps=120, kappa_dt=1.0, seed=33)
             self.assertLess(dist[-1], 0.25 * dist[0], f"DeTrkLC failed to contract at beta=1.1: {dist[0]} -> {dist[-1]}")
 
-            # Metal GPU checkerboard heatbath (if Metal available)
             if ymcore.self_test()["metal_available"]:
                 lat8 = ymcore.Lattice4D(8)
                 try:
@@ -269,7 +245,6 @@ class TestYmcoreRigor(unittest.TestCase):
             lat.close()
 
     def test_10_spectral_accelerate_cert_hessian_and_bloch(self):
-        """Verify Accelerate AMX eig/GEVP/SPD/Dobrushin cert, Levi-Civita Hessian symmetry, and Bloch UV spectrum."""
         rng = np.random.default_rng(7)
         M = rng.standard_normal((24, 24))
         A = M.T @ M + 2.0 * np.eye(24)
@@ -278,13 +253,11 @@ class TestYmcoreRigor(unittest.TestCase):
         self.assertLess(float(np.max(np.abs(evals - ref_evals))), 1e-11)
         self.assertLess(float(np.max(radii)), 1e-11)
 
-        # Rigorous Cholesky Weyl SPD certificate
         cert = ymcore.cert_spd(A, shift_mu=1.5)
         self.assertTrue(cert["is_spd"])
         self.assertLessEqual(cert["cert_lam_min_lb"], float(evals[0]) + 1e-12)
         self.assertGreater(cert["cert_lam_min_lb"], 1.499)
 
-        # GEVP check
         B = rng.standard_normal((16, 16))
         B = B.T @ B + 3.0 * np.eye(16)
         A16 = A[:16, :16]
@@ -293,13 +266,11 @@ class TestYmcoreRigor(unittest.TestCase):
             res = np.linalg.norm(A16 @ gevecs[:, j] - gevals[j] * (B @ gevecs[:, j]))
             self.assertLess(res, 1e-10)
 
-        # Certified Dobrushin contraction
         C = np.array([[0.1, 0.3, 0.2], [0.2, 0.1, 0.3], [0.25, 0.15, 0.1]], dtype=np.float64)
         dc = ymcore.dobrushin_cert(C)
         self.assertTrue(dc["contracts"])
         self.assertLess(dc["rho_cw_ub"], 0.65)
 
-        # Matrix-free Lanczos & CG on sparse CSR
         A_csr = csr_matrix(A)
         lz = ymcore.lanczos_csr(A_csr.indptr, A_csr.indices, A_csr.data, max_iters=24)
         self.assertAlmostEqual(lz["lam_min"], float(evals[0]), places=9)
@@ -309,7 +280,6 @@ class TestYmcoreRigor(unittest.TestCase):
         self.assertLess(rel, 1e-11)
         self.assertLess(float(np.linalg.norm(A @ x_cg - rhs)), 1e-10)
 
-        # Exact Nonlinear Levi-Civita Conditional Hessian (SU(2) & Gate-1 U(1)) at weak coupling beta=10
         lat = ymcore.Lattice4D(4)
         try:
             U = lat.su2_cold()
@@ -333,37 +303,31 @@ class TestYmcoreRigor(unittest.TestCase):
         finally:
             lat.close()
 
-        # Zero-MC 4D Infinite-Volume Floquet-Bloch UV Dispersion:
-        # Exact analytical benchmarks: APE2(0.30) has theta_hard = 625/162 = 3.85802469 < 4,
-        # theta_soft = 4.000000, c_0(lam>=3) = 0.4304411435!
         bl = ymcore.bloch_uv_dispersion(Nk=5, n_ape=2, alpha=0.30, lam=25.0)
         self.assertAlmostEqual(bl["theta_soft_max"], 4.0, places=5)
         self.assertAlmostEqual(bl["theta_hard_max"], 625.0 / 162.0, places=5)
         self.assertAlmostEqual(bl["c0_hor"], 0.4304411435, places=6)
 
     def test_11_submersion_and_w2_bloch(self):
-        """Verify universal graph Riemannian submersion d_sym & W^(2) Dual-Thomson Bloch c_1 (< AF target, Gate-1 U(1)=0)."""
         lat = ymcore.Lattice4D(2)
         try:
             M0_inv, d_su2 = lat.submersion_d_sym(C_A=8.0)
             _, d_u1 = lat.submersion_d_sym(C_A=0.0)
             self.assertEqual(M0_inv.shape, (15, 15))
-            self.assertGreaterEqual(float(np.min(M0_inv)), 0.0)  # M-matrix inverse nonnegativity
+            self.assertGreaterEqual(float(np.min(M0_inv)), 0.0)
             self.assertLessEqual(float(np.max(d_su2)), -4.0 / 3.0 + 1e-12)
-            self.assertAlmostEqual(float(np.max(np.abs(d_u1))), 0.0, places=15)  # Gate-1 U(1) = 0
+            self.assertAlmostEqual(float(np.max(np.abs(d_u1))), 0.0, places=15)
 
-            # Exact L=2 APE2(0.30) c_1 check against -44 ln 2 / (3 pi^2) = -1.029972
             import sys as _sys
             exp_dir = str(pathlib.Path(__file__).resolve().parents[2] / "ym" / "experiments")
             if exp_dir not in _sys.path:
                 _sys.path.insert(0, exp_dir)
-            import uv_w2_dual_thomson_probe as w2p
+            import dual_thomson as w2p
             w2, lmin, be, cm, lp, cr, cf2, ct, u1e, _ = w2p.run_bloch_c1(2, 2, 0.30, 12.0, compute_cf2=True)
             self.assertAlmostEqual(w2, 4.0, places=6)
-            self.assertLess(u1e, 1e-4)  # Gate-1 U(1) vanishes!
-            self.assertLess(ct, w2p.AF_TARGET)  # Strictly beats AF target -1.030!
+            self.assertLess(u1e, 1e-4)
+            self.assertLess(ct, w2p.AF_TARGET)
 
-            # Verify exact ymcore w2_bloch_cf2_m12_block parity on L=2
             D0_sc = np.zeros((lat.E, 15))
             idx4 = lambda x0, x1, x2, x3: ((x0 % 2) * 2 + (x1 % 2)) * 4 + (x2 % 2) * 2 + (x3 % 2)
             for s in range(1, lat.V):
@@ -384,15 +348,13 @@ class TestYmcoreRigor(unittest.TestCase):
             )
             self.assertGreater(cf2_val, 0.0)
             self.assertLess(cf2_val, 0.02)
-            self.assertLess(abs(cm12_val), 1e-6)  # L=2 k=0 antisymmetric M12 vanishes!
+            self.assertLess(abs(cm12_val), 1e-6)
         finally:
             lat.close()
 
     def test_12_section3_bfs_and_sharp_peeling(self):
-        """Verify Canonical BFS Zero-Root/First-Child/2-Source-Edge-Pin modes & Sharp CS S^3 peeling."""
         from ymcore.beta_cert import compute_P_4state, compute_P_4state_sharp, verify_sharp_com_rational
 
-        # Sharp CS peeling strictly dominates old peeling across all t >= 1, q >= 1
         for t in (1, 2, 3, 4):
             p_old = compute_P_4state(t, 4)
             p_new = compute_P_4state_sharp(t, 4)
@@ -400,11 +362,9 @@ class TestYmcoreRigor(unittest.TestCase):
             for q in range(1, 5):
                 self.assertLess(p_new[q], p_old[q])
                 self.assertLess(p_new[q], (85.0 / 4.0) ** q)
-        # Exact rational sharp Peter-Weyl C_om verification
         n_chk, _ = verify_sharp_com_rational()
         self.assertGreater(n_chk, 100)
 
-        # Compare Section 3 bfs_mode = 0, 1, 2 at certified beta = 1.022 (exact parity + strict tightening)
         ref = self.ref_1022
         kw = dict(
             beta=ref["beta"],
@@ -427,20 +387,16 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertTrue(r["converged"])
             self.assertTrue(r["kt_verified"])
             self.assertTrue(r["ok_M"])
-        # Strict monotonicity: bfs_mode=2 < bfs_mode=1 < bfs_mode=0 across every CORE 5 channel!
         for k in r0["core_5"]:
             self.assertLess(r1["core_5"][k], r0["core_5"][k], f"bfs_mode=1 did not tighten {k}")
             self.assertLess(r2["core_5"][k], r1["core_5"][k], f"bfs_mode=2 did not tighten {k}")
-        # 2-source BFS strictly tightens every M_req component (mode 1 == mode 2 for M_req)
         for i in range(4):
             self.assertLess(r1["M_req"][i], r0["M_req"][i])
             self.assertAlmostEqual(r1["M_req"][i], r2["M_req"][i], places=12)
-        # Strict improvement on AUDIT 37 max too
         self.assertLess(r1["audit_37_max"], r0["audit_37_max"])
         self.assertLess(r2["audit_37_max"], r1["audit_37_max"])
 
     def test_13_exact_cycles_dfs_directed_rounding(self):
-        """Verify hardware FE_UPWARD bn_id-simple-cycle DFS through m=4, 6, 8, 10."""
         g = ymcore.SymGraph.hypercube_no8(L=4, mem_depth=7, cache_dir="/tmp/ymcore_test_cache", reorder_bfs=True)
         try:
             nE = g.nE
@@ -464,9 +420,7 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertGreater(hits_4, 0)
             self.assertGreater(hits_8, hits_4)
             self.assertGreater(hits_10, hits_8)
-            # For kv=1 (single boundary face), bn_id-simple m<=8 is strictly a subset of short_loops_468
             self.assertTrue(np.all(res_8[1]["Sf"] <= old_468[1]["Sf"] * (1.0 + 1e-10) + 1e-15))
-            # Across all kv, totals are tight (>99% match on m<=8) and strictly increase at m<=10
             for kv in (4, 3, 2, 1):
                 self.assertGreater(float(np.sum(res_8[kv]["Sf"])), 0.99 * float(np.sum(old_468[kv]["Sf"])))
                 self.assertLessEqual(float(np.sum(res_8[kv]["Sf"])), float(np.sum(old_468[kv]["Sf"])) * (1.0 + 1e-10))
@@ -477,7 +431,6 @@ class TestYmcoreRigor(unittest.TestCase):
             g.close()
 
     def test_14_slab2x2_all_k2_rigor(self):
-        """Verify 2D Periodic All-K_2 Slab2x2Graph (T=12, D=9), directed rounding, DFS, Sec3 & Gate-1 U(1)."""
         g = ymcore.Slab2x2Graph(T=12, D=9, cache_dir="/tmp/ymcore_test_cache")
         try:
             self.assertEqual(g.T, 12)
@@ -485,7 +438,6 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertEqual(g.n_cols, 576)
             self.assertGreater(g.nO, 30000)
 
-            # 1. Hardware FE_UPWARD Collatz-Wielandt + r_sw_ub
             mult = np.array([1.14, 1.13, 0.0005, 0.0005, 0.0005], dtype=np.float64)
             rho, r_sw, u_cw, upl, utr = g.collatz_wielandt(0.22, 0.23, mult, max_iters=120, tol=1e-7)
             self.assertGreater(rho, 0.80)
@@ -495,7 +447,6 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertGreater(upl, 0.0)
             self.assertGreater(utr, 0.0)
 
-            # 2. Strict directed rounding ordering: FE_DOWNWARD <= FE_UPWARD on every even step!
             p_lo = g.propagate_f32(0, 16, -1, 0.22, 0.23, mult)
             p_hi = g.propagate_f32(0, 16, +1, 0.22, 0.23, mult, u_cw=u_cw)
             for m in (12, 14, 16):
@@ -506,7 +457,6 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertGreater(p_hi["alpha_0_cw"], 0.0)
             self.assertGreater(p_hi["alpha_oth_cw"], 0.0)
 
-            # 3. Exact DFS vs unweighted walk consistency on m=4..8
             _, _, sq4, u3 = ymcore.su2_sq4_u3_tables(1.20, n_th=181, n_al=19)
             dfs = g.exact_cycles_dfs(
                 8, 8, 0.28, 0.28, 0.0005, 0.0005,
@@ -518,14 +468,12 @@ class TestYmcoreRigor(unittest.TestCase):
             self.assertGreater(float(np.sum(dfs["Sf"])), 0.0)
             self.assertGreater(float(np.sum(dfs["cle"])), 0.0)
 
-            # 4. Native All-K_2 Section 3 + mandatory Gate-1 4D U(1) negative control
             s3 = ymcore.slab2x2_section3_solve(beta=1.20, c2=0.002, M22=1.0001, E2=1.07, cl2=0.02, a_kp=0.0002)
             self.assertTrue(s3["converged"])
             self.assertTrue(s3["kt_verified"])
             self.assertTrue(s3["ok_M"])
             self.assertLess(s3["core_d2"], 0.98)
             self.assertLess(s3["audit_max"], 0.05)
-            # Gate-1 4D Wilson U(1) MUST catastrophically fail / diverge!
             self.assertTrue(s3["u1_bare_div"])
             self.assertFalse(s3["u1_converged"])
         finally:

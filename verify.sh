@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 case "${1:-}" in
   "") ./checks/bootstrap.sh; set -- base ;;
   build)
-    set -- +gromov.curved.region.program $(awk '{ print "+"$2 }' checks/targets.tsv)
+    set -- +Gromov.Curved.Region.Program $(awk '{ print "+"$2 }' checks/targets.tsv)
     exec lake build "$@" ;;
   list) cut -f1 checks/targets.tsv; printf '%s\n' build integration crossover wightman; exit ;;
   dp-coloring) uv run python -B results/kaul-mudrock-dp-coloring/compile_cube.py ;;

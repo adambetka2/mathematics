@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""
-Deterministic verification of the symmetrized S^3 Wilson staple-splitting
-identity, chordal radial generator equivalence, and concave odd cubic
-reflection-coupling metric f(rho) = rho - (1/112) rho^3 lifting unconditional
-zero-gauge contraction past 1/8 to 2/15 (temporal 3/20 to 4/25). Zero MC.
-"""
 
 import math
 import numpy as np
@@ -12,7 +6,6 @@ import numpy as np
 
 def verify_symmetrized_staple_identity():
     print("section 1: exact symmetrized s3 wilson staple-splitting identity")
-    # Deterministic unit vectors on S^3 (zero RNG)
     pts = []
     for k in range(8):
         a = 0.37 * (k + 1)
@@ -58,13 +51,11 @@ def verify_cubic_metric_lift():
     f1 = 1.0 - 3.0 * a * (rho ** 2)
     f2 = -6.0 * a * rho
 
-    # Verify equivalence, monotonicity, and unit Lipschitz bound
     assert np.all(f >= (27.0 / 28.0) * rho - 1e-15)
     assert np.all(f <= rho + 1e-15)
     assert np.all(f1 >= 25.0 / 28.0 - 1e-15)
     assert np.all((1.0 - 0.25 * rho ** 2) * f1 <= 1.0 + 1e-15)
 
-    # Verify S^3 radial generator equivalence in geodesic coordinate r vs chordal rho
     g1 = f1 * np.cos(0.5 * r)
     g2 = f2 * (np.cos(0.5 * r) ** 2) - 0.5 * f1 * np.sin(0.5 * r)
     gen_r = 4.0 * g2 - 4.0 * np.tan(0.5 * r) * g1
@@ -72,7 +63,6 @@ def verify_cubic_metric_lift():
     max_gen_err = float(np.max(np.abs(gen_r - gen_rho)))
     assert max_gen_err < 1e-12
 
-    # Check exact contraction at beta = 2/15 (zero-gauge) and beta = 4/25 (temporal)
     sq = np.sqrt(np.maximum(0.0, 1.0 - 0.25 * rho ** 2))
     beta_zg = 2.0 / 15.0
     beta_tg = 4.0 / 25.0
@@ -85,7 +75,6 @@ def verify_cubic_metric_lift():
     assert rate_zg >= kappa_cert
     assert rate_tg >= kappa_cert
 
-    # Gate-1 contrast on S^1 = U(1) at beta = 2/15
     u1_drift_coeff = -1.0 + 24.0 * beta_zg
     assert u1_drift_coeff > 2.0
 

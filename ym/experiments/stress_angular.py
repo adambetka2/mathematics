@@ -1,8 +1,3 @@
-"""Finite sections of the Wilson weighted angular contraction.
-
-The first check uses the circle restriction of a tilted quaternion density.
-The second uses the central SU(2) multiplier on actual class functions.
-"""
 import numpy as np
 from scipy.special import ive, roots_chebyu
 
@@ -25,8 +20,6 @@ def circle(k, delta, n):
     modes = np.arange(-n, n+1)
     G = ive(abs(modes[:, None] - modes), k)
     c = np.cosh(delta*modes)
-    # Shift the weight by -i delta/2 and the polynomial by +i delta/2.
-    # Compare complex forms, before averaging signs or taking real parts.
     t = 2*np.pi*np.arange(2048)/2048
     rng = np.random.default_rng(20261220)
     g = rng.normal(size=len(modes))+1j*rng.normal(size=len(modes))
@@ -46,7 +39,6 @@ def su2(k, delta, n):
     theta = np.arccos(x)
     chars = np.sin(np.outer(theta, l+1))/np.sin(theta)[:, None]
     G = chars.T@((w*np.exp(k*(x-1)))[:, None]*chars)
-    # Character evaluated at an imaginary rotation.
     c = np.sinh((l+1)*delta)/((l+1)*np.sinh(delta))
     assert np.min(c-np.cosh(delta*np.sqrt(l*(l+2)/3))) >= -1.e-13
     return check(G, c, .025)

@@ -1,4 +1,3 @@
-"""Positive four-dimensional stress spectra. Kinematic controls, no fitted data."""
 import math
 from scipy.special import kve
 from scipy.integrate import quad
@@ -6,7 +5,6 @@ import numpy as np
 
 
 def shell(t, mu, factor):
-    # All results rescaled by exp(factor), with common normalization 30*pi removed.
     if mu == 0:
         return np.array([8*math.exp(factor)/t**6, 0.])
     z = t*mu
@@ -15,7 +13,6 @@ def shell(t, mu, factor):
 
 
 def test(model, t, h):
-    # Entries are weight, invariant mass and whether the shell carries trace.
     edge = min(mu for _,mu,_ in model)
 
     def data(s):

@@ -1,9 +1,3 @@
-"""Deterministic checks for Currents.md, Polarization.md and Plaquettes.md.
-
-Run with Python 3, no dependencies. These check controls and geometry, not
-the value of any Yang--Mills spectrum or pressure.
-"""
-
 from fractions import Fraction as Q
 from itertools import combinations, product
 from math import exp, expm1, isclose
@@ -21,7 +15,6 @@ def copy(row, src, dst):
 
 
 def polarization():
-    # An assignment of six distinct labels also checks all identifications.
     labels = tuple(range(6))
     for a, b in EDGES:
         assert sorted(copy(labels, a, b) + copy(labels, b, a)) == sorted(labels * 2)
@@ -38,7 +31,6 @@ def mirrors():
     vertices = faces = crossings = 0
     for length in (4, 5, 6, 7, 8, 11):
         period = 2 * length
-        # In (m,n), translations by the a and b unit vectors.
         walk = ((1, 1), (-1, 1))
 
         def move(x, d):
@@ -55,7 +47,6 @@ def mirrors():
                 vertices += 1
                 assert (reflect(x) == x) == ((x[axis] - cut) % length == 0)
                 for d in (0, 1):
-                    # Mixed plaquettes project onto this one step.
                     y = move(x, d)
                     z, w = reflect(x), reflect(y)
                     if axis == 1:
@@ -80,7 +71,6 @@ def mirrors():
 
 
 def tree():
-    # Check the triangular plaquette integration, including wraps.
     for sizes in [(3, 3, 3, 3), (3, 4, 5, 6), (4, 4, 4, 4)]:
         vertices = list(product(*(range(n) for n in sizes)))
         known = {(x, i) for x in vertices for i in range(4)
@@ -118,7 +108,6 @@ def gaussian():
         rho = exp(-a)
         one_minus = -expm1(-2 * a)
         scale = 0.8
-        # Conditional on X0, the two neighboring innovations are independent.
         one_noise = (scale * rho) ** 2 / one_minus
         A = scale ** 2 + 2 * one_noise
         B = 2 * one_noise
@@ -131,9 +120,6 @@ def gaussian():
 
 
 def odd_windows():
-    # A scalar stationary chain has E[X_i X_j] = rho^|i-j|. W is any
-    # odd linear combination in the permitted slab. A propagated,
-    # normalized state in the first Hermite sector is again X_0.
     cases = 0
     for rho in [Q(1, 2), Q(9, 10), Q(999, 1000)]:
         for r in range(1, 6):
@@ -149,8 +135,6 @@ def odd_windows():
                 assert price > 0 and 2*d*d <= price*loss
                 if all(c == 0 for c in coeff[:-1]):
                     assert 2*d*d == price*loss
-                # Condition W on the two slab endpoints. Regression
-                # projects onto their antisymmetric combination.
                 reduced = 2*d*d / loss
                 assert reduced <= price
                 for k in (1, 2, 3):

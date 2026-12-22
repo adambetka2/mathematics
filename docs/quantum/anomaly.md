@@ -1,6 +1,6 @@
 # What the trace anomaly measures at the rigidity threshold
 
-16 December 2026 · [Adam's hypothesis](../ym/rigidity.md) · [Infinitesimal bending](vacuum-jet.md) · [Lattice proof](anomaly-bound.md) · [Lean](../../quantum/lean/gromov/quantum/anomaly.lean) · [Checks](../../quantum/data/anomaly.txt)
+16 December 2026 · [Adam's hypothesis](../ym/rigidity.md) · [Infinitesimal bending](vacuum_jet.md) · [Lattice proof](anomaly_bound.md) · [Lean](../../quantum/lean/Gromov/Quantum/Anomaly.lean) · [Checks](../../quantum/data/anomaly.txt)
 
 **Try to lower the energy of the cheapest physical disturbance by giving it more room.** In a scale-invariant theory, doubling the box halves the energy of a nonzero level with fixed dimensionless quantum numbers. The integrated trace measures exactly how much of that decrease the field resists. The relevant quantity is the change in the trace between the excitation and the vacuum.
 
@@ -42,7 +42,7 @@ This is [Meyer, eq. (2.6) and its normalization caveat](https://arxiv.org/pdf/09
 
 Follow the actual lowest excitation $m(L)$ in the chosen physical vacuum sector. In using (1) assume positive, locally absolutely continuous finite-box gaps with the appropriate branch identity almost everywhere. At crossings follow the lower envelope, including all physical symmetry channels. In a degenerate subspace use branches diagonalizing the first variation. No transition between distinct vacua is required.
 
-At fixed physical Euclidean time $\tau>0$ the loss of a unit vector orthogonal to the vacuum is $q(x)=\langle x,(1-e^{-\tau(H-E_0)})x\rangle$. The [earlier rotation calculation](vacuum-jet.md#3-a-sharp-test-by-infinitesimal-rotations) gives the least angular speed $c_*$ for a unit fractional change of this loss at fixed length. For unbounded excitation spectrum the upper loss endpoint is one. Hence
+At fixed physical Euclidean time $\tau>0$ the loss of a unit vector orthogonal to the vacuum is $q(x)=\langle x,(1-e^{-\tau(H-E_0)})x\rangle$. The [earlier rotation calculation](vacuum_jet.md#3-a-sharp-test-by-infinitesimal-rotations) gives the least angular speed $c_*$ for a unit fractional change of this loss at fixed length. For unbounded excitation spectrum the upper loss endpoint is one. Hence
 
 $$
 c_*^2=e^{2\tau m}-e^{\tau m},\qquad
@@ -96,7 +96,7 @@ H_{\rm hom}\ge\sum_i\left(-\tfrac14\Delta_i+
 \frac{|g|}{\sqrt2 L^{3/2}}|X_i|\right).
 $$
 
-The linear term comes from differentiating the transverse displacement. This is a concrete quantum cost of narrowing a classically flat direction. A separate upper bound on the vacuum is needed to bound a difference of levels. The [matrix calculation, sections 2–5](../ym/bending/matrix-valley.md) supplies it and gives
+The linear term comes from differentiating the transverse displacement. This is a concrete quantum cost of narrowing a classically flat direction. A separate upper bound on the vacuum is needed to bound a difference of levels. The [matrix calculation, sections 2–5](../ym/bending/matrix_valley.md) supplies it and gives
 
 $$
 m_{\rm hom}(L)=c_{\rm hom}|g|^{2/3}/L,\qquad c_{\rm hom}>0.2535.
@@ -113,7 +113,7 @@ This is small in the ultraviolet. The replacement is a test of an ansatz. The tr
 
 ## 3. Derive a response from the field itself
 
-Use the [continuous-time Hamiltonian and metric](../ym/bending/vacuum-geometry.md) on an even periodic cubic lattice of side $N\ge6$ at fixed spatial spacing. Each unoriented plaquette occurs once. Use $i\sigma_a/2$ as the orthonormal Lie algebra basis. With $T=-\Delta$ the positive electric operator and $dU$ probability product Haar measure,
+Use the [continuous-time Hamiltonian and metric](../ym/bending/vacuum_geometry.md) on an even periodic cubic lattice of side $N\ge6$ at fixed spatial spacing. Each unoriented plaquette occurs once. Use $i\sigma_a/2$ as the orthonormal Lie algebra basis. With $T=-\Delta$ the positive electric operator and $dU$ probability product Haar measure,
 
 $$
 H=\kappa(T-b W),\quad W=\sum_p \tfrac12\operatorname{Tr}U_p,\qquad
@@ -138,7 +138,7 @@ $$
 \partial_b\rho_b+\operatorname{div}(\rho_b\nabla w_b)=0 . \tag{5}
 $$
 
-These equations are solvable on each finite compact lattice by ellipticity and centering. They give no automatic estimate uniform in $N$. The [Fourier construction](anomaly-bound.md#5-bound-the-motion-of-the-vacuum) supplies one directly from $W$ at small $b$, without assuming an interacting gap.
+These equations are solvable on each finite compact lattice by ellipticity and centering. They give no automatic estimate uniform in $N$. The [Fourier construction](anomaly_bound.md#5-bound-the-motion-of-the-vacuum) supplies one directly from $W$ at small $b$, without assuming an interacting gap.
 
 Let $\Phi_b$ be the flow starting at the identity with velocity $\nabla w_b$. It is gauge equivariant and carries Haar measure to $\rho_b$. For a function carried with the flow, $\dot f=-\Gamma(w_b,f)$. Its variance stays fixed and
 
@@ -174,7 +174,7 @@ A vacuum estimate on $K_b$ bypasses a search over all possible excited states. I
 
 ## 4. What the interaction actually does
 
-The [companion derivation](anomaly-bound.md) solves the logarithmic vacuum equation by a convergent expansion. It uses gauge invariance on both ends of each edge to bound products of derivatives. The result holds for the full physical spectrum at every even $N\ge6$.
+The [companion derivation](anomaly_bound.md) solves the logarithmic vacuum equation by a convergent expansion. It uses gauge invariance on both ends of each edge to bound products of derivatives. The result holds for the full physical spectrum at every even $N\ge6$.
 
 $$
 \boxed{m_N(b)\ge 3\kappa\sqrt{1-16b/3}\quad (0\le b<3/16),\qquad
@@ -183,7 +183,7 @@ $$
 
 For example, at $\kappa\tau=1$ the second estimate implies $c_*\ge 9.6831$ in the earlier convention. The calculation also bounds a local plaquette correlation away from zero at fixed time, independently of the size of the box.
 
-The first electric band consists of elementary face excitations. A simultaneous center sign changes the sign of every plaquette, so the first-order shift within that band vanishes. A single loop on its own has energy $3+7b^2/60+O(b^4)$ in electric units. The [neighboring loops](../ym/bending/plaquette-motion.md) lower the collective quadratic coefficient by $2/7$. Eliminating the higher electric bands gives the explicit estimate
+The first electric band consists of elementary face excitations. A simultaneous center sign changes the sign of every plaquette, so the first-order shift within that band vanishes. A single loop on its own has energy $3+7b^2/60+O(b^4)$ in electric units. The [neighboring loops](../ym/bending/plaquette_motion.md) lower the collective quadratic coefficient by $2/7$. Eliminating the higher electric bands gives the explicit estimate
 
 $$
 \lambda_{\min}=\frac{m_N(b)}{\kappa}=3-\frac{71}{420}b^2+R_N(b),\qquad
@@ -251,7 +251,7 @@ The expansion assumes standard weak-coupling matching $\xi=b_0g_0^2+b_1g_0^4+O(g
 
 ## Verification and scope
 
-* [anomaly.lean](../../quantum/lean/gromov/quantum/anomaly.lean) checks twelve implications, including the two-band comparison, numerical interval, remainder and sign arithmetic, transfer to a rotation inequality, cancellation in the Rayleigh derivative, agreement of two derivative formulas, the coupling chain rule, (2) in derivative form and a differentiable comparison underlying (4). The [statement audit](../../quantum/lean/gromov/quantum/anomaly/statement_audit.lean) exposes the input inequalities.
+* [anomaly.lean](../../quantum/lean/Gromov/Quantum/Anomaly.lean) checks twelve implications, including the two-band comparison, numerical interval, remainder and sign arithmetic, transfer to a rotation inequality, cancellation in the Rayleigh derivative, agreement of two derivative formulas, the coupling chain rule, (2) in derivative form and a differentiable comparison underlying (4). The [statement audit](../../quantum/lean/Gromov/Quantum/Anomaly/StatementAudit.lean) exposes the input inequalities.
 * The Fourier estimates, elliptic and spectral arguments, vacuum transport, dilation identity and continuum interpretation are paper derivations or cited inputs. The Lean results begin with explicit hypotheses on these inputs. The estimates have not had independent peer review.
 * [anomaly.py](../../quantum/experiments/anomaly.py) checks the spin contraction through twice-spin 64, the center signs on three tori, the adjacency matrix for 648 faces, the rational constants and the majorant. In an isolated plaquette it diagonalizes the character Hamiltonian with diagonal $n(n+2)$ and adjacent entries $-b/2$. It constructs $w$ from the vacuum response using $2\mathcal L_b^{-2}(W-\langle W\rangle)$, differentiates the character ratios twice, and integrates with the radial vacuum weight. It compares $2\lambda S$ to the diagonal plaquette difference and a finite-difference derivative at six couplings. It repeats with 32 and 48 characters and 480 and 960 quadrature points. [Recorded output](../../quantum/data/anomaly.txt). The numerical single-face check tests (6) separately from the analytic many-face argument.
 

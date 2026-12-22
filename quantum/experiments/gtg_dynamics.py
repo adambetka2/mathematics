@@ -1,9 +1,7 @@
-"""Finite stationary walks. Construct odd probes from two endpoints only."""
 import numpy as np
 
 
 def q8():
-    # Order 1,i,j,k,-1,-i,-j,-k. Right multiplication by i and j.
     i = np.eye(8)[[1, 4, 7, 2, 5, 0, 3, 6]]
     j = np.eye(8)[[2, 3, 4, 5, 6, 7, 0, 1]]
     assert not np.array_equal(i @ j, j @ i)
@@ -17,7 +15,6 @@ def cycle(n):
 
 
 def certificate(probes, J):
-    # Rows are coefficients in the orthonormal basis of odd edge words.
     gram = probes @ probes.T
     budget = np.max(np.abs(gram).sum(axis=1))
     sources = probes @ J
@@ -25,7 +22,6 @@ def certificate(probes, J):
 
 
 def dyadic(J):
-    """Project normalized interval words off their parents at each resolution."""
     m = len(J)
     assert m & (m-1) == 0
     levels = []
@@ -52,8 +48,6 @@ def check(label, T):
     assert vals[0] > -1e-12 and vals[-2] < 1
     P = T @ T
     a, b = np.where(np.triu(P, 1) > 0)
-    # w_ab = +/- sqrt(n/(2 P_ab)) on the two orientations, zero elsewhere.
-    # Conditional mean given the first endpoint, in normalized coordinates.
     J = np.sqrt(P[a,b,None]/2) * (np.eye(n)[a]-np.eye(n)[b])
     words = np.eye(len(a))
     full = certificate(words, J)
@@ -63,7 +57,6 @@ def check(label, T):
     slow = vecs[:, -2]
     rate = slow @ full @ slow
     np.testing.assert_allclose(rate, 1-vals[-2]**2, atol=1e-13)
-    # Even one lost direction can destroy the certificate on a slow mode.
     v = J @ slow
     missing = certificate(words - np.outer(v,v)/(v@v), J)
     assert abs(slow @ missing @ slow) < 1e-12

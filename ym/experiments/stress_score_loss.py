@@ -1,12 +1,8 @@
-"""SU(2) conditional integration by parts for stress-score-loss.md, not a 4D simulation."""
 import numpy as np
 from scipy.special import roots_chebyu, roots_legendre
 
 
 def check(beta, r, angle):
-    # On S^3, K=exp(beta*x.y), R=exp(k*y_0), phi(y)=1-y_0.
-    # Integrate along the resultant field. Conditional transverse direction
-    # is uniform on S^2 and one component is uniform on [-1,1].
     k = beta * r
     a, b = np.cos(angle), np.sin(angle)
     f = np.array([beta*a+k, beta*b])
@@ -19,7 +15,6 @@ def check(beta, r, angle):
     z = np.sqrt(1-v[:, None]**2)*u[None, :]
     s = c*v[:, None]-d*z
     t = a*s+b*(d*v[:, None]+c*z)
-    # Hess phi = s*g, hence the twice weighted divergence is Laplacian(R*s)/R.
     h = (a-s - (3*s-k*(1-s*s))/beta + 1.5*s/beta
          + ((2*k+k*k*s)*(1-s*s)-3*s*(1+k*s))/(2*beta**2))
     error = a-s - (a-t*s) + .5*s*(1-t*t) + 1.5*s*(1-t)/beta

@@ -1,9 +1,3 @@
-"""Constant-flux Wilson box calculation, see shift-logarithm.md.
-
-Uses two different gauges. First differentiate the literal quaternion
-products with one axial tree pinned, then compare with a mode sum using
-the full covariant gauge Hessian and the scalar gauge determinant.
-"""
 from functools import lru_cache
 from itertools import combinations, product
 from math import log, pi
@@ -43,7 +37,6 @@ def direct(R):
         values = t*angles
         base = np.stack((np.cos(values), np.sin(values),
                          np.zeros_like(values), np.zeros_like(values)), axis=-1)
-        # Second derivatives on a single link give minus itself.
         der = np.array([[multiply(np.tile(z, (len(faces), 1)), u)
                          for u in base.transpose(1, 0, 2)] for z in np.eye(4)[1:]])
         base[:, 2:, 1:] *= -1
@@ -101,7 +94,6 @@ def orbital(R, kind):
     lam, u, D, _, X = modes(R, kind == 1)
     z, v, P, C, _ = modes(R, False)
     transverse = np.add.outer(modes(R, kind == 3)[0], z).ravel()
-    # Adjacency sum for the opposite-link spin block.
     B = np.eye(R, R-1)+np.eye(R, R-1, -1)
     W = (u.T @ B @ v)**2 if kind == 1 else None
     d = (X @ X).diagonal()[:, None]*C.diagonal()[None, :]
@@ -125,7 +117,6 @@ def orbital(R, kind):
 
 
 def coefficients(R):
-    # SU(2) unit quaternions, C_A=8 and b_pi=3.
     a, b, c = [orbital(R, j) for j in (0, 1, 3)]
     result = np.array([8*(b[0]+c[0]-a[0]), -2*b[1], b[2]])
     return np.append(result, result.sum())

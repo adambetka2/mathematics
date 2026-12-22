@@ -1,10 +1,8 @@
-"""Scalar and transfer controls only. See notes/wightman/decay-countermodels.md."""
 from fractions import Fraction
 from math import comb, exp, fsum, isclose, log, pi, sin
 
 
 def moment(order, n, soft):
-    # Uniform on alternate subintervals, with binomial mixing.
     d = order + 1
     numerator = sum(comb(order, k) * ((k + 1)**(n+1) - k**(n+1))
                     for k in range(d) if ((order-k) % 2 == 0) == soft)
@@ -12,7 +10,6 @@ def moment(order, n, soft):
 
 
 def matching_polynomials(factors):
-    # For a=1, factors are exp(t_i), including 1 for the zero-time jet.
     coeff = [1]
     for c in factors:
         coeff = [x-c*y for x,y in zip(coeff+[0], [0]+coeff)]
@@ -45,7 +42,6 @@ def contrast(r, mesh, n):
 def limit(n):
     t = n+3
     q = exp(-2*pi)
-    # Integral of E^7 exp(-tE) * 2(1-sin(E)/E).
     return 2*(5040/t**8 - 720*((t-1j)**-7).imag)/(1+2*q/(1-q)**2)
 
 

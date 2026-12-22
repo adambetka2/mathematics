@@ -1,12 +1,9 @@
-"""Angular stress Ward identity in a free 4D scalar and cell geometry checks."""
-
 import math
 import numpy as np
 from scipy.special import kv, roots_chebyu, roots_legendre
 
 
 def grid():
-    # Units of 1/64 child side. Both endpoint choices, including the tie.
     cases = 0
     for c in range(128, 385):
         for delta in range(65):
@@ -22,7 +19,6 @@ def grid():
 
 
 def directions(order):
-    # n4=t, and the remaining unit two-sphere uses cos(theta) and phi.
     t, wt = roots_chebyu(order)
     z, wz = roots_legendre(6)
     t, z, p = np.meshgrid(t, z, np.arange(12)*math.pi/6, indexing="ij")
@@ -38,7 +34,6 @@ def shear(u, v):
 
 
 def covariance(x, mass):
-    # Mixed derivative of the four-dimensional scalar Green function.
     r = np.linalg.norm(x, axis=-1)
     unit = x/r[..., None]
     if mass == 0:
@@ -51,8 +46,6 @@ def covariance(x, mass):
 
 
 def ward(mass, radius, order):
-    # Canonical shear T12 at 0, exterior T12 at e4. Generate the first by
-    # rotating T32 and integrate the exact three-point Wick contractions.
     p, q, r, x = np.eye(4)
     n, w = directions(order)
     omega_n = n[:, 2, None]*p - n[:, 0, None]*r

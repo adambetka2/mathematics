@@ -1,27 +1,4 @@
 #!/usr/bin/env python3
-"""
-Deterministic structural bounds on the bare Wigner 6j^2 IR ceiling (Wall 2)
-and crossover-window obstructions (Wall 4) for 4D Wilson SU(2) vs U(1).
-
-What this script verifies deterministically (zero Monte Carlo, zero GKS):
-  section 1: Hypercubic block-size ceiling L = 3, 4, inf for bare all-spin
-             Wigner 6j^2 corner contraction versus isolated K_4 (which
-             survives past roughening beta_R ~ 1.90 to beta = 1.95). Shows
-             L = 4 captures 99.9% of the asymptotic L -> inf single-corner
-             ceiling (beta ~ 1.495).
-  section 2: Exact 1D Parseval L^2 norm ||F_6 - 1||_2 of the 1-link 6-staple
-             decimated factor for SU(2) vs U(1) across beta in [1.02, 2.23],
-             including the Haar-matched point beta = 2.11.
-  section 3: Quantitative crossover obstructions on [1.5, 10]:
-             (3A) S^3 heat-kernel antipodal concavity min V''(pi) < 0,
-             (3B) exact 7-link 4D star real-beta electric-flux Dobrushin sum
-                  crossing 1.0 near beta = 1.60 and approaching free Maxwell
-                  35/24 = 1.4583 as beta -> inf.
-
-Scope: characterizes exact deterministic ceilings of single-scale strong
-coupling and fixed-box real-beta contractions; does not close the crossover
-window [beta_IR, beta_*_ind].
-"""
 
 import math
 import time
@@ -109,7 +86,6 @@ def verify_section_1_block_size_ceilings():
                 a33_n = (u_vec ** 2) * (c_1d @ np.sum(core.k3_wt * w3_01 * l4 * l2_0 * l2_1 * l2_2, axis=(0, 1)))
                 a32_n = (u_vec ** 2) * (c_1d @ np.sum(core.k3_wt * w3_01 * l4 * l33 * l2_0 * l2_1, axis=(0, 1)))
             else:
-                # L -> inf semi-infinite corner hierarchy: K_3^inf has 2 K_3^inf + 3 K_2 (no K_4 feedback into a34)
                 a33_n = (u_vec ** 2) * (c_1d @ np.sum(core.k3_wt * w3_01 * l33 * l2_0 * l2_1 * l2_2, axis=(0, 1)))
                 a34_n = a33_n.copy()
                 a32_n = (u_vec ** 2) * (c_1d @ np.sum(core.k3_wt * w3_01 * l4 * l33 * l2_0 * l2_1, axis=(0, 1)))
@@ -219,26 +195,16 @@ def verify_section_2_six_staple_parseval():
 
 def verify_section_3_crossover_obstructions():
     print("\nsection 3: quantitative crossover obstructions (S^3 heat-kernel concavity & 7-link Maxwell ceiling)")
-    # 3A: S^3 heat-kernel K_t(theta) via exact Jacobi Poisson-dual winding sum (zero cancellation):
-    #   K_t(theta) = exp(t/4)/(4*pi*t)^(3/2) * sum_{n in Z} ((theta + 2*pi*n)/sin(theta)) * exp(-(theta + 2*pi*n)^2/(4*t))
-    # Matching small-theta curvature V_t''(0) ~ 1/(2*t) to Wilson beta*(1 - cos th) gives t = 1/(2*beta).
-    # At the antipode theta = pi (setting u = pi - theta -> 0), the exact closed-form second derivative is:
-    #   V_t''(pi) = -K_t''(pi)/K_t(pi) < 0 (cut-locus concavity scaling as -O(beta^2)).
     print("  3A: S^3 heat-kernel potential V_t(th) = -ln K_t(th) at antipode th = pi:")
     ns = np.arange(-4, 5, dtype=np.float64)
     for beta in (1.02, 2.00, 2.23, 4.00):
         t_hk = 0.5 / beta
-        # Evaluate f(u) = sum_{n in Z} ((pi - u + 2*pi*n)/sin(u)) * exp(-(pi - u + 2*pi*n)^2/(4*t))
-        # Using symmetric finite difference at u = 1e-4 around the exact u -> 0 limit (exact to < 1e-9):
         def log_kt(u):
             a = (math.pi - u) + 2.0 * math.pi * ns
             ex = -(a ** 2) / (4.0 * t_hk)
             em = float(np.max(ex))
             s = float(np.sum((a / math.sin(u)) * np.exp(ex - em)))
             return em + math.log(s)
-        # Exact u -> 0 limit: for each pair m = 2*k+1 >= 1 (m*pi from n=k and -m*pi from n=-k-1),
-        # ((m*pi - u) e^{-(m*pi-u)^2/(4t)} - (m*pi + u) e^{-(m*pi+u)^2/(4t)}) / sin(u)
-        # -> ((m*pi)^2 / t - 2) * e^{-(m*pi)^2/(4t)}.
         ms = 2.0 * np.arange(0, 5, dtype=np.float64) + 1.0
         ex0 = -((ms * math.pi) ** 2) / (4.0 * t_hk)
         em0 = float(np.max(ex0))
@@ -248,7 +214,6 @@ def verify_section_3_crossover_obstructions():
         assert vpp_pi < -beta
         print(f"    beta = {beta:4.2f} (t = {t_hk:.4f}): V_t''(pi) = {vpp_pi:+9.4f} (Wilson -beta = {-beta:+6.2f})")
 
-    # 3B: Exact 7-link 4D star real-beta electric-flux Dobrushin sensitivity -> free Maxwell 35/24 = 1.45833
     ga, gw = np.polynomial.legendre.leggauss(48)
     al = 0.25 * math.pi * (ga + 1.0)
     wa = 0.25 * math.pi * gw

@@ -1,4 +1,3 @@
-"""Checks for the normal stress measurement, with no simulation or fitted masses."""
 from pathlib import Path
 from math import pi
 import sys
@@ -8,7 +7,7 @@ from scipy.special import kve, roots_jacobi, roots_laguerre, roots_legendre
 import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import clover_check as lattice  # noqa: E402
+import clover_check as lattice
 
 
 def check(ok, label):
@@ -29,7 +28,6 @@ def exact():
     check(sp.simplify(inv[:,3]*r**3) == sp.Matrix([-2, 4, -4, 2])/3, "tilt weights")
     for j in range(4):
         check((inv[:, j]*r**j).applyfunc(sp.simplify).diff(r).is_zero_matrix, "cost order")
-    # Independent rank calculation of the projected obstruction spaces through order 3.
     T = sp.zeros(16, 16)
     for i in range(4):
         for j in range(i+1):
@@ -56,7 +54,6 @@ def exact():
 
 
 def free_scaled(r, m):
-    """exp(2 m r) times <partial_1 T_11 partial_1 T_11> at separation perpendicular to 1."""
     r = np.asarray(r, dtype=float)
     c = 1/(4*pi**2)
     if m == 0:
@@ -72,7 +69,6 @@ def free_scaled(r, m):
 
 
 def free_pair(t, m, order):
-    """Independent two-particle spectral integral, scaled by exp(2 m t)."""
     u, weights = roots_laguerre(order)
     p = np.sqrt((u/t)*(2*m+u/t))
     ep = m+u/t
@@ -93,7 +89,6 @@ def ball(t, b, relative, n=96):
     u = (1+x)/2
     w = w/(2*np.sqrt(2))
     r = np.sqrt(t*t+t*b*u)
-    # Stable separation after factoring out the common amplitude.
     dt = t*b*u/(r+t)
     v = relative(r, dt)
     numerator = np.sum(w*(2-5*u)*(v-1))
@@ -123,7 +118,6 @@ def transverse():
         zero, one = free_test(t,0.), free_test(t,1.)
         check(10/np.sqrt(t*t+t)-1e-12 <= zero <= 10/t+1e-12,"gapless bracket")
         check(2 < one, "massive lower spectral edge")
-        # Actual mixture of the two normalized Laplace measures at reference time 2.
         a = np.exp(-2*(t-2))*free_scaled(t,1.)/free_scaled(2.,1.)
         b = 1e-30*(2/t)**10
         def mixture(r, dt):
@@ -139,7 +133,6 @@ def transverse():
 
 
 def clover():
-    # The 11 component alone with differences parallel to the index.
     print("Gaussian reference only. The derivative signs use centered lattice differences.")
     print("Time       axial/leading    t times sideways loss at sqrt(t)     t times ball reading")
     rows = []
@@ -156,7 +149,6 @@ def clover():
             axial = t*lattice.E[0]
             direct = D(axial)
             ratio = D(axial+int(np.sqrt(t))*lattice.E[2])/direct
-            # Nearest-site detector with the zero-integral numerator enforced.
             avg = ball(t,1.,lambda r,dt: np.array(
                 [D(axial+n*lattice.E[2])/direct for n in np.rint(np.sqrt(dt*(r+t))).astype(int)]),
                 n=96)

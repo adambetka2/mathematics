@@ -1,4 +1,3 @@
-"""Finite controls for the descent calculation. No Yang--Mills data."""
 from fractions import Fraction as Q
 import math
 import numpy as np
@@ -12,7 +11,6 @@ N, B, M = 192, Q(1, 10**27), Q(4)
 assert B <= budget(N) and M**2 <= 2**N * B**2
 print(f"Most permissive B = {float(budget(0)):.8g}")
 print(f"Feasible example N={N}, B={float(B)}, M={M}")
-# E_p+E_q is not needed, the one-particle matrix element uses E_p-E_q.
 phase = 2 * 3 * Q(1, 8)
 assert 1 - phase**2 / 2 >= Q(1, 2)
 p_lower = Q(1, 2) - Q(1, 16)
@@ -21,7 +19,6 @@ free = p_lower / 2 / (512 * (2 * math.pi)**3)
 assert p_lower / 2 / (512 * 8**3) > budget(0)
 print(f"Free massless scalar B >= {free:.8g}, ratio >= {free/float(budget(0)):.8g}")
 
-# Worst-case induction with exact rational arithmetic.
 C = 128 * (16 * (N + 40))**5
 for j in range(40):
     w = Q(16) * Q(4, 3)**j
@@ -30,14 +27,12 @@ for j in range(40):
     assert w * (e - en) == 2
     assert (N + 20*j)*w <= 16*(N + 40)*2**j
     r = 32**j
-    # Deliberately saturate both upper estimates.
     x = 4*B/r**2
     G = 2*C*r*(x*x + 16*B**2/r**4)
     t = 64*r
     assert (4*B + 2*t**3*G)/t**2 <= 4*B/(32*r)**2
 print("40 exact-rational worst-case descent steps passed")
 
-# Directly average random matrix elements in an energy eigenbasis.
 rng = np.random.default_rng(1961)
 worst = 0.0
 for j in range(8):
@@ -54,9 +49,6 @@ for j in range(8):
 assert worst < 0.5
 print(f"192 matrix box averages passed, largest measured norm ratio {worst:.6f}")
 
-# A finite, non-YM counterexample to using small row sums in isolation.
-# All matrix operations below are exact. A floating subtraction could lose
-# the whole signal of order 1e-30.
 def heat(t):
     return np.array([[1+t,1-t],[1-t,1+t]], dtype=object)*Q(1,2)
 
@@ -76,7 +68,6 @@ vac, odd = np.array([1,1]), np.array([1,-1])
 omega, soft = np.kron(vac,vac), np.kron(vac,odd)
 assert np.all(F @ omega == omega) and np.all(F @ soft == mu**n * soft)
 assert 0 < -n*math.log(mu) < 0.25
-# Rotation in the vacuum/soft plane realizes the full exterior-square norm.
 rot = (np.outer(omega,soft)-np.outer(soft,omega))*Q(1,4)
 assert np.all(F @ rot @ F == mu**n * rot)
 assert np.all(rot @ soft == omega) and np.all(rot @ omega == -soft)
@@ -87,7 +78,6 @@ for coupling in [Q(0), eps, Q(1)]:
     Z = F @ Y
     assert np.all(A.T == -A) and np.all(Z.T == -Z)
     assert (soft @ A @ omega)/4 == coupling
-    # Evaluate the signed minor independently of the matrix product.
     for a,c in np.ndindex(4,4):
         assert 2*Z[a,c] == sum(A[b,d]*(F[a,b]*F[c,d] - F[a,d]*F[c,b])
                               for b,d in np.ndindex(4,4))

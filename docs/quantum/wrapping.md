@@ -1,6 +1,6 @@
 # Isolating the thermal defect with two separated slabs
 
-[Two-box criterion](thermal.md) · [Wilson transfer](wilson-slabs.md) · [Deterministic checks](../../quantum/experiments/wrapping.py)
+[Two-box criterion](thermal.md) · [Wilson transfer](wilson_slabs.md) · [Deterministic checks](../../quantum/experiments/wrapping.py)
 
 **Paper derivation for review.** On a finite four-dimensional $SU(2)$ Wilson torus, the thermal defect can be bounded using a connected response on **one** torus. Keep every temporal coupling at its full value $\beta>0$. Vary spatial couplings in two opposite slabs together. The starting error can be bounded uniformly in the surrounding fields, even when $\beta$ grows. The remaining estimate concerns correlations across a positive physical separation. We do not have that estimate at isotropic weak coupling.
 
@@ -31,7 +31,7 @@ provided the angle is below $\pi/2$. Thus $\delta+\mathcal L\le 0.0316$ suffices
 
 ## 1. Why the sign holds on the diagonal
 
-Let $T_s$ be the **gauge-projected** transfer with temporal coefficient $\beta$ and spatial coefficient $s$. In the [Wilson kernel](wilson-slabs.md#transfer-and-the-two-step-bridge) the spatial factors are $\exp[s(V(x)+V(y))/2]$, with $V$ the spatial half-trace sum. Projection averages one argument over spatial gauge transformations. The temporal dot-product kernel is positive by its tensor expansion and commutes with the projection. Thus $T_s$ is positive self-adjoint and has a positive continuous kernel on the full product of spatial link variables. One can equivalently restrict to its invariant subspace.
+Let $T_s$ be the **gauge-projected** transfer with temporal coefficient $\beta$ and spatial coefficient $s$. In the [Wilson kernel](wilson_slabs.md#transfer-and-the-two-step-bridge) the spatial factors are $\exp[s(V(x)+V(y))/2]$, with $V$ the spatial half-trace sum. Projection averages one argument over spatial gauge transformations. The temporal dot-product kernel is positive by its tensor expansion and commutes with the projection. Thus $T_s$ is positive self-adjoint and has a positive continuous kernel on the full product of spatial link variables. One can equivalently restrict to its invariant subspace.
 
 Put $A=T_\beta^{b-w}$ and $B_s=A^{1/2}T_s^w A^{1/2}$. The split weights at the slab interfaces give exactly
 $$
@@ -64,7 +64,7 @@ Then $1+R_j=Z(s_j,s_j)Z(s_{j+1},s_{j+1})/Z(s_j,s_{j+1})^2\ge1$. The exact angle 
 
 ## 2. A uniform estimate when only spatial interactions are switched off
 
-Write $P$ here for the gauge projection. At $s=0$, $T_0^w$ up to a scalar is $P$ times a product of independent $w$-step link convolutions. This follows by commutation and $P^2=P$. The [single-strand calculation](wilson-slabs.md#a-bound-by-changing-one-whole-temporal-strand) gives the normalized kernel on $S^3$
+Write $P$ here for the gauge projection. At $s=0$, $T_0^w$ up to a scalar is $P$ times a product of independent $w$-step link convolutions. This follows by commutation and $P^2=P$. The [single-strand calculation](wilson_slabs.md#a-bound-by-changing-one-whole-temporal-strand) gives the normalized kernel on $S^3$
 $$
 r_w(g)=1+h(g),\qquad
 \|h\|_\infty\le\sum_{n\ge1}(n+1)^2 q^n=u,\qquad

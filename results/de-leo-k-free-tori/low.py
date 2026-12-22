@@ -1,4 +1,3 @@
-"""Generate checked data for k=2,3,4,5 from Fourier coefficients."""
 from pathlib import Path
 from sympy import Matrix, I, ilcm
 from order7 import dominate
@@ -87,10 +86,10 @@ theorem det{k} (u : ℂ) (hu : ‖u‖ = 1) : (matrix u (raw data{k})).det ≠ 0
   · exact hu''',file=cert)
 
 if __name__ == '__main__':
-    with open('low_data.lean','w') as data,open('low_cert.lean','w') as cert:
-        for f,imp in [(data,'low_defs'),(cert,'low_blocks')]:
+    with open('LowData.lean','w') as data,open('LowCert.lean','w') as cert:
+        for f,imp in [(data,'LowDefs'),(cert,'LowBlocks')]:
             print(f'''module
-public import higher_freeness.{imp}
+public import HigherFreeness.{imp}
 @[expose] public section
 namespace Wave3.HigherFreeness.Low
 open Certifier

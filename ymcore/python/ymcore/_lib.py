@@ -1,5 +1,3 @@
-"""Low-level ctypes bindings to libymcore.dylib (zero-copy NumPy interop)."""
-
 import ctypes
 import os
 import pathlib
@@ -275,7 +273,6 @@ def get_lib() -> ctypes.CDLL:
         return _LIB
     lib = ctypes.CDLL(str(_find_or_build_lib()))
 
-    # 0. Runtime
     lib.ym_init.argtypes = [ctypes.c_int]
     lib.ym_init.restype = ctypes.c_int
     lib.ym_num_threads.argtypes = []
@@ -290,7 +287,6 @@ def get_lib() -> ctypes.CDLL:
     ]
     lib.ym_self_test_directed_rounding.restype = ctypes.c_int
 
-    # 1. ym_rigor
     lib.ym_mpfr_besseli_iv.argtypes = [
         ctypes.c_int, ctypes.c_double, ctypes.c_double,
         ctypes.c_int, ctypes.c_int, _c_f64p, _c_f64p,
@@ -319,7 +315,6 @@ def get_lib() -> ctypes.CDLL:
     ]
     lib.ym_su2_sq4_u3_tables.restype = ctypes.c_int
 
-    # 2. ym_symgraph
     lib.ym_symgraph_build_hypercube_no8.argtypes = [
         ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int,
     ]
@@ -351,7 +346,6 @@ def get_lib() -> ctypes.CDLL:
     ]
     lib.ym_symgraph_exact_cycles_dfs.restype = ctypes.c_int
 
-    # 3. ym_transfer
     lib.ym_transfer_create.argtypes = [ctypes.c_void_p, ctypes.c_int]
     lib.ym_transfer_create.restype = ctypes.c_void_p
     lib.ym_transfer_free.argtypes = [ctypes.c_void_p]
@@ -379,7 +373,6 @@ def get_lib() -> ctypes.CDLL:
     ]
     lib.ym_propagate_tail_f64_session.restype = ctypes.c_int
 
-    # 4. ym_reptheory
     lib.ym_wigner6j_count.argtypes = [ctypes.c_int]
     lib.ym_wigner6j_count.restype = ctypes.c_int64
     lib.ym_wigner6j_build.argtypes = [ctypes.c_int, ctypes.c_int, _c_i32p, _c_f64p, _c_f64p]
@@ -405,7 +398,6 @@ def get_lib() -> ctypes.CDLL:
     lib.ym_section4_controls.argtypes = [ctypes.c_double, _c_f64p, ctypes.POINTER(YmSection4Res)]
     lib.ym_section4_controls.restype = ctypes.c_int
 
-    # 5. ym_lattice
     lib.ym_lat4_create.argtypes = [ctypes.c_int32, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32]
     lib.ym_lat4_create.restype = ctypes.c_void_p
     lib.ym_lat4_free.argtypes = [ctypes.c_void_p]
@@ -487,7 +479,6 @@ def get_lib() -> ctypes.CDLL:
     ]
     lib.ym_lat4_u1_wilson_loops.restype = ctypes.c_int
 
-    # 6. ym_spectral
     lib.ym_spec_sym_eig_f64.argtypes = [ctypes.c_int32, _c_f64p, _c_f64p, _c_f64p, _c_f64p]
     lib.ym_spec_sym_eig_f64.restype = ctypes.c_int
     lib.ym_spec_gevp_f64.argtypes = [ctypes.c_int32, _c_f64p, _c_f64p, _c_f64p, _c_f64p]
@@ -567,7 +558,6 @@ def get_lib() -> ctypes.CDLL:
     ]
     lib.ym_spec_w2_ape_batch_eval.restype = ctypes.c_int
 
-    # 7. ym_slab (2D Periodic All-K_2 Slab Z_L^2 x [0,1]^2)
     lib.ym_slab_build.argtypes = [ctypes.c_int32, ctypes.c_int32, ctypes.c_char_p]
     lib.ym_slab_build.restype = ctypes.c_void_p
     lib.ym_slab_free.argtypes = [ctypes.c_void_p]
@@ -606,7 +596,6 @@ def get_lib() -> ctypes.CDLL:
 
 
 def ptr_view(ptr, shape, dtype):
-    """Create a read-only zero-copy NumPy view over a C pointer."""
     size = 1
     for d in shape:
         size *= int(d)

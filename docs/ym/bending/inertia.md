@@ -1,12 +1,12 @@
 # The current that moves the vacuum is also its inertia
 
-16 December 2026 · [Competition](competition.md) · [Edge currents](../../quantum/currents.md) · [Rotating a disturbance](../../quantum/vacuum-jet.md) · [Lattice test](crossover.md)
+16 December 2026 · [Competition](competition.md) · [Edge currents](../../quantum/currents.md) · [Rotating a disturbance](../../quantum/vacuum_jet.md) · [Lattice test](crossover.md)
 
 The question is whether the same infinitesimal deformation can represent both the ability to move and the cost of resisting motion. One can connect the minimum current in the parallel quantum work to the real-time oscillator equation. The connection is exact for a Hamiltonian vacuum of the type below. The resulting frequency test concerns all physical directions, including collective ones.
 
 ## 1. Start with a real deformation of the vacuum
 
-Use the finite SU(2) lattice of [Vacuum geometry](vacuum-geometry.md), positive normalized ground state $\Psi$, probability $d\rho=\Psi^2dU$, and units $\hbar=1$. The physical energy in vacuum coordinates is
+Use the finite SU(2) lattice of [Vacuum geometry](vacuum_geometry.md), positive normalized ground state $\Psi$, probability $d\rho=\Psi^2dU$, and units $\hbar=1$. The physical energy in vacuum coordinates is
 $$
 A=\Psi^{-1}(H-E_0)\Psi=-\kappa\operatorname{div}_\rho\nabla .
 $$
@@ -87,9 +87,9 @@ $$
 = I_T+\int_T^\infty\tan^2\beta_t\,dt.} \tag{6}
 $$
 
-If $I_T$ is infinite the first expression still applies and the edge is zero. The first integrand is $1/(4c_t^2)$, with $c_t=K_t/(2\sqrt{\operatorname{Var}_{f_t}A})$ the least angular cost for a unit fractional change of mean energy at fixed norm. This is the energy-form version of the [bounded transfer rotation test](../../quantum/vacuum-jet.md).
+If $I_T$ is infinite the first expression still applies and the edge is zero. The first integrand is $1/(4c_t^2)$, with $c_t=K_t/(2\sqrt{\operatorname{Var}_{f_t}A})$ the least angular cost for a unit fractional change of mean energy at fixed norm. This is the energy-form version of the [bounded transfer rotation test](../../quantum/vacuum_jet.md).
 
-A common positive threshold allows a continuing mismatch. It requires the accumulated squared tangent of either angle to be finite, including the initial cost. The criterion is exact and still needs an independent estimate from the dynamics. For a total stress source, the further [charge hypotheses](prior-art.md) would bound the full sector gap below by half the detector threshold.
+A common positive threshold allows a continuing mismatch. It requires the accumulated squared tangent of either angle to be finite, including the initial cost. The criterion is exact and still needs an independent estimate from the dynamics. For a total stress source, the further [charge hypotheses](prior_art.md) would bound the full sector gap below by half the detector threshold.
 
 ### A finite-step identity
 

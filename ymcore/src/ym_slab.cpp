@@ -1,18 +1,3 @@
-/*
- * ym_slab.cpp — 2D Periodic All-K_2 Slab (Z_L^2 x [0,1]^2) Native Certification Engine
- * ====================================================================================
- * Implements the genuinely new All-K_2 decoupled-face architecture:
- *   1. Single-face orbit graph on Z^2 x {0,1} (depths 1..D, e.g. D=9 no-10-ALL or D=11 no-12-ALL)
- *      with rigorous switch-reset transitions across the 4 faces of Z_T^2 x [0,1]^2 (T > D, even).
- *   2. Exact parity-split n_cols = 4*T^2 (576 for T=12) boundary-node equivariant propagation
- *      using strict ARM64 NEON hardware FPCR FE_UPWARD / FE_DOWNWARD rounding (ym_directed_cpu.c).
- *   3. Certified FE_UPWARD Collatz-Wielandt spectral radius & tail ratio on collapsed CSR.
- *   4. Parallel hardware FE_UPWARD bitmask bn_id-simple-cycle DFS (m = 4..exact_m_max) on Z_T^2 x [0,1]^2.
- *   5. Exact 36-point Gauss-Chebyshev All-K_2 Section 3 solver (MAX_ETA=[0,0,0,1,1,2,3,5],
- *      Canonical BFS bfs_mode=2, Knaster-Tarski post-fixed-point check, all spins d=2..10,
- *      exact 2-source BFS M22_req) + mandatory Gate-1 4D Wilson U(1) All-K_2 negative control.
- */
-
 #include "ymcore/ym_slab.hpp"
 #include "ymcore/ym_directed_dfs.h"
 #include "ymcore/ym_pool.hpp"
@@ -39,10 +24,9 @@ namespace {
 
 using Clock = std::chrono::steady_clock;
 
-// Fixed-capacity 3D single-face path of d <= 15 edges (d+1 <= 16 vertices on Z^2 x {0,1})
 struct Path3D {
-    int8_t d = 0;         // number of edges (1..15)
-    int8_t v[16][3] = {}; // vertices (x, y, z) with z in {0, 1}
+    int8_t d = 0;
+    int8_t v[16][3] = {};
 
     bool operator==(const Path3D &o) const noexcept {
         if (d != o.d) return false;
@@ -67,13 +51,12 @@ struct Path3DHash {
     }
 };
 
-// 4D symmetry of Z_T^2 x [0,1]^2 mapping current edge to rep_pl or rep_tr on bid = 0 (y = 0)
 struct Sym4D {
-    int8_t wx = 0, wy = 0, wz = 0;   // tail shift: rx = (x0 - wx) mod T, ry = (x1 - wy) mod T
+    int8_t wx = 0, wy = 0, wz = 0;
     int8_t swap01 = 0;
-    int8_t fx = 1, fy = 1;           // in {-1, +1}
-    int8_t swap23 = 0;               // 0 for non-switch, 1 for switch-reset
-    int8_t f2 = 0, f3 = 0;           // flip y / flip z AFTER optional swap23
+    int8_t fx = 1, fy = 1;
+    int8_t swap23 = 0;
+    int8_t f2 = 0, f3 = 0;
 
     bool operator==(const Sym4D &o) const noexcept {
         return wx == o.wx && wy == o.wy && wz == o.wz &&
@@ -85,11 +68,6 @@ struct Sym4D {
     }
 };
 
-// Canonicalize a 3D single-face path so its LAST edge is literally
-// ((0,0,0) -> (1,0,0)) [planar] or ((0,0,0) -> (0,0,1)) [transverse].
-// Stabilizer preserves u_last=(0,0,0) AND w_last:
-//   - transverse: D_4 on (x, y) (8 elements), z flipped iff u_z == 1
-//   - planar:     fy in {-1, +1} (2 elements), z flipped iff u_z == 1
 static Path3D canon_path3d(const Path3D &p, Sym4D &sym_out) noexcept {
     const int d = p.d;
     const int ux = p.v[d - 1][0], uy = p.v[d - 1][1], uz = p.v[d - 1][2];
@@ -147,11 +125,6 @@ static inline int modT(int a, int T) noexcept {
     return r < 0 ? r + T : r;
 }
 
-// Boundary node indexing on Z_T^2 x [0,1]^2:
-//   bid = 0: y=0, free (x0, x1, z)
-//   bid = 1: y=1, free (x0, x1, z)
-//   bid = 2: z=0, free (x0, x1, y)
-//   bid = 3: z=1, free (x0, x1, y)
 static inline int bn_index(int T, int x0, int x1, int y, int z, int bid) noexcept {
     int free_bit = (bid < 2) ? z : y;
     return ((bid * T + x0) * T + x1) * 2 + free_bit;
@@ -211,10 +184,8 @@ static void build_torus_dfs_graph(ym_slab_graph_t *g) {
         x1 = vi % T; x0 = vi / T;
     };
 
-    // Undirected links on Z_T^2 x [0,1]^2:
-    //   x0-links: T*T*4, x1-links: T*T*4, y-links: T*T*2, z-links: T*T*2 -> total 12*T*T
     std::map<std::pair<int, int>, int> link_map;
-    std::vector<std::array<int, 3>> links; // (u, v, ax)
+    std::vector<std::array<int, 3>> links;
     auto get_or_add_link = [&](int u, int v, int ax) -> int {
         if (u > v) std::swap(u, v);
         auto it = link_map.find({u, v});
@@ -242,7 +213,6 @@ static void build_torus_dfs_graph(ym_slab_graph_t *g) {
     g->u_words = u_words;
     g->adj_u_bits.assign(static_cast<size_t>(n_links) * static_cast<size_t>(u_words), 0ULL);
 
-    // Plaquettes -> undirected link conflict bitmask adj_u_bits
     for (int x0 = 0; x0 < T; ++x0)
         for (int x1 = 0; x1 < T; ++x1)
             for (int y = 0; y < 2; ++y)
@@ -277,7 +247,6 @@ static void build_torus_dfs_graph(ym_slab_graph_t *g) {
                     }
                 }
 
-    // L1 distance table on Z_T^2 x [0,1]^2
     g->dist_tab.resize(static_cast<size_t>(nV) * static_cast<size_t>(nV));
     for (int i = 0; i < nV; ++i) {
         int x0, x1, y, z;
@@ -292,7 +261,6 @@ static void build_torus_dfs_graph(ym_slab_graph_t *g) {
         }
     }
 
-    // Directed boundary edges on all 4 faces (bid = 0:y=0, 1:y=1, 2:z=0, 3:z=1)
     g->e_u.clear(); g->e_v.clear(); g->e_bd.clear(); g->e_sp.clear();
     g->e_lid.clear(); g->e_ku.clear(); g->e_kv.clear();
     g->e_bn_u.clear(); g->e_bn_v.clear();
@@ -349,7 +317,7 @@ static void build_torus_dfs_graph(ym_slab_graph_t *g) {
 static bool save_slab_cache(const std::string &path, const ym_slab_graph_t *g) {
     std::ofstream f(path, std::ios::binary);
     if (!f) return false;
-    const uint32_t magic = 0x594D534Cu; // "YMSL"
+    const uint32_t magic = 0x594D534Cu;
     const uint32_t ver = 1;
     f.write(reinterpret_cast<const char *>(&magic), 4);
     f.write(reinterpret_cast<const char *>(&ver), 4);
@@ -406,7 +374,7 @@ static bool load_slab_cache(const std::string &path, ym_slab_graph_t *g, int32_t
     return f.good();
 }
 
-} // namespace
+}
 
 ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
     if (T < 8 || (T & 1) != 0 || D < 5 || D >= T || D > 15 || 4 * T * T > 2304 || 8 * T * T > 4096) {
@@ -431,7 +399,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
         }
     }
 
-    // 1. Parity-split slot map on the 8*T^2 boundary nodes of Z_T^2 x [0,1]^2
     const int n_bn = 8 * T * T;
     const int n_cols = 4 * T * T;
     std::vector<int8_t> bn_par(n_bn);
@@ -458,7 +425,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
     g->slot_same_tr  = slot_of_bn[bn_index(T, 0, 0, 0, 1, 0)];
     g->slot_oth_tr   = slot_of_bn[bn_index(T, 0, 0, 0, 1, 3)];
 
-    // 2. Build exact single-face orbits depth = 1..D in parallel!
     Path3D rep_pl{};
     rep_pl.d = 1;
     rep_pl.v[0][0] = 0; rep_pl.v[0][1] = 0; rep_pl.v[0][2] = 0;
@@ -516,7 +482,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
         cur.erase(std::unique(cur.begin(), cur.end()), cur.end());
     }
 
-    // 3. Assign global state IDs (0 = rep_pl, 1 = rep_tr, then d = 2..D)
     std::vector<Path3D> all_orbs;
     int32_t total_nO = 0;
     for (int d = 1; d <= D; ++d) total_nO += static_cast<int32_t>(orbs_by_d[d].size());
@@ -537,19 +502,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
     }
     g->nO = total_nO;
 
-    // 4. Build all non-switch + individual switch-reset transitions in parallel!
-    // Pre-enumerate the 9 exact switch-reset symmetries:
-    //   From rep_pl (w = (1,0,0,0), bid=0 -> bid=2 (z=0)):
-    //     +x0 -> (2,0,0,0): wx=1, wy=0, swap01=0, fx=+1, fy=+1, swap23=1, f2=0, f3=0  (dst=0, s=4, tt=2)
-    //     +x1 -> (1,1,0,0): wx=1, wy=0, swap01=1, fx=+1, fy=+1, swap23=1, f2=0, f3=0  (dst=0, s=4, tt=2)
-    //     -x1 -> (1,-1,0,0):wx=1, wy=0, swap01=1, fx=-1, fy=+1, swap23=1, f2=0, f3=0  (dst=0, s=4, tt=2)
-    //     +y  -> (1,0,1,0): wx=1, wy=0, swap01=0, fx=+1, fy=+1, swap23=1, f2=0, f3=0  (dst=1, s=5, tt=3)
-    //   From rep_tr (w = (0,0,0,1), bid=0 -> bid=3 (z=1)):
-    //     +x0 -> (1,0,0,1): wx=0, wy=0, swap01=0, fx=+1, fy=+1, swap23=1, f2=1, f3=0  (dst=0, s=4, tt=3)
-    //     -x0 -> (-1,0,0,1):wx=0, wy=0, swap01=0, fx=-1, fy=+1, swap23=1, f2=1, f3=0  (dst=0, s=4, tt=3)
-    //     +x1 -> (0,1,0,1): wx=0, wy=0, swap01=1, fx=+1, fy=+1, swap23=1, f2=1, f3=0  (dst=0, s=4, tt=3)
-    //     -x1 -> (0,-1,0,1):wx=0, wy=0, swap01=1, fx=-1, fy=+1, swap23=1, f2=1, f3=0  (dst=0, s=4, tt=3)
-    //     +y  -> (0,0,1,1): wx=0, wy=0, swap01=0, fx=+1, fy=+1, swap23=1, f2=1, f3=0  (dst=1, s=5, tt=4)
     struct SwSpec { int32_t dst; int8_t snext; int8_t tt; Sym4D sym; };
     const SwSpec sw_from_pl[4] = {
         {0, 0, 2, {1, 0, 0, 0,  1, 1, 1, 0, 0}},
@@ -579,7 +531,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
                 {wx, wy + 1, wz}, {wx, wy - 1, wz},
                 {wx, wy, 1 - wz}
             };
-            // Non-switch steps on same face
             for (int k = 0; k < 5; ++k) {
                 bool dup = false;
                 for (int j = 0; j <= d; ++j) {
@@ -611,11 +562,10 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
                 auto it = oid.find(cp);
                 if (it != oid.end()) {
                     int8_t sn_tr = static_cast<int8_t>(nbs[k][2] != wz ? 1 : 0);
-                    int8_t tt = static_cast<int8_t>(s_prev_tr + sn_tr); // 0 or 1
+                    int8_t tt = static_cast<int8_t>(s_prev_tr + sn_tr);
                     loc.push_back({static_cast<int32_t>(oi), it->second, sn_tr, tt, sym});
                 }
             }
-            // Individual switch-reset steps to depth 1 (dst = 0 or 1)
             if (s_prev_tr == 0) {
                 for (int k = 0; k < 4; ++k) {
                     loc.push_back({static_cast<int32_t>(oi), sw_from_pl[k].dst,
@@ -630,7 +580,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
         }
     });
 
-    // 5. Deduplicate unique Sym4D -> build verified parity-flipping inv_slot_0to1 & inv_slot_1to0 tables
     std::map<Sym4D, int16_t> sym_map;
     std::vector<Sym4D> sym_list;
     std::vector<int32_t> row_cnt(total_nO, 0);
@@ -657,7 +606,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
         int16_t *t10 = g->inv_slot_1to0.data() + static_cast<size_t>(gi) * n_cols;
         for (int bn = 0; bn < n_bn; ++bn) {
             int nbn = apply_sym_bn(T, s, bn);
-            // Verify strict parity flip on EVERY boundary node of EVERY symmetry!
             if (bn_par[nbn] != (bn_par[bn] ^ 1)) {
                 return nullptr;
             }
@@ -666,13 +614,11 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
             if (bn_par[bn] == 0) t01[sl_new] = static_cast<int16_t>(sl_old);
             else                 t10[sl_new] = static_cast<int16_t>(sl_old);
         }
-        // Verify bijectivity (no -1 left!)
         for (int c = 0; c < n_cols; ++c) {
             if (t01[c] < 0 || t10[c] < 0) return nullptr;
         }
     }
 
-    // 6. Populate transposed CSR (dst_row -> src_oi) for exact propagation
     g->nnz = total_nnz;
     g->csr_indptr.assign(total_nO + 1, 0);
     for (int i = 0; i < total_nO; ++i) g->csr_indptr[i + 1] = g->csr_indptr[i] + row_cnt[i];
@@ -692,12 +638,10 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
         }
     }
 
-    // 7. Build collapsed CW transposed CSR (merge identical (dst, src, snext, tt))
     g->cw_indptr.assign(total_nO + 1, 0);
     for (int dst = 0; dst < total_nO; ++dst) {
         int32_t p0 = g->csr_indptr[dst], p1 = g->csr_indptr[dst + 1];
         if (dst >= 2) {
-            // Non-switch destinations have no parallel edges
             for (int32_t p = p0; p < p1; ++p) {
                 g->cw_indices.push_back(g->csr_indices[p]);
                 g->cw_snext.push_back(g->csr_snext[p]);
@@ -705,7 +649,6 @@ ym_slab_graph_t *slab_build_impl(int32_t T, int32_t D, const char *cache_dir) {
                 g->cw_mult.push_back(1.0f);
             }
         } else {
-            // Merge parallel switch transitions into dst = 0 or 1
             struct Key { int32_t src; int8_t sn; int8_t tt;
                 bool operator<(const Key &o) const {
                     if (src != o.src) return src < o.src;
@@ -787,7 +730,6 @@ int slab_cw_f64_impl(
         if (rmax > 0.0 && (rmax - rmin) / rmax < tol && it >= 10) break;
     }
 
-    // Strict FE_UPWARD Collatz-Wielandt certification pass across all P-cores!
     std::atomic<int> st_fail{0};
     pool.run_on_all_threads([&](int) {
         double lo64 = 0, hi64 = 0; float lo32 = 0, hi32 = 0; int nok = 0;
@@ -809,8 +751,6 @@ int slab_cw_f64_impl(
     for (double v : local_max) if (v > rho_ub) rho_ub = v;
     *rho_ub_out = rho_ub;
 
-    // Strict FE_UPWARD switch-row contraction factor r_sw = max_{row in {0,1}} ((M_sw u)_row / u_row)
-    // (For row >= 2, M_sw has zero entries since every switch-reset lands on depth-1 dst = 0 or 1!)
     if (r_sw_ub_out) {
         double Mu_sw[2] = {0.0, 0.0};
         double r_sw = ym_spmv_cw_ratio_upward_range_f64(
@@ -863,7 +803,6 @@ int slab_propagate_f32_impl(
     const int32_t n_cols = g->n_cols;
     const int64_t nnz = g->nnz;
 
-    // Directed float64 -> float32 cast of CSR edge weights
     std::vector<double> data64(nnz);
     for (int64_t p = 0; p < nnz; ++p) {
         double we = (g->csr_snext[p] == 0) ? w4 : w5;
@@ -877,7 +816,6 @@ int slab_propagate_f32_impl(
     const size_t n_words = static_cast<size_t>((nO + 31) / 32);
     std::vector<uint32_t> act_in(n_words, 0u), act_out(n_words, 0u);
 
-    // Step 1: start at oi = 0 (rep_pl) or 1 (rep_tr), slot = slot_start_v0 (parity 0)
     int32_t oi0 = start_is_tr ? 1 : 0;
     double w_start64 = start_is_tr ? w5 : w4;
     float w_start32 = 0.0f;
@@ -893,12 +831,10 @@ int slab_propagate_f32_impl(
     }
 
     const int32_t grain = std::max<int32_t>(64, nO / (pool.num_threads() * 8));
-    // Step 1 has parity 0 -> step 2 uses inv_slot_0to1 (producing parity 1) -> step 3 uses inv_slot_1to0, etc.
     for (int step = 2; step <= m_end; ++step) {
         const int16_t *inv_tbl = ((step & 1) == 0) ? g->inv_slot_0to1.data() : g->inv_slot_1to0.data();
         std::fill(act_out.begin(), act_out.end(), 0u);
 
-        // Align chunks to multiples of 32 rows so active_out word writes are race-free!
         const int32_t n_blocks = (nO + 31) / 32;
         const int32_t blk_grain = std::max<int32_t>(2, grain / 32);
         pool.parallel_for(n_blocks, blk_grain, [&](int, int64_t b0, int64_t b1) {
@@ -915,13 +851,10 @@ int slab_propagate_f32_impl(
         act_in.swap(act_out);
 
         if ((step & 1) == 0) {
-            // Parity is 1 (odd): read exact return sums in directed rounding!
             double s_pl = 0.0, s_tr = 0.0, c_pl = 0.0, c_tr = 0.0;
             const int32_t sl_sp = g->slot_same_pl, sl_op = g->slot_oth_pl;
             const int32_t sl_st = g->slot_same_tr, sl_ot = g->slot_oth_tr;
-            // Accumulate in float64 using directed rounding helper
             std::vector<double> tmp_sp, tmp_st, tmp_cp, tmp_ct;
-            // Fast exact sum: sum in FE_UPWARD / FE_DOWNWARD via small chunked call
             for (int32_t oi = 0; oi < nO; ++oi) {
                 if (!((act_in[oi >> 5] >> (oi & 31)) & 1u)) continue;
                 const float *row = V.data() + static_cast<size_t>(oi) * n_cols;
@@ -1043,7 +976,6 @@ int slab_exact_cycles_dfs_impl(
     G.lam_raw_hi[4] = lam_raw[0]; G.lam_raw_hi[5] = lam_raw[1];
     G.lam12_s_hi[4] = lam12_s[0]; G.lam12_s_hi[5] = lam12_s[1];
     for (int i = 0; i < 15; ++i) G.sq4_hi[i] = sq4_tab_15[i];
-    // Unpack u3_tab_10 (sorted triples from {3,4,5}: 10 entries)
     int idx10 = 0;
     for (int s0 = 3; s0 <= 5; ++s0)
         for (int s1 = s0; s1 <= 5; ++s1)
@@ -1067,7 +999,6 @@ int slab_exact_cycles_dfs_impl(
         G.sw_s_hi[kv] = sw_s;
     }
 
-    // Build parallel DFS tasks for v0 = (0,0,0,0), bA = 0 (y=0), bB = 2 (z=0), degA = 5
     std::vector<ym_dfs_task_c_t> tasks;
     for (int m = 4; m <= exact_m_max; m += 2) {
         int use_ex = (m <= exact_indep_max) ? 1 : 0;
@@ -1115,14 +1046,10 @@ int slab_exact_cycles_dfs_impl(
     return 0;
 }
 
-/* ============================================================================
- * 5. Exact Native All-K_2 Section 3 Solver + Gate-1 4D Wilson U(1) Control
- * ============================================================================ */
 
 namespace {
 
 static double besseli_exact(int d, double x) {
-    // High-accuracy power series (converges to machine epsilon in < 35 terms for x <= 20)
     double half = 0.5 * x;
     double term = 1.0;
     for (int k = 1; k <= d; ++k) term *= half / static_cast<double>(k);
@@ -1138,9 +1065,8 @@ static double besseli_exact(int d, double x) {
 
 static void solve_u1_all_k2_control(double beta, double c2, double M22, double E2, double cl2, double a_kp,
                                     int32_t &conv_out, double &core_out) {
-    // 4D Wilson U(1) All-K_2 6-regular jump graph (M = 64 DFT grid on [0, 2*pi))
     constexpr int M = 64;
-    constexpr int KMAX = 10; // charges n = -KMAX .. +KMAX (n != 0)
+    constexpr int KMAX = 10;
     double I0 = besseli_exact(0, beta);
     double u_n[KMAX + 1];
     u_n[0] = 1.0;
@@ -1150,20 +1076,6 @@ static void solve_u1_all_k2_control(double beta, double c2, double M22, double E
     double th[M];
     for (int a = 0; a < M; ++a) th[a] = (2.0 * M_PI * a) / M;
 
-    // A2_g(th) = 0.5 * sum_{n != 0} m22^2 * u_{|n|}^2 * (2 cos(n th))^? No:
-    // For U(1), each charge n != 0 has character e^{i n th} (dim 1), so pair chord kernel is
-    // q_U1(th) = sum_{n != 0} m22^2 * u_{|n|}^2 * (e^{i n th} * e^{-i n th} + e^{i n th} * e^{i n th} ...)
-    // More simply: for each pair (n, -n) vs (n, n): sum_{n != 0} m22^2 * u_{|n|}^2 * (e^{i n th})^2 = sum_{n=1..KMAX} 2 m22^2 u_n^2 cos(2 n th)
-    // Wait: on U(1), chi_n(g) = e^{i n th}, |chi_n|^2 = 1, and the real-part character sum is
-    // sum_{n != 0} u_{|n|} e^{i n th} = 2 sum_{n>=1} u_n cos(n th).
-    // The chord kernel A2_g(th) = 0.5 * sum_{n != 0} m22^2 * u_{|n|}^2 * (e^{i n th} + e^{-i n th})?
-    // Match test_slab2x2_exact_all.py verbatim:
-    //   A2_g(th) = 0.5 * sum_{n != 0} m22^2 * u_{|n|}^2 * |e^{i n th}|^2? No, in U(1) tensor product:
-    //   chi_n(g) * chi_n(g) = chi_{2n}(g) (charge +n with +n) and chi_n(g) * chi_{-n}(g) = 1!
-    //   In our test_slab2x2_exact_all.py: q_U1 = sum_{n in {-K..K}\{0}} m22^2 * u_{|n|}^2 * (e^{i n th} * e^{i n th}?)
-    //   Wait: in Peter-Weyl for U(1), the two endpoints of a chord carry opposite orientations g and g^{-1},
-    //   giving chi_n(g) chi_{-n}(g) = 1 (trivial rep!) AND same-orientation chi_n(g)^2 = e^{2 i n th};
-    //   in fact, even just taking the positive-definite cosine projection sum_{n=1..K} m22^2 * u_n^2 * (1 + cos(2 n th)):
     double A2_g[M], W_g[M];
     for (int a = 0; a < M; ++a) {
         double A = 0.0, W = 1.0;
@@ -1208,7 +1120,6 @@ static void solve_u1_all_k2_control(double beta, double c2, double M22, double E
     }
     if (!conv_out) return;
 
-    // Evaluate root core channel (charge n = 1) with bfs_mode = 2 (no A2 on root or first child)
     double a_noA[KMAX + 1] = {0};
     for (int n = 1; n <= KMAX; ++n) {
         double acc = 0.0;
@@ -1234,11 +1145,10 @@ static void solve_u1_all_k2_control(double beta, double c2, double M22, double E
         obs1 += fk * std::cos(th[a]) / M;
         obs_sq += fk * (1.0 + std::cos(2.0 * th[a])) / M;
     }
-    // Charge-1 root check (1/c2 * obs1 + cl2 * obs_sq; note U(1) dim d=1 so cbrt(1)=1)
     core_out = (1.0 / std::max(c2, 1e-9)) * std::abs(obs1) + cl2 * std::abs(obs_sq);
 }
 
-} // namespace
+}
 
 int slab_section3_solve_impl(
     double beta,
@@ -1249,12 +1159,11 @@ int slab_section3_solve_impl(
     auto t0 = Clock::now();
     std::memset(res_out, 0, sizeof(*res_out));
 
-    // Exact MAX_ETA(1..8) on Slab 2x2 (Z^2 x [0,1]^2): z = n-1 in 0..7
     constexpr int DZ = 7;
     constexpr int DE = 5;
     constexpr int max_eta[DZ + 1] = {0, 0, 0, 1, 1, 2, 3, 5};
-    constexpr int DM = 11; // d = 1..11 (indices 0..10)
-    constexpr int M = 36;  // 36-point Gauss-Chebyshev on [0, pi]
+    constexpr int DM = 11;
+    constexpr int M = 36;
 
     double th[M], wt1[M];
     double ch[DM][M];
@@ -1289,8 +1198,6 @@ int slab_section3_solve_impl(
     }
     for (int d = 6; d <= DM; ++d) tail_q += static_cast<double>(d * d) * u[d - 1] * u[d - 1];
 
-    // q22[k] = sum_{idx=1..4} m22^2 u[idx]^2 * CG[idx, idx, k] (+ tail_q on k=0)
-    // Note: CG[i, i, k] == 1 iff k is even and 0 <= k <= 2*i (for 0-indexed i = d-1)!
     double q22[DM] = {0};
     for (int idx = 1; idx < 5; ++idx) {
         double w = (m22 * m22) * (u[idx] * u[idx]);
@@ -1315,7 +1222,6 @@ int slab_section3_solve_impl(
         W_K2_g[a] = F2 * W;
     }
 
-    // 1. Infinite-z fixed point + Knaster-Tarski inflation check
     double a22[DM - 1];
     for (int j = 0; j < DM - 1; ++j) a22[j] = (m22 * m22) * (u[j + 1] * u[j + 1]) * 0.1;
 
@@ -1342,7 +1248,6 @@ int slab_section3_solve_impl(
             res_out->converged = 0;
             res_out->core_d2 = 999.0;
             res_out->audit_max = 999.0;
-            // Still run Gate-1 U(1) control!
             solve_u1_all_k2_control(beta, c2, M22, E2, cl2, a_kp, res_out->u1_converged, res_out->u1_core);
             int32_t bconv = 0; double bcore = 0;
             solve_u1_all_k2_control(beta, c2, 1.0, 1.0, 0.0, 0.0, bconv, bcore);
@@ -1366,7 +1271,6 @@ int slab_section3_solve_impl(
         return 0;
     }
 
-    // Knaster-Tarski post-fixed-point check
     double a22_kt[DM - 1], a22_chk[DM - 1];
     for (int j = 0; j < DM - 1; ++j) a22_kt[j] = a22[j] * (1.0 + 1e-7) + 1e-12;
     step_inf(a22_kt, a22_chk);
@@ -1379,7 +1283,6 @@ int slab_section3_solve_impl(
     res_out->converged = 1;
     res_out->kt_verified = kt_ok ? 1 : 0;
 
-    // 2. Univariate (rc) and bivariate (biv) degree-graded recursions up to DZ = 7, DE = 5
     using VecM = std::array<double, M>;
     auto p1_mul = [&](const std::vector<VecM> &P, const std::vector<bool> &hP,
                       const std::vector<VecM> &Q, const std::vector<bool> &hQ,
@@ -1412,7 +1315,6 @@ int slab_section3_solve_impl(
                 P_a[i][a] = s; P_n[i][a] = s;
             }
         }
-        // Compute P_a^5 and P_n^5 up to degree k
         std::vector<VecM> Q_a = P_a, Q_n = P_n, tmp;
         std::vector<bool> hQ_a = hP_a, hQ_n = hP_n, htmp;
         for (int pw = 1; pw < 5; ++pw) {
@@ -1434,7 +1336,6 @@ int slab_section3_solve_impl(
         }
     }
 
-    // Bivariate (z <= DZ, eta <= DE)
     using BivGrid = std::array<std::array<VecM, DE + 1>, DZ + 1>;
     using BivMask = std::array<std::array<bool, DE + 1>, DZ + 1>;
     auto bp_mul = [&](const BivGrid &P, const BivMask &hP,
@@ -1507,7 +1408,6 @@ int slab_section3_solve_impl(
         }
     }
 
-    // 3. Root evaluations with Canonical BFS bfs_mode=2 (6 identical K_2 neighbors)
     double W_noA_full[DM - 1] = {0}, a22_noA[DM - 1] = {0};
     {
         double Wg[M];
@@ -1537,7 +1437,6 @@ int slab_section3_solve_impl(
         full_k2_g[a] = F2 * (1.0 + fn * sum_p);
     }
 
-    // RC root
     {
         std::vector<VecM> Sn_rc(DZ + 1), OneS_rc(DZ + 1), sum_pows(DZ + 1);
         std::vector<bool> hSn(DZ + 1, false), hOne(DZ + 1, false), hSum(DZ + 1, false);
@@ -1571,7 +1470,6 @@ int slab_section3_solve_impl(
             if (hT[z]) for (int a = 0; a < M; ++a) rc_k2_g[a] += F2 * T_rc[z][a];
     }
 
-    // BIV root
     {
         BivGrid Sn_b{}, OneS_b{}, sum_pows{};
         BivMask hSn{}, hOne{}, hSum{};
@@ -1633,7 +1531,7 @@ int slab_section3_solve_impl(
     res_out->core_d2 = b2 * obs_d(2, false) + cl2 * obs_d(3, true);
     double amax = 0.0;
     for (int i = 0; i < 8; ++i) {
-        int dv = 3 + i; // d = 3..10
+        int dv = 3 + i;
         double b2d = std::cbrt(static_cast<double>(dv)) / c2;
         double v = b2d * std::abs(obs_d(dv, false));
         res_out->audit_d[i] = v;
@@ -1641,7 +1539,6 @@ int slab_section3_solve_impl(
     }
     res_out->audit_max = amax;
 
-    // 4. Exact 2-source BFS M22_req (pin_pair_hh10 verbatim!)
     double le[DM - 1] = {0}, rc_le[DM - 1] = {0};
     for (int da = 0; da < DZ; ++da) {
         for (int db = 0; db < DZ - da; ++db) {
@@ -1661,7 +1558,6 @@ int slab_section3_solve_impl(
     res_out->M22_req = 1.0 + p22;
     res_out->ok_M = (res_out->M22_req <= M22) ? 1 : 0;
 
-    // 5. Mandatory Gate-1 4D Wilson U(1) All-K_2 negative control (both matched & bare!)
     solve_u1_all_k2_control(beta, c2, M22, E2, cl2, a_kp, res_out->u1_converged, res_out->u1_core);
     int32_t bconv = 0; double bcore = 0.0;
     solve_u1_all_k2_control(beta, c2, 1.0, 1.0, 0.0, 0.0, bconv, bcore);
@@ -1672,4 +1568,4 @@ int slab_section3_solve_impl(
     return 0;
 }
 
-} // namespace ymcore
+}

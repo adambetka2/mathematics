@@ -1,9 +1,3 @@
-"""Numerical cross-check of the interacting box calculation, see shift-walls.md.
-
-Unit quaternions. Solve the nonlinear stationarity equations in all colors.
-Independently compare the axial, covariant and logarithmic-slice determinants.
-This checks finite identities and normalizations, not uniform error estimates.
-"""
 from functools import lru_cache
 from itertools import combinations, product
 
@@ -109,8 +103,6 @@ def variations(n, u):
 
 
 def check_magnetic(n, u):
-    # Test the quadratic face bound on equal directions independently
-    # of whether the group field solves the classical equations.
     _, _, _, _, q = variations(n, u)
     cells, bonds, free, faces, ids = grid(n)
     K = np.zeros((len(free), 3, len(free), 3))
@@ -172,8 +164,6 @@ def determinant(n, u, compare=False):
             if ids[e] >= 0 and (i != 3 or x[3] == n-1)]
     k = (3*np.array(keep)[:, None]+np.arange(3)).ravel()
     axial = .5*logdet(L[np.ix_(k, k)])
-    # Differential of exp in left-increment coordinates. Haar and gauge
-    # factors are retained even on translated affine Coulomb slices.
     r = np.arccos(np.clip(u[free, 0], -1, 1))
     v = u[free, 1:]/np.sinc(r[:, None]/np.pi)
     b = 2*skew(v)

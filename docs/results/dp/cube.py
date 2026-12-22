@@ -1,4 +1,3 @@
-"""Exact eventual constituents from orbit enumeration. Standard library only."""
 import itertools as it
 import json
 from collections import Counter
@@ -59,8 +58,6 @@ def polynomial(f):
             patterns[k,excluded] += 1
             return
         banned = {flip(a[i],t) for i,t in prev[v]}
-        # -1 is the unique fixed point if present. A fresh pair is oriented
-        # on first use, then either member can be chosen on later visits.
         for color in range(-f,2*k+1):
             if color not in banned:
                 visit(a+[color],k+int(color==2*k))

@@ -1,12 +1,3 @@
-"""The strip of couplings in a solvable asymptotically free theory. Requires NumPy.
-
-The O(N) model on the square lattice at N = infinity with inverse coupling b.
-Its squared mass M solves b = average of 1/(4 - 2 cos p - 2 cos q + M). We check
-that the vacuum energy continues to |Im b| < 1/4 and not further at weak
-coupling, that the mass decays like exp(-2 pi b) = exp(-pi b/(2 * 1/4)), and
-that the finite-size part of log Z on an L by L torus is of order exp(-Re R),
-R = m(b) L, throughout the strip. Nothing here enters a proof.
-"""
 import numpy as np
 
 W = 1 / 4
@@ -20,13 +11,11 @@ def agm(x, y):
 
 
 def coupling(M):
-    """b as a function of M in infinite volume, cut along [-8, 0]."""
     r = np.sqrt(M + 0j) * np.sqrt(M + 8 + 0j)
     return 1 / agm(4 + M, r)
 
 
 def box(M, L, wrap=True):
-    """Coupling and mean log on L by L momenta. One sum is done exactly."""
     a = 4 - 2 * np.cos(2 * np.pi * np.arange(L) / L) + M
     r = np.sqrt(a - 2 + 0j) * np.sqrt(a + 2 + 0j)
     z = (a - r) / 2
@@ -46,7 +35,6 @@ def solve(f, b, M):
 
 
 def follow(f, b, steps=120):
-    """Follow the massive solution from strong coupling, then off the real axis."""
     M, x0 = 4.0, 0.1
     M = solve(f, x0, M)
     for x in np.linspace(x0, b.real, steps)[1:]:
@@ -57,7 +45,6 @@ def follow(f, b, steps=120):
 
 
 def remainder(b, L, fine=20001):
-    """log Z minus its volume term, per component."""
     M, ML = follow(coupling, b), follow(lambda M: box(M, L)[0], b)
     free = lambda M, e: (b * M - e) / 2
     w = L * L * (free(ML, box(ML, L)[1]) - free(M, box(M, fine, False)[1]))

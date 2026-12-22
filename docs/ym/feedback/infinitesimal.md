@@ -32,7 +32,7 @@ Indeed the remaining terms in the expanded form are $\langle f^2\psi,H\psi\rangl
 
 ## 2. Two predictors
 
-Put $L=f(x),Y=f(y),R=f(z)$ and $A=(L+R)/2$. Let $P$ denote the orthogonal projection onto all square-integrable functions of $(x,z)$. Define $F_h=\|(I-P)Y\|^2$. The semigroup gives $\mathbb E[LY]=\mathbb E[RY]=c(h)$ and $\mathbb E[LR]=c(2h)$. Since $PA=A$, Pythagoras gives the [exact correction](../../../ym/lean/ym_mass_gap/feedback/infinitesimal.lean)
+Put $L=f(x),Y=f(y),R=f(z)$ and $A=(L+R)/2$. Let $P$ denote the orthogonal projection onto all square-integrable functions of $(x,z)$. Define $F_h=\|(I-P)Y\|^2$. The semigroup gives $\mathbb E[LY]=\mathbb E[RY]=c(h)$ and $\mathbb E[LR]=c(2h)$. Since $PA=A$, Pythagoras gives the [exact correction](../../../ym/lean/MassGap/Feedback/Infinitesimal.lean)
 
 $$
 F_h+\|PY-A\|^2
@@ -50,7 +50,7 @@ $$
 \tau(x,y,z)=(x,xy^{-1}z,z)=(x,xv,z)
 $$
 
-has new increments $(v,v^{-1}uv)$. It is a Haar-preserving bijection and can fail to be an involution. Since the free [heat kernel](https://mathweb.ucsd.edu/~williams/diaconis/saloffcostesurv.pdf#page=6) $p_h$ is central, the product $p_h(u)p_h(v)$ is unchanged. This calculation works componentwise, including for noncommuting increments. See [exchange.lean](../../../ym/lean/ym_mass_gap/feedback/exchange.lean).
+has new increments $(v,v^{-1}uv)$. It is a Haar-preserving bijection and can fail to be an involution. Since the free [heat kernel](https://mathweb.ucsd.edu/~williams/diaconis/saloffcostesurv.pdf#page=6) $p_h$ is central, the product $p_h(u)p_h(v)$ is unchanged. This calculation works componentwise, including for noncommuting increments. See [exchange.lean](../../../ym/lean/MassGap/Feedback/Exchange.lean).
 
 The [Feynman–Kac comparison](https://link.springer.com/article/10.1007/s40072-022-00269-3) bounds $K_h(x,y)$ between $p_h(x^{-1}y)$ times the two constants $e^{-h\sup(V-E_0)}$ and $e^{-h\inf(V-E_0)}$. The endpoint factors agree. Consequently, writing $W'=W\circ\tau$, $D=\min(W,W')$, we have
 
@@ -70,7 +70,7 @@ $$
 J_h+R_h\ge 2\int D\big[(Y-A)^2+(Y'-A)^2\big]\ge4\alpha_h B_h.
 $$
 
-We obtain the [two inequalities](../../../ym/lean/ym_mass_gap/feedback/overlap.lean) and [squeeze](../../../ym/lean/ym_mass_gap/feedback/saturation.lean)
+We obtain the [two inequalities](../../../ym/lean/MassGap/Feedback/Overlap.lean) and [squeeze](../../../ym/lean/MassGap/Feedback/Saturation.lean)
 
 $$
 \alpha_h B_h - R_h/4\ \le\ J_h/4\ \le\ F_h\ \le\ B_h.
@@ -112,10 +112,10 @@ $$
 \tfrac32-2e^{-u}+\tfrac12e^{-2u}\le u.
 $$
 
-Integrate at $u=hE$ in the tilted probability law. From [edge.lean](../../../ym/lean/ym_mass_gap/feedback/edge.lean), for **every** $h>0$,
+Integrate at $u=hE$ in the tilted probability law. From [edge.lean](../../../ym/lean/MassGap/Feedback/Edge.lean), for **every** $h>0$,
 
 $$
 0\le J_h(f_t)/(4h)\le F_h(f_t)/h\le B_h(f_t)/h\le M(t).
 $$
 
-The upper bound is uniform in the separation. For each fixed $t$, the short-time identity recovers $M(t)$ as the supremum of either of the first two rates. Taking the infimum over $t$ yields the [spectral formula](../../../ym/lean/ym_mass_gap/feedback/formula.lean). No exchange of limits, isolated particle or uniform estimate on second derivatives enters. This also exposes the circular version of the argument. Assuming a positive infimum of those optimized rates already assumes a positive detector edge under these hypotheses. A useful proof must produce a lower bound from a separate feature of the action, such as a [specific collection of local exchanges](blocks.md).
+The upper bound is uniform in the separation. For each fixed $t$, the short-time identity recovers $M(t)$ as the supremum of either of the first two rates. Taking the infimum over $t$ yields the [spectral formula](../../../ym/lean/MassGap/Feedback/Formula.lean). No exchange of limits, isolated particle or uniform estimate on second derivatives enters. This also exposes the circular version of the argument. Assuming a positive infimum of those optimized rates already assumes a positive detector edge under these hypotheses. A useful proof must produce a lower bound from a separate feature of the action, such as a [specific collection of local exchanges](blocks.md).

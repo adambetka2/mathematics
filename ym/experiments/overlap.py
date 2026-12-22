@@ -1,8 +1,3 @@
-"""Loop-angle transfer checks with two freely chosen, non-flat boundaries.
-
-Exact character expansion on an isolated loop and pointwise polynomial tests.
-This does not simulate the other spatial faces of a four-dimensional vacuum.
-"""
 import numpy as np
 from scipy.special import ive
 
@@ -22,8 +17,6 @@ def check(b, length, n):
     price = length/b*(1-x*x)+tail+2*length*x*x/b**2
     bound = np.sqrt(price[:, None]/(price[:, None]+delta))
     assert np.max(normalized-bound) < 1e-11
-    # Positive measures with different angle supports. A linear test with
-    # the first endpoint as its center has bounded Gram on both bins.
     left = w*((theta > .49) & (theta < .61))
     right = w*((theta > 1.24) & (theta < 1.35))
     def ratio(a, c):
@@ -34,14 +27,11 @@ def check(b, length, n):
     far = np.min(center-x[right>0])
     var = length/b*(1-2*center*x+center**2)+tail+2*length*center**2/b**2
     risk = var[left>0].max()
-    # Test 1+t*(center-trace), t chosen to minimize the bound.
     t = (far-width)/(risk-width*(far-width))
     if t <= 0:
         t = 1e6
     cap = np.sqrt((1+t*width)**2+t*t*risk)/(1+t*far)
     assert mixed < cap+1e-10
-    # Check the prediction error under a common amplitude even when
-    # that amplitude strongly favors a pair of separated intervals.
     worst = 0.
     for a in (w, w*np.exp(6*x), w*np.exp(-30*(x*x-.5)**2), left+right):
         pair = k*np.outer(a,a)

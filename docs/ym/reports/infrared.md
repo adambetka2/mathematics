@@ -1,12 +1,12 @@
 # Infrared structure of the pure 3+1-dimensional Yang–Mills vacuum
 
-[Lean entry point](../../../ym/lean/ym_mass_gap/infrared.lean) · [Statement audit](../../../ym/lean/ym_mass_gap/infrared/statement_audit.lean) · [Axiom audit](../../../ym/lean/ym_mass_gap/infrared/audit.lean) · [Vacuum flexibility](../vacuum.md) · [Regulated vacuum](../response/vacuum.md)
+[Lean entry point](../../../ym/lean/MassGap/Infrared.lean) · [Statement audit](../../../ym/lean/MassGap/Infrared/StatementAudit.lean) · [Axiom audit](../../../ym/lean/MassGap/Infrared/Audit.lean) · [Vacuum flexibility](../vacuum.md) · [Regulated vacuum](../response/vacuum.md)
 
 We evaluate two pre-2020 proposals for the temporal-gauge vacuum wavefunctional $\Psi_0[A] = e^{-S[A]}$ of pure $3+1$-dimensional Yang–Mills theory, compare them on a fixed compact regulator and on explicit discriminating probes, and test whether either controls the signed vacuum Hessian term $\mathcal V = -2\kappa^2 \int \operatorname{Hess}\ell(\nabla f, \nabla f)\,d\rho$ required by `YMMassGap.Final.from_flexibility`.
 
 ## Conventions and limit order
 
-- **Positive trace vs. anti-Hermitian matrices** ([`conventions.lean`](../../../ym/lean/ym_mass_gap/infrared/conventions.lean)): With Hermitian generators $t^a = \sigma_a/2$ ($\operatorname{Tr}(t^a t^b) = \frac12\delta^{ab}$) and Cornwall's anti-Hermitian generators $T^a = -it^a = \frac{1}{2i}\sigma_a$ (`arXiv:hep-th/0702054`, eqs. (4)–(5)), $A_i^{\mathrm{aH}} = -i A_i^{\mathrm{H}}$ and $G_{ij}^{\mathrm{aH}} = \partial_i A_j^{\mathrm{aH}} - \partial_j A_i^{\mathrm{aH}} + [A_i^{\mathrm{aH}}, A_j^{\mathrm{aH}}] = -i F_{ij}^{\mathrm{H}}$ where $F_{ij}^{\mathrm{H}} = \partial_i A_j^{\mathrm{H}} - \partial_j A_i^{\mathrm{H}} - i[A_i^{\mathrm{H}}, A_j^{\mathrm{H}}]$. Thus
+- **Positive trace vs. anti-Hermitian matrices** ([`conventions.lean`](../../../ym/lean/MassGap/Infrared/Conventions.lean)): With Hermitian generators $t^a = \sigma_a/2$ ($\operatorname{Tr}(t^a t^b) = \frac12\delta^{ab}$) and Cornwall's anti-Hermitian generators $T^a = -it^a = \frac{1}{2i}\sigma_a$ (`arXiv:hep-th/0702054`, eqs. (4)–(5)), $A_i^{\mathrm{aH}} = -i A_i^{\mathrm{H}}$ and $G_{ij}^{\mathrm{aH}} = \partial_i A_j^{\mathrm{aH}} - \partial_j A_i^{\mathrm{aH}} + [A_i^{\mathrm{aH}}, A_j^{\mathrm{aH}}] = -i F_{ij}^{\mathrm{H}}$ where $F_{ij}^{\mathrm{H}} = \partial_i A_j^{\mathrm{H}} - \partial_j A_i^{\mathrm{H}} - i[A_i^{\mathrm{H}}, A_j^{\mathrm{H}}]$. Thus
   $$-\operatorname{Tr}\big[(G_{ij}^{\mathrm{aH}})^2\big] = +\operatorname{Tr}\big[(F_{ij}^{\mathrm{H}})^2\big] = \frac12\sum_a (F_{ij}^a)^2 \ge 0,$$
   and for any unitary $U \in SU(N)$, $J_i := U^\dagger(\partial_i U + A_i^{\mathrm{aH}} U)$ is gauge-invariant under $U \mapsto VU$, $A_i^{\mathrm{aH}} \mapsto V A_i^{\mathrm{aH}} V^\dagger + V\partial_i V^\dagger$ (`gnls_current_gauge_invariant`), anti-Hermitian, and satisfies $-\operatorname{Tr}(J_i^2) = \sum_{p,q}|J_{i,pq}|^2 \ge 0$ (`gnls_integrand_antiHerm_nonneg`).
 - **Physical length convention and limit order**: Fix physical length unit $L$ (torus $\mathbb T^3_L$ or $\mathbb R^3$), spatial lattice spacing $a > 0$, momentum $k \in \frac{2\pi}{L}\mathbb Z^3 \setminus \{0\}$, and amplitude $\varepsilon > 0$ (or scaling parameter $\lambda > 0$).
@@ -21,7 +21,7 @@ On a finite cubic spatial lattice with compact simple gauge group $G$ (adjoint C
 $$-\kappa(\Delta\ell + |\nabla\ell|^2) + U_B = E_0,\qquad \kappa L(X\ell) = X U_B,\qquad (-\kappa L)(X^2\ell) = -X^2 U_B + 2\kappa|\nabla(X\ell)|^2$$
 for every left-invariant (Killing) derivative $X$, where $L = \Delta + 2\nabla\ell \cdot \nabla$ (`killing_first_response`, `killing_second_response`).
 
-1. **Unconditional charged-sector inversion** ([`regulated_vacuum.lean`](../../../ym/lean/ym_mass_gap/infrared/regulated_vacuum.lean)): Because $\ell$ is gauge-invariant, the single-link response vector $X_e \ell = (X_{e,a}\ell)_{a=1}^{d_G}$ transforms in the **adjoint representation** at the target vertex $v$ of link $e$. By Gauss's law at the 6-valent site (`SelfRotor.gauge`), $-\kappa L$ is unconditionally coercive on that charged sector with gap $\ge \kappa C_A / 6$ (`charged_site_coercivity`), with **zero assumption on the singlet gap**. Consequently:
+1. **Unconditional charged-sector inversion** ([`regulated_vacuum.lean`](../../../ym/lean/MassGap/Infrared/RegulatedVacuum.lean)): Because $\ell$ is gauge-invariant, the single-link response vector $X_e \ell = (X_{e,a}\ell)_{a=1}^{d_G}$ transforms in the **adjoint representation** at the target vertex $v$ of link $e$. By Gauss's law at the 6-valent site (`SelfRotor.gauge`), $-\kappa L$ is unconditionally coercive on that charged sector with gap $\ge \kappa C_A / 6$ (`charged_site_coercivity`), with **zero assumption on the singlet gap**. Consequently:
    $$\|X_e \ell\|_{L^2(\rho)} \le \frac{6}{\kappa C_A}\|X_e U_B\|_{L^2(\rho)},\qquad \|\nabla(X_e\ell)\|_{L^2(\rho)} \le \frac{\sqrt{6}}{\kappa\sqrt{C_A}}\|X_e U_B\|_{L^2(\rho)}$$
    (`charged_response_bounds`), with Duhamel exponential tail $\le e^{-(\kappa/3)R}\|X_e\ell\|$ for $SU(2)$ (`charged_duhamel_tail`).
 2. **Exact link-by-link second-variation virial bound**: Integrating $(-\kappa L)(\Delta_e\ell) = -\Delta_e U_B + 2\kappa\sum_a |\nabla(X_{e,a}\ell)|^2$ against $d\rho$ and splitting $X_\beta X_\alpha\ell$ orthogonally into symmetric Hessian plus commutator (`hessian_commutator_split`) yields, for the 3D cubic $SU(2)$ Wilson potential $U_B = \kappa b\sum_p(1 - P_p)$ at **every** $b \ge 0$ and **every** volume $N$:
@@ -37,7 +37,7 @@ for every left-invariant (Killing) derivative $X$, where $L = \Delta + 2\nabla\e
 - **Precision assumptions separated from the paper**:
   - *Admissible family*: either (i) small-amplitude, low-momentum probes ($\varepsilon \to 0$ before $k \to 0$, after $L \to \infty$), or (ii) gauge-covariantly scaled smooth profiles $A_\lambda(x) = \lambda A(\lambda x)$ as $\lambda \to 0^+$ (where amplitude and momentum vanish together so $F[A_\lambda] = \lambda^2 F[A](\lambda x)$ and higher local gauge-invariant operators scale as $O(\lambda^3)$).
   - *Short-range kernel regularity*: continuity and $C^2$ regularity at $k = 0$ (no $1/|k|^2$ pole) of the 2-, 3-, and 4-point kernels of $W[A]$.
-- **Proved results** ([`greensite.lean`](../../../ym/lean/ym_mass_gap/infrared/greensite.lean)):
+- **Proved results** ([`greensite.lean`](../../../ym/lean/MassGap/Infrared/Greensite.lean)):
   1. *Free Abelian control refuted* (`greensite_refuted_free_abelian`): For free Maxwell ($\omega_{\mathrm{free}}(k) = |k|/g^2$), $\omega_{\mathrm{free}}(k)/k^2 \to +\infty$ and $W_{\mathrm{free}}[A_\lambda] = c_0 \lambda^0$ is incompatible with $\mu\lambda I_B + o(\lambda)$.
   2. *Fixed-amplitude long-wavelength refuted* (`greensite_fixed_amplitude_fails`): On constant noncommuting $SU(2)$ links $U_1(\alpha), U_2(\alpha)$, the exact plaquette weight is $1 - P_{12}(\alpha) = 2\sin^4(\alpha/2) < \alpha^4/8$ for all $\alpha > 0$, failing eq. (1) even at leading strong coupling $O(b)$.
   3. *Conditional continuum derivation via short-range Ward rigidity* (`short_range_transverse_vanishes_at_zero`, `short_range_c2_forces_magnetic_kernel`, `nonabelian_ward_single_mu`): Any gauge-invariant transverse isotropic 2-point kernel continuous at $k = 0$ satisfies $\omega(k) \to 0$ (no $O(|k|^0)$ mass term); $C^2$ regularity at $k = 0$ forces $K_{ij}(k) = \mu(|k|^2\delta_{ij} - k_i k_j) + o(|k|^2)$; and infinitesimal non-Abelian gauge invariance uniquely locks the Abelian quadratic, cubic, and non-Abelian quartic coefficients to ONE universal $\mu$.
@@ -49,7 +49,7 @@ for every left-invariant (Killing) derivative $X$, where $L = \Delta + 2\nabla\e
 ## Proposal 2: Cornwall (2007) §IV.B, eqs. (41)–(43)
 
 - **Physics claim** (`arXiv:hep-th/0702054`, eqs. (41)–(43)): Assuming a dynamically generated gluon mass $M$ entering $\Omega = \sqrt{M^2 - \nabla^2}$, gauge completion and a two-term infrared truncation produce in $2S$ an $O(M)$ gauged nonlinear sigma (GNLS) mass term plus an $O(1/M)$ Yang–Mills magnetic term, with a heuristic replacement $\sqrt{M^2 - \nabla^2} \to \frac{Z}{M}(M^2 - \nabla^2)$ fixing $m_3 = M$.
-- **Proved results** ([`conventions.lean`](../../../ym/lean/ym_mass_gap/infrared/conventions.lean), [`cornwall.lean`](../../../ym/lean/ym_mass_gap/infrared/cornwall.lean)):
+- **Proved results** ([`conventions.lean`](../../../ym/lean/MassGap/Infrared/Conventions.lean), [`cornwall.lean`](../../../ym/lean/MassGap/Infrared/Cornwall.lean)):
   1. *Strict inverse-mass expansion vs. $Z$-replacement*: Translating eqs. (41)–(42) to positive trace, the strict two-term expansion $2S_{\mathrm{strict}} = \frac{2M}{g^2}\mathcal J + \frac{1}{2Mg^2}\mathcal I_B$ forces $m_3 = \sqrt{2}\,M \ne M$ (`cornwall_strict_expansion_mass`) and leaves a positive $k^4/(4M^2)$ Abelian FSE residual (`cornwall_abelian_fse_defects`). The $Z$-replacement $2S_Z = \frac{2ZM}{g^2}\mathcal J + \frac{Z}{Mg^2}\mathcal I_B$ yields eqs. (43)–(44) ($m_3 = M$, `cornwall_Z_matching_eq43`, `cornwall_Z_implies_m3_eq_M`), but **cannot** simultaneously match the $O(k^0)$ and $O(k^2)$ Taylor coefficients of $\sqrt{M^2 + k^2}$ (nor of $M^2 + k^2$ in the FSE) for any $Z \in \mathbb R$ (`cornwall_Z_cannot_match_taylor`).
   2. *Three treatments of the auxiliary unitary field $U$*:
      - **Gauge-fixing $U = I$**: Breaks gauge invariance on pure-gauge configurations $A_i = \partial_i\phi$ (`cornwall_fixed_U_breaks_gauge_invariance`).
@@ -62,7 +62,7 @@ for every left-invariant (Killing) derivative $X$, where $L = \Delta + 2\nabla\e
 
 ## Discriminating experiment
 
-In [`discriminating.lean`](../../../ym/lean/ym_mass_gap/infrared/discriminating.lean):
+In [`discriminating.lean`](../../../ym/lean/MassGap/Infrared/Discriminating.lean):
 
 1. **Equal-normalization transverse probes ($k \to 0$)**: A magnetic form gives $\omega_{\mathrm{Gr}}(k) = \mu |k|^2$ (`transverse_plane_wave_magnetic_sq`) while an unscreened mass term gives $\omega_{\mathrm{Corn}}(k) = M_{\mathrm{eff}} + \mu_C |k|^2$. Any common weight obeys $r_G(k) + r_C(k) \ge M_{\mathrm{eff}} - |\mu - \mu_C| k^2$, ruling out $r_G(k) + r_C(k) \to 0$ (`transverse_k_to_zero_incompatibility`). If $U$ is instead integrated out in the disordered phase, both kernels scale as $|k|^2$, but Cornwall's $O(M)$ term and eq. (43) fail.
 2. **Smooth noncommuting scaling $A_\lambda(x) = \lambda A(\lambda x)$ in 3D**:
@@ -75,7 +75,7 @@ In [`discriminating.lean`](../../../ym/lean/ym_mass_gap/infrared/discriminating.
 
 ## Impact on `V = -2κ² ∫ Hess ℓ(∇f, ∇f) ψ² dx` and `Final.from_flexibility`
 
-In [`hessian_obstruction.lean`](../../../ym/lean/ym_mass_gap/infrared/hessian_obstruction.lean) and [`flexibility_bridge.lean`](../../../ym/lean/ym_mass_gap/infrared/flexibility_bridge.lean):
+In [`hessian_obstruction.lean`](../../../ym/lean/MassGap/Infrared/HessianObstruction.lean) and [`flexibility_bridge.lean`](../../../ym/lean/MassGap/Infrared/Flexibility.lean):
 
 - **Why paper asymptotics lose control of $\mathcal V$**:
   1. *Differentiating an asymptotic*: For every $\varepsilon, M > 0$, a $C^\infty$ ripple with $\|r\|_\infty \le \varepsilon$ and $\|r'\|_\infty \le \varepsilon$ has $-2r''$ exceeding both $+M$ and $-M$ (`asymptotic_loses_hessian_control`). Controlling $\mathcal V$ requires a uniform **$C^2$** remainder bound.
@@ -97,9 +97,9 @@ In [`hessian_obstruction.lean`](../../../ym/lean/ym_mass_gap/infrared/hessian_ob
 
 Base commit verified before writing: `260d7c4f3ed2580ac0a69bee301e6f8541841cdd` (`main`), isolated branch `codex/neon-vacuum`. Pinned toolchain: `leanprover/lean4-nightly:nightly-2026-12-13`.
 
-1. **Toolchain/bootstrap note**: An initial `./bootstrap.sh +ym_mass_gap.final` invocation hit the 10-minute shell wrapper timeout while compiling dependencies and left orphaned `lake`/`lean` processes causing transient `.ilean` permission collisions; after terminating those processes, `lake build +ym_mass_gap.final` completed cleanly (`7840` jobs, exit `0`).
-2. `lake build +ym_mass_gap.infrared` — exit `0`, `7856` jobs, zero errors, zero warnings.
-3. `./checks/run.sh ym_mass_gap.infrared ym/lean/ym_mass_gap/infrared here` — exit `0` (`6m35.2s` wall):
+1. **Toolchain/bootstrap note**: An initial `./bootstrap.sh +MassGap.Final` invocation hit the 10-minute shell wrapper timeout while compiling dependencies and left orphaned `lake`/`lean` processes causing transient `.ilean` permission collisions; after terminating those processes, `lake build +MassGap.Final` completed cleanly (`7840` jobs, exit `0`).
+2. `lake build +MassGap.Infrared` — exit `0`, `7856` jobs, zero errors, zero warnings.
+3. `./checks/run.sh MassGap.Infrared ym/lean/MassGap/Infrared here` — exit `0` (`6m35.2s` wall):
    - `statement_audit.lean` and `audit.lean` compiled cleanly with `--root=ym/lean -DwarningAsError=true`.
    - `Checked 61 theorem roots`; axioms strictly `[propext, Classical.choice, Quot.sound]`.
    - Exported and replayed with `lake check --from-export ... --paranoid`: accepted by **Lean paranoid kernel**, **con-leche** (`50363` declarations `--verified`), **con-ron** (`50363` declarations `--verified`), and **Lean default kernel**.
@@ -107,5 +107,5 @@ Base commit verified before writing: `260d7c4f3ed2580ac0a69bee301e6f8541841cdd` 
    - `Build completed successfully (7840 jobs)`.
    - `Checked 57 theorem roots`; axioms strictly `[propext, Classical.choice, Quot.sound]`.
    - Accepted by **Lean paranoid kernel**, **con-leche** (`53042` declarations `--verified`), **con-ron** (`53042` declarations `--verified`), and **Lean default kernel**.
-5. **Hygiene**: `rg -n "sorry|admit|axiom |native_decide" ym/lean/ym_mass_gap/infrared.lean ym/lean/ym_mass_gap/infrared/` returned zero matches; `git diff --name-only 260d7c4f3ed2580ac0a69bee301e6f8541841cdd` is empty (no existing files modified).
+5. **Hygiene**: `rg -n "sorry|admit|axiom |native_decide" ym/lean/MassGap/Infrared.lean ym/lean/MassGap/Infrared/` returned zero matches; `git diff --name-only 260d7c4f3ed2580ac0a69bee301e6f8541841cdd` is empty (no existing files modified).
 

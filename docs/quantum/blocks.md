@@ -1,12 +1,12 @@
 # Can local corrections certify a time-block estimate?
 
-[Framework](../../quantum/README.md) · [Lean transfer theorem](../../quantum/lean/gromov/quantum/transfer.lean) · [Exact matrix check](../../quantum/experiments/blocks.py) · [Earlier current test](../ym/bending/returns.md#one-averaged-current)
+[Framework](../../quantum/README.md) · [Lean transfer theorem](../../quantum/lean/Gromov/Quantum/Transfer.lean) · [Exact matrix check](../../quantum/experiments/blocks.py) · [Earlier current test](../ym/bending/returns.md#one-averaged-current)
 
 This is a finite-dimensional derivation on paper from the Lean criterion, with a symbolic test. Its purpose is to say exactly which correlations would let us test a proposed local construction. It assumes an existing positive symmetric transfer block $T=T_\tau$, after the OS null quotient, with unit vacuum $\Omega$. Set $D=I-T$, $0<d\le1$ and $0\le\varepsilon<1$.
 
 ## Four matrices from three times
 
-Let $F$ have the centered source vectors as columns, $J$ the allowed trial vectors. Use real Hilbert space notation as in [Transfer](../../quantum/lean/gromov/quantum/transfer.lean). Fix the family of trials by a physical rule, for example gauge-invariant local operators supported in a specified slab. We want one matrix $C$ such that $x=Fa$ has correction $y=JCa$ for **every** coefficient vector $a$.
+Let $F$ have the centered source vectors as columns, $J$ the allowed trial vectors. Use real Hilbert space notation as in [Transfer](../../quantum/lean/Gromov/Quantum/Transfer.lean). Fix the family of trials by a physical rule, for example gauge-invariant local operators supported in a specified slab. We want one matrix $C$ such that $x=Fa$ has correction $y=JCa$ for **every** coefficient vector $a$.
 
 | Input | Correlations needed |
 | --- | --- |

@@ -9,7 +9,7 @@ w_p=\beta(1-\operatorname{Re}U_p)=\tfrac12\beta |U_p-1|^2,\qquad
 d\nu_\beta=Z_\beta^{-1}\exp\left(-\sum_p w_p\right)d\sigma.
 $$
 
-This is [the repository's Wilson law](../../../ym/lean/ym_mass_gap/lattice/wilson4_d.lean#L518) with the constant term subtracted from the exponent. The comparison below uses the finite integral directly. We never assume a spectral gap or decay of correlations.
+This is [the repository's Wilson law](../../../ym/lean/MassGap/Lattice/Wilson4D.lean) with the constant term subtracted from the exponent. The comparison below uses the finite integral directly. We never assume a spectral gap or decay of correlations.
 
 Let $d$ denote the real edge-to-face coboundary, with a copy for each of the three colors. Write $P$ for orthogonal projection onto $\operatorname{ran}d$ on the torus. The Gaussian comparison field $G$ is standard on that subspace, with ambient covariance $P$.
 

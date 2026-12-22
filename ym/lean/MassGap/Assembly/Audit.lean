@@ -1,0 +1,71 @@
+import MassGap.Assembly
+
+#print axioms YMMassGap.Vacuum.Assembly.Prediction.gap_lower
+#print axioms YMMassGap.Vacuum.Assembly.Prediction.gap_upper_linear
+#print axioms YMMassGap.Vacuum.Assembly.prediction_time_quadratic_bound
+#print axioms YMMassGap.Vacuum.Assembly.PredictionTest.quadratic_bound
+#print axioms YMMassGap.Vacuum.Assembly.PredictionTest.edge_lt_of_pos
+#print axioms YMMassGap.Vacuum.Assembly.PredictionTest.no_unbounded_probes
+#print axioms YMMassGap.Vacuum.Assembly.PredictionTest.not_of_divergent
+#print axioms YMMassGap.Vacuum.Assembly.PredictionTest.of_survives_of_linear_zero
+#print axioms YMMassGap.Vacuum.Assembly.PredictionTest.not_of_adversarial_linear_divergent
+
+#print axioms YMMassGap.Vacuum.Assembly.adjoint_commutator_norm_sq_quarter
+#print axioms YMMassGap.Vacuum.Assembly.su2_commutator_norm_sq_quarter
+#print axioms YMMassGap.Vacuum.Assembly.su3_commutator_norm_sq_quarter
+#print axioms YMMassGap.Vacuum.Assembly.three_layer_step
+#print axioms YMMassGap.Vacuum.Assembly.three_layer_step_seven
+#print axioms YMMassGap.Vacuum.Assembly.three_layer_step_six
+#print axioms YMMassGap.Vacuum.Assembly.Geometry.discarded_lower_of_outer
+#print axioms YMMassGap.Vacuum.Assembly.Geometry.obstructed_of_tighter_outer
+#print axioms YMMassGap.Vacuum.Assembly.Family.gauss_obstructed
+#print axioms YMMassGap.Vacuum.Assembly.SplitG.compensation
+#print axioms YMMassGap.Vacuum.Assembly.SplitG.bakry_emery_obstructed
+#print axioms YMMassGap.Vacuum.Assembly.SplitG.bakry_emery_negative_seven
+#print axioms YMMassGap.Vacuum.Assembly.shiftSplit_survives_iff
+#print axioms YMMassGap.Vacuum.Assembly.orbit_vacuum_negative
+#print axioms YMMassGap.Vacuum.Assembly.submersion_uv_coeff_zero_iff
+
+#print axioms YMMassGap.SelfRotor.Assembly.matches_iff_tendsto
+#print axioms YMMassGap.SelfRotor.Assembly.seen_iff_tendsto
+#print axioms YMMassGap.SelfRotor.Assembly.odd_test_iff_opNorm
+#print axioms YMMassGap.SelfRotor.Assembly.drops_exact_iff_sparse
+#print axioms YMMassGap.SelfRotor.Assembly.drops_of_sparse_lt
+#print axioms YMMassGap.SelfRotor.Assembly.adjoint_energy
+#print axioms YMMassGap.SelfRotor.Assembly.adjoint_pair_error
+#print axioms YMMassGap.SelfRotor.Assembly.exists_baire_locallyTotal
+#print axioms YMMassGap.SelfRotor.Assembly.gap0Sector_not_hasGap
+#print axioms YMMassGap.SelfRotor.Assembly.gap0Sector_dense_meagre_sparse
+#print axioms YMMassGap.SelfRotor.Assembly.gap0Sector_not_locallyTotal_counterexample
+#print axioms YMMassGap.SelfRotor.Assembly.gap0Sector_dense_span_periods_counterexample
+#print axioms YMMassGap.SelfRotor.Assembly.cutoffMean_diagonal_counterexample
+#print axioms YMMassGap.SelfRotor.Assembly.trivial_calibrated_zero
+
+#print axioms YMMassGap.ContinuumTarget.Assembly.finiteDimensional_invSubmodule
+#print axioms YMMassGap.ContinuumTarget.Assembly.exists_finite_label_span
+#print axioms YMMassGap.ContinuumTarget.Assembly.Stress.trace_eq_zero_of_traceless
+#print axioms YMMassGap.ContinuumTarget.Assembly.Stress.traceless_impossible
+#print axioms YMMassGap.ContinuumTarget.Assembly.belinfantePlusTrace_dim
+#print axioms YMMassGap.ContinuumTarget.Assembly.belinfantePlusTrace_symm
+#print axioms YMMassGap.ContinuumTarget.Assembly.belinfantePlusTrace_tensor
+#print axioms YMMassGap.ContinuumTarget.Assembly.belinfantePlusTrace_trace
+#print axioms YMMassGap.ContinuumTarget.Assembly.Fields.law_boost
+#print axioms YMMassGap.ContinuumTarget.Assembly.Fields.unbounded_edge
+#print axioms YMMassGap.ContinuumTarget.Assembly.crossing_shift_obstruction
+#print axioms YMMassGap.ContinuumTarget.Assembly.crossing_log_obstruction
+#print axioms YMMassGap.ContinuumTarget.Assembly.crossing_slope_le
+#print axioms YMMassGap.ContinuumTarget.Assembly.crossing_twoloop_obstruction
+#print axioms YMMassGap.ContinuumTarget.Assembly.no_control_of_finite_crossing
+#print axioms YMMassGap.ContinuumTarget.Assembly.su2_nonabelian
+#print axioms YMMassGap.ContinuumTarget.Assembly.su2_simple
+#print axioms YMMassGap.ContinuumTarget.Assembly.su2Gauge
+#print axioms YMMassGap.ContinuumTarget.Assembly.nonempty_gauge
+#print axioms YMMassGap.ContinuumTarget.Assembly.su3_nonabelian
+#print axioms YMMassGap.ContinuumTarget.Assembly.su3_simple
+
+#print axioms YMMassGap.Assembly.fields_has_excited
+#print axioms YMMassGap.Assembly.fields_predictionTest_obstructed_of_univ
+#print axioms YMMassGap.Assembly.theory_predictionTest_obstructed_of_univ
+#print axioms YMMassGap.Assembly.theory_predictionTest_obstructed_of_divergent
+#print axioms YMMassGap.Assembly.theory_gaussTest_obstructed
+#print axioms YMMassGap.Assembly.problem_of_vacuum_discharged_nonempty

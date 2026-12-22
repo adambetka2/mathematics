@@ -6,27 +6,27 @@ work=$(mktemp -d "$PWD/.scratch/gtg-direct-check.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 export LEAN_NUM_THREADS=2 LEAN_PATH="$work:$(lake env printenv LEAN_PATH)"
 lean_cmd=$(lake env which lean)
-root=ym_mass_gap/quantum_rigidity
-core="gtg_wilson_interaction gtg_signed_response gtg_projected_scale gtg_stress_packing gtg_temporal_plaquettes gtg_curl_competition"
+root=MassGap/QuantumRigidity
+core="GTGWilsonInteraction GTGSignedResponse GTGProjectedScale GTGStressPacking GTGTemporalPlaquettes GTGCurlCompetition"
 case ${1-all} in
   core) modules="$core" ;;
-  heat) modules=gtg_heat_kernel ;;
-  budget) modules=gtg_crossing_budget ;;
-  action) modules="gtg_mixed_action gtg_marked_slab gtg_weighted_price" ;;
-  all) modules="$core gtg_heat_kernel gtg_crossing_budget gtg_mixed_action gtg_marked_slab gtg_weighted_price" ;;
+  heat) modules=GTGHeatKernel ;;
+  budget) modules=GTGCrossingBudget ;;
+  action) modules="GTGMixedAction GTGMarkedSlab GTGWeightedPrice" ;;
+  all) modules="$core GTGHeatKernel GTGCrossingBudget GTGMixedAction GTGMarkedSlab GTGWeightedPrice" ;;
   *) echo "Use sh checks/gtg_direct.sh [core|heat|budget|action|all]" >&2; exit 2 ;;
 esac
 case ${1-all} in
   all|action)
-    lake build +ym_mass_gap.quantum_rigidity.gtg_marked_slab \
-      +ym_mass_gap.quantum_rigidity.master_loop_polchinski_push \
-      +ym_mass_gap.volume_gap.rect_wilson > "$work/build.log" 2>&1 || { tail -60 "$work/build.log"; exit 1; } ;;
+    lake build +MassGap.QuantumRigidity.GTGMarkedSlab \
+      +MassGap.QuantumRigidity.LoopPolchinski \
+      +MassGap.VolumeGap.RectWilson > "$work/build.log" 2>&1 || { tail -60 "$work/build.log"; exit 1; } ;;
 esac
 for file in $modules; do
   echo "Checking $file"
   "$lean_cmd" --root="ym/lean/$root" -DwarningAsError=true -o "$work/$file.olean" "ym/lean/$root/$file.lean"
   case "${1-all}/$file" in
-    all/gtg_wilson_interaction|*/gtg_mixed_action|*/gtg_marked_slab) ;;
+    all/GTGWilsonInteraction|*/GTGMixedAction|*/GTGMarkedSlab) ;;
     *) echo "import $file" >> "$work/DirectChecks.lean" ;;
   esac
   uv run python checks/audit.py roots "ym/lean/$root/$file.lean" >> "$work/roots"

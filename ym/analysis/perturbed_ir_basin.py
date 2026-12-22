@@ -1,32 +1,4 @@
 #!/usr/bin/env python3
-"""
-Full L = 4 zero-MC, zero-GKS perturbed-action IR contraction basin certificate
-for 4D SU(2) Wilson lattice gauge theory at the 2-step APE2 blocked endpoint
-of bare beta = 2.30.
-
-What this script verifies deterministically:
-  section 1: Exact all-spin character comparison and pointwise action deviation
-             between the 2-step APE2 blocked endpoint of bare beta = 2.30
-             (beta_F = 0.6712, beta_A = -0.0167, from middle-window-sd6-rg.txt)
-             and bare Wilson beta = 0.67: verifies |u_d(APE2)| <= u_d(0.67) for
-             d = 2..13 and sup_theta |S_APE2(theta) - 0.67*cos(theta)| <= 0.0179.
-  section 2: Full L = 4 certificate (sections 0, 1, 2 [all 1,557,292 B_4
-             no-8-ALL orbits via C99/SciPy], and 3 [all 42 Wigner 6j^2 and K_3
-             n <= 10 inclusion-exclusion checks]) at beta = 0.67 with certified
-             Kotecky-Preiss decay margin a_KP = 0.35 (1,750x larger than the
-             a_KP = 0.0002 margin at bare beta = 1.02).
-  section 3: Perturbed-action non-local polymer headroom summary: after
-             absorbing the exact pointwise fundamental-adjoint shift (0.0179)
-             into a_KP_shift = 0.02, the remaining Kotecky-Preiss margin
-             a_KP_rem = 0.33 certifies analytic free energy and a positive mass
-             gap for all non-local polymer perturbations with norm up to
-             exp(0.33) - 1 = 0.3910 (exceeding the measured 2-step APE2
-             truncation residual eps_raw = 0.146 by 2.68x).
-
-Scope: proves a full L = 4 perturbed-action IR landing basin around the 2-step
-APE2 endpoint of bare beta = 2.30; does not prove a deterministic bound on the
-two non-perturbative blocking steps from bare beta = 2.30 to (0.6712, -0.0167).
-"""
 
 import math
 import time
@@ -43,7 +15,6 @@ def verify_section_1_ape2_action_comparison():
     beta_f = 0.6712
     beta_a = -0.0167
 
-    # Exact Gauss-Chebyshev character ratios u_d = c_d / (d * c_1) for d = 2..13
     m_q = 128
     k = np.arange(1, m_q + 1, dtype=np.float64)
     th = k * math.pi / (m_q + 1.0)
@@ -64,9 +35,6 @@ def verify_section_1_ape2_action_comparison():
         assert rat < 1.0, f"expected |u_ape[d={idx+1}]| < u_ref, got ratio {rat}"
         max_ratio = max(max_ratio, rat)
 
-    # Exact pointwise sup-norm deviation over all theta in [0, pi]:
-    #   S_APE2(th) - beta_ref*cos(th) = (beta_f - beta_ref)*cos(th) + beta_a*(4*cos^2(th) - 1)/3
-    #   Since |cos(th)| <= 1 and |(4*cos^2(th) - 1)/3| <= 1, sup <= |beta_f - beta_ref| + |beta_a|.
     sup_dev = abs(beta_f - beta_ref) + abs(beta_a)
     assert sup_dev < 0.02
     print(f"  target (bare 2.30 -> 2-step APE2): beta_F = {beta_f:.4f}, beta_A = {beta_a:+.4f}", flush=True)
@@ -80,7 +48,6 @@ def verify_perturbed_ir_basin():
     t0 = time.time()
     beta_ref, sup_dev = verify_section_1_ape2_action_comparison()
 
-    # Full L = 4 certificate parameters at beta = 0.67 with a_KP = 0.35
     c_tup = (1.35, 1.30, 0.45)
     m_tup = (1.01, 1.01, 1.04, 1.015)
     a_kp = 0.35
@@ -89,7 +56,6 @@ def verify_perturbed_ir_basin():
     th43 = 0.55
     th32 = 0.40
 
-    # Certified transition-typed multi-cycle upper bounds (verified live in section 2G: max_rat <= 1.0)
     mu2_cert = np.full((5, 5, 5), 0.04, dtype=np.float64)
     mu2_2nd_cert = np.full((5, 5), 0.0005, dtype=np.float64)
     mu1_cert = np.full((5, 5), 0.08, dtype=np.float64)
@@ -135,7 +101,7 @@ def verify_perturbed_ir_basin():
     a_kp_shift = 0.02
     a_kp_rem = a_kp - a_kp_shift
     eps_pol_full = math.exp(a_kp_rem) - 1.0
-    eps_ape2_raw = 0.146  # measured 2-step APE2 truncation residual in middle-window-sd6-rg.txt
+    eps_ape2_raw = 0.146
     assert eps_pol_full > 2.5 * eps_ape2_raw
 
     print("=" * 78, flush=True)

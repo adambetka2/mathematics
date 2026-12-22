@@ -1,0 +1,21 @@
+import HigherOrderPDE.HigherIsometric.AllDimensions
+
+set_option autoImplicit false
+
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.allPointsOpen_two_nine
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.allPointsOpen_above
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.hasRegularCover_two_nine
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.hasRegularCover_above
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.idealAvoids_two_nine
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.idealAvoids_above
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.psi2_exclusion
+#check @HigherOrderPDE.HigherIsometric.AllDimensions.psi2_descent_impossible
+
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.allPointsOpen_two_nine
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.allPointsOpen_above
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.hasRegularCover_two_nine
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.hasRegularCover_above
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.idealAvoids_two_nine
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.idealAvoids_above
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.psi2_exclusion
+#print axioms HigherOrderPDE.HigherIsometric.AllDimensions.psi2_descent_impossible

@@ -1,5 +1,3 @@
-"""Finite checks for StarResponse.md, using deterministic NumPy calculations."""
-
 from itertools import combinations, permutations, product
 from math import factorial
 
@@ -31,8 +29,6 @@ def check_stars(sides):
 
 
 def check_components():
-    # A conditional product law with one circle per star. Use weighted
-    # averaging for the product projections and trigonometric differentiation.
     n, m = 4, 9
     rng = np.random.default_rng(216)
     grid = 2*np.pi*np.arange(m)/m
@@ -84,8 +80,6 @@ def check_components():
 
 
 def check_exterior():
-    # Given the common sign z, the y_i are independent with E[y_i|z]=z*b.
-    # B_i=y_i, f=mean(y). The exterior covariance is b^2 times all ones.
     b = 0.7
     for n in [2, 6, 12]:
         y = np.array(list(product([-1., 1.], repeat=n)))

@@ -6,9 +6,6 @@
 
 namespace ymcore {
 
-/* ============================================================================
- * Fast Deterministic PRNG (xoshiro256++ + splitmix64 + Box-Muller)
- * ============================================================================ */
 struct Rng {
     uint64_t s[4];
     int has_spare = 0;
@@ -68,11 +65,6 @@ struct Rng {
     }
 };
 
-/* ============================================================================
- * Unit Quaternion Algebra for SU(2) = S^3 (Zero-Overhead, Zero-Trig Transport)
- * Convention: U = a * I + i * (b * sigma_1 + c * sigma_2 + d * sigma_3)
- *             Tr(U) / 2 = a,   Wilson plaquette action S_W = -beta * sum_p a(U_p)
- * ============================================================================ */
 struct alignas(32) Quat {
     double a, b, c, d;
 };
@@ -128,7 +120,6 @@ static inline void qlog_im(Quat q, double &ox, double &oy, double &oz) {
     oz = fac * q.d;
 }
 
-/* Ad(q)(v) = q * (0, v) * q^* */
 static inline void qad_vec(Quat q, double vx, double vy, double vz,
                            double &ox, double &oy, double &oz) {
     double tx = 2.0 * (q.c * vz - q.d * vy);
@@ -139,7 +130,6 @@ static inline void qad_vec(Quat q, double vx, double vy, double vz,
     oz = vz + q.a * tz + (q.b * ty - q.c * tx);
 }
 
-/* Ad(q^*)(v) = q^* * (0, v) * q */
 static inline void qad_conj_vec(Quat q, double vx, double vy, double vz,
                                 double &ox, double &oy, double &oz) {
     double ux = -q.b, uy = -q.c, uz = -q.d;
@@ -151,13 +141,6 @@ static inline void qad_conj_vec(Quat q, double vx, double vy, double vz,
     oz = vz + q.a * tz + (ux * ty - uy * tx);
 }
 
-/*
- * ZERO-TRIG, ZERO-SQRT Exact Levi-Civita Parallel Transport P_{U -> V}(w) on S^3!
- * Given rel = U^* V = (a, u) with cos(r) = a, sin(r) = |u|, n = u / |u|:
- *   P_{U->V}(w) = cos(r)*w + (1 - cos(r))*(n.w)*n - sin(r)*(n x w)
- *               = a*w + ((1 - a) / |u|^2)*(u.w)*u - (u x w)
- * Exact to machine precision with ZERO trig and ZERO sqrt!
- */
 static inline void lc_parallel_transport_zero_trig(Quat rel,
                                                    double wx, double wy, double wz,
                                                    double &ox, double &oy, double &oz) {
@@ -179,10 +162,8 @@ static inline void lc_parallel_transport_zero_trig(Quat rel,
     oz = ca * wz + c_par * uw * rel.d - cz;
 }
 
-/* Kennedy-Pendleton exact SU(2) heatbath sampling of dU ~ exp(kappa * a(U)) */
 static inline Quat su2_kp_sample(double kappa, Rng &rng) {
     if (kappa < 1e-12) {
-        // Uniform on S^3 via 4 standard normals
         Quat q{rng.normal(), rng.normal(), rng.normal(), rng.normal()};
         return qnorm(q);
     }
@@ -207,4 +188,4 @@ static inline Quat su2_kp_sample(double kappa, Rng &rng) {
     return {a0, s * rxy * std::cos(phi), s * rxy * std::sin(phi), s * z};
 }
 
-} // namespace ymcore
+}

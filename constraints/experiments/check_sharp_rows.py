@@ -1,11 +1,3 @@
-"""Compare SymPy's actual polynomial rows with the two Lean definitions.
-
-Run from the math root after lake build gromov.physics.einstein.sharp_cost.
-SymPy supplies explicit polynomials to a temporary file. Lean checks the
-transcription identically for all real t and states, independently of any
-numeric evaluation. The geometric derivation in SymPy is outside the kernel.
-"""
-
 from pathlib import Path
 import subprocess
 import tempfile
@@ -37,7 +29,7 @@ def check():
         "augmented": [1, 2, 3, 9, 11, 19, 32, 33, 39, 41],
     }
     text = [
-        "import gromov.physics.einstein.sharp_cost.pencil",
+        "import Gromov.Physics.Einstein.SharpCost.Pencil",
         "open Gromov.Physics.Einstein.SharpCost",
         "set_option autoImplicit false",
     ]

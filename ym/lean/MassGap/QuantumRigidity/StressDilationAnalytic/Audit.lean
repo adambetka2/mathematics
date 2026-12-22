@@ -1,0 +1,19 @@
+import MassGap.QuantumRigidity.StressDilationAnalytic
+
+#print axioms YMMassGap.DilationAnalytic.gamma_inv_moment
+#print axioms YMMassGap.DilationAnalytic.gamma_inv_cube_moment
+#print axioms YMMassGap.DilationAnalytic.one_add_cube_ge_four_mul
+#print axioms YMMassGap.DilationAnalytic.rho_le_one_tenth
+#print axioms YMMassGap.DilationAnalytic.massless_normalization
+#print axioms YMMassGap.DilationAnalytic.cauchy_schlomilch_gaussian
+#print axioms YMMassGap.DilationAnalytic.laplace_gaussian_rep
+#print axioms YMMassGap.DilationAnalytic.gamma_half_laplace
+#print axioms YMMassGap.DilationAnalytic.beta_gamma_marginal
+#print axioms YMMassGap.DilationAnalytic.beta_gamma_collapse
+#print axioms YMMassGap.DilationAnalytic.pointwise_shell_derivatives
+#print axioms YMMassGap.DilationAnalytic.effective_cost_deriv
+#print axioms YMMassGap.DilationAnalytic.tilted_mass_tendsto
+#print axioms YMMassGap.DilationAnalytic.effective_cost_tendsto
+#print axioms YMMassGap.DilationAnalytic.integrated_redistribution_sandwich
+#print axioms YMMassGap.DilationAnalytic.power_density_scaling
+#print axioms YMMassGap.DilationAnalytic.power_density_variance

@@ -1,4 +1,3 @@
-"""Finite bridge identities and tail tests for stress-shortening.md."""
 from itertools import combinations
 from math import ceil, comb
 import numpy as np
@@ -14,7 +13,6 @@ def audit(P, T, s, r, mark):
     B=A@power(P,r)
     N=norm(B)**2/Z
     moved=B@power(P,s)
-    # Joint weight at the near, original far and extended far pins
     weights=power(P,T)[:,:,None]*power(P,s)[None,:,:]*short[:,None,:]/Z
     F=B/power(P,T)
     G=moved/kernel
@@ -53,7 +51,6 @@ if __name__=='__main__':
     results=[]
     for n in (4,10,24):
         for rate in (.2,.01,.0001,1e-6):
-            # Path Laplacian with a tiny positive complete-graph component.
             grad=np.diff(np.eye(n),axis=0)
             P=np.eye(n)-rate*grad.T@grad
             P=(1-1e-19)*P+1e-19/n

@@ -1,10 +1,4 @@
 #!/usr/bin/env -S uv run python
-"""Verify the composition of the two independent Lean projects.
-
-Pass the directory containing QuantitativeRFLean and YMSpin.
-The external trees stay read-only. Source names such as Local.lean
-occur in both projects, so each group gets its own Lean search path.
-"""
 from pathlib import Path
 import argparse
 import hashlib
@@ -16,7 +10,7 @@ import tempfile
 
 here = Path(__file__).resolve().parent
 repo = here.parents[3]
-adapters = repo / "ym/lean/joint"
+adapters = repo / "ym/lean/Joint"
 pins = repo / "ym/pins/bending/joint/pins.json"
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -42,7 +36,7 @@ def verify(project, data, tmp, outputs, lean, base, replay):
             raise RuntimeError(f"Pin differs for {src}")
         (dest / src.name).write_bytes(buf)
     for name in data["adapters"]:
-        buf = (adapters / (re.sub(r"(?<!^)([A-Z])", r"_\1", name).lower()+".lean")).read_bytes()
+        buf = (adapters / (name+".lean")).read_bytes()
         (dest / (name+".lean")).write_bytes(buf)
 
     def build(name):
@@ -83,7 +77,7 @@ def main():
     parser.add_argument("--replay", action="store_true", help="replay both joint exports")
     opts = parser.parse_args()
     groups = json.loads(pins.read_text())
-    sp.run(["lake", "build", "+ym_mass_gap.bending"], cwd=repo, check=True)
+    sp.run(["lake", "build", "+MassGap.Bending"], cwd=repo, check=True)
     lean = Path(sp.check_output(["lean", "--print-prefix"], cwd=repo, text=True).strip())/"bin"
     base = sp.check_output(["lake", "env", "printenv", "LEAN_PATH"], cwd=repo, text=True).strip()
     with tempfile.TemporaryDirectory(prefix="ym-joint-") as work:

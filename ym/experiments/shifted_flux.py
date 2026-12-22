@@ -1,10 +1,3 @@
-"""Cross-check the magnetic coefficient in shift-block-flux.md.
-
-Exact doubled oriented-area moments for square-lattice closed walks
-versus the resolvent calculation on one fixed spectator fiber. Also
-check the small-mass limits of the scalar part and of the constant
-spin term. This is not a test of the nonlinear RG induction.
-"""
 from collections import defaultdict
 from itertools import pairwise
 from math import pi
@@ -14,7 +7,6 @@ from numpy.polynomial.legendre import leggauss
 
 
 def area_moments(nmax):
-    # The outgoing step changes twice the enclosed area by x dy-y dx.
     state = {(0, 0): (1, 0, 0)}
     values = []
     for n in range(1, nmax+1):
@@ -35,7 +27,6 @@ def area_moments(nmax):
 
 
 def integrals(mass2, order=32):
-    # Tensor Gauss rule with geometric refinement at the only pole.
     x, w = leggauss(order)
     ends = [pi]
     while ends[-1] > mass2**.5:

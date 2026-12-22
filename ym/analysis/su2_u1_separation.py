@@ -1,36 +1,4 @@
 #!/usr/bin/env python3
-"""
-Deterministic L = 4 block-decimation separation certificate for 4D Wilson SU(2)
-versus 4D Wilson U(1) at beta = 1.02 (above beta_c^{U(1)} ~ 1.011133).
-
-Action normalization:
-  S = beta * sum_p (1/2) Tr(U_p)   for SU(2)
-  S = beta * sum_p cos(theta_p)    for U(1)
-
-What this script verifies from scratch (no Monte Carlo, no GKS inequality,
-no external data files):
-  section 0: exhaustive Q_3-free MAX_ETA(1..10) on G_jump([0,3]^4),
-             1296-point S^3 SVD of vertex operator norms, 5x5 pairwise S^3
-             peeling inequalities, and Bollobas-Leader [0,3]^3 edge-isoperimetric DP.
-  section 1: DSATUR 4-coloring, K = 7 Tabucol strict peeling, 100,001-point LP
-             deficit bounds for per-(s, link-type) Holder decoupling I*(e), and
-             staple-norm monotonicity checks for m = 4 square and m = 6,8 U-chains.
-  section 2: B_4-factorized no-6-ALL (25,642 orbits) and no-8-ALL (1,557,292 orbits,
-             12,017,969 edges) with 192-column parity-locked propagation, interval-bounded
-             L = 1 / L >= 2 split (V_hi / U_lo), all-spin (2 <= d < inf) bounds via
-             even-spin delta_even and closed-form 2-channel Perron factors, global
-             Collatz-Wielandt spectral tails, and multi-cycle fixed-point check.
-  section 3: deterministic Racah-Wigner 6j^2 and Gauss-Chebyshev K_3 n <= 10
-             inclusion-exclusion solver (42 checks < 1.0, M_req <= M_used, a_KP > 0)
-             with uniform typed credits (c2_ns == c2).
-  section 4: (4A) 16^3 DFT continuous-credit divergence for 4D Wilson U(1) at
-             beta in [0.85, 1.02] for all (c4, c3, c2) in (0, inf)^3;
-             (4B) Haar-matched Abelianized SU(2) control ablation (6j^2 -> 1, 1/d -> 1).
-
-Scope: fixed-coupling finite-L cluster contraction at beta = 1.02 proving exponential
-decay, free-energy analyticity, and positive lattice mass gap m(1.02) > 0 for 4D
-Wilson SU(2); this does not address the continuum limit beta -> inf.
-"""
 
 import ctypes
 import itertools
@@ -50,14 +18,12 @@ from scipy.special import iv
 T0_START = time.time()
 
 
-# section 0: combinatorial, S^3 SVD, and isoperimetric lemmas
 def verify_section_0():
     print("=" * 78, flush=True)
     print("section 0: Q_3-free MAX_ETA, 1296-pt S^3 SVD, and Bollobas-Leader DP", flush=True)
     print("=" * 78, flush=True)
     t0 = time.time()
 
-    # 0A: exhaustive Q_3-free MAX_ETA(1..10) on G_jump([0,3]^4)
     L = 4
     V_jump = []
     V_jump_id = {}
@@ -144,7 +110,6 @@ def verify_section_0():
     assert max_eta == [0, 0, 0, 1, 1, 2, 3, 3, 4, 5], f"Unexpected MAX_ETA={max_eta}"
     print(f"  [0A] Q_3-free G_jump([0,3]^4) (|V|={nJ}, Q_3=0) MAX_ETA(1..10)={max_eta} verified ({time.time()-t0:.2f}s)", flush=True)
 
-    # --- 0B: Exact 1296-pt S^3 SVD for Ear-Op Norms + 5x5 Pairwise S^3 Peeling ---
     t1 = time.time()
     N1 = 120
     th1 = np.arange(1, N1 + 1) * math.pi / (N1 + 1)
@@ -231,7 +196,6 @@ def verify_section_0():
     e33 = float(np.max(np.linalg.eigvalsh((B3.T * W[None, :]) @ K3 @ (np.conj(B3) * W[:, None]))))
     assert abs(e15 - 80.0) < 1e-10 and abs(e24 - 128.0) < 1e-10 and abs(e33 - 64.0) < 1e-10
 
-    # Verify all 5x5 pairwise S^3 peeling inequalities for 4-state Frobenius P1_4s, P2_4s:
     def cS3(s):
         return 1.0 / ((2.0 ** s) * math.factorial(s + 1))
 
@@ -267,7 +231,6 @@ def verify_section_0():
         flush=True,
     )
 
-    # --- 0C: Exact Bollobas-Leader Edge-Isoperimetric DP on [0,3]^3 ---
     t2 = time.time()
     shapes = [
         (r0, r1, r2, r3)
@@ -303,7 +266,6 @@ def verify_section_0():
     return max_eta, om1_ex, om2_ex_ratio, cm_BL
 
 
-# section 1: K=7 Holder decoupling I*(e) without GKS
 def compute_zero_gks_Istar_K7(beta, K=7):
     print("=" * 78, flush=True)
     print(f"section 1: Holder decoupling I*(e) at K={K}, beta={beta} (no GKS)", flush=True)
@@ -441,7 +403,6 @@ def compute_zero_gks_Istar_K7(beta, K=7):
         specs_lt[lt_i].add(sp_t)
         specs_s[s_pl].add(sp_t)
 
-    # deterministic Tabucol K=7 strict peeling verification on all 4 colors
     def tabucol(nodes, adj_dict, K_tgt, seed):
         rng = random.Random(seed)
         n = len(nodes)
@@ -506,7 +467,6 @@ def compute_zero_gks_Istar_K7(beta, K=7):
                     assert not (Istar[scn[j]] & st_set[scn[i]])
         iters.append(nit)
 
-    # Exact 2D quadrature for ||f_k||_{L^{2m/k}(SU(2))} over ALL (r_u, r_o, alpha):
     nu, npsi = 48, 64
     ug, wg = np.polynomial.legendre.leggauss(nu)
     wg = 0.5 * wg
@@ -652,7 +612,6 @@ def compute_zero_gks_Istar_K7(beta, K=7):
         lam1_lt[lt] = w1 ** 0.5
         lam32_lt[lt] = w32 ** 0.5
 
-    # m=4 square and m=6,8 U-chain tables with staple-norm monotonicity checks
     def sq4_r(r_list):
         ks = np.arange(1, 20)
         a_prod = np.ones(len(ks))
@@ -718,13 +677,12 @@ def compute_zero_gks_Istar_K7(beta, K=7):
             for s3 in range(s2, 6):
                 for s4 in range(s3, 6):
                     vmax = sq4_r((s1 - 1, s2 - 1, s3 - 1, s4 - 1))
-                    # Verify monotonicity over smaller staple norms:
                     for r1 in (0, 0.5 * (s1 - 1), s1 - 1):
                         for r2 in (0, 0.5 * (s2 - 1), s2 - 1):
                             for r3 in (0, 0.5 * (s3 - 1), s3 - 1):
                                 for r4 in (0, 0.5 * (s4 - 1), s4 - 1):
                                     assert sq4_r((r1, r2, r3, r4)) <= vmax + 1e-9
-                    sq4_c[(s1, s2, s3, s4)] = vmax * 1.0005  # angle-grid safety margin
+                    sq4_c[(s1, s2, s3, s4)] = vmax * 1.0005
     u3_c = {}
     for s1 in (3, 4, 5):
         for s2 in range(s1, 6):
@@ -744,7 +702,6 @@ def compute_zero_gks_Istar_K7(beta, K=7):
     return lam12_lt, lam1_lt, lam32_lt, sq4_c, u3_c, adj_q, link_id
 
 
-# section 2: B_4-factorized 192-column no-8-ALL propagation and all-spin bounds
 C_SPMM_SRC = r"""
 #include <pthread.h>
 #include <stdint.h>
@@ -948,7 +905,6 @@ def _bessel_upper(d, x):
 
 
 def _cw_tail_small(mat, E0, sids_A, in_bB, states_50, M_map, ea, u_j, lam_d, f_ch_fn, m_max):
-    # Compute exact finite sum up to m_max plus Collatz-Wielandt geometric upper bound for all m > m_max.
     n = mat.shape[0]
     u = np.ones(n, dtype=np.float64)
     for _ in range(40):
@@ -980,7 +936,6 @@ def _cw_tail_small(mat, E0, sids_A, in_bB, states_50, M_map, ea, u_j, lam_d, f_c
                     _, _, _, sj, ltj, _ = states_50[j]
                     cl += cur[j, col] * (M_map[ltj] * ea * u_j * (lam_d[sj] ** 0.5)) * f_ch_fn(m + 1)
 
-    # Rigorous Collatz-Wielandt tail for all even m >= m_max + 2 (and odd m >= m_max + 1 for cl):
     alpha_c = np.max(cur / u[:, None], axis=0)
     geom_sp = (rt_m ** 2) / (1.0 - rt_m ** 2)
     sp_tail = 0.5 * sum(alpha_c[col] * u[sids_A[col]] for col in range(degA)) * f_ch_fn(m_max) * geom_sp
@@ -1087,7 +1042,6 @@ def run_section_2_exact192(
             adj_top[ei].append((ej, swf))
             rev_adj[ej].append((ei, swf))
 
-    # 2A: build B_4 group (384 elements), no-6-ALL (25,642 orbits), and no-8-ALL (1,557,292 orbits)
     t_b4 = time.time()
     G_elems = []
     G_id = {}
@@ -1351,7 +1305,6 @@ def run_section_2_exact192(
     csr_indptr = np.ascontiguousarray(csr_indptr)
     ec_of_row_i32 = np.ascontiguousarray(last_e_orb7_ecidx.astype(np.int32))
     max_in_deg = int(np.max(counts))
-    # IEEE-754 float32 unit roundoff is 2^-24 ~ 5.96e-8; verify (max_in_deg+1)*eps < 1e-5 / 5
     assert (max_in_deg + 1) * (2.0 ** -24) < 2e-6
 
     lg_key = lift_gpre.astype(np.int32) * 2 + e_par7.astype(np.int32)
@@ -1381,7 +1334,6 @@ def run_section_2_exact192(
         shape=(9, n_orb7),
     ).tocsr()
 
-    # 2C: all-spin (2 <= d < inf) bounds
     u12 = float(iv(2, beta) / iv(1, beta))
     u1 = float(iv(3, beta) / iv(1, beta))
     u32 = float(iv(4, beta) / iv(1, beta))
@@ -1406,7 +1358,6 @@ def run_section_2_exact192(
     P1_t3 = compute_P_4state(3, 4, alpha=8.0)
     Plim_4 = [21.25 ** q for q in range(5)]
 
-    # Verify C_exact(t, q, k) / cS3(t + q - k) <= (1/4)^k and monotone t->inf limit <= 21.25^q
     def _cS3(s):
         return 1.0 / ((2.0 ** s) * math.factorial(s + 1))
 
@@ -1422,7 +1373,6 @@ def run_section_2_exact192(
     for _ in range(28):
         U_im.append(2.0 * U_im[-1] + U_im[-2])
 
-    # Integer-spin tail (d = 5, 7, ..., inf) with explicit analytic tail check for d >= 27
     delta_even_lt = np.zeros(6, dtype=np.float64)
     for lt in range(6):
         s = lt_to_s[lt]
@@ -1430,12 +1380,10 @@ def run_section_2_exact192(
             (d * d) * M_arr[lt] * ea * (iv(d, beta) / iv(1, beta)) * ((iv(d, s * beta) / iv(1, s * beta)) ** 0.5)
             for d in range(5, 26, 2)
         )
-        # Analytic tail for all odd d >= 27 (ratio between consecutive terms < 1e-2)
         t27 = (27 * 27) * M_arr[lt] * ea * (_bessel_upper(27, beta) / I1_b)
         assert t27 / (1.0 - 0.05) < 1e-12
         delta_even_lt[lt] = val + 1e-12
 
-    # Open-ear fixed point T1 (j = 1 and all even j >= 2)
     w1_edge = np.array([M_arr[e[4]] * ea * u1 * lam1_lt_k7[e[4]] for e in cl1_edges], dtype=np.float64)
     w_ear_step = w1_edge + delta_even_lt[e_lt_arr]
     T1 = np.full(nE, 0.14, dtype=np.float64)
@@ -1460,7 +1408,6 @@ def run_section_2_exact192(
     sw_1 = {4: [w1_by_lt[5]] * 2, 3: [w1_by_lt[3], w1_by_lt[3], w1_by_lt[4]], 2: [w1_by_lt[1], w1_by_lt[3], w1_by_lt[3], w1_by_lt[2]]}
     sw_0 = {4: [d0_by_lt[5]] * 2, 3: [d0_by_lt[3], d0_by_lt[3], d0_by_lt[4]], 2: [d0_by_lt[1], d0_by_lt[3], d0_by_lt[3], d0_by_lt[2]]}
 
-    # Submultiplicative vertex F_P ratios for half-integer degree shifts (all non-switch & switch slot configs)
     all_slot_cfgs = [(ch_1[d_][:r] + er_1[d_][r:], ch_0[d_][:r] + er_0[d_][r:]) for d_ in (1, 2, 3, 4) for r in range(d_ + 1)] + [
         (sw_1[k], sw_0[k]) for k in (2, 3, 4)
     ]
@@ -1469,7 +1416,6 @@ def run_section_2_exact192(
     assert r_s1_t2 <= r_s1_F + 1e-12
     r_inf_F = max((eval_F_slots_exact(s1, s0, Plim_4) / eval_F_slots_exact(s1, s0, P1_4s)) ** 2 for s1, s0 in all_slot_cfgs)
 
-    # Half-integer spin (d = 4, 6, ..., inf) uniform non-commuting 2-channel Perron multiplier + exact root factor
     r11s = []
     rwts = []
     for lt in range(6):
@@ -1486,7 +1432,6 @@ def run_section_2_exact192(
             term = (u_d * lsq / w2) * (C_om ** th_mc) * (C_P ** (1.0 - th_mc))
             r11 += term
             rwt += k * term
-        # Analytic tail bound for all k >= 14 (d >= 28): |U_{2k-1}(i)| <= (1+sqrt(2))^{2k}, ratio < 0.05
         u28_ub = _bessel_upper(28, beta) / I1_b
         ch28_ub = ((math.sqrt(1.5) * 14.0) ** th_mc) * ((7.0 * ((1.0 + math.sqrt(2.0)) ** 28) * r_inf_F) ** (1.0 - th_mc))
         t28_ub = (u28_ub / w2) * ch28_ub
@@ -1606,7 +1551,6 @@ def run_section_2_exact192(
         flush=True,
     )
 
-    # 2D: transition-typed generating factor tables and p_act check
     g_nosw = np.ones((5, 5, 5), dtype=np.float64)
     g_sw = np.ones((5, 5, 5), dtype=np.float64)
     for ka in range(1, 5):
@@ -1656,7 +1600,6 @@ def run_section_2_exact192(
     q_dat_u = np.where(q_sw7, w_e_base[q_se7] * sw_base0[q_se7], w_e_base[q_se7])
     assert float(np.min(q_dat_m - q_dat_u)) >= -1e-14
 
-    # 2E: global Collatz-Wielandt spectral bound across all 1,557,292 orbits
     M7_sccT = csr_matrix((q_dat_m[edge_ok7], (c_scc7, r_scc7)), shape=(len(scc_idx7), len(scc_idx7))).tocsr()
     u_cert7 = np.ones(len(scc_idx7), dtype=np.float64)
     for _ in range(45):
@@ -1689,7 +1632,6 @@ def run_section_2_exact192(
     u_orb_sums7 = e_stab_sz * np.bincount(last_e_orb7_ecidx, weights=u_full7, minlength=9)
     print(f"  [2E] Collatz-Wielandt bound on {n_orb7:,d} orbits: rho={rho_rig:.5f}, rho_tail={rho_tail:.5f} < 1.0", flush=True)
 
-    # 2F: 192-column parity-locked V_hi / U_lo interval propagation (2.4 GB peak RAM)
     t_prop = time.time()
     n_threads = min(16, max(1, os.cpu_count() or 4))
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -1706,7 +1648,6 @@ def run_section_2_exact192(
         p_hp = csr_hp.ctypes.data_as(c_i8)
         p_ecor = ec_of_row_i32.ctypes.data_as(c_i32)
 
-        # Build SciPy reference blocks once only if fallback needed or for 1-step cross-verification
         key_arr = q_gc7.astype(np.int32) * 2 + e_par7[q_cols7].astype(np.int32)
         order_b = np.argsort(key_arr)
         ks_b = key_arr[order_b]
@@ -1793,7 +1734,6 @@ def run_section_2_exact192(
                 for m_cur in range(8, M_EXACT + 1):
                     st_p = (int(e_par[ec]) ^ (m_cur - 1)) & 1
                     if c_lib is not None:
-                        # Cross-verify C kernel against pure SciPy on the very first step of mode == "hi"
                         if m_cur == 8 and ec_i == 0 and mode == "hi":
                             q32_chk = (q_dat * fac32).astype(np.float32)
                             Vn_ref = np.zeros_like(Vn)
@@ -1916,7 +1856,6 @@ def run_section_2_exact192(
         flush=True,
     )
 
-    # 2G: m=4,6,8 DFS (with switch-vertex sw_m), j=1 & j=3/2 Collatz-Wielandt tails, and fixed-point check
     def best_indep_or_U3_bound_sq(lids, ss, lam_det):
         p = 1.0
         for s in ss:
@@ -2036,7 +1975,6 @@ def run_section_2_exact192(
     mat1 = simple_mat(3, u1, lam1_s_k7)
     mat32 = simple_mat(4, u32, lam32_s_k7)
 
-    # Pure d >= 5 closed-loop geometric bound over all lengths m >= 4 and all d >= 5
     pure_ge5 = 0.0
     max_g_all = max(float(np.max(g_nosw)), float(np.max(g_sw)))
     for d_ in range(5, 25):
@@ -2261,7 +2199,6 @@ def run_section_2_exact192(
     return E_out, cl_out, rho_rig, rho_tail, max_rat
 
 
-# section 3: deterministic Racah-Wigner 6j^2 and K_3 n<=10 solver
 DMAX_W6 = 9
 D_OP_W6 = 6
 DZ_W6 = 9
@@ -2844,7 +2781,6 @@ def run_section_3_wigner6j(beta, M_tup, c_tup, E_tup, cl_tup, MAX_ETA, a_kp=0.00
             tot += p
         return tot
 
-    # 1) Full fixed point:
     a4 = (m43 ** 2) * (u_vec ** 2) * 0.4
     a3_f4 = (m43 ** 2) * (u_vec ** 2) * 0.3
     a3_f3 = (m33 ** 2) * (u_vec ** 2) * 0.3
@@ -2897,7 +2833,6 @@ def run_section_3_wigner6j(beta, M_tup, c_tup, E_tup, cl_tup, MAX_ETA, a_kp=0.00
         if it >= 28 and diff < 1e-10:
             break
 
-    # 2) Build exact 4-slot root K_4 tensors:
     K4_RD1_IE = [
         ((0, 1, 2, 3, 4, 5), (0, 1, 2, 3), E4 ** 4),
         ((0, 1, 3), (3,), -(E4 ** 3) * (E4 - 1.0)),
@@ -2968,7 +2903,6 @@ def run_section_3_wigner6j(beta, M_tup, c_tup, E_tup, cl_tup, MAX_ETA, a_kp=0.00
             cur = bpoly_mul(cur, p, dz)
         return cur
 
-    # 3) Exact 1D rc (z=0..DZ) & 2D bivariate (z=0..DZ, eta=0..DE):
     a2_3 = [np.zeros(DMAX - 1) for _ in range(DZ + 1)]
     a2_2 = [np.zeros(DMAX - 1) for _ in range(DZ + 1)]
     a3_4 = [np.zeros(DMAX - 1) for _ in range(DZ + 1)]
@@ -3426,7 +3360,6 @@ def run_section_3_wigner6j(beta, M_tup, c_tup, E_tup, cl_tup, MAX_ETA, a_kp=0.00
     p2r = bpoly_prod([slot_k2_biv(A2_32_g, a3_2b, DZ), slot_k2_biv(A2_32_g, a3_2b, DZ), slot_k2_biv(A2_22_g, a2_2b, DZ), slot_k2_biv(A2_22_g, a2_2b, DZ)], DZ)
     biv_k2_g = F2 * sum(p2r[z][ei] for z in range(DZ + 1) for ei in range(MAX_ETA[z] + 1) if p2r[z][ei] is not None)
 
-    # Exact Minkowski-consistent full fixed point (h_full >= sum(h_p) + h_rem):
     h4_f, h34_f, h33_f = h4, h34, h33
     a4_f, a3_f4_f, a3_f3_f, a3_f2_f, a2_f3_f, a2_f2_f = a4.copy(), a3_f4.copy(), a3_f3.copy(), a3_f2.copy(), a2_f3.copy(), a2_f2.copy()
     g4_f, g34_f, g33_f = g4, g34, g33
@@ -3501,7 +3434,6 @@ def run_section_3_wigner6j(beta, M_tup, c_tup, E_tup, cl_tup, MAX_ETA, a_kp=0.00
     rf2 = float(np.sum(wt1 * c_sq_1d * full_k2_g)); rr2 = float(np.sum(wt1 * c_sq_1d * rc_k2_g)); rb2 = float(np.sum(wt1 * c_sq_1d * biv_k2_g))
     out["k2_d1"] = float(b2 * (vb2 + max(0.0, vf2 - vr2)) + cl2 * (rb2 + max(0.0, rf2 - rr2)))
 
-    # Exact Q_3-free n<=10 M_req:
     W_full_spins = {
         "4": eval_k4_3slot(K4_3_IE2_packs, a3_f4_f, g34_f, h34_f)[0],
         "34": k3_int_spins_e5(H28, sum(c * eval_K3_full(H28, em, tok, a4_f, a3_f3_f, a2_f3_f, g4_f, g33_f, h4_f, h33_f, "34") for em, tok, c in K3_IE_2)),
@@ -3651,19 +3583,12 @@ def run_section_3_wigner6j(beta, M_tup, c_tup, E_tup, cl_tup, MAX_ETA, a_kp=0.00
     return out, audit, M_req
 
 
-# section 4: 4D U(1) DFT divergence and Haar-matched Abelianized SU(2) ablation
 def verify_section_4_controls(beta_su2, c_tup):
     print("=" * 78, flush=True)
     print("section 4: 4D U(1) 16^3 DFT divergence and Haar-matched Abelianized SU(2) ablation", flush=True)
     print("=" * 78, flush=True)
     t0 = time.time()
 
-    # 4A: 16^3 DFT continuous-credit divergence for 4D Wilson U(1)
-    # By exact charge-1 triangle identities E[e^{i(q1 - q2 + (q2-q1))}] = 1,
-    # k4_d3t >= c4^{-3} > 1 for all c4 < 1 and k3_d3t >= c3^{-3} > 1 for all c3 < 1.
-    # For (c4, c3, c2) in [1, inf) x [1, inf) x [0, inf), all Fourier coefficients are
-    # nonnegative and nondecreasing in (c4, c3, c2), and max trigonometric degree <= 7 < N = 16,
-    # so divergence at (1, 1, 0) implies divergence for all (c4, c3, c2) in (0, inf)^3.
     N = 16
     th = 2.0 * math.pi * np.arange(N) / N
     c1 = np.cos(th)
@@ -3705,10 +3630,6 @@ def verify_section_4_controls(beta_su2, c_tup):
         assert div, f"expected 4D U(1) divergence at beta={b_u1}"
         print(f"  [4A] 4D U(1) beta={b_u1:.6f} boundary (1,1,0): diverges (iter {it}, a4={a4v:.2e})", flush=True)
 
-    # 4B: Haar-matched Abelianized SU(2) ablation at beta = beta_su2
-    # Keeps exact S^3 Haar character weights u_d(beta) = I_d(beta)/I_1(beta) and dimensions d,
-    # disabling non-Abelian recoupling (6j^2 -> 1 on K_4, and 1/d -> 1 on K_3) under strict
-    # bare lower bound (E = 1, M = 1, cl = 0, c2 = 0, 1-spin tree).
     DMAX = DMAX_W6
     ds = np.arange(1, DMAX + 1, dtype=np.float64)
     u = np.zeros(DMAX, dtype=np.float64)
@@ -3813,9 +3734,6 @@ def verify_section_4_controls(beta_su2, c_tup):
     ab43_pt = eval_ab(c4_w, c3_w, precomp_k4(c4_w, w_ab), K3_ab)
     assert max(ex_pt) < 1.0 and ab4_pt[1] > 1.4 and ab43_pt[1] > 1.5 and ab43_pt[2] > 1.5
 
-    # Continuous global lower bound over all (c4, c3) in (0, inf)^2 for Abelianized K_4 & K_3.
-    # All polynomials in c4, c3 have nonnegative coefficients, and M_Q = 20 is exact for K3_ab
-    # up to total spin d <= 20 (max active spin here is 11).
     def solve_a_ab(c_sp4, c3_v, K3w):
         W3 = np.zeros(DMAX)
         W3[0] = 1.0
@@ -3887,7 +3805,6 @@ if __name__ == "__main__":
     TH43 = 0.55
     TH32 = 0.40
 
-    # Certified transition-typed multi-cycle bounds (checked live in section 2G: max_rat <= 1.0)
     MU2_CERT = np.zeros((5, 5, 5), dtype=np.float64)
     for (kv, ka, kb), val in {
         (1, 1, 1): 0.05374299,

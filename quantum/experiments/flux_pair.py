@@ -1,4 +1,3 @@
-"""Checks for FluxPair.md. Run from math with uv run python -B quantum/experiments/flux_pair.py."""
 from itertools import permutations, product
 from math import exp, log, sqrt
 from random import Random
@@ -9,7 +8,7 @@ import numpy as np
 edges = [(2, 3), (1, 3), (1, 2), (0, 1), (0, 2), (0, 3)]
 labels = range(8)
 chi = np.array([[(-1) ** (k & e).bit_count() for e in labels] for k in labels])
-twists = np.arange(64)  # m + 8 k
+twists = np.arange(64)
 pair = chi[twists[:, None] // 8, twists[None, :] % 8]
 pair = pair * pair.T
 
@@ -21,7 +20,6 @@ def relabel(p):
 
 
 def check_transform():
-    # Test every pair of backgrounds and every permutation, no sampling.
     z = ((37 * twists + 17) % 103) ** 2
     raw = z.reshape(8, 8).T
     f8 = raw @ chi
@@ -70,12 +68,10 @@ def check_endpoints():
 
 
 def comm(i, j):
-    # Signs of commutators in Q8 modulo its center, with 0=1, 1=i, 2=j, 3=k.
     return -1 if i and j and i != j else 1
 
 
 def direct_q8(x):
-    # One vertex on a four-torus. The center signs on links drop out.
     raw = np.zeros(64)
     for a in product(range(4), repeat=4):
         for mask in twists:
@@ -86,9 +82,6 @@ def direct_q8(x):
 
 
 def spectra(x):
-    # Physical Q8 transfer on a one-site spatial cube at exp(beta)=x.
-    # After the electric Fourier transform, imposing Gauss law means
-    # keeping only triples whose labels on the odd links XOR to zero.
     out = {}
     for e in labels:
         odd = [(e >> i) & 1 for i in range(3)]
@@ -139,7 +132,6 @@ def check_isolation():
         L = rng.uniform(2*log(24), 22)
         eta = exp(-L)
         r = (1-8*eta*rng.random())**(1/n)
-        # One top eigenvalue plus unrelated sectors sharing the budget at s.
         tails = np.array([rng.random() for _ in range(rng.randrange(1, 30))])
         tails *= (1 + 8*eta - r**s)*rng.random() / tails.sum()
         assert 1-r**n <= 32*eta + 1e-11

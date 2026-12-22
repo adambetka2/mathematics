@@ -32,7 +32,7 @@ $$
 \boxed{\left[-\frac{\sqrt b}{16\pi},\frac{\sqrt b}{16\pi}\right]\subseteq\sigma_{\rm ess}(A).}
 $$
 
-The ratio $B(f)/J(f)$ is dimensionless. In physical units $\mathcal V[f]/\langle f\psi,H f\psi\rangle=\kappa B(f)/J(f)$ with the ground energy subtracted from $H$. This is an interval for the normalized vacuum response, separate from the energy spectrum. [Lean checks the constants and tilted maximum](../../../ym/lean/ym_mass_gap/crossing/wilson.lean#L60) from the geometric and trial inequalities.
+The ratio $B(f)/J(f)$ is dimensionless. In physical units $\mathcal V[f]/\langle f\psi,H f\psi\rangle=\kappa B(f)/J(f)$ with the ground energy subtracted from $H$. This is an interval for the normalized vacuum response, separate from the energy spectrum. [Lean checks the constants and tilted maximum](../../../ym/lean/MassGap/Crossing/Wilson.lean) from the geometric and trial inequalities.
 
 ## What it costs to make an exact zero
 
@@ -55,9 +55,9 @@ $$
 \boxed{B(z)=0,\qquad J(z)\le(1+224\pi L\sqrt b)J(x).}
 $$
 
-The correction can be made arbitrarily small in state norm. The [Lean algebra](../../../ym/lean/ym_mass_gap/crossing/wilson.lean#L76) takes four disjoint positive readings as input. The packet construction supplies these even with invariance under the three center transformations, since the functions of the vacuum and their cutoffs are invariant. If $x$ transforms in a nontrivial electric-flux sector one may use the correction in the full singlet space. We make no sector-preservation claim in that case.
+The correction can be made arbitrarily small in state norm. The [Lean algebra](../../../ym/lean/MassGap/Crossing/Wilson.lean) takes four disjoint positive readings as input. The packet construction supplies these even with invariance under the three center transformations, since the functions of the vacuum and their cutoffs are invariant. If $x$ transforms in a nontrivial electric-flux sector one may use the correction in the full singlet space. We make no sector-preservation claim in that case.
 
-For instance, take any singlet eigenmode with dimensionless excitation energy $0<\lambda<8/9$. The next section forces $B(x)<0$. If one accepts the [separate proposed fixed-box estimate](../bending/weak-box.md) $\lambda\le C_n e^{-c_n b^{1/4}}$ in a nonzero flux sector, the comparison produces exact-zero readings in the full singlet space whose energies in units of $\kappa$ still tend to zero. This last application is conditional. It gives no soft mode in the vacuum flux sector. The [rotor example](rotor.md) independently tests softness with center-even readings.
+For instance, take any singlet eigenmode with dimensionless excitation energy $0<\lambda<8/9$. The next section forces $B(x)<0$. If one accepts the [separate proposed fixed-box estimate](../bending/weak_box.md) $\lambda\le C_n e^{-c_n b^{1/4}}$ in a nonzero flux sector, the comparison produces exact-zero readings in the full singlet space whose energies in units of $\kappa$ still tend to zero. This last application is conditional. It gives no soft mode in the vacuum flux sector. The [rotor example](rotor.md) independently tests softness with center-even readings.
 
 ## How long can a cancellation survive?
 
@@ -70,14 +70,14 @@ $$
 
 Here $N(t)$ and $M(t)$ refer to spectral quantities. The preceding $M$ was a maximum of a spatial gradient.
 
-**Insert Gauss's law.** Put $Q=J(f_t)$, $D_0$ the integrated squared diagonal link Hessian, $A_1$ the part on distinct incident links, and $F$ the part on disjoint links. The [two-layer gauge estimate](../bending/gauss-cost.md) gives $A_1\ge Q/3+2D_0/5$ and $A_1\le6F$. With link Ricci tensor $g/2$ and $N=\kappa Q$, the [weighted Bochner split](../response/vacuum.md) yields
+**Insert Gauss's law.** Put $Q=J(f_t)$, $D_0$ the integrated squared diagonal link Hessian, $A_1$ the part on distinct incident links, and $F$ the part on disjoint links. The [two-layer gauge estimate](../bending/gauss_cost.md) gives $A_1\ge Q/3+2D_0/5$ and $A_1\le6F$. With link Ricci tensor $g/2$ and $N=\kappa Q$, the [weighted Bochner split](../response/vacuum.md) yields
 
 $$
 P=\kappa^2(D_0+A_1+F+Q/2)+V
 \ \ge\ \frac{8\kappa}{9} N+\frac{22}{15}\kappa^2 D_0+V .
 $$
 
-[Lean composes the inequalities](../../../ym/lean/ym_mass_gap/crossing/dynamics.lean#L81). In what follows write $a=8\kappa/9$. The same deductions work with $a=\kappa/2$ using just link Ricci and nonnegativity of the squared Hessian. The single rotor only uses this latter threshold.
+[Lean composes the inequalities](../../../ym/lean/MassGap/Crossing/Dynamics.lean). In what follows write $a=8\kappa/9$. The same deductions work with $a=\kappa/2$ using just link Ricci and nonnegativity of the squared Hessian. The single rotor only uses this latter threshold.
 
 **At one time.** Differentiation gives $-M'=P/D-M^2=\mathrm{Var}_t(H)$ in the normalized state. Consequently
 
@@ -86,20 +86,20 @@ V(t)\ge-\delta N(t)\quad\Longrightarrow\quad
 -M'(t)\ge (a-\delta-M(t)) M(t) .
 $$
 
-In particular a cancellation with $0<M<a$ forces nonzero spectral variance. An eigenstate with $V=0$ must have energy at least $a$. A state wholly supported below $a$ has strictly negative $V$, since then $P<aN$. The [flow proof](../../../ym/lean/ym_mass_gap/crossing/flow.lean) also works at continuous edges.
+In particular a cancellation with $0<M<a$ forces nonzero spectral variance. An eigenstate with $V=0$ must have energy at least $a$. A state wholly supported below $a$ has strictly negative $V$, since then $P<aN$. The [flow proof](../../../ym/lean/MassGap/Crossing/Flow.lean) also works at continuous edges.
 
-**At arbitrarily late times.** The law $E\,d\mu(E)$ has the same lower edge as $d\mu$, including at zero because the original law has no vacuum atom. Its tilted mean $P/N$ decreases to $\Gamma$. [Lean constructs this law and proves the limit](../../../ym/lean/ym_mass_gap/crossing/dynamics.lean#L57). Thus
+**At arbitrarily late times.** The law $E\,d\mu(E)$ has the same lower edge as $d\mu$, including at zero because the original law has no vacuum atom. Its tilted mean $P/N$ decreases to $\Gamma$. [Lean constructs this law and proves the limit](../../../ym/lean/MassGap/Crossing/Dynamics.lean). Thus
 
 $$
 \frac{V(t)}{N(t)}\le \frac{P(t)}{N(t)}-a,\qquad
 \boxed{\limsup_{t\to\infty}\frac{V(t)}{N(t)}\le\Gamma-a .}
 $$
 
-Once $P/N<a$, the sign stays strictly negative forever. If $V(t)\ge-\delta N(t)$ at arbitrarily late times for this same state, then $\Gamma\ge a-\delta$. This applies to every centered detector under the split assumptions. A single detector need not see the whole spectrum. The optional [sector implication](../../../ym/lean/ym_mass_gap/crossing/flow.lean#L52) additionally requires the analytic-completion packet hypothesis for that exact edge. We do not assume relativistic packet properties on a spatial lattice.
+Once $P/N<a$, the sign stays strictly negative forever. If $V(t)\ge-\delta N(t)$ at arbitrarily late times for this same state, then $\Gamma\ge a-\delta$. This applies to every centered detector under the split assumptions. A single detector need not see the whole spectrum. The optional [sector implication](../../../ym/lean/MassGap/Crossing/Flow.lean) additionally requires the analytic-completion packet hypothesis for that exact edge. We do not assume relativistic packet properties on a spatial lattice.
 
 ## Why this does not prove a continuum gap
 
-Take a sequence of matched detectors in physical units with the [separated convergence assumptions](../response/four-dimensions.md#the-cancellation-required-by-refinement). For each fixed separation $t$ with limiting $M(t)>0$, $P_n(t)/N_n(t)$ converges to a finite number. If $\kappa_n\to\infty$, [Lean verifies](../../../ym/lean/ym_mass_gap/crossing/wilson.lean#L98) that for every $c<8/9$ eventually
+Take a sequence of matched detectors in physical units with the [separated convergence assumptions](../response/four_dimensions.md#the-cancellation-required-by-refinement). For each fixed separation $t$ with limiting $M(t)>0$, $P_n(t)/N_n(t)$ converges to a finite number. If $\kappa_n\to\infty$, [Lean verifies](../../../ym/lean/MassGap/Crossing/Wilson.lean) that for every $c<8/9$ eventually
 
 $$
 V_n(t)<-c\kappa_n N_n(t).
@@ -113,4 +113,4 @@ $$
 \frac{P}{N}=\frac{8\kappa}{9}+\frac{V}{N}+\frac{\kappa^2 R}{N}.
 $$
 
-The right side as a whole tends to the detector edge at large time. Assuming a positive lower bound for that sum would restate the target. An independent estimate must control how the signed curvature couples to the excess bending along the *same* evolving, gauge-invariant state. Testing the terms separately at multiple cutoffs is a concrete next diagnostic. The [stress measurement](../response/four-dimensions.md) supplies a second check if its continuum hypotheses hold.
+The right side as a whole tends to the detector edge at large time. Assuming a positive lower bound for that sum would restate the target. An independent estimate must control how the signed curvature couples to the excess bending along the *same* evolving, gauge-invariant state. Testing the terms separately at multiple cutoffs is a concrete next diagnostic. The [stress measurement](../response/four_dimensions.md) supplies a second check if its continuum hypotheses hold.

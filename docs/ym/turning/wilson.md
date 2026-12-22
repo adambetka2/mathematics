@@ -1,12 +1,12 @@
 # Can a color disturbance follow fluctuating links for free?
 
-[Exact rotor](../turning.md) · [Vacuum equation](../bending/hamiltonian.md) · [Conditional rotations](../bending/thin-loops.md) · [Signed curvature](../crossing/wilson.md)
+[Exact rotor](../turning.md) · [Vacuum equation](../bending/hamiltonian.md) · [Conditional rotations](../bending/thin_loops.md) · [Signed curvature](../crossing/wilson.md)
 
 ## A bound with the actual lattice vacuum
 
 Work at fixed spacing with the continuous-time cubic $SU(2)$ Hamiltonian on a periodic spatial box of side at least five. Use radius-two links and the earlier convention $H/\kappa=-\Delta-bW$ with $W$ the sum of plaquette half-traces, $b\ge0$. Let $\psi>0$ be the smooth ground state, $\rho=\psi^2$ its normalized Haar density, and $\xi_i=X_i\log\rho$ the logarithmic derivatives on an individual link. We use $X_i U=T_i U$ in a unit frame, so $X_i R=J_iR$ for $R=\mathrm{Ad}(U)$, with $J_i$ the generator of the three-dimensional vector product.
 
-One ingredient from [the one-link vacuum calculation](../bending/gauss-cost.md) is
+One ingredient from [the one-link vacuum calculation](../bending/gauss_cost.md) is
 
 $$
 X_i^2\log\rho\ge-A,\qquad A=\sqrt{2b}.
@@ -55,11 +55,11 @@ $$
 Z^2=\mathbb E\sum_{e,i}\xi_i^2 (|v|^2+|y|^2).
 $$
 
-Write $F=|h_x|^2+|h_y|^2$ on the edge. Integrating the derivative of $\xi_i F\rho$ gives $\mathbb E(\xi_i^2 F)=-\mathbb E[(X_i\xi_i)F+\xi_i X_i F]$. The curvature inequality bounds the first sum by $3AM$. The second is bounded by $2Z\sqrt E$ by Cauchy–Schwarz. Therefore $Z^2\le3AM+2Z\sqrt E$. With $z=Z/\sqrt M$ we have $z\le 2\sqrt{e_*}+\sqrt{3A}$, proving the displayed inequality. The [Lean module](../../../ym/lean/ym_mass_gap/turning/link.lean) checks the skew algebra and consequences of the normalized bounds. Integration by parts and the geometric estimates here are paper arguments.
+Write $F=|h_x|^2+|h_y|^2$ on the edge. Integrating the derivative of $\xi_i F\rho$ gives $\mathbb E(\xi_i^2 F)=-\mathbb E[(X_i\xi_i)F+\xi_i X_i F]$. The curvature inequality bounds the first sum by $3AM$. The second is bounded by $2Z\sqrt E$ by Cauchy–Schwarz. Therefore $Z^2\le3AM+2Z\sqrt E$. With $z=Z/\sqrt M$ we have $z\le 2\sqrt{e_*}+\sqrt{3A}$, proving the displayed inequality. The [Lean module](../../../ym/lean/MassGap/Turning/Link.lean) checks the skew algebra and consequences of the normalized bounds. Integration by parts and the geometric estimates here are paper arguments.
 
 ## Two different applications
 
-**An additional adjoint probe.** Give a mobile color vector hopping coefficient $\tau>0$. The ground-state transform of the gauge Hamiltonian plus the covariant graph Laplacian gives the form $\kappa E+\tau D$ on $h\psi$. The preceding alternatives give the [bound](../../../ym/lean/ym_mass_gap/turning/link.lean#L83)
+**An additional adjoint probe.** Give a mobile color vector hopping coefficient $\tau>0$. The ground-state transform of the gauge Hamiltonian plus the covariant graph Laplacian gives the form $\kappa E+\tau D$ on $h\psi$. The preceding alternatives give the [bound](../../../ym/lean/MassGap/Turning/Link.lean)
 
 $$
 \frac{\kappa E+\tau D}{Q}\ge
@@ -81,7 +81,7 @@ $$
 N=\kappa Q,\qquad P=\kappa^2 E+\mathcal V[f]=6\kappa N e_*+\mathcal V[f].
 $$
 
-There is no hopping term in this identity. The [result for the pure gauge field](../../../ym/lean/ym_mass_gap/turning/link.lean#L98) is therefore
+There is no hopping term in this identity. The [result for the pure gauge field](../../../ym/lean/MassGap/Turning/Link.lean) is therefore
 
 $$
 d\le \frac{1}{100(1+\sqrt{2b})}

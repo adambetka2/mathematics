@@ -1,0 +1,33 @@
+import HaldaneSpinTwo
+
+#print axioms HaldaneSpin2.QuantumStrain.commutator_eigen_expectation_zero
+#print axioms HaldaneSpin2.QuantumStrain.quantum_dressed_strain_identity
+#print axioms HaldaneSpin2.QuantumStrain.quantum_continuity_iff_vacuum_annihilation
+#print axioms HaldaneSpin2.QuantumStrain.quantum_strain_gauge_freedom
+#print axioms HaldaneSpin2.QuantumStrain.quantum_envelope_strain_bounds
+#print axioms HaldaneSpin2.QuantumStrain.quantum_one_sided_strain_gap_bound
+#print axioms HaldaneSpin2.QuantumStrain.quantum_iwf_eigenbasis_telescoping
+#print axioms HaldaneSpin2.QuantumStrain.discrete_doob_dirichlet_eq
+#print axioms HaldaneSpin2.QuantumStrain.discrete_doob_strain_identity
+
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.transfer_trace_log_convex
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.transfer_trace_power_bound
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.purity_defect_invert
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.SpinChain2D.ground_energy_concave
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.SpinChain2D.spatial_top_convex
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.SpinChain2D.ground_energy_doubling_ge
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.SpinChain2D.dual_space_grow
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.SpinChain2D.dual_time_grow
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.SpinChain2D.casimir_spatial_window_bound
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.SpinChain2D.dual_post_squaring_bootstrap_32
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.tori_top_convex
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.tori_convex_slice_grow_first
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.tori_post_square_window_32
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.tori_post_squaring_criterion_32
+#print axioms HaldaneSpin2.ConvexPurityBootstrap.tori_sharpened_gap_at_old_threshold
+
+#print axioms HaldaneSpin2.OddSlabDGTG.spin2_aklt_projector_decomposition
+#print axioms HaldaneSpin2.OddSlabDGTG.conditional_odd_slab_weight_properties
+#print axioms HaldaneSpin2.OddSlabDGTG.spin_odd_slab_gram_shrink
+#print axioms HaldaneSpin2.OddSlabDGTG.spin_odd_slab_dgtg_drop_bound
+#print axioms HaldaneSpin2.OddSlabDGTG.spin_odd_slab_orbit_gap_bound

@@ -4,7 +4,7 @@
 
 ## Two converse tests
 
-**The unrestricted witness fails.** The [parallel assessment](../../../ym/lean/ym_mass_gap/descent/diagnostic.lean) supplied during this investigation proves the old abstract short-block criterion equivalent to $\rho^2\le K\Gamma$ for $\rho,K>0$. A single vector in $\mathbb R$ realizes an admissible scalar inequality. We preserved that proof in a separate namespace for the module audit. Constructing a current chosen after the spectral threshold is known has no predictive value.
+**The unrestricted witness fails.** The [parallel assessment](../../../ym/lean/MassGap/Descent/Diagnostic.lean) supplied during this investigation proves the old abstract short-block criterion equivalent to $\rho^2\le K\Gamma$ for $\rho,K>0$. A single vector in $\mathbb R$ realizes an admissible scalar inequality. We preserved that proof in a separate namespace for the module audit. Constructing a current chosen after the spectral threshold is known has no predictive value.
 
 **The new asymptotic condition also has a converse.** Let $P$ project onto the unique vacuum, $D=e^{-H/s}$ and $Y=JD$. For a centered Hermitian current, $PYP=0$, $PD=P$ and $DY$ is Hermitian. Then
 
@@ -15,7 +15,7 @@ $$
 
 The final inequality is the spectral theorem. In Lean we assume the heat estimate with the **actual** infimum $m$, which permits $m=0$. If $\Gamma_{00}>0$ the packet theorem gives $m>0$. For $k s_k\to0$, eventually $e^{-m/s_k}\le 2^{-k}$. Thus the one-sided growth hypothesis already implies the two-sided target once there is a gap.
 
-Under the common spectral, vacuum, translation, one-sided and packet hypotheses, [`Infrared.iff_decay`](../../../ym/lean/ym_mass_gap/descent/converse.lean) proves
+Under the common spectral, vacuum, translation, one-sided and packet hypotheses, [`Infrared.iff_decay`](../../../ym/lean/MassGap/Descent/Converse.lean) proves
 
 $$
 \Gamma_{00}>0
@@ -33,9 +33,9 @@ $$
 \sum_b |G_n(a,b)|\,h_b\le c^2 h_a .
 $$
 
-The [weighted Schur estimate](../../../ym/lean/ym_mass_gap/descent/schur.lean) bounds the operator norm by $c$. The [kernel interface](../../../ym/lean/ym_mass_gap/descent/test.lean) requires linear approximating coordinates with convergence of input and output squared norms for each vector. The estimate must hold eventually along that **fixed** regulator sequence. Use $c=M/3$ for $Y$ and $c=B/9$ for $Z$. Merely producing admissible coordinates or switching to singular-vector bases at will would lose the proposed computational content.
+The [weighted Schur estimate](../../../ym/lean/MassGap/Descent/Schur.lean) bounds the operator norm by $c$. The [kernel interface](../../../ym/lean/MassGap/Descent/Test.lean) requires linear approximating coordinates with convergence of input and output squared norms for each vector. The estimate must hold eventually along that **fixed** regulator sequence. Use $c=M/3$ for $Y$ and $c=B/9$ for $Z$. Merely producing admissible coordinates or switching to singular-vector bases at will would lose the proposed computational content.
 
-Take $G=3I-\mathbf1\mathbf1^\top$ in dimension three. Its quadratic form is $3\|x\|^2-(\sum x_i)^2$, yet $|G|$ has every row sum equal to four. No positive reweighting can get it down to three. [Lean checks this obstruction](../../../ym/lean/ym_mass_gap/descent/control.lean). A failed row test cannot disprove a gap.
+Take $G=3I-\mathbf1\mathbf1^\top$ in dimension three. Its quadratic form is $3\|x\|^2-(\sum x_i)^2$, yet $|G|$ has every row sum equal to four. No positive reweighting can get it down to three. [Lean checks this obstruction](../../../ym/lean/MassGap/Descent/Control.lean). A failed row test cannot disprove a gap.
 
 ## Signs and the soft spectator
 
@@ -46,7 +46,7 @@ $$
   (F_{ab}F_{cd}-F_{ad}F_{cb}).
 $$
 
-The [minor identity](../../../ym/lean/ym_mass_gap/descent/wedge.lean) eliminates a purely rank-one $F$. For a sum of rank-one terms, mixed terms survive. A weighted row bound on $|K|$ implies the Gram bound since $K$ is skew. [`Signed`](../../../ym/lean/ym_mass_gap/descent/signed.lean) requires actual equality of the resulting Gram matrix with the one used for $Z$. Existence of a suitable regulator insertion for smeared Minkowski stress is open. An equal-time Euclidean insertion cannot simply be substituted.
+The [minor identity](../../../ym/lean/MassGap/Descent/Wedge.lean) eliminates a purely rank-one $F$. For a sum of rank-one terms, mixed terms survive. A weighted row bound on $|K|$ implies the Gram bound since $K$ is skew. [`Signed`](../../../ym/lean/MassGap/Descent/Signed.lean) requires actual equality of the resulting Gram matrix with the one used for $Z$. Existence of a suitable regulator insertion for smeared Minkowski stress is open. An equal-time Euclidean insertion cannot simply be substituted.
 
 The following exact rational calculation tests the size of the cancellation. Take
 
@@ -99,7 +99,7 @@ B\ \ge\ \|P_1JP_1\|\ \ge\ \frac{7/32}{512(2\pi)^3}
 \simeq 1.72\cdot10^{-6}.
 $$
 
-The maximum allowed $B$ even at $N=0$ is about $1.73\cdot10^{-23}$. The control misses by a factor of about $9.93\cdot10^{16}$. The field calculation is on paper. [Lean verifies the incompatibility](../../../ym/lean/ym_mass_gap/descent/control.lean) from the packet lower bound for every $N$. The scalar is a control for the method. It supplies no estimate for Yang–Mills.
+The maximum allowed $B$ even at $N=0$ is about $1.73\cdot10^{-23}$. The control misses by a factor of about $9.93\cdot10^{16}$. The field calculation is on paper. [Lean verifies the incompatibility](../../../ym/lean/MassGap/Descent/Control.lean) from the packet lower bound for every $N$. The scalar is a control for the method. It supplies no estimate for Yang–Mills.
 
 ## What to try in Yang–Mills
 

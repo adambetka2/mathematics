@@ -1,9 +1,3 @@
-"""Force estimate with two outside signs, from shift-opposed.md.
-
-The middle links have precisely the SU(2) temporal bond factors.
-The auxiliary exterior law is deliberately not a Wilson vacuum.
-"""
-
 from math import cos, cosh, exp, log, pi, sin, sinh, sqrt, tanh
 
 from scipy.integrate import quad
@@ -23,7 +17,6 @@ def tangent(k):
 
 
 def response(n, t):
-    """Energy divided by loss and sqrt(n). The variable is scaled frequency."""
 
     def value(u):
         k = u / sqrt(n)
@@ -35,7 +28,6 @@ def response(n, t):
 
 
 def direct(t):
-    """Independent one-link integrals including the two endpoints."""
 
     def weight(theta, observable):
         h = cosh(t * cos(theta))

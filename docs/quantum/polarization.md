@@ -1,6 +1,6 @@
 # Comparing six Wilson couplings with one
 
-[Application to local plaquette fluctuations](plaquettes.md) · [Finite Wilson bridges](wilson-slabs.md)
+[Application to local plaquette fluctuations](plaquettes.md) · [Finite Wilson bridges](wilson_slabs.md)
 
 **Paper proof.** On $\mathbb Z^4$ let $d$ run over the six unordered pairs of distinct axes. Put $P_d(x)=\tfrac12\operatorname{Re}\operatorname{tr}U_d(x)$ for the $SU(2)$ plaquette trace and $F_d(x)=1-P_d(x)$. Each square is counted once. With normalized product Haar measure write
 $$
@@ -81,7 +81,7 @@ where $w^\pm$ retains the indicated half and copies it by reflection over the ot
 
 ## 4. Disseminating the rows
 
-[Lean dissemination and diagonal cuts](../../quantum/lean/gromov/quantum/chessboard.lean) proves (5) for arbitrary even periods, the two-axis checkerboard bound, and the passage from the finite copy inequalities and three homogeneous limits per cut to (1) and the one-edge change. Run `./verify.sh chessboard`. This still requires the analytical and lattice constructions in §§1–3.
+[Lean dissemination and diagonal cuts](../../quantum/lean/Gromov/Quantum/Chessboard.lean) proves (5) for arbitrary even periods, the two-axis checkerboard bound, and the passage from the finite copy inequalities and three homogeneous limits per cut to (1) and the one-edge change. Run `./verify.sh chessboard`. This still requires the analytical and lattice constructions in §§1–3.
 
 For a fixed direction, think of the $2L$ parallel strips as a cyclic word whose letters are entire columns, or entire rows, of the tile pattern. A cut at a strip boundary and its opposite replaces one half by the reversed other half. For any letter $s$ let $\bar s$ be the constant word. We claim
 $$
@@ -101,4 +101,4 @@ $$
 $$
 After the first two steps all three edges incident to vertex 2 carry the original label of edge $12$. The last two copies give that label to all remaining edges. The resulting constant assignment has $D=0$, so the maximum is zero. This proves (1).
 
-The [Lean comparison](../../quantum/lean/gromov/quantum/polarization.lean) checks this last implication from the copying inequalities, with a second route to consensus. The diagonal argument concerns pressure alone. It never differentiates through a change in the family of tori. For the separate passage to a bound on local covariances one must control finite sources before shrinking their amplitudes, as in [the plaquette argument](plaquettes.md).
+The [Lean comparison](../../quantum/lean/Gromov/Quantum/Polarization.lean) checks this last implication from the copying inequalities, with a second route to consensus. The diagonal argument concerns pressure alone. It never differentiates through a change in the family of tori. For the separate passage to a bound on local covariances one must control finite sources before shrinking their amplitudes, as in [the plaquette argument](plaquettes.md).

@@ -1,11 +1,9 @@
-"""Small independent checks for gromov.quantum.gtg.evolution. Run with NumPy."""
 from fractions import Fraction
 from itertools import product
 import numpy as np
 
 
 def pde():
-    # Evaluate a PDE time derivative at one profile, without time discretization.
     k = 2*np.pi
     x = k*np.arange(128)/128
     u = np.sin(x) + np.sin(2*x)/4
@@ -61,7 +59,6 @@ def vacuum():
 
 
 def lattice():
-    # Three periodic spatial axes, two field values, one Euclidean transfer.
     phi = np.array(list(product((0., 1.), repeat=8))).reshape(-1, 2, 2, 2)
     v = (.5*.4**2*phi**2 + .1*phi**4).sum(axis=(1, 2, 3))
     for axis in (1, 2, 3):

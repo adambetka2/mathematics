@@ -1,4 +1,3 @@
-"""Rapidity.md. Deterministic checks on spectral measures, not Yang-Mills data."""
 from math import asinh, atanh, atan, exp, log, pi, sqrt
 from random import Random
 
@@ -19,11 +18,9 @@ def cauchy():
         a = atanh(ratio)
         y = 10**rng.uniform(-4, 4)
         v = asinh(y/M)
-        # Exact interval probability from the original random rapidity.
         prob = cdf(v-a)-cdf(-v-a)
         target = 2*atan(y/E)/pi
         worst = max(worst, abs(prob-target))
-        # E = |p| has just one tail and requires no division by M.
         assert abs(cdf(log(y/E))-target) < 1e-14
     assert worst < 2e-14
     print(f"500 massive and null CDF tests passed, largest error {worst:.2g}.")
@@ -36,14 +33,12 @@ w *= .001
 
 
 def pair(n, h, atoms):
-    """Spectral weights of (E,p). Cancel a common exponential before summation."""
     t = n*h
     x = h*sqrt(2*n+1)
     theta = atan(x/t)
     low = min(sqrt((E-p)*(E+p)) for E, p, _ in atoms)
     D = C = D1 = moved = 0.
     for E, p, weight in atoms:
-        # Lightlike branches stay exact, including at the ends of the interval.
         a = (E+p)/2*np.exp(u)
         b = (E-p)/2*np.exp(-u)
         r, s = a+b, a-b

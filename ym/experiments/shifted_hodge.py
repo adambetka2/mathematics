@@ -1,10 +1,3 @@
-"""Numerical checks of shift-hodge.md. The decay bounds are on paper.
-
-Check the incoming cube signs against direct covariant differences and the
-derivatives of actual SU(2) plaquettes. Also examine a principal triple in
-several matrix sizes and the determinant response to two separated cuts.
-"""
-
 from itertools import combinations
 
 import numpy as np
@@ -55,7 +48,6 @@ def grid(n):
 
 
 def pencil(U, plus, minus):
-    """Four blocks at each site. This constructs no discrete derivatives."""
     a = np.zeros((plus.shape[1], 4, 3, 4, 3))
 
     def turn(i, j, x):
@@ -118,7 +110,6 @@ def differential(n, rng):
 def flat(a):
     plus, minus = grid(3)
     xyz = np.indices([3] * 4).reshape(4, -1)
-    # P = i sigma_2/2, Q = i sigma_1/2, R = i sigma_3/2 in basis_su(2).
     p, q, r = np.eye(3) / 2
     t = (xyz == 1)[:, :, None].astype(float)
     g = np.stack(
@@ -136,7 +127,6 @@ def flat(a):
 
 
 def cuts(U, plus, minus, n):
-    """Compare two distant differentiated cuts to a single finite twist."""
     sites = n**4
     m = 3 * sites
     ind = np.arange(sites)
@@ -151,7 +141,6 @@ def cuts(U, plus, minus, n):
             c = b[j] @ b[k].T - b[k].T @ b[j]
             h[j, :, k], h[k, :, j] = c, c.T
     h = h.reshape(4 * m, 4 * m)
-    # Each incoming vertex, rather than the tail of a link, defines its time.
     ends = np.repeat(plus.reshape(-1) % n, 3)
 
     def forward(t):

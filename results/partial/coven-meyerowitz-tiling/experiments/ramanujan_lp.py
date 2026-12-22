@@ -1,19 +1,3 @@
-"""
-EXACT Ramanujan-sum duality test for Coven-Meyerowitz (T2)!
-For any M, let divs = divisors(M) (size D).
-For any 0-1 tiling A + B = Z_M:
-  f_g = #{(a1, a2) in A^2 : gcd(a1 - a2, M) = g} >= 0, f_M = |A|, sum f_g = |A|^2
-  b_g = #{(b1, b2) in B^2 : gcd(b1 - b2, M) = g} >= 0, b_M = |B|, sum b_g = |B|^2
-  Fhat_d = sum_g K[d, g] f_g >= 0,  where K[d, g] = mu(d / gcd(d,g)) / phi(d / gcd(d,g))
-  Ghat_d = sum_g K[d, g] b_g >= 0
-  Physical disjointness (Tijdeman): f_g * b_g = 0 for all g < M
-  Fourier disjointness (tiling):    Fhat_d * Ghat_d = 0 for all d > 1
-  Prime power partition (T1):       Fhat_s = 0 for s in S_A, Ghat_s = 0 for s in S_B
-  Norm lower bound (if Fhat_d > 0): Fhat_d >= 1 (even stronger with prime factors!)
-
-We encode this EXACT complementarity system as a TINY MILP (only 2*D binary indicators!)
-and solve it for M = 36, 72, 180, 900, 1800!
-"""
 import math
 import time
 import itertools
@@ -56,13 +40,6 @@ def check_ramanujan_t2(M, S_A, S_B, d_star, require_int=False, use_gap=True, tim
         size_A *= list(factorint(s).keys())[0]
     size_B = M // size_A
     
-    # Variables:
-    # f[0..D-1] (0 <= f_g <= |A|^2, f_M = |A|)
-    # b[0..D-1] (0 <= b_g <= |B|^2, b_M = |B|)
-    # x_phys[0..D-1] binary: x_phys[j]=1 => b_g = 0; x_phys[j]=0 => f_g = 0 (for g < M)
-    # y_four[0..D-1] binary: y_four[i]=1 => Fhat_d = 0; y_four[i]=0 => Ghat_d = 0 (for d > 1)
-    # Wait: Note Fhat_d <= |A|^2 and Ghat_d <= |B|^2 ALWAYS!
-    # Also f_g <= |A| * (|A|-1) for g < M, and in fact f_g <= |A| * phi(M/g) (Wait: for each a in A, at most phi(M/g) elements in Z_M have gcd(a - a', M) = g, so f_g <= min(|A|*(|A|-1), |A|*phi(M/g))!)
     n_vars = 4 * D
     lb = np.zeros(n_vars)
     ub = np.zeros(n_vars)
@@ -79,29 +56,19 @@ def check_ramanujan_t2(M, S_A, S_B, d_star, require_int=False, use_gap=True, tim
         if require_int:
             integrality[j] = 1
             integrality[D + j] = 1
-        # x_phys
         lb[2*D + j] = 0.0
         ub[2*D + j] = 1.0
         integrality[2*D + j] = 1
-        # y_four
         lb[3*D + j] = 0.0
         ub[3*D + j] = 1.0
         integrality[3*D + j] = 1
 
-    # Fix known y_four:
-    # d = 1: neither is 0 (Fhat_1 = |A|^2, Ghat_1 = |B|^2)
-    # s in S_A: Fhat_s = 0 => y_four[s] = 1 (and Ghat_s >= 1 if use_gap!)
-    # s in S_B: Ghat_s = 0 => y_four[s] = 0 (and Fhat_s >= 1 if use_gap!)
-    # d_star: Fhat_{d*} > 0 (so y_four[d*] = 0 => Ghat_{d*} = 0!)
     for s in S_A:
         lb[3*D + idx[s]] = ub[3*D + idx[s]] = 1.0
     for s in S_B:
         lb[3*D + idx[s]] = ub[3*D + idx[s]] = 0.0
     lb[3*D + idx[d_star]] = ub[3*D + idx[d_star]] = 0.0
 
-    # Also enforce NO periodicity (A periodic mod M/p <=> f_{M/p} = (p-1)*|A|? Actually periodic mod M/p implies f_{M/p} = (p-1)|A|, let's check!)
-    # And enforce NO subgroup containment (A in coset of pZ_M <=> f_g = 0 for all p \nmid g)
-    # Don't add those yet — let's see pure Ramanujan feasibility first!
 
     rows = []
     lhs_list = []
@@ -112,23 +79,14 @@ def check_ramanujan_t2(M, S_A, S_B, d_star, require_int=False, use_gap=True, tim
         lhs_list.append(lo)
         rhs_list.append(hi)
 
-    # sum f_g = |A|^2, sum b_g = |B|^2
     add_row([(j, 1.0) for j in range(D)], float(size_A**2), float(size_A**2))
     add_row([(D + j, 1.0) for j in range(D)], float(size_B**2), float(size_B**2))
 
-    # Physical disjointness for g < M:
-    # f_g <= ub[j] * x_phys[j]
-    # b_g <= ub[D+j] * (1 - x_phys[j])
     for j, g in enumerate(divs):
         if g < M:
             add_row([(j, 1.0), (2*D + j, -ub[j])], -np.inf, 0.0)
             add_row([(D + j, 1.0), (2*D + j, ub[D + j])], -np.inf, ub[D + j])
 
-    # Fourier nonnegativity & disjointness for d > 1:
-    # Fhat_d = sum_j K[i, j] f_j >= 0
-    # Ghat_d = sum_j K[i, j] b_j >= 0
-    # Fhat_d <= |A|^2 * (1 - y_four[i])
-    # Ghat_d <= |B|^2 * y_four[i]
     for i, d in enumerate(divs):
         if d == 1:
             continue
@@ -136,7 +94,6 @@ def check_ramanujan_t2(M, S_A, S_B, d_star, require_int=False, use_gap=True, tim
         b_entries = [(D + j, K[i, j]) for j in range(D) if abs(K[i, j]) > 1e-12]
         
         if d == d_star:
-            # Fhat_{d*} >= gap, Ghat_{d*} == 0
             gap = 1.0 if use_gap else 1e-3
             add_row(f_entries, gap, np.inf)
             add_row(b_entries, 0.0, 0.0)
@@ -147,20 +104,16 @@ def check_ramanujan_t2(M, S_A, S_B, d_star, require_int=False, use_gap=True, tim
             add_row(f_entries, 1.0 if use_gap else 0.0, np.inf)
             add_row(b_entries, 0.0, 0.0)
         else:
-            # Fhat_d >= 0, Fhat_d + |A|^2 y_four[i] <= |A|^2
             add_row(f_entries, 0.0, np.inf)
             add_row(f_entries + [(3*D + i, float(size_A**2))], -np.inf, float(size_A**2))
-            # Ghat_d >= 0, Ghat_d - |B|^2 y_four[i] <= 0
             add_row(b_entries, 0.0, np.inf)
             add_row(b_entries + [(3*D + i, -float(size_B**2))], -np.inf, 0.0)
 
-    # Build sparse matrix
     A_mat = lil_matrix((len(rows), n_vars), dtype=np.float64)
     for r_idx, entries in enumerate(rows):
         for col, val in entries:
             A_mat[r_idx, col] += val
     
-    # Objective: maximize Fhat_{d*} (or minimize 0)
     c = np.zeros(n_vars)
     i_star = idx[d_star]
     for j in range(D):
@@ -172,7 +125,6 @@ def check_ramanujan_t2(M, S_A, S_B, d_star, require_int=False, use_gap=True, tim
                    options={'time_limit': time_limit})
     return res, divs, K
 
-# TEST 1: M = 36 = 2^2 * 3^2 (2 primes! T2 MUST hold for 0-1 sets! Does Ramanujan LP already kill it?!)
 print("=== TEST 1: M = 36 = 2^2 * 3^2 ===")
 for S_A, S_B in [([4, 9], [2, 3]), ([2, 3], [4, 9]), ([4, 3], [2, 9])]:
     for d_star in get_t2_targets(S_A):
@@ -189,14 +141,12 @@ for S_A, S_B in [([4, 9], [2, 3]), ([2, 3], [4, 9]), ([4, 3], [2, 9])]:
         else:
             print(f"  S_A={S_A}, d*={d_star:2d}: INFEASIBLE! ({res.message})")
 
-# TEST 2: M = 72 = 2^3 * 3^2
 print("\n=== TEST 2: M = 72 = 2^3 * 3^2 ===")
 for S_A, S_B in [([8, 9], [2, 4, 3]), ([2, 4, 9], [8, 3]), ([4, 8, 9], [2, 3])]:
     for d_star in get_t2_targets(S_A):
         res, divs, K = check_ramanujan_t2(72, S_A, S_B, d_star, require_int=False, use_gap=False)
         print(f"  S_A={S_A}, d*={d_star:2d}: {'FEASIBLE max='+f'{-res.fun:.4f}' if res.success else 'INFEASIBLE'}")
 
-# TEST 3: M = 900 = 2^2 * 3^2 * 5^2 (3 primes!)
 print("\n=== TEST 3: M = 900 = 2^2 * 3^2 * 5^2 ===")
 for S_A, S_B in [([4, 9, 25], [2, 3, 5]), ([2, 3, 5], [4, 9, 25]), ([4, 9, 5], [2, 3, 25])]:
     for d_star in get_t2_targets(S_A):

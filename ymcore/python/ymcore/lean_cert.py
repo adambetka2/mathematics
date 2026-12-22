@@ -1,5 +1,3 @@
-"""Lean 4 rational certificate & witness exporter + Gate-1 U(1) control guard."""
-
 from fractions import Fraction
 import math
 
@@ -21,8 +19,6 @@ def _fmt_r(q: Fraction) -> str:
 
 
 def enforce_gate1_controls(summary: dict) -> None:
-    """Mandatory Gate-1 negative-control gate: 4D U(1) must diverge and
-    Haar-matched Abelianized SU(2) global inf must strictly exceed 1.0."""
     ctrl = summary.get("controls", {})
     u1 = ctrl.get("u1", {})
     if not u1 or not all(v.get("diverged") for v in u1.values()):
@@ -33,8 +29,6 @@ def enforce_gate1_controls(summary: dict) -> None:
 
 
 def export_lean_certificate(summary: dict, out_path: str, ns_name: str = None) -> str:
-    """Emit a self-contained Lean 4 certificate module encoding exact rational
-    enclosures of the verified contraction parameters and RG handoff slack."""
     enforce_gate1_controls(summary)
     beta = float(summary["beta"])
     c4, c3, c2 = summary["credits"]
@@ -62,7 +56,7 @@ def export_lean_certificate(summary: dict, out_path: str, ns_name: str = None) -
 
     src = f"""module
 
-public import su2_separation.certificate
+public import SU2U1Separation.Certificate
 
 /-!
 Auto-generated certified rational parameter witness from `ymcore`

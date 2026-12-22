@@ -1,6 +1,0 @@
-import gromov.quantum.radius_flux_heat_neutral_slabs
-
-#print axioms Gromov.Quantum.RadiusFluxHeatNeutralSlabs.correction_radius_detectability_and_slabs
-#print axioms Gromov.Quantum.RadiusFluxHeatNeutralSlabs.flux_phases_and_neutral_purity_identities
-#print axioms Gromov.Quantum.RadiusFluxHeatNeutralSlabs.heat_bath_and_wilson_slabs_bounds
-#print axioms Gromov.Quantum.RadiusFluxHeatNeutralSlabs.wrapping_angle_and_information_bounds

@@ -1,8 +1,3 @@
-"""Track reviewed mathematical claims alongside the full paper inventory.
-
-uv run python checks/paper_claims.py           # check references and summarize
-uv run python checks/paper_claims.py --queue   # every section, including unflagged ones
-"""
 import argparse, csv, re, sys
 from collections import Counter, defaultdict
 from paper_inventory import ROOT, rows
@@ -14,14 +9,14 @@ SHIFT = {k: ("window", "eighth") if k == "window" else (k,)
 
 
 def load_claims(inventory):
-    targets = {f"CHECK_SHIFT={m}": [ROOT / f"ym/lean/wightman/shift_{n}.lean" for n in ns]
+    targets = {f"CHECK_SHIFT={m}": [ROOT / f"ym/lean/Wightman/shift_{n}.lean" for n in ns]
                for m, ns in SHIFT.items()}
     for line in (ROOT / "checks/targets.tsv").read_text().splitlines():
         if line and not line.startswith("#"):
             key, _, directory, _ = line.split("\t")
             if key in targets:
                 raise ValueError(f"duplicate target {key}")
-            targets[key] = [ROOT / directory / "audit.lean"]
+            targets[key] = [ROOT / directory / "Audit.lean"]
     sections = Counter((p, t) for p, _, _, t, _, _ in inventory)
     seen = set()
     with (ROOT / "checks/paper_claims.tsv").open(newline="") as stream:

@@ -31,7 +31,7 @@ $$
 \boxed{T_x d(x)=s\,d(x).}
 $$
 
-The zero at $s=0$ is genuine. It is also one member of a continuous interval of possible eigenvalues as the configuration varies. This requires no continuous selection of maximizing points. The gradient direction is orthogonal to the gauge orbit by invariance. [Lean checks the full vector equation](../../../ym/lean/ym_mass_gap/crossing/peak.lean) using the first directional derivatives of $\ell$ and $G$.
+The zero at $s=0$ is genuine. It is also one member of a continuous interval of possible eigenvalues as the configuration varies. This requires no continuous selection of maximizing points. The gradient direction is orthogonal to the gauge orbit by invariance. [Lean checks the full vector equation](../../../ym/lean/MassGap/Crossing/Peak.lean) using the first directional derivatives of $\ell$ and $G$.
 
 ## Put that direction into an invariant function
 
@@ -56,7 +56,7 @@ $$
 \boxed{\|(T-sI)\nabla f\|_\rho^2+\|f\|_\rho^2<\epsilon^2 J(f).} \tag{1}
 $$
 
-Centering decreases the norm term. This is a global estimate on the full residual vector. [Lean verifies the rotation and integral selection](../../../ym/lean/ym_mass_gap/crossing/packets.lean) with the cutoff and its gradient supplied as data.
+Centering decreases the norm term. This is a global estimate on the full residual vector. [Lean verifies the rotation and integral selection](../../../ym/lean/MassGap/Crossing/Packets.lean) with the cutoff and its gradient supplied as data.
 
 There are arbitrarily many such readings with disjoint gradient supports. The function $\ell$ has nonzero differential in the patch. Its image contains an interval. Multiply the cutoff by scalar bumps on disjoint subintervals before applying (1). Work with the uncentered readings for orthogonality of their $L^2$ norms and center their linear combinations afterward. The same strict estimate holds on their entire nonzero span since all three quadratic integrals add.
 
@@ -82,7 +82,7 @@ $$
 B(x+u y)=B(x)+2uB(x,y)+u^2B(y)
 $$
 
-has two simple real roots, one on each side of zero. At either root, $B(x+uy,y)\ne0$. Thus the exact cancellation is visible in a mixed measurement. The [Lean proof](../../../ym/lean/ym_mass_gap/crossing/mix.lean#L75) gives a nonzero reading and a witness to this distinction. Iterating and imposing $N$- and $B$-orthogonality to all previous readings produces an infinite-dimensional linear subspace on which $B$ vanishes identically.
+has two simple real roots, one on each side of zero. At either root, $B(x+uy,y)\ne0$. Thus the exact cancellation is visible in a mixed measurement. The [Lean proof](../../../ym/lean/MassGap/Crossing/Mix.lean) gives a nonzero reading and a witness to this distinction. Iterating and imposing $N$- and $B$-orthogonality to all previous readings produces an infinite-dimensional linear subspace on which $B$ vanishes identically.
 
 One can also arrange **both exact cancellation and an arbitrarily small full residual relative to gradient norm**. Take disjoint patches for $s=\pm\delta$ with $\epsilon<\delta/2$, using the two strict residual inequalities to separate their supports. On each patch $\|T\nabla f\|_\rho < 3\delta\|\nabla f\|_\rho/2$. This bound survives their linear combinations. The exact zero on their span still has large mean energy.
 
@@ -102,7 +102,7 @@ J(z)\le J(x)+|B(x)|/r,\quad
 N(z-x)\le\epsilon^2 |B(x)|/r.
 $$
 
-For $B(x)>0$ apply the same proof to $-B$. For $B(x)=0$ take $z=x$. The [exact energy comparison](../../../ym/lean/ym_mass_gap/crossing/mix.lean#L89) uses three orthogonality constraints. Taking $\epsilon\downarrow0$ proves density in the centered invariant $L^2$ space by density of smooth readings. On normalized states, renormalizing $z$ preserves the zero and convergence. There is no corresponding density in gradient norm because $B$ is continuous in that norm.
+For $B(x)>0$ apply the same proof to $-B$. For $B(x)=0$ take $z=x$. The [exact energy comparison](../../../ym/lean/MassGap/Crossing/Mix.lean) uses three orthogonality constraints. Taking $\epsilon\downarrow0$ proves density in the centered invariant $L^2$ space by density of smooth readings. On normalized states, renormalizing $z$ preserves the zero and convergence. There is no corresponding density in gradient norm because $B$ is continuous in that norm.
 
 This distinction disappears after any **fixed positive** Euclidean filtering time. In the physical Hilbert space denote the signed form by $\mathcal V$ and set $P_t=e^{-tH/2}$. The spectral bound $\|H^{1/2}P_t\|^2\le1/(et)$ yields
 
@@ -125,7 +125,7 @@ $$
 
 The proof is continuity of the quadratic form of a bounded operator, the density just proved, and spectral calculus. For a discrete transfer step the same argument applies to the bounded form $I-e^{-hH}$. The [earlier persistence test](../bending/escape.md) thus has the same variational infimum even if the smooth trial vectors are required to have zero instantaneous vacuum contribution.
 
-[Lean proves the closure step](../../../ym/lean/ym_mass_gap/crossing/density.lean#L58) under explicit assumptions. For every $K>0$ its hypothesis requires two disjoint positive readings for each of $B-KN$ and $-B-KN$. To supply them choose a fixed positive or negative interior $s$ and make $\epsilon$ in (1) small enough that $|s|-\epsilon>K\epsilon^2$. Use **four** disjoint uncentered readings of the chosen sign. In each pair take a nonzero combination with zero mean before combining the pairs. This preserves disjoint supports, including for the state inner product, and supplies the two readings. The [gap theorem](../../../ym/lean/ym_mass_gap/crossing/density.lean#L101) then extends the prediction inequality for every fixed endpoint predictor and invokes the previous continuous semigroup equivalence.
+[Lean proves the closure step](../../../ym/lean/MassGap/Crossing/Density.lean) under explicit assumptions. For every $K>0$ its hypothesis requires two disjoint positive readings for each of $B-KN$ and $-B-KN$. To supply them choose a fixed positive or negative interior $s$ and make $\epsilon$ in (1) small enough that $|s|-\epsilon>K\epsilon^2$. Use **four** disjoint uncentered readings of the chosen sign. In each pair take a nonzero combination with zero mean before combining the pairs. This preserves disjoint supports, including for the state inner product, and supplies the two readings. The [gap theorem](../../../ym/lean/MassGap/Crossing/Density.lean) then extends the prediction inequality for every fixed endpoint predictor and invokes the previous continuous semigroup equivalence.
 
 The order of choices matters. Here we may vary the initial reading to approximate any target in state norm. In the [recurrence theorem](wilson.md) we must follow one fixed initial reading throughout its evolution. Nor can we pass a state-norm approximation directly through the unbounded Hamiltonian.
 

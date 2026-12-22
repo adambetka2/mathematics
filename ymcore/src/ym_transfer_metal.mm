@@ -1,28 +1,3 @@
-/*
- * ym_transfer_metal.mm — Apple Silicon Metal GPU 1-SIMD-Group Equivariant SpMM Engine
- * ====================================================================================
- * Compiles MSL shaders at runtime with MTLMathModeSafe (strict IEEE-754 RN)
- * so ZERO Xcode MetalToolchain download is required.
- *
- * Key optimizations on Apple Silicon Unified Memory (empirically tuned on M1 Pro):
- *   1. 1-SIMD-Group (32 threads) per orbit row, 6 columns/thread (192 cols total):
- *      - Eliminates 6x redundant CSR/control instructions & cross-SIMD sync vs 192-thread TGs;
- *      - Each thread maintains 6 register accumulators (a0..a5), giving 6x memory ILP;
- *      - N_0-coset 8-wide permutation ordering keeps every 32-thread load/store across
- *        4 aligned 8-float blocks (128 bytes = 1 exact Apple GPU cacheline, 100% coalesced);
- *      - Compact uint8_t permutation table (144 KB total, half of int16_t) stays resident in L2;
- *      - Zero threadgroup barriers in SpMM and zero threadgroup barriers in final projection!
- *   2. Zero-copy MTLResourceStorageModeShared buffers for V, Vn, CSR, perms, readouts.
- *   3. Uniform active-row bitmask skips empty source rows in early steps (m = 8..17)
- *      and disables active_out atomics & blits completely once dense (m >= 17).
- *   4. Register-only Knuth TwoSum compensated float2 GPU readouts (512 threadgroups,
- *      uniform switch(ec) over 9 register float2 pairs — zero thread-local spill!).
- *   5. Rigorous nonnegative ULP-directed + FTZ-safe rounding:
- *      - cert_hi: fma(w, v, acc) -> clamp up to FLT_MIN if subnormal/0, else bits + 1u
- *      - cert_lo: fma(w, v, acc) -> 0.0f if <= FLT_MIN, else bits - 1u
- *      Provably bounds the exact real sum for all nonnegative floats, even under FTZ!
- */
-
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 
@@ -263,14 +238,12 @@ struct MetalTransferState {
     id<MTLComputePipelineState> pso_readout = nil;
     id<MTLComputePipelineState> pso_proj = nil;
 
-    // Static graph buffers in Apple Unified Memory (MTLResourceStorageModeShared)
     id<MTLBuffer> buf_indptr = nil;
     id<MTLBuffer> buf_indices = nil;
     id<MTLBuffer> buf_ep_base = nil;
     id<MTLBuffer> buf_perms_u8 = nil;
     id<MTLBuffer> buf_ec_of_row = nil;
 
-    // Dynamic / reusable session buffers (zero repeated 2.4 GB reallocations!)
     id<MTLBuffer> buf_data = nil;
     id<MTLBuffer> buf_V = nil;
     id<MTLBuffer> buf_Vn = nil;
@@ -396,7 +369,6 @@ MetalTransferState *metal_transfer_create(const ym_symgraph_t *g) {
         st->n_rows = g->n_orb7;
         st->nnz = g->nnz7;
 
-        // Pack perms_flat (values in 0..191) into compact uint8_t (144 KB total!)
         std::vector<uint8_t> perms_u8(g->perms_flat.size());
         for (size_t i = 0; i < g->perms_flat.size(); ++i) {
             perms_u8[i] = static_cast<uint8_t>(g->perms_flat[i]);
@@ -479,7 +451,6 @@ int metal_propagate_192_session(
 
     const int32_t eff_rmode = (rigor_mode == YM_MODE_EXPLORE) ? 0 : rmode;
     const double gfac = (eff_rmode > 0) ? (1.0 + 1e-13) : (eff_rmode < 0 ? (1.0 - 1e-13) : 1.0);
-    // Rigorous TwoSum readout guard: chunk size <= 3100 -> error <= 3100 * (2^-24)^2 = 1.1e-11 << 1e-9!
     const double ro_guard = (eff_rmode > 0) ? (1.0 + 1e-9) : (eff_rmode < 0 ? (1.0 - 1e-9) : 1.0);
 
     auto &pool = ThreadPool::instance();
@@ -494,7 +465,6 @@ int metal_propagate_192_session(
             st->partials_slots = need_slots;
         }
 
-        // Prepare directed CSR data directly in shared GPU buffer
         {
             std::vector<double> q64(static_cast<size_t>(nnz));
             const int32_t *ord = g->ord_dst.data();
@@ -528,14 +498,12 @@ int metal_propagate_192_session(
             id<MTLBuffer> curAct = st->buf_act0;
             id<MTLBuffer> nxtAct = st->buf_act1;
 
-            // 1. CPU fast parallel init5 + lift directly into shared curV & curAct!
             symgraph_init5_and_lift_f32(
                 g, ec_i, eff_rmode, lw64.data(), w_e_base, sw_b, g_nosw, g_sw,
                 static_cast<float *>(curV.contents),
                 static_cast<uint32_t *>(curAct.contents));
             auto tp1 = std::chrono::steady_clock::now();
 
-            // 2. Encode ALL M_exact - 7 SpMM steps + even readouts + final proj in ONE CB!
             id<MTLCommandBuffer> cb = [st->queue commandBuffer];
             int32_t ro_slot = 0;
 
@@ -632,7 +600,6 @@ int metal_propagate_192_session(
                 prof_gpu_hw += (cb.GPUEndTime - cb.GPUStartTime);
             }
 
-            // 3. Finish 512-group TwoSum reduction on CPU in parallel across even steps!
             const float *partials = static_cast<const float *>(st->buf_partials.contents);
             pool.parallel_for(n_even, 1, [&](int, int64_t s0, int64_t s1) {
                 double sums_9[9 * 192];
@@ -659,7 +626,6 @@ int metal_propagate_192_session(
                 }
             });
 
-            // 4. Parallel scatter GPU proj into X0_out / X1_out & compute v_mix
             const float *proj = static_cast<const float *>(st->buf_proj.contents);
             const float *rsum = static_cast<const float *>(st->buf_rsum.contents);
             int32_t st_p_end = (g->e_par[ec] ^ (M_exact - 1)) & 1;
@@ -702,4 +668,4 @@ int metal_propagate_192_session(
     return 0;
 }
 
-} // namespace ymcore
+}

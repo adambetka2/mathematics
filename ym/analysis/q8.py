@@ -1,4 +1,3 @@
-"""Two-dimensional Q8 Wilson tori. Run with Python 3.11+ from math."""
 from decimal import Decimal as D, getcontext
 getcontext().prec = 72
 def wilson(x):
@@ -35,7 +34,6 @@ if __name__=='__main__':
             n=3*(64*2**k)**2
             print(f"{lam:5} {n:12}",*(f"{v:12.5E}" for v in trial(n,lam)))
 
-# Independent checks on small tori. Signed units 1,i,j,k encoded by ±1,...,±4.
 def mul(a,b):
     s=1 if a*b>0 else -1
     a,b=abs(a),abs(b)
@@ -58,7 +56,6 @@ def check_small():
     a=wilson(x)
     b=tuple(z**4 for z in wilson(x/4))
     assert max(abs(u-v) for u,v in zip(weights(b),[q[1],q[-1],6*q[2]]))<D('1e-60')
-    # One spatial site and two temporal sites, four independent links.
     for p,r,A,B in [(law(x),q,a,b),(q,law(x),b,a)]:
         w={g:(p[g]/r[g]).ln() for g in group}
         z=cost=D(0)

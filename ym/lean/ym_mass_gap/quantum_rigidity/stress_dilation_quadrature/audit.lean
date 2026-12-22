@@ -1,7 +1,0 @@
-import ym_mass_gap.quantum_rigidity.stress_dilation_quadrature
-
-#print axioms YMMassGap.StressDilationQuadrature.spatial_tail_bound
-#print axioms YMMassGap.StressDilationQuadrature.beta_dilation_tail_bound
-#print axioms YMMassGap.StressDilationQuadrature.positive_quadrature_approx
-#print axioms YMMassGap.StressDilationQuadrature.nested_limit_finite_quadrature
-#print axioms YMMassGap.StressDilationQuadrature.dilation_quadrature_series_error

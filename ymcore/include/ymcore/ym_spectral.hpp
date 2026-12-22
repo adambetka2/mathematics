@@ -82,4 +82,4 @@ int spec_w2_ape_batch_eval_impl(
     int32_t NB, int32_t n_ape, double alpha, double lam,
     double *S_out, double *gS_out, double *h_xi_out);
 
-} // namespace ymcore
+}

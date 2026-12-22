@@ -1,8 +1,3 @@
-"""
-ymcore — Generalized High-Performance Rigorous Compute & Certification Engine
-for 4D Yang–Mills Mass Gap Proofs (Apple Silicon NEON + Metal GPU + MPFR/GMP).
-"""
-
 import ctypes
 import math
 import numpy as np
@@ -36,7 +31,6 @@ from ._lib import (
 
 
 def init(num_threads: int = 0) -> int:
-    """Configure persistent P-core thread pool (0 = auto-detect Apple Silicon P-cores)."""
     return int(get_lib().ym_init(int(num_threads)))
 
 
@@ -55,7 +49,6 @@ def metal_device_name() -> str:
 
 
 def self_test() -> dict:
-    """Run hardware directed-rounding self-tests on ALL pool P-cores + Metal GPU."""
     lib = get_lib()
     lo64 = ctypes.c_double()
     hi64 = ctypes.c_double()
@@ -91,9 +84,6 @@ def self_test() -> dict:
     }
 
 
-# ----------------------------------------------------------------------------
-# 1. ym_rigor — MPFR Interval Arithmetic & SU(2) Special Functions
-# ----------------------------------------------------------------------------
 
 def mpfr_besseli_iv(d: int, x_lo: float, x_hi: float, prec_bits: int = 128, m_terms: int = 34):
     lo = ctypes.c_double()
@@ -179,12 +169,8 @@ def su2_sq4_u3_tables(beta: float, n_th: int = 721, n_al: int = 37):
     return sq4_map, u3_map, sq4, u3
 
 
-# ----------------------------------------------------------------------------
-# 2. ym_symgraph — Finite-Group Equivariant Orbit Graph & Short-Loop DFS
-# ----------------------------------------------------------------------------
 
 class SymGraph:
-    """Zero-copy Python wrapper around native C++ ym_symgraph_t."""
 
     def __init__(self, handle: int):
         self._handle = handle
@@ -208,7 +194,6 @@ class SymGraph:
         self.reordered_bfs = bool(v.reordered_bfs)
         self.loaded_from_cache = bool(v.loaded_from_cache)
 
-        # Zero-copy read-only NumPy views
         self.csr_indptr = ptr_view(v.csr_indptr, (v.n_orb7 + 1,), np.int32)
         self.csr_indices = ptr_view(v.csr_indices, (v.nnz7,), np.int32)
         self.csr_ep_base = ptr_view(v.csr_ep_base, (v.nnz7,), np.int16)
@@ -300,7 +285,6 @@ class SymGraph:
         Fch_m, Fch_s, sw_m_m, sw_m_s,
         lam12_s_k7, lam_raw_6, sq4_tab_15, u3_tab_10,
     ):
-        """Hardware FE_UPWARD bn_id-simple-cycle DFS through even length exact_m_max."""
         a = lambda x: np.ascontiguousarray(x, dtype=np.float64)
         w_hi = a(w_edge_hi)
         w_lo = a(w_edge_lo) if w_edge_lo is not None else a(w_hi * (1.0 - 1e-13))
@@ -343,9 +327,6 @@ class SymGraph:
         self.close()
 
 
-# ----------------------------------------------------------------------------
-# 3. ym_transfer — Equivariant SpMM (CPU NEON / Metal GPU) & Collatz-Wielandt
-# ----------------------------------------------------------------------------
 
 def collatz_wielandt(
     indptr, indices, data,
@@ -371,7 +352,6 @@ def collatz_wielandt(
 
 
 class TransferEngine:
-    """Reusable equivariant transfer-matrix propagator (Metal GPU + CPU NEON)."""
 
     def __init__(self, graph: SymGraph, backend: str = "auto"):
         bmap = {"auto": YM_BACKEND_AUTO, "cpu": YM_BACKEND_CPU, "metal": YM_BACKEND_METAL}
@@ -452,9 +432,6 @@ class TransferEngine:
         self.close()
 
 
-# ----------------------------------------------------------------------------
-# 4. ym_reptheory — Exact GMP 6j^2, Section 3 Solver & Section 4 Gate-1 Controls
-# ----------------------------------------------------------------------------
 
 def wigner6j_table(dmax: int, exact_gmp: bool = True, intervals: bool = False):
     lib = get_lib()
@@ -550,12 +527,8 @@ def section4_controls(beta_su2: float, c_tup) -> dict:
     }
 
 
-# ----------------------------------------------------------------------------
-# 5. ym_lattice — Unified 4D SU(2) & Gate-1 U(1) Lattice Gauge Engine
-# ----------------------------------------------------------------------------
 
 class Lattice4D:
-    """Unified 4D periodic torus lattice supporting both SU(2) and Gate-1 U(1) gauge fields."""
 
     def __init__(self, L0: int, L1: int = None, L2: int = None, L3: int = None):
         if L1 is None:
@@ -848,7 +821,6 @@ class Lattice4D:
         }
 
     def submersion_d_sym(self, C_A: float = 8.0):
-        """Exact residual-gauge Dirichlet Green's matrix M0^{-1} (AMX Cholesky) & submersion diagonal d_sym."""
         if not self.can_block2:
             raise ValueError(f"submersion_d_sym requires even lattice dimensions, got {self.L}")
         n_sym = self.V - self.Vc
@@ -967,9 +939,6 @@ class Lattice4D:
         self.close()
 
 
-# ----------------------------------------------------------------------------
-# 6. ym_spectral — Accelerate AMX Eigensolvers, Certified Bounds & Bloch UV
-# ----------------------------------------------------------------------------
 
 def sym_eig(A: np.ndarray, certify: bool = True):
     A_c = np.ascontiguousarray(A, dtype=np.float64)
@@ -1079,7 +1048,6 @@ def bloch_uv_dispersion(Nk: int = 5, n_ape: int = 2, alpha: float = 0.30, lam: f
 
 
 class Slab2x2Graph:
-    """Native C++20 2D Periodic All-K_2 Slab (Z_L^2 x [0,1]^2) orbit graph & propagator."""
 
     def __init__(self, T: int = 12, D: int = 11, cache_dir: str = None):
         lib = get_lib()

@@ -1,11 +1,3 @@
-/*
- * ym_lattice_metal.mm — Apple Metal GPU Checkerboard 4D SU(2) Heatbath & Overrelaxation
- * =====================================================================================
- * Counter-based SplitMix64 PRNG per (site, sweep, mu) on GPU for massive 4D lattices
- * (L = 12, 16, 24, 32) with zero-copy unified memory. Falls back gracefully to CPU
- * when Metal is unavailable or lattice dimensions are odd.
- */
-
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 
@@ -225,7 +217,6 @@ int lat4_su2_heatbath_metal_impl(
         [cb commit];
         [cb waitUntilCompleted];
 
-        // Promote back to unit double quaternions
         for (size_t e = 0; e < E; ++e) {
             Quat q = qnorm({uf[e * 4 + 0], uf[e * 4 + 1], uf[e * 4 + 2], uf[e * 4 + 3]});
             U_raw[e * 4 + 0] = q.a; U_raw[e * 4 + 1] = q.b;
@@ -241,4 +232,4 @@ int lat4_su2_heatbath_metal_impl(
     return 0;
 }
 
-} // namespace ymcore
+}

@@ -1,9 +1,3 @@
-"""Gauge-invariant electric Hamiltonian on two adjacent SU(2) plaquettes.
-
-No group sampling. A coupled-spin calculation is checked against Haar moments
-in three trace coordinates. The score is not used to fit the vacuum response.
-Run with uv run python -B ym/experiments/locality/faces.py from math/.
-"""
 import os
 for key in ('OPENBLAS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'OMP_NUM_THREADS'):
     os.environ[key]='1'
@@ -17,7 +11,6 @@ from scipy import sparse
 from scipy.sparse.linalg import eigsh
 from scipy.linalg import eigh
 
-# The theta graph has paths of lengths 3, 3, 1. Spins are doubled.
 def triples(n):
     return [(i+k,j+k,i+j) for m in range(n+1) for i in range(m+1)
             for j in range(m-i+1) for k in (m-i-j,)]
@@ -26,9 +19,6 @@ def cas(a):
     return a*(a+2)
 
 def moves(a,b,c):
-    """Multiply by a normalized fundamental loop along paths a and c.
-    First fuse the new half spin with the old total c, then recouple with a.
-    Output is the coefficient in the orthonormal basis."""
     ca=cas(c)
     alpha=(ca+cas(a)-cas(b))/(2*ca) if ca else 0
     for dc in (-1,1):
@@ -51,7 +41,7 @@ def matrices(n):
         for i,p in enumerate(basis):
             for a,b,c,val in moves(*(p[k] for k in r)):
                 q=(a,b,c)
-                j=index.get(tuple(q[k] for k in r))  # permutations below are involutions
+                j=index.get(tuple(q[k] for k in r))
                 if j is not None:
                     rows.append(j); cols.append(i); vals.append(val)
         out=sparse.csr_matrix((vals,(rows,cols)),(m,m))
@@ -81,7 +71,6 @@ def check(n=5):
         np.testing.assert_allclose(a@ct(h)-ct(a@h),2*r*(c@h-a@(b@h)),atol=1e-14)
     print(f'Passed all Gram, electric and two plaquette matrices through degree {n}, plus three double commutators.')
 
-# Polynomials in z = s (1-x, 1-y, 1-w). s=1 by default.
 zero=(0,0,0)
 unit=np.eye(3,dtype=int).tolist()
 z=[{tuple(e):1.} for e in unit]
@@ -169,8 +158,6 @@ class Model:
         assert np.max(lo)<value+1e-6 and np.min(hi)>value-1e-6
         return value,residual,self.contact,lo,hi
 def trials(d):
-    # All polynomials symmetric under interchanging x and y. Fit both score
-    # and probe tensor against the same basis of ordered second derivatives.
     out=[]
     for f in monomials(d):
         i,j,k=next(iter(f))
@@ -183,8 +170,6 @@ if __name__=='__main__':
     for b in (0.25,1.,4.,9.,16.,36.,64.,100.):
         d=3
         basis=trials(d)
-        # Reorder to expose a single elementary force, then all trace-only
-        # trials, then add the outer loop, finally use all trials.
         nz=sum(not x[0] for x in basis)
         tab=[]
         for n in (16,22):

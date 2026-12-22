@@ -1,8 +1,3 @@
-"""Reproduce the vacuum interaction checks in Interactions.md.
-
-The strip and coefficient tests use rational arithmetic. The independent
-two-face variational check uses NumPy and SciPy, without a Monte Carlo step.
-"""
 from collections import defaultdict
 from functools import cache
 from fractions import Fraction as Q
@@ -14,13 +9,11 @@ from scipy.linalg import eigh, eigh_tridiagonal
 
 
 def apply_kernel(f):
-    """Apply K to sum_r (A_r + B_r a) exp(-r a), integrating both hinges exactly."""
     out = defaultdict(lambda: [Q(0), Q(0)])
     for r, (a, b) in f.items():
         p = 3 + r
         for ell, weight in [(Q(3, 2), Q(9, 16)), (Q(-1, 2), Q(3, 16))]:
             w = p - ell
-            # The second derivative of the result contains (c+d u) exp(-w u).
             c = weight * (a + 2*b/p) / (4*p**2)
             d = weight * b / (4*p**2)
             out[w][0] += (c + 2*d/w) / w**2
@@ -45,15 +38,8 @@ def leading(n, pinned):
 
 
 def ordered_endpoints(n):
-    """Independent integral over all orders of 2n interval endpoints.
-
-    Expand each bond exponential minus one first. A state records whether
-    each face is unopened, active, or closed. Integrate every time gap
-    separately. Both intervals at each bond must overlap.
-    """
     total = Q(0)
     for channels in product([(3, 1), (-1, 3), (0, -4)], repeat=n-1):
-        # Exponents are in half units, weights in quarters.
         weight = Q(1, 4**(2*n-1))
         for _, v in channels:
             weight *= v
@@ -69,7 +55,7 @@ def ordered_endpoints(n):
                 if stage == 1 and any(state[j] == 0 for j in (i-1, i+1) if 0 <= j < n):
                     continue
                 subtotal += visit(state[:i] + (stage+1,) + state[i+1:])
-            if not any(state):  # free overall time translation
+            if not any(state):
                 return subtotal
             rate = 6*state.count(1) - sum(
                 u for i, (u, _) in enumerate(channels) if state[i] == state[i+1] == 1)
@@ -87,14 +73,12 @@ def exact_tests(n=12):
     assert c[1] == b[1] == Q(1, 351)
     assert c[2] == Q(4909, 315394560)
     assert b[2] == Q(29, 3893760)
-    # Second computation from free energies of the two shared spin channels.
     fourth = Q(1, 36)*(Q(1, 4)/Q(9, 2) + Q(3, 4)/Q(13, 2) - Q(1, 6))
     assert fourth == c[1]/24
     assert 1/Q(12*36)-1/Q(9*16*8) == Q(5, 3456)
     assert ordered_endpoints(1) == Q(1, 12)
     for d in range(1, 6):
         assert ordered_endpoints(d+1) == c[d]/24
-    # Hilbert-Schmidt norm by integrating over v >= u and doubling.
     nu = [(Q(3, 2), Q(3, 64)), (Q(-1, 2), Q(1, 64))]
     hs = Q(0)
     for i, ri in nu:
@@ -118,7 +102,6 @@ def exact_tests(n=12):
               f"{float(b[d]/6):.9e}    {float(b[d]/c[d]):.8f}")
     for d in (1, 2, 3):
         print(f"d={d} exact C={c[d]/24}  free={c[d]/6}  pinned={b[d]/6}  ratio={b[d]/c[d]}")
-    # Convexity majorant for the uniform inverse on the 1/64 cube.
     u, v = Q(1140, 1000), Q(888, 1000)
     assert u**2 > Q(12, 11)**3 and v**2 > Q(12, 13)**3
     assert Q(8, 3)*(u+v-2) < Q(1, 12)
@@ -127,7 +110,6 @@ def exact_tests(n=12):
 
 @cache
 def radial(i, j):
-    """E[x^(2i) (1-x^2)^j] for a coordinate of the Haar unit quaternion."""
     if i:
         return radial(i-1, j) * Q(2*i-1, 2*(i+j+1))
     if j:
@@ -137,7 +119,6 @@ def radial(i, j):
 
 @cache
 def moment(i, j, k):
-    """x=P(X), y=P(Y), w=P(X Y^-1), X and Y independent under Haar."""
     if (i+k) % 2 or (j+k) % 2:
         return Q(0)
     return sum(Q(comb(k, 2*l), 2*l+1)*radial((i+k)//2-l, l)*radial((j+k)//2-l, l)
@@ -145,8 +126,6 @@ def moment(i, j, k):
 
 
 def ritz_matrices(degree):
-    # The two plaquettes traverse the shared edge in the same direction.
-    # Gamma(x_i,x_j) = scale times (constant or third coordinate - x_i x_j).
     basis = [(i, j, h-i-j) for h in range(degree+1) for i in range(h+1)
              for j in range(h-i+1)]
     gram, kinetic, px, py = np.zeros((4, len(basis), len(basis)))
@@ -173,7 +152,6 @@ def ritz_matrices(degree):
 
 
 def single(s):
-    # Orthonormal SU(2) characters. P shifts the integer label by ±1 with weight 1/2.
     j = np.arange(32, dtype=float)
     energy, vec = eigh_tridiagonal(j*(j+2), np.full(len(j)-1, -s/2), select='i',
                                     select_range=(0, 0), lapack_driver="stebz")
@@ -219,7 +197,6 @@ def exchange_chain():
 
 
 def static_test():
-    # At zero energy the avoided crossing also tests the gapless endpoint.
     for m in (0., 0.01, 1., 5.):
         for t in (0.03, 0.4, 2.):
             v, sigma = 0.75, 0.6

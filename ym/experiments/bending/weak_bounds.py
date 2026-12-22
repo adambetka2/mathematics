@@ -1,5 +1,3 @@
-"""Exact checks for the inputs to GrowingBox.md, with no numerical eigenvalue fits."""
-
 from fractions import Fraction as Q
 from math import prod
 
@@ -7,7 +5,6 @@ import sympy as sp
 
 
 def airy(x, initial=0, derivative=False):
-    """Enclose F or G or its derivative by the recurrence in MatrixValley §6."""
     assert abs(x) <= 5
     k, t, s = initial, Q(1), Q(0)
     for _ in range(25):
@@ -31,8 +28,6 @@ def coefficients():
         return min(values), max(values)
 
     assert bounds(a)[0] > Q(21, 100000) and bounds(b)[1] < -Q(11, 100000)
-    # After a the previous sign test and spacing permit at most two new
-    # zeros through b. The negative sign picks one.
     assert (a - 1) ** 2 * a < 3**2 and (b - a) ** 2 * b < 4 * 3**2
     r = sp.Symbol("r", positive=True)
     t = 2 / r - sp.Rational(2, 3) * r / (1 + r / 5)
@@ -72,8 +67,6 @@ def coefficients():
 
 
 def powers():
-    # A monomial is N^p h^q. Write h = epsilon^12 N^(-84).
-    # If q >= k/12 and p <= 84q, this monomial is at most epsilon^k.
     N, h = sp.symbols("N h", positive=True)
     R = h ** sp.Rational(1, 6)
     D = h ** sp.Rational(4, 3) / N

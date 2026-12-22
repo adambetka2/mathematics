@@ -1,6 +1,6 @@
 # Can a vacuum deformation be both free and rigid?
 
-[Time blocks](blocks.md) · [Lean proof](../../quantum/lean/gromov/quantum/currents.lean) · [Wilson applications](plaquettes.md) · [Controls](../../quantum/experiments/currents.py)
+[Time blocks](blocks.md) · [Lean proof](../../quantum/lean/Gromov/Quantum/Currents.lean) · [Wilson applications](plaquettes.md) · [Controls](../../quantum/experiments/currents.py)
 
 A change of variables on a spatial slice has two quite different effects. It can leave **every observation on the next slice** unchanged, yet prescribe a response against a present excitation. The first property gives room to move. The second costs a measurable amount. Both hold for the same infinitesimal deformation.
 
@@ -35,7 +35,7 @@ $$
        a(2A-B)\ \le\ C\|f\|^2.} \tag{2}
 $$
 
-Only the difference of two neighboring fluctuations is measured. Their common conditional mean drops out. [`Edge.three_slice`](../../quantum/lean/gromov/quantum/currents.lean) proves sufficiency under just the inner-product identities. Positivity gives $0\le B\le A$. Large cancellation in $A-B$ is expected when a low-energy mode survives. Independently bounding the summands by their absolute sizes can lose the entire signal.
+Only the difference of two neighboring fluctuations is measured. Their common conditional mean drops out. [`Edge.three_slice`](../../quantum/lean/Gromov/Quantum/Currents.lean) proves sufficiency under just the inner-product identities. Positivity gives $0\le B\le A$. Large cancellation in $A-B$ is expected when a low-energy mode survives. Independently bounding the summands by their absolute sizes can lose the entire signal.
 
 **Propagation.** Subtract $R(Tg)$ from $Lg$. Squared norm drops to $\|g\|^2-\|Tg\|^2$ while the pairing is unchanged. Hence
 $$
@@ -52,14 +52,14 @@ $$
 $$
 This argument never differentiates a limiting correlation at time zero.
 
-**Physical limit.** Let $S$ be a continuous OS system. For every time $\tau>0$ and centered generating label $x$, take cutoff representatives $f_i$ with $a_i n_i\to\tau$, norm tending to $\|x\|$ and correlation at $n_i$ tending to $\langle x,T_\tau x\rangle$. Suppose (1) holds along some subsequence with $C_i\to C>0$ and $\varepsilon_i\to\varepsilon<1$ common to the labels and times. The good subsequences themselves can vary. Then [`continuous_of_currents`](../../quantum/lean/gromov/quantum/currents.lean) gives
+**Physical limit.** Let $S$ be a continuous OS system. For every time $\tau>0$ and centered generating label $x$, take cutoff representatives $f_i$ with $a_i n_i\to\tau$, norm tending to $\|x\|$ and correlation at $n_i$ tending to $\langle x,T_\tau x\rangle$. Suppose (1) holds along some subsequence with $C_i\to C>0$ and $\varepsilon_i\to\varepsilon<1$ common to the labels and times. The good subsequences themselves can vary. Then [`continuous_of_currents`](../../quantum/lean/Gromov/Quantum/Currents.lean) gives
 
 $$
 \boxed{\langle x,T_t x\rangle\le e^{-m t}\|x\|^2,\qquad
  m=(1-\varepsilon)^2/C,\qquad t\ge0,\quad x\perp\Omega.} \tag{4}
 $$
 
-Indeed for $0<m'<m$ choose one small $\tau>0$ with $q=e^{-m'\tau}>\varepsilon$ and $C(1-q)<\tau(q-\varepsilon)^2$. Inequality (3) implies $r_\tau\le q$ on a dense set and then everywhere. The [one-block theorem](../../quantum/lean/gromov/quantum/transfer.lean) supplies the same rate at all times. Take $m'\uparrow m$. Lean also proves the version at a single time with the displayed strict inequalities. No uniform inverse on the full cutoff space is needed.
+Indeed for $0<m'<m$ choose one small $\tau>0$ with $q=e^{-m'\tau}>\varepsilon$ and $C(1-q)<\tau(q-\varepsilon)^2$. Inequality (3) implies $r_\tau\le q$ on a dense set and then everywhere. The [one-block theorem](../../quantum/lean/Gromov/Quantum/Transfer.lean) supplies the same rate at all times. Take $m'\uparrow m$. Lean also proves the version at a single time with the displayed strict inequalities. No uniform inverse on the full cutoff space is needed.
 
 **Sharp control.** Take a stationary scalar Gaussian chain of variance one and correlation $\rho=e^{-ma}$ per step. With $f=X_0$, take
 $Y=(1-\varepsilon)(X_0-\rho X_1)/(1-\rho^2)$.
@@ -72,7 +72,7 @@ $$
 K(x,y)=\exp\left[-(V(x)+V(y))/2+\beta_t\sum_e x_e\cdot y_e\right],
 \quad V(x)=\sum_{p\ \mathrm{spatial}}\beta_p(1-\operatorname{Re}x_p).
 $$
-Here $x_p$ is the oriented product around $p$. As in [the bridge calculation](wilson-slabs.md), the normalized ground-state chain has stationary density $\psi^2$ for the positive normalized top eigenfunction $\psi$ of $K$. The transition is $K(x,y)\psi(y)/(\lambda_0\psi(x))$. Gauge-invariant observables have the physical transfer correlations. We take infinite time at fixed spatial size and coupling here. Periodic traces require the gauge projection and a separate limit argument.
+Here $x_p$ is the oriented product around $p$. As in [the bridge calculation](wilson_slabs.md), the normalized ground-state chain has stationary density $\psi^2$ for the positive normalized top eigenfunction $\psi$ of $K$. The transition is $K(x,y)\psi(y)/(\lambda_0\psi(x))$. Gauge-invariant observables have the physical transfer correlations. We take infinite time at fixed spatial size and coupling here. Periodic traces require the gauge projection and a separate limit argument.
 
 Let $b(x)$ be a smooth tangent vector field, with finite prescribed spatial support and dependencies. For invariant readings one can average over the time-independent gauge group. Write $x=X_0$, $y=X_1$, $z=X_{-1}$. On three consecutive slices compute the following **local variables** in the temporal frame at zero.
 

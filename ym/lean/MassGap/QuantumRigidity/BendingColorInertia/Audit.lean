@@ -1,0 +1,7 @@
+import MassGap.QuantumRigidity.BendingColorInertia
+
+#print axioms YMMassGap.BendingColorHamiltonianInertia.bending_balanced_signs_and_fast_tuning
+#print axioms YMMassGap.BendingColorHamiltonianInertia.color_bridge_and_color_cost_identities
+#print axioms YMMassGap.BendingColorHamiltonianInertia.competition_crossover_and_escape
+#print axioms YMMassGap.BendingColorHamiltonianInertia.hamiltonian_curvature_and_growing_box
+#print axioms YMMassGap.BendingColorHamiltonianInertia.inertia_light_trap_and_local_flux

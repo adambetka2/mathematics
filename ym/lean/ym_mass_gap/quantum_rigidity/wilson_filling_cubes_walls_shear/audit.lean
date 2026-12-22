@@ -1,6 +1,0 @@
-import ym_mass_gap.quantum_rigidity.wilson_filling_cubes_walls_shear
-
-#print axioms YMMassGap.WilsonFillingCubesWallsShear.wilson_filling_and_second_stiffness
-#print axioms YMMassGap.WilsonFillingCubesWallsShear.glued_cubes_and_orientation_moments
-#print axioms YMMassGap.WilsonFillingCubesWallsShear.walls_fraction_birkhoff_and_fejer
-#print axioms YMMassGap.WilsonFillingCubesWallsShear.shear_rotation_row_and_blocked_color

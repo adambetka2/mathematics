@@ -1,10 +1,3 @@
-"""Check the exact single-link construction of shift-bracket.md in SU(2).
-
-All fields live on a periodic four-dimensional lattice. The checks include
-the density along every intermediate segment, with the cyclic ordering
-chosen from the initial energy derivatives and corrected by conjugation.
-"""
-
 from itertools import combinations
 
 import numpy as np
@@ -56,7 +49,6 @@ def test(u, p, q, a, b, t, correct):
         (energy(arc(u, r, w, dt)) - energy(arc(u, r, w, -dt))) / (2 * dt)
         for r, w in moves[:2]
     ]
-    # Highest predicted action then traverse the same cycle from there.
     start = int(np.argmax([0, ds[0], sum(ds), ds[1]])) if correct else 0
     prefix = np.array([1.0, 0, 0, 0])
     for _, w in moves[:start]:

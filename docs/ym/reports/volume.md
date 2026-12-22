@@ -4,7 +4,7 @@
 
 The finite-volume milestone in [Jaffe & Witten, pp. 6–7 and 12](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) asks, for an independently prescribed running trajectory `(a_space(N), a_time(N), β(N))` and physical spatial torus side `L > 0`, for a **single** `m > 0` bounding `H_L − E_0(L)` from below on `Ω_L^⊥` uniformly for all `L ≥ L_0` **after removal of the regulator** (`a → 0` at fixed `L` first, then `L → ∞`).
 
-In `ym/lean/ym_mass_gap/volume_gap/statement.lean` we formalize this historical target (`VolumeUniformMilestone`) independently of any thermal test, distinguishing:
+In `ym/lean/MassGap/VolumeGap/Statement.lean` we formalize this historical target (`VolumeUniformMilestone`) independently of any thermal test, distinguishing:
 
 - **Stronger approximant estimate (`TransferGap`)**: for a positive self-adjoint transfer operator `T` with normalized vacuum `Ω` and largest eigenvalue `λ_0 > 0`,
   $$\|(T/\lambda_0)|_{\Omega^\perp}\| = 0 \quad\lor\quad a_{\mathrm{time}}\,m \le -\log \|(T/\lambda_0)|_{\Omega^\perp}\|,$$
@@ -120,13 +120,13 @@ In addition, passing from the finite-volume uniform gap to `Final.AtMass Q m` vi
 ## 8. Verification Record
 
 Base commit verified: `260d7c4f3ed2580ac0a69bee301e6f8541841cdd` (`main`), isolated branch `codex/neon-volume`.
-Files owned and modified: `ym/lean/ym_mass_gap/volume_gap.lean`, `ym/lean/ym_mass_gap/volume_gap/*.lean` (`lower_snake_case`), and `ym/notes/reports/volume.md`. No existing definitions, `final.lean`, shared registries, build files, or toolchain were changed.
+Files owned and modified: `ym/lean/MassGap/VolumeGap.lean`, `ym/lean/MassGap/VolumeGap/*.lean` (`lower_snake_case`), and `ym/notes/reports/volume.md`. No existing definitions, `final.lean`, shared registries, build files, or toolchain were changed.
 
-Commands executed from repo root (using pinned Lean `nightly-2026-12-13` and `./bootstrap.sh +ym_mass_gap.final`):
+Commands executed from repo root (using pinned Lean `nightly-2026-12-13` and `./bootstrap.sh +MassGap.Final`):
 
-1. `LEAN_NUM_THREADS=1 lake build +ym_mass_gap.volume_gap`
+1. `LEAN_NUM_THREADS=1 lake build +MassGap.VolumeGap`
    - Result: `Build completed successfully (7858 jobs).` Zero errors, zero warnings.
-2. `LEAN_NUM_THREADS=1 ./checks/run.sh ym_mass_gap.volume_gap ym/lean/ym_mass_gap/volume_gap here`
+2. `LEAN_NUM_THREADS=1 ./checks/run.sh MassGap.VolumeGap ym/lean/MassGap/VolumeGap here`
    - Result: exit `0`. Both `statement_audit.lean` and `audit.lean` passed with `-DwarningAsError=true`.
    - `Checked 36 theorem roots`; `Uses axioms: propext, Classical.choice, Quot.sound`.
    - Accepted by all four independent kernels:

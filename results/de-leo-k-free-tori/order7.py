@@ -1,4 +1,3 @@
-"""Exact order-seven certificate. Requires SymPy, no floating-point arithmetic."""
 from itertools import permutations
 from sympy import Matrix, ilcm
 
@@ -22,8 +21,6 @@ def null_basis():
 
 def certificate():
     N = null_basis()
-    # Coefficients in Z[i][u, u^-1], u=exp(iy), of twice the real and
-    # twice the imaginary part of each complex conditional row.
     rows = []
     for x, coeff in block:
         re, im = [dict() for _ in range(5)], [dict() for _ in range(5)]

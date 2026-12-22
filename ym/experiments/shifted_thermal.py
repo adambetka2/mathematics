@@ -1,11 +1,3 @@
-"""Numerical checks of shift-thermal.md and shift-toron-sign.md.
-
-No T=0 extrapolation. Compare the discrete scalar spectrum with the
-temporal product. Compute the angular finite-part integral separately
-by spatial Gauss quadrature and time Fourier series. The sign certificate
-uses only shifted_toron_sign.py, independent of this script.
-"""
-
 from itertools import product
 
 import numpy as np
@@ -32,7 +24,6 @@ def shapes(theta):
 def discrete(side, shift):
     t = 2*pi / side
     p = np.arange(side)
-    # O(L^3) space, looping over time frequency.
     x, y, z = np.meshgrid(p, p, p, indexing="ij")
     a = 2*((1-np.cos(t*x))+(1-np.cos(t*y))+(1-np.cos(t*z)))
     h = (np.sin(t*x)**2 + np.sin(t*y)**2 + np.sin(t*z)**2)*4
@@ -48,7 +39,6 @@ def discrete(side, shift):
         if k == 0:
             d0[0, 0, 0] = d1[0, 0, 0] = 1.
         direct += np.log(d1/d0).sum()
-        # sum of second derivatives of log lambda with respect to p
         lap += np.sum(8*(1/d1-1/d0)-(h+4*np.sin(q)**2)/d1**2
                       + (h+4*np.sin(t*k)**2)/d0**2)
     assert abs(xi-direct) < 1e-8
@@ -56,7 +46,6 @@ def discrete(side, shift):
 
 
 def vacuum_shape(x, split=pi):
-    """Ewald evaluation of the change in the first term of B, zero minus x."""
     n = grid(4)
     d = (n*n).sum(-1)
     s = (1-np.cos(x@n.T)) @ ((1+split*d)*np.exp(-split*d)/d**2)
@@ -71,8 +60,6 @@ def vacuum_shape(x, split=pi):
 
 
 def time_integral(x, theta, order, radius):
-    # The denominator of the zero spatial mode is summed exactly against
-    # every retained Fourier mode. Sample only the remaining smooth product.
     k = grid(radius)
     p = 2*pi*k
     qref = np.exp(-np.linalg.norm(p, axis=-1))
@@ -107,7 +94,6 @@ def time_integral(x, theta, order, radius):
 
 
 def quadrature(theta, spatial_order, time_order, radius):
-    # Three pyramids in the octant. The last two give equal integrals.
     z, w = np.polynomial.legendre.leggauss(spatial_order)
     z = (z+1)/2
     w /= 2

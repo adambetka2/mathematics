@@ -1,5 +1,3 @@
-"""Numerical checks of Shear.md. No Yang-Mills continuum data are assumed."""
-
 from functools import cache
 from itertools import product
 from math import exp, expm1, pi, prod, sqrt
@@ -34,7 +32,6 @@ def constants():
 
 
 def check_cuts():
-    # Positive two-state transfer. Turning off one bond leaves a rank-one kernel.
     field, coupling, length = 0.13, 1.6, 4
     spins = np.array([-1, 1])
     transfer = np.exp(coupling * np.outer(spins, spins) +
@@ -67,7 +64,6 @@ def frequencies(length, axis, dimension):
 
 
 def log_partition(sides, mass):
-    # Omit the extensive Gaussian normalization, which cancels in every ratio.
     modes = sum(4 * np.sin(frequencies(n, i, 4) / 2) ** 2 for i, n in enumerate(sides))
     return -0.5 * np.log(mass**2 + modes).sum()
 
@@ -83,7 +79,6 @@ def thermal_defect(length, mass):
 
 
 def wick(matrix):
-    # Sum all pairings without reusing a site.
     @cache
     def recurse(bits):
         if not bits:
@@ -96,8 +91,6 @@ def wick(matrix):
 
 
 def periodic_moment(period, length, mass, cells):
-    # For both geometries the first coordinate differences are zero or a half-period.
-    # Reflection kills *all* mixed 1,4 contractions. Two Wick sums remain.
     points = length * np.array(list(product(*(range(n) for n in cells))))
     offsets = (points[:, None] - points[None, :]) % period
     assert np.all((2 * offsets[:, :, 0]) % period == 0)

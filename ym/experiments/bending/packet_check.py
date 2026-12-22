@@ -1,5 +1,3 @@
-"""Independent finite calculations for the patch, current and bridge formulas."""
-
 from itertools import combinations, product
 from math import exp, pi, sqrt
 
@@ -12,7 +10,6 @@ rng = np.random.default_rng(128130)
 
 
 def patch(r):
-    # Scalar copy of the flat complex. Enumerate tree words independently.
     sites = list(product(range(r + 1), repeat=3))
 
     def move(x, i):
@@ -64,8 +61,6 @@ def patch(r):
 
 
 def packet(r):
-    # A compact 12 face weight inside a periodic cube. The wave vector
-    # (d1,d2,d3) is the symbol of the forward difference.
     n = 2 * r
     u = np.arange(n) / r
     v = 4 * (u - 0.5)
@@ -97,7 +92,6 @@ def packet(r):
 
 
 def bridge():
-    # Test the adjoint derivative with both orientations of every edge.
     coords = [group(v) for v in rng.normal(size=(11, 3))]
     x, y = rng.normal(size=(2, 3))
 
@@ -119,8 +113,6 @@ def bridge():
         err = max(err, abs(np.dot(deriv, deriv) - target))
     assert err < 2e-8
     print(f"  max derivative-square error, both orientations: {err:.2e}")
-    # Reference links drawn independently with density exp(beta Re U).
-    # These are a test of the angular calculation, not vacuum samples.
     beta = 48.0
     t = np.arange(1, 250) * pi / 250
     w = np.exp(beta * (np.cos(t) - 1)) * np.sin(t) ** 2
@@ -143,7 +135,6 @@ def bridge():
 
 
 def balance():
-    # Quadrature under a Gaussian law for three colors.
     from scipy.integrate import quad
 
     val, err = quad(

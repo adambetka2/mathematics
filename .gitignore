@@ -1,19 +1,13 @@
 /.lake/
 .scratch/
 .DS_Store
-
-# Python
 __pycache__/
 *.py[cod]
 .venv/
 .ruff_cache/
-
-# Compiled output, rebuilt from source
 *.o
 *.so
 *.dylib
 *.dSYM/
-/ym/experiments/archive/torus_purity_crossover_probe
-
-# Local agent output
+/ym/experiments/archive/torus_purity
 /PREREQUISITES.md

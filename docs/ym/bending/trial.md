@@ -72,9 +72,9 @@ $$
 \rho_t(\xi)=U(\sqrt{bt}\,z)X_t,\qquad
 \|\rho_t\|_{L^2}^2=D(t).
 $$
-Let $P$ denote the **orthogonal** projection onto the affine functions of $\xi$ with coefficients in the state space. Its kernel is the space of sources with the four scalar moments zero. For $g_t=(I-P)\rho_t$, the projection of [the Lean flat solver](../../../constraints/lean/gromov/physics/einstein/flat_correction/projection.lean#L528) vanishes. It is an oblique projection onto dual bumps and is generally different from $P$.
+Let $P$ denote the **orthogonal** projection onto the affine functions of $\xi$ with coefficients in the state space. Its kernel is the space of sources with the four scalar moments zero. For $g_t=(I-P)\rho_t$, the projection of [the Lean flat solver](../../../constraints/lean/Gromov/Physics/Einstein/FlatCorrection/Projection.lean) vanishes. It is an oblique projection onto dual bumps and is generally different from $P$.
 
-Apply [the bounded scalar solver](../../../constraints/lean/gromov/physics/einstein/flat_correction/solver.lean#L130) coefficientwise to $g_t$. To justify this extension, first use a finite orthonormal expansion in the realified state space. Sum the scalar squared Hilbert norm bounds, then pass to the limit by completeness. The translates lie in a separable closed span by strong continuity. Thus
+Apply [the bounded scalar solver](../../../constraints/lean/Gromov/Physics/Einstein/FlatCorrection/Solver.lean) coefficientwise to $g_t$. To justify this extension, first use a finite orthonormal expansion in the realified state space. Sum the scalar squared Hilbert norm bounds, then pass to the limit by completeness. The translates lie in a separable closed span by strong continuity. Thus
 $$
 \mathcal L h_t=g_t,\qquad
 \|\mathcal L\|^{-1}\|g_t\|\le\|h_t\|_{H^2_0}\le C_H\|g_t\|.

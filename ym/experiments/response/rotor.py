@@ -1,14 +1,9 @@
-"""Deterministic SU(2) class-rotor control. No four-dimensional simulation.
-Only dependency is NumPy. No fitted decay rates or stochastic sampling.
-"""
 from functools import lru_cache
 import numpy as np
 
 
 @lru_cache(maxsize=None)
 def jacobi(n, ell):
-    # Multiplication by the scalar quaternion coordinate in the basis of
-    # polynomials orthonormal for the normalized (1-u²)^(ell+1/2) weight.
     j = np.arange(n-1)
     d = .5*np.sqrt((j+1)*(j+2*ell+2)/((j+ell+1)*(j+ell+2)))
     return np.diag(d, 1)+np.diag(d, -1)
@@ -43,14 +38,11 @@ class Rotor:
         assert np.min(self.psi) > 0 and abs(self.rho.sum()-1) < 1e-12
         self.dpsi = 2*self.values[1][:, :-1] @ (self.vac[1:]*np.sqrt(
             (np.arange(1,n)*(np.arange(1,n)+2))/3))
-        # Use the radial Laplacian vacuum equation for the second derivative.
         self.ddpsi = (3*self.u*self.dpsi-4*(self.b*self.u+self.e0)*self.psi)/(1-self.u**2)
         rhs = self.values[0]@(np.arange(n)*(np.arange(n)+2)/4*self.vac)
         assert np.max(abs(rhs-(b*self.u+self.e0)*self.psi)) < 2e-10
 
     def transfer(self, ell, f, h):
-        # Conditional expectation at a neighbor given its middle, with
-        # the harmonic polynomial factor left out on both sides.
         weight = self.w*(1-self.u**2)**ell
         weight /= weight.sum()
         p = self.values[ell]
@@ -59,7 +51,6 @@ class Rotor:
         return (p@(vec@(np.exp(-h*(eig-self.e0))*(vec.T@a))))/self.psi
 
     def split(self, degree=1):
-        # f = u for the readout, or f = (1-u)^degree for sign probes.
         u, psi = self.u, self.psi
         g2 = (1-u**2)/4
         if degree == 1:
@@ -73,7 +64,6 @@ class Rotor:
         m2 = (coef*self.energies)@(coef*self.energies)
         energy = (coef**2)@self.energies
         assert np.isclose(energy, self.rho@(df**2*g2), rtol=1e-9)
-        # Radial and two transverse eigenvalues of the Hessian.
         transverse = -u*df/4
         bend = self.rho@((ddf*g2+transverse)**2+2*transverse**2)
         ric = energy/2
@@ -84,8 +74,6 @@ class Rotor:
         return np.array([energy, m2, bend, ric, drift, coef@coef])
 
     def measure(self, h):
-        # Given y, x and z are independent with the same conditional moments.
-        # Rotate the vector part of y onto the third axis. Use (1,u,x1,x2,x3).
         u = self.u
         r = np.sqrt(1-u**2)
         n = len(u)
@@ -104,7 +92,6 @@ class Rotor:
         N[:,2,2] = N[:,3,3] = (1-m2-r*r*c)/3
         N[:,4,4] = (1-m2+2*r*r*c)/3
         assert np.min(np.linalg.eigvalsh(N)) > -1e-12
-        # The two signed exchange combinations are bilinear forms in x,z.
         S, A = np.zeros_like(N), np.zeros_like(N)
         S[:,0,0] = S[:,1,1] = u
         S[:,0,1] = S[:,1,0] = -1
@@ -116,7 +103,6 @@ class Rotor:
             return self.rho@np.einsum("ijk,ijk->i", B, N@B@N)/(4*h*h)
 
         bend, ric = rate(S), rate(A)
-        # d - 2c(h) + c(2h) by conditional independence, no differentiation.
         measured = self.rho@((u-m1)**2)/(h*h)
         return np.array([measured, bend, ric, measured-bend-ric])
 

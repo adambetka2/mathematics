@@ -1,6 +1,6 @@
 # Can a small local momentum response force a mass gap?
 
-[Full derivation and controls, §§1–6](construction/momentum.md) · [Local continuum requirements](continuum-target.md) · [Pinned Wightman tests](wightman.md)
+[Full derivation and controls, §§1–6](construction/momentum.md) · [Local continuum requirements](continuum_target.md) · [Pinned Wightman tests](wightman.md)
 
 **Conditional paper argument.** Assume a nontrivial relativistic vacuum theory and a stress tensor normalized to generate translations. At one physical length $1/s$, a sufficiently small signed response between arbitrary unit boundary states would imply $m\ge s/2$. The open task is to prove that bound from the Yang–Mills action. This argument assumes the continuum fields already exist.
 
@@ -30,7 +30,7 @@ $$
 
 The time average $J$ of $X$ generates its own spatial translation. A second spatial difference of $J$ enters both factors of a commutator, so the low-energy estimate is quadratic. [Equations (3)–(7)](construction/momentum.md#3-from-a-euclidean-slab-to-a-lorentzian-current) control the high-energy remainder and iterate this estimate. The Ward identity on the whole cyclic family then forces one momentum component to vanish below $s/2$. A boost excludes every positive energy in that interval.
 
-[Lean proves an abstract recurrence](../../ym/lean/ym_mass_gap/descent/iteration.lean) and a [conditional signed estimate](../../ym/lean/ym_mass_gap/descent/signed.lean). These results use their own budget, translation and matching hypotheses. The paper's operator domains, physical shear and bound (2) would require a separate formal application. The [massless and massive scalar controls](construction/momentum.md#6-does-the-same-test-distinguish-known-four-dimensional-fields) check the constants in theories with known spectra.
+[Lean proves an abstract recurrence](../../ym/lean/MassGap/Descent/Iteration.lean) and a [conditional signed estimate](../../ym/lean/MassGap/Descent/Signed.lean). These results use their own budget, translation and matching hypotheses. The paper's operator domains, physical shear and bound (2) would require a separate formal application. The [massless and massive scalar controls](construction/momentum.md#6-does-the-same-test-distinguish-known-four-dimensional-fields) check the constants in theories with known spectra.
 
 ## 7. The precise input to derive from the Yang–Mills action
 

@@ -1,10 +1,8 @@
-"""Controls for the two bit experiments. Neither control is a Wilson theory."""
 from fractions import Fraction
 from math import comb, exp, fsum, pi, sin, sqrt
 
 
 def seam(period):
-    """Integer path counts for a lazy walk on a ring with period + 2 sites."""
     width = period + 2
     row = [1] + [0] * (width - 1)
     for _ in range(period // 2):
@@ -19,7 +17,6 @@ def seam(period):
 
 
 def check_generator(width):
-    """Check the closed equation for a single spin in every finite configuration."""
     for x in range(1 << width):
         bits = [2*((x >> j) & 1)-1 for j in range(width)]
         drift = [0] * width
@@ -32,7 +29,6 @@ def check_generator(width):
 
 
 def correlation(n, width):
-    """Fair signs sampled independently with conditional mean (s0-s1)/2."""
     modes = (sin(pi*j/width)**2 for j in range(width))
     return fsum(x * exp(-4*n*x) for x in modes) / width
 

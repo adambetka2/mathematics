@@ -2,7 +2,7 @@
 
 [Application to the Yang–Mills shear and equation (8)](../construction.md) · [Starting hypothesis](../rigidity.md) · [Translation argument](../descent/derivation.md)
 
-**Conditional paper derivation.** Sections 1–6 work in an existing nontrivial continuum theory. The assumptions on stress, domains and regularity are listed in §2. The [Lean recurrence](../../../ym/lean/ym_mass_gap/descent/iteration.lean) treats an abstract descent with its own hypotheses. The physical shear bound and the identification of the Euclidean insertion remain open.
+**Conditional paper derivation.** Sections 1–6 work in an existing nontrivial continuum theory. The assumptions on stress, domains and regularity are listed in §2. The [Lean recurrence](../../../ym/lean/MassGap/Descent/Iteration.lean) treats an abstract descent with its own hypotheses. The physical shear bound and the identification of the Euclidean insertion remain open.
 
 ## 1. What competes?
 
@@ -164,7 +164,7 @@ Cyclicity forces $p_1 P_{1/2}=0$. The spectrum condition makes $p_1$ bounded on 
 
 Suppose there were a nonzero state supported in $0<h\le d<1/2$. Its first momentum component vanishes. Boost by a small nonzero rapidity $\eta$ along that axis with $d\cosh\eta<1/2$. The new state still lies below $1/2$, but now its first momentum is $\pm h\sinh\eta$ in the original spectral variables. This contradicts $p_1P_{1/2}=0$. Taking the union over $d<1/2$ and using uniqueness of the invariant vacuum together with the forward cone proves (2), even for a continuous spectral edge. A state at precisely the endpoint need not be excluded.
 
-This last argument replaces the detector-to-sector step of [Prior art](../bending/prior-art.md) in this construction. It requires the Ward identity on a larger class of observables. It does not improve the factor of two for a lone energy-density two-point measurement. The use of a local translation generator, iteration and cyclicity is indebted to [Kai Xu, §6 and Appendix E](https://arxiv.org/pdf/2612.20720#page=9), a conditional supersymmetric argument. Here the generator is recovered with spatial second differences of a single momentum component and the input is (1). We import no supersymmetric field identity and make no priority claim.
+This last argument replaces the detector-to-sector step of [Prior art](../bending/prior_art.md) in this construction. It requires the Ward identity on a larger class of observables. It does not improve the factor of two for a lone energy-density two-point measurement. The use of a local translation generator, iteration and cyclicity is indebted to [Kai Xu, §6 and Appendix E](https://arxiv.org/pdf/2612.20720#page=9), a conditional supersymmetric argument. Here the generator is recovered with spatial second differences of a single momentum component and the input is (1). We import no supersymmetric field identity and make no priority claim.
 
 ### Return to the original deformation
 
@@ -208,8 +208,8 @@ The test passes and certifies $m\ge m_0/512$. The loss illustrates how conservat
 
 | Calculation | Role in this construction |
 |---|---|
-| [Local flux](../bending/local-flux.md) and [sparse momenta](../bending/sparse-spectrum.md) | Fix the local vacuum sector. A few nearly degenerate global signs in a torus do not supply a moving local continuum excitation. |
-| [Spatial cone](../../quantum/cone.md), [slab symmetry](../../quantum/slab-angle.md) and [zero-momentum response](../../quantum/zero-response.md) | Spatial differences alone can miss a nearly homogeneous mode. The local translation identity and the final boost in §5 are indispensable here. |
-| [Vacuum response](../response/four-dimensions.md) and [softening](../../quantum/softening.md) | The vacuum can cancel a growing local cost. The signed, normalized response must be estimated after all adjustments, including changes in the cheapest direction. |
+| [Local flux](../bending/local_flux.md) and [sparse momenta](../bending/sparse_spectrum.md) | Fix the local vacuum sector. A few nearly degenerate global signs in a torus do not supply a moving local continuum excitation. |
+| [Spatial cone](../../quantum/cone.md), [slab symmetry](../../quantum/slab_angle.md) and [zero-momentum response](../../quantum/zero_response.md) | Spatial differences alone can miss a nearly homogeneous mode. The local translation identity and the final boost in §5 are indispensable here. |
+| [Vacuum response](../response/four_dimensions.md) and [softening](../../quantum/softening.md) | The vacuum can cancel a growing local cost. The signed, normalized response must be estimated after all adjustments, including changes in the cheapest direction. |
 | [Exact cancellation](../crossing.md) | At a fixed regulator even a dense family of directions can have zero integrated vacuum contribution to the second moment. The slab test instead controls the shear after propagation for every boundary pair. |
-| [Stress tests](../bending/soft-stress.md), [thin paths](../bending/thin-loops.md) and [escape tests](../bending/escape.md) | Checks against missing weak spectral components or mistaking loss of a source for loss of a state. None is added as an independent hypothesis. |
+| [Stress tests](../bending/soft_stress.md), [thin paths](../bending/thin_loops.md) and [escape tests](../bending/escape.md) | Checks against missing weak spectral components or mistaking loss of a source for loss of a state. None is added as an independent hypothesis. |

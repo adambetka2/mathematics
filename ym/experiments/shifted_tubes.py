@@ -1,9 +1,3 @@
-"""Tests for analytic continuation of the shifted Wilson contrast.
-
-Independent square tubes are a diagnostic model. They keep the compact
-gauge projection and omit magnetic plaquettes between tubes. The code
-also tests a family of meromorphic functions with bulk zeros and poles.
-"""
 from __future__ import annotations
 
 import itertools
@@ -13,7 +7,6 @@ import numpy as np
 
 
 def single(z):
-    """Four spatial Z2 links, all time links explicitly integrated."""
     x = np.asarray(list(itertools.product((-1, 1), repeat=4)))
     T = np.zeros((16, 16), dtype=np.result_type(z, float))
     for g in x:
@@ -26,7 +19,6 @@ def double(z, L):
     K, loop = single(z)
     P = (np.ones_like(K) + z**4 * loop[:, None] * loop[None, :])/16
     np.testing.assert_allclose(K, P, atol=1e-14)
-    # Swap the two tubes at the seam.
     M = np.linalg.matrix_power(K, L)
     Z = np.trace(M)**2
     Zh = (M * M.T).sum()
@@ -54,7 +46,6 @@ def paired():
             np.testing.assert_allclose(lhs, 4*s/(1+s)**2, atol=1e-12)
             assert U >= 1 and U*lhs <= 4*s+3e-12
             print(f"D {D:3}, R {R:2}, cost {lhs:.9g}, rescaled {lhs/s:.7f}")
-    # Looking just past the critical rate must fail for large R.
     for R in (16, 32, 64):
         rate = 1 - log(4/(1+exp(-R))**2)/R
         assert rate < 1 and 1-rate < 2/R
@@ -65,11 +56,6 @@ def paired():
 
 
 def jensen():
-    """Reduced meromorphic contrast in a fixed disk chart.
-
-    Boundary quadrature is only a numerical cross-check. The rational
-    contrast, its divisor and its bulk factor are known exactly.
-    """
     t = np.arange(2**16)*(2*pi / 2**16)
     z = np.exp(1j*t)
     a, d = 0.73+0.07j, -0.5+0.2j

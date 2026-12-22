@@ -1,4 +1,3 @@
-"""Integer Laurent certificates for the three auxiliary curves."""
 from order7 import dominate
 
 curves = {3: [[[-14, 16], [-279, -73], [3, 0], [-5, 2], [5, -9], [-1, 8]],
@@ -16,8 +15,6 @@ curves = {3: [[[-14, 16], [-279, -73], [3, 0], [-5, 2], [5, -9], [-1, 8]],
 
 def check():
     for r in (3,4,5):
-        # g(t) = sum (a+ib) exp(i jt) + (a-ib) exp(-i jt).
-        # Omit column signs (-1)^s for the derivatives of order 2s.
         assert len(curves[r]) == r
         rows = []
         for coeff in curves[r]:

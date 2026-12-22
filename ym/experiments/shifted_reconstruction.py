@@ -1,12 +1,3 @@
-"""Numerical branch test for shift-cube.md.
-
-Compare the actual derivative of the four solved face equations with
-the covariant cube block. Find competing roots without using the final
-six faces, then impose precisely those six faces by quaternion algebra.
-This does not enumerate all roots. The proof of uniqueness of the final
-projective answer is the dimension argument, independent of this test.
-"""
-
 from collections import defaultdict
 from itertools import combinations, product
 
@@ -53,7 +44,6 @@ def data(U, w):
     Q = np.array([face(U, shift(w, b), a, c) for a, b, c in TRIPLES])
 
     def evaluate(O):
-        # Adjoint rotations are enough to solve for the four missing Q's.
         def adj(U, b):
             return np.column_stack((b[:, 0], np.einsum("bij,bj->bi", U, b[:, 1:])))
 

@@ -1,4 +1,3 @@
-"""Cross-check cube counts by direct assignments and run both constructions."""
 import json
 from pathlib import Path
 import subprocess
@@ -6,7 +5,6 @@ import sys
 import cube
 
 def brute(q):
-    # Direct corner assignments, independent of orbit enumeration.
     adj=[{} for _ in range(20)]
     for i,j,t in cube.graph():
         adj[i][j]=adj[j][i]=t

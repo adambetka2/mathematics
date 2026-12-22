@@ -1,5 +1,3 @@
-"""Numerical tests of the covariant GTG estimates. Each line compares a measured
-value with the bound or identity stated in Lean."""
 import numpy as np
 
 rng = np.random.default_rng(7)

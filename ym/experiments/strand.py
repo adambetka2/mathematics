@@ -1,13 +1,7 @@
-"""Finite-spin checks of the local thermal rule in notes/strand.md.
-
-This checks the signed comparison independently of SU(2) concentration.
-A nontrivial seam rotation and inhomogeneous fields are allowed.
-"""
 import numpy as np
 
 
 def cross(mat):
-    # Max column ratio divided by min column ratio for each row pair.
     ratios = mat[:, None, :] / mat[None, :, :]
     h, l = ratios.max(axis=-1), ratios.min(axis=-1)
     return ((h - l) / (h + l)).max()
@@ -21,7 +15,6 @@ def chain(mats):
 
 
 def thermal(d, s, r, b, order):
-    """d[i,x,y] is the bond deficit. s[i,x] is the site deficit."""
     period, size = s.shape
     assert 2 * r + 1 < period
     site = np.exp(-b * s) / size
@@ -56,7 +49,6 @@ def main():
     for name in ['aligned', 'rough', 'flat']:
         for period in (10, 20):
             d = np.tile(1 - spin @ spin.T, (period, 1, 1))
-            # Left multiplication by the quaternion i on the seam.
             rotated = spin[:, [1, 0, 3, 2]] * np.array([-1, 1, -1, 1])
             d[-1] = 1 - spin @ rotated.T
             h = rng.normal(size=(period, 4))

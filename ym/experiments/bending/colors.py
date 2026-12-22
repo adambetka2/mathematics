@@ -1,9 +1,3 @@
-"""Independent exact check by the Jacobi-Trudi and Pieri rules for GL(3).
-
-We keep three rows until both strips have been added, then discard
-determinant factors to read SU(3) labels. No entries of the Lean table
-or channel bounds are used in the decomposition.
-"""
 from collections import Counter
 from fractions import Fraction as F
 from functools import cache
@@ -49,7 +43,7 @@ def moments(x, y):
     tot = first = second = absolute = low = 0
     for z, m in tensor(x, y):
         v = dim(z)*m
-        t = cas3(x)+cas3(y)-cas3(z)  # six times the multiplier
+        t = cas3(x)+cas3(y)-cas3(z)
         tot += v
         first += t*v
         second += t*t*v
@@ -80,10 +74,8 @@ def majorant():
         for z, mult in tensor(f, u):
             cz = F(cas3(z), 3)
             shift = abs(2*c-cz)/2
-            # Repeated face. The constant representation is projected out.
             if cz:
                 same += mult*dim(z)**2 * 4*shift*weight(z)/cz / 2
-            # Adjacent faces. Other six edges are fundamental.
             adjacent += 81*mult*F(dim(z), 9)*shift*(6*c+weight(z))/(6*c+cz) / 2
     seed = (same+12*adjacent)/(4*c)**2
     assert (same, adjacent, seed) == (F(448, 5), F(10770, 187), F(821223, 119680))
@@ -101,7 +93,6 @@ def majorant():
 
 
 def ten_orders():
-    """Upward rounding, rational throughout. Reproduce the ten Lean weights."""
     from math import ceil
     k, b = F(5, 48), F(282, 1000)
     scale = 10**9
@@ -123,11 +114,6 @@ def ten_orders():
 
 
 def longer_bound(B, degree, floor):
-    """Integer upper bounds, separate from the ten-order Lean proof.
-
-    Store all coefficients in units of 10^-36. The complement of
-    the lower triangle in the square gives the unpaid tail.
-    """
     Q = 10**36
     b = F(B)
     def ceildiv(a, d):
@@ -144,7 +130,6 @@ def longer_bound(B, degree, floor):
     tot = sum(w)
     unpaid = tot**2-paid
     assert unpaid == sum(w[i]*sum(w[degree-i+1:]) for i in range(1, degree+1))
-    # Multiply the discriminant by (48 Q)^2. The comparisons are exact.
     disc = (48*Q-10*tot)**2-100*unpaid
     s = F(floor)
     assert 10*tot < 48*Q and disc*s.denominator**2 > (48*Q*s.numerator)**2

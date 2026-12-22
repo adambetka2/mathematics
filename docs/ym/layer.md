@@ -1,6 +1,6 @@
 # The transverse response of a full Wilson layer
 
-[Column calculation](strand-cost.md) · [Global displacement bound](layer-orbit.md) · [Lean audit](../../ym/lean/ym_mass_gap/layer/audit.lean) · [Numerical test](../../ym/experiments/layer.py)
+[Column calculation](strand_cost.md) · [Global displacement bound](layer_orbit.md) · [Lean audit](../../ym/lean/MassGap/Layer/Audit.lean) · [Numerical test](../../ym/experiments/layer.py)
 
 ## 1. What changes on integrating an entire direction?
 
@@ -83,7 +83,7 @@ $$
 $$
 The large factor cancels against the one in (5), leaving at most $2\log b+1/4+s$ in the log moment. Replace $a$ by $-a$ for the other sign. This proves (4).
 
-Let $D=2\log b+2$. Applying the [two-sided moment estimate](../../ym/lean/ym_mass_gap/layer/current.lean) to $J=bJ_a$ yields
+Let $D=2\log b+2$. Applying the [two-sided moment estimate](../../ym/lean/MassGap/Layer/Current.lean) to $J=bJ_a$ yields
 $$
  b^2\mathbb E_0 J_a^2\le 64(4D^2+16).
 $$
@@ -139,4 +139,4 @@ The [simulation](../../ym/experiments/layer.py) uses a red-black heat bath in th
 
 The error estimate concerns a fixed norm ball in **rescaled** boundary coordinates. At ordinary fluctuation size per bond its radius would grow as $\sqrt V$. Nor is a limit of individual matrix elements a statement about powers of the operator at time of order $1/a_{\rm lat}$. In particular the spatial factors that cancelled in the diagonal normalization are needed again when integrating the intermediate configurations. A mass gap cannot be inferred by exponentiating (6).
 
-Run `./verify.sh ym-layer`. The [reflection inequality and minimizing argument](../../ym/lean/ym_mass_gap/layer/reflection.lean), [precision estimates](../../ym/lean/ym_mass_gap/layer/precision.lean), [two-sided variance bound](../../ym/lean/ym_mass_gap/layer/current.lean), [response and Gram algebra](../../ym/lean/ym_mass_gap/layer.lean) and [global orbit estimates](../../ym/lean/ym_mass_gap/layer/orbit.lean) have 18 audited theorem roots. The Wilson disintegration, construction of the reflected seam functions, Fourier bound, compression and Gaussian determinant argument, and analytic expansion are on paper. This is a finite lattice result. No proof of a continuum theory or of its mass gap is claimed.
+Run `./verify.sh ym-layer`. The [reflection inequality and minimizing argument](../../ym/lean/MassGap/Layer/Reflection.lean), [precision estimates](../../ym/lean/MassGap/Layer/Precision.lean), [two-sided variance bound](../../ym/lean/MassGap/Layer/Current.lean), [response and Gram algebra](../../ym/lean/MassGap/Layer.lean) and [global orbit estimates](../../ym/lean/MassGap/Layer/Orbit.lean) have 18 audited theorem roots. The Wilson disintegration, construction of the reflected seam functions, Fourier bound, compression and Gaussian determinant argument, and analytic expansion are on paper. This is a finite lattice result. No proof of a continuum theory or of its mass gap is claimed.

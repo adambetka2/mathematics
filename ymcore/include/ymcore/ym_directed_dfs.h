@@ -29,7 +29,7 @@ typedef struct {
     const double  *tr_step_hi;
     const double  *tr_step0_lo;
     const uint64_t *adj_u_bits;
-    const uint8_t  *dist_tab;   /* [nV * nV] row-major L1 distances */
+    const uint8_t  *dist_tab;
     double lam_raw_hi[6];
     double lam12_s_hi[6];
     double sq4_hi[15];
@@ -76,7 +76,6 @@ int ym_exact_cycles_dfs_batch_c(
 void ym_sum_upward_f64_c(int32_t n, double *dst, const double *src);
 double ym_reduce_sum_directed_f64_c(int32_t n, int32_t rmode, const double *arr);
 
-/* Hardware FPCR directed-rounding Slab 2x2 equivariant SpMM (n_cols <= 1024, e.g. 576 for T=12) */
 void ym_slab_spmm_range_f32(
     int32_t row_start, int32_t row_end,
     int32_t n_cols, int32_t rmode,
@@ -86,7 +85,6 @@ void ym_slab_spmm_range_f32(
     const uint32_t *active_in, uint32_t *active_out,
     const float *V, float *Vn);
 
-/* Strict FE_UPWARD split max ratios: alpha_0 (col < split_c, bid==0) and alpha_oth (col >= split_c, bid!=0) */
 void ym_slab_max_ratio_split_upward_f32(
     int32_t n_rows, int32_t n_cols, int32_t split_c,
     const float *V, const double *u,
@@ -96,4 +94,4 @@ void ym_slab_max_ratio_split_upward_f32(
 }
 #endif
 
-#endif /* YMCORE_YM_DIRECTED_DFS_H */
+#endif

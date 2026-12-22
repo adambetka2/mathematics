@@ -1,8 +1,3 @@
-"""Direct checks of the continuous Wilson-flow convention and its cutoff term.
-
-The input for the derivative check is a prescribed small field. The lattice
-heat calculation is a covariance integral, with no Monte Carlo samples.
-"""
 from __future__ import annotations
 
 import math
@@ -11,7 +6,7 @@ import numpy as np
 from scipy.integrate import quad
 from scipy.special import i0e, i1e
 
-from gtg_rigidity_flexibility_probe import (
+from gtg_rigidity import (
     qexp_im, su2_grad_P, su2_gtg_observables, su2_wilson_flow_rk3_step,
 )
 
@@ -55,7 +50,6 @@ def variance(s: float) -> float:
 
 
 def clover_variance(s: float) -> float:
-    # Schwinger parameter r = 2*s/z splits the four momentum angles.
     def density(z: float) -> float:
         if z == 0:
             return 0.
@@ -67,8 +61,6 @@ def clover_variance(s: float) -> float:
 
 
 def check_clover_symbol(s: float = .25, n: int = 48) -> None:
-    # A direct independent 4D midpoint grid. Only the undefined zero mode
-    # requires care, so symmetrize over the six planes before summing.
     q = 4*np.sin(math.pi*(np.arange(n)+.5)/n)**2
     xs = [q.reshape((1,)*j + (n,) + (1,)*(2-j)) for j in range(3)]
     result = 0.
@@ -83,7 +75,6 @@ def check_clover_symbol(s: float = .25, n: int = 48) -> None:
 
 def verify_heat(s: float, n: int = 8192) -> None:
     x = 4*s
-    # Angular integral and its first moment without using Bessel functions.
     def moment(j: int) -> float:
         def integrand(a: float) -> float:
             q = 2*math.sin(a/2)**2
@@ -92,7 +83,6 @@ def verify_heat(s: float, n: int = 8192) -> None:
     w = [moment(j) for j in range(3)]
     np.testing.assert_allclose(w[0]-(1+2*x)*w[1]+x*w[2], 0, atol=1e-14)
     assert (32*x+1)*w[0] <= 64*x*x*w[1]
-    # The four momentum directions factor after summing equal face variances.
     q = 4*np.sin(math.pi*np.arange(n)/n)**2
     v = s**2/2*np.mean(np.exp(-2*s*q))**4
     assert math.isclose(v, variance(s), rel_tol=2.e-13)
@@ -101,7 +91,6 @@ def verify_heat(s: float, n: int = 8192) -> None:
 
 
 def improved_variance(s: float, n: int = 8192) -> float:
-    # Each of eight neighbors has weight 1/16, the center has weight 1/2.
     lam = 4*np.sin(math.pi*np.arange(n)/n)**2
     a, d, e = (np.mean(lam**j*np.exp(-2*s*lam)) for j in range(3))
     return s**2/2*(a**4 - 4*d*a**3/8 + (4*e*a**3+12*d*d*a*a)/256)
@@ -113,8 +102,6 @@ def check_stencils() -> None:
         loss = s*s*(1-(improved_variance(4*s)/improved_variance(s))**2)
         print(f"{s:6g}   {loss:15.10f}")
     assert abs(loss-45/4096) < 3.e-5
-    # Cancel the Jacobian in four coordinates. Compute the angular integral
-    # directly at both infinite order and a sequence of finite orders.
     for s in (.25, .75, 1., 2., 4., 16., 64.):
         def relative(order: int | None) -> float:
             def angular(k: float) -> float:

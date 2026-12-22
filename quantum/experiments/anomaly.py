@@ -1,4 +1,3 @@
-"""Reproduce the checks in Anomaly.md. Run with Python 3, NumPy and SciPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import exp, sqrt
@@ -8,7 +7,6 @@ from scipy.linalg import eigh_tridiagonal
 
 
 def clebsch(max_twice_spin):
-    """Trace of the absolute angular momentum contraction, per spinor pair."""
     peak = F(0)
     all_max = []
     for n, m in product(range(1, max_twice_spin + 1), repeat=2):
@@ -74,7 +72,6 @@ def band_checks():
 
 
 def collective_check(n=6):
-    """Rebuild the adjacencies, the pair coefficient and the majorant from scratch."""
     links = {}
     faces = 0
     for x in product(range(n), repeat=3):
@@ -97,7 +94,6 @@ def collective_check(n=6):
     own = F(1, 4)*(F(1, 3)-F(1, 5))+F(1, 12)
     assert own+24*pair == F(-71, 420)
     print("Band with", faces, "faces, neighbors 12, pair", pair, "lowest", own+24*pair)
-    # U = 8b/3 + U^2/2, V = 1/(1/3-U), h = (1/2+V)*U^2
     U, V, h = [F(0), F(8, 3)], [F(3)], {}
     for k in range(1, 7):
         if k >= 2:
@@ -116,20 +112,17 @@ def collective_check(n=6):
 
 
 def spectrum(b, dim):
-    # The character of twice-spin n is sin((n+1)theta)/sin(theta).
     n = np.arange(dim, dtype=float)
     return eigh_tridiagonal(n*(n+2), np.full(dim-1, -0.5*b), lapack_driver="stev")
 
 
 def face(b, dim=32, points=480):
-    """Compare the transported metric, diagonal plaquette and spectral derivative."""
     E, V = spectrum(b, dim)
     g = E[1] - E[0]
     W = (V[1:].T @ V[:-1] + V[:-1].T @ V[1:]) / 2
     delta = W[1, 1]-W[0, 0]
     theta = ((np.arange(points)+0.5)*np.pi/points)[:, None]
     k = np.arange(1, dim+1)
-    # w = 2 L^{-2}(W - <W>_0). The vacuum component is set to zero.
     coeff = 2 * W[1:, 0] / (E[1:]-E[0])**2
     columns = np.column_stack((V[:, :2], V[:, 1:] @ coeff))
     y, z, v = (np.sin(k*theta) @ columns).T

@@ -1,6 +1,6 @@
 # Tests of the formulas
 
-[Overview](../response.md) · [Vacuum equation](vacuum.md) · [Stress test](four-dimensions.md) · [Verification targets](../../../checks/targets.tsv)
+[Overview](../response.md) · [Vacuum equation](vacuum.md) · [Stress test](four_dimensions.md) · [Verification targets](../../../checks/targets.tsv)
 
 From the `math` directory, with NumPy and SciPy installed, run
 
@@ -60,4 +60,4 @@ These spectra test the kinematics only. We have not constructed local gauge theo
 
 ## The order of limits
 
-For $D_n(t)=e^{-t}+e^{-t/n}/n$, each fixed $t$ gives $D_n(t)\to e^{-t}$, whose edge is one. Taking the large-time limit first gives edge $1/n$, which tends to zero. This explicit example explains why convergence of separated correlators justifies the fixed-time limit in the [refinement theorem](four-dimensions.md#the-cancellation-required-by-refinement) and leaves the exchange of limits open.
+For $D_n(t)=e^{-t}+e^{-t/n}/n$, each fixed $t$ gives $D_n(t)\to e^{-t}$, whose edge is one. Taking the large-time limit first gives edge $1/n$, which tends to zero. This explicit example explains why convergence of separated correlators justifies the fixed-time limit in the [refinement theorem](four_dimensions.md#the-cancellation-required-by-refinement) and leaves the exchange of limits open.

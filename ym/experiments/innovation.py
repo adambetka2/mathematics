@@ -1,10 +1,3 @@
-"""Check the signed two-slice formula from entropy.md on one SU(2) face.
-
-Use the Haar character quadrature of quantum/experiments/zero_response.py.
-Differentiate the scalar kernel at its output to evaluate the joint score.
-No product of estimated wavefunction derivatives is used for that term.
-"""
-
 import numpy as np
 
 
@@ -18,13 +11,10 @@ def check(t, s, n, degree, double=False):
     dchars = (dim * np.cos(angles) - x[:, None] * chars) / sine[:, None]
     harmonics = dchars[:, 1:] / np.sqrt(dim[1:]**2 - 1)
     w = haar * np.exp(t * (x - 1))
-    # Four independent temporal increments before the spatial tilt.
     eig = ((w @ chars) / (w.sum() * dim))**4
     kernel = (chars * eig) @ chars.T
     deriv = (dchars * eig) @ chars.T
     color = (harmonics * eig[1:]) @ harmonics.T
-    # The second potential favors both center elements. It tests a
-    # neutral slow mode without changing the temporal kernel.
     potential = s * (1 - x**2 if double else 1 - x)
     force = s * sine * (2 * x if double else 1)
     root = np.exp(-potential / 2)
@@ -39,14 +29,9 @@ def check(t, s, n, degree, double=False):
     charged = color * transition
     dz = (deriv @ (haar * a)) / z
     u = dz - force
-    # In the bare temporal kernel D_x B = -D_y B for simultaneous left
-    # rotation of the chosen link. Radial integration gives -deriv.T.
     score = (u[:, None] * color - deriv.T) * u[None, :] * transition
-    # Conditional score would subtract D log(psi^2) at the initial slice.
     wrong = score - (u + dz)[:, None] * charged * u[None, :]
-    # The f(Y)^2 term must cancel even before selecting an eigenfunction.
     assert np.max(np.abs(prob @ score)) < 1e-10
-    # First nonconstant eigenfunction, continued off nodes by its equation.
     lam = vals[-2] / vals[-1]
     f = vecs[:, -2] / np.sqrt(haar) / psi
     g = (kernel * transition) @ f

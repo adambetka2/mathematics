@@ -1,8 +1,3 @@
-"""Independent finite checks for the one-shift gap test.
-
-The finite-group calculation is a diagnostic. No simple Lie-group
-measurement or continuum extrapolation is made here.
-"""
 from __future__ import annotations
 
 import itertools
@@ -21,7 +16,6 @@ class Cellulation(NamedTuple):
 
 
 def complex4(lengths, h) -> Cellulation:
-    """Links in directions 0,1,2,3. Time closes at x+h mod L_x."""
     vertices = list(itertools.product(*map(range, lengths)))
     planes = list(itertools.combinations(range(4), 2))
     loc = {x: i for i, x in enumerate(vertices)}
@@ -51,7 +45,6 @@ def complex4(lengths, h) -> Cellulation:
 
 
 def independent(forms):
-    """Basis of the span of a list of mod-two cellular cochains."""
     pivots = {}
     for value in forms:
         while value:
@@ -89,7 +82,6 @@ def count(lengths, h, enumerate_all=False):
         assert boundary == 0
     if not enumerate_all:
         return None
-    # Each attainable plaquette assignment occurs exactly 2^(v+3) times.
     coeff = [0]*(6*v+1)
     value = 0
     coeff[0] = 1
@@ -117,7 +109,6 @@ def exact_z2():
         assert 0 < defect < 2
         order = next(i for i in range(len(z)) if z[i] != zh[i])
         print(f"{dims}, x=1/3, shift 1: first different coefficient {order}, D={defect}")
-    # Exact constants for the deletion argument in the note.
     r, delta = Fraction(1, 256), Fraction(1, 40)
     q = r/(1-delta)**21
     assert 80*q < 1 and q/(1-80*q) < delta
@@ -134,7 +125,6 @@ def exact_z2():
 
 
 def transfer(nx, beta):
-    """Wilson one-step matrix with time links integrated, on nx by 1 by 1."""
     bits = np.array(list(itertools.product((1, -1), repeat=3*nx)), dtype=np.int16)
     u = bits.reshape(len(bits), nx, 3)
     nxt = np.roll(u, -1, axis=1)
@@ -150,7 +140,6 @@ def transfer(nx, beta):
         vertical = 3*nx - factors @ bits.T
         ker += np.exp(-beta*(vertical + (spatial[:, None] + spatial[None, :])/2))
     ker /= len(u) * 2**nx
-    # Active translate, with the old row at x-1 used as the new row at x.
     lookup = {tuple(row): n for n, row in enumerate(bits)}
     perm = np.array([lookup[tuple(row)] for row in np.roll(u, 1, axis=1).reshape(len(u), -1)])
     assert np.allclose(ker, ker.T, atol=1e-14)
@@ -171,7 +160,6 @@ def check_sheets():
         np.testing.assert_allclose([z, zh], [direct(0), direct(1)], rtol=2e-13, atol=0)
         np.testing.assert_allclose(np.sum((k-k[perm, :])**2)/z, 2*(1-zh/z), atol=2e-13)
         print(f"{nx}x1x1x2: Z={z:.10g}, Z_shift={zh:.10g}, D={2*(1-zh/z):.10g}")
-    # The next test uses the same nx=3 kernel, rescaled to avoid underflow.
     k /= np.linalg.eigvalsh(k)[-1]
     pw = [np.eye(len(k))]
     for _ in range(20):
@@ -180,9 +168,6 @@ def check_sheets():
         return a[perm]-a
     def sq(a):
         return float(np.sum(a*a))
-    # For long slabs the moving sector is many orders below the stationary
-    # one. Keep it explicitly so subtracting almost equal rows does not
-    # replace the test by roundoff. k commutes with the three-cycle.
     km = k - (k + k[perm] + k[perm[perm]])/3
     km = (km + km.T)/2
     changing = [row(pw[0])]

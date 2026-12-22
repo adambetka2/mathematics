@@ -1,6 +1,6 @@
 # Can the Yang–Mills vacuum keep getting softer?
 
-16 December 2026 · [Hypothesis](../ym/rigidity.md) · [Dilation and the anomaly](anomaly.md) · [Vacuum expansion](anomaly-bound.md) · [Lean](../../quantum/lean/gromov/quantum/softening.lean) · [Checks](../../quantum/data/softening.txt) · [Literature](softening-refs.md) · [Two-box comparison in Lean](response-comparison.md)
+16 December 2026 · [Hypothesis](../ym/rigidity.md) · [Dilation and the anomaly](anomaly.md) · [Vacuum expansion](anomaly_bound.md) · [Lean](../../quantum/lean/Gromov/Quantum/Softening.lean) · [Checks](../../quantum/data/softening.txt) · [Literature](softening_refs.md) · [Two-box comparison in Lean](response_comparison.md)
 
 **What can a bigger box make cheaper?** The field can rearrange itself through longer connected sequences of interactions. It can also choose a momentum that the smaller box did not allow. In a strong-coupling interval of the spatial lattice theory one can bound the sum of both effects, starting with the plaquette interaction. The calculation below is a paper argument for review. It leaves the four-dimensional continuum inequality open.
 
@@ -21,7 +21,7 @@ This condition is **stronger** than a positive lower bound. For $u=\log(L/L_0)$ 
 
 ### The spatial lattice result
 
-Use [the same continuous-time Hamiltonian](anomaly-bound.md) on even periodic cubic boxes of side $N\ge6$ at one fixed lattice spacing. For $SU(2)$, with Casimir $j(j+1)$ and each unoriented elementary face counted once, take
+Use [the same continuous-time Hamiltonian](anomaly_bound.md) on even periodic cubic boxes of side $N\ge6$ at one fixed lattice spacing. For $SU(2)$, with Casimir $j(j+1)$ and each unoriented elementary face counted once, take
 
 $$
 H/\kappa=T-bW,\qquad T=-\sum_e\Delta_e,\qquad W=\sum_p \tfrac12\operatorname{Tr}U_p.
@@ -52,7 +52,7 @@ The result uses the compact electric energy and Gauss law. It describes how a no
 
 ## 2. Which interactions can tell the boxes apart?
 
-Here are the inputs from [the Fourier calculation, sections 1–4](anomaly-bound.md). In the Haar-centered invariant space let $P$ keep the first electric band, the face characters $\phi_p=\operatorname{Tr}U_p$, and $Q=1-P$. These free energies are $3$ on $P$ and at least $9/2$ on $Q$. Denote Haar centering by $\Pi$, set $\Gamma(f,h)=\nabla f\cdot\nabla h$ and write $u=\log\psi_b$ modulo constants for the logarithm of the positive ground state. Then
+Here are the inputs from [the Fourier calculation, sections 1–4](anomaly_bound.md). In the Haar-centered invariant space let $P$ keep the first electric band, the face characters $\phi_p=\operatorname{Tr}U_p$, and $Q=1-P$. These free energies are $3$ on $P$ and at least $9/2$ on $Q$. Denote Haar centering by $\Pi$, set $\Gamma(f,h)=\nabla f\cdot\nabla h$ and write $u=\log\psi_b$ modulo constants for the logarithm of the positive ground state. Then
 $$
 u=bT^{-1}W+T^{-1}\Pi\Gamma(u,u),\qquad
 By=2\Pi\Gamma(u,T^{-1}y).
@@ -115,7 +115,7 @@ The order-$k$ matrix has range at most $k$. The input and insertions are a conne
 
 At order four the range improves to two. Among the six face factors, any repeated pair leaves four satisfying the parity test. Those four must consist of pairs, because each edge of a single remaining face would require a distinct other face. There are then at most three distinct faces. If all six are distinct, each has at least four neighbors among the other five, so their diameter is at most two.
 
-**Sign of the form.** Take $z=\lambda_N$. The [earlier fourth-order estimate](anomaly-bound.md#4-certify-the-sign-of-the-collective-shift) gives $0<3-z\le b^2$ in this interval. That estimate used an upper trial branch and a lower bound for all states, without assuming the minimizing symmetry. At order two the same calculation gives
+**Sign of the form.** Take $z=\lambda_N$. The [earlier fourth-order estimate](anomaly_bound.md#4-certify-the-sign-of-the-collective-shift) gives $0<3-z\le b^2$ in this interval. That estimate used an upper trial branch and a lower bound for all states, without assuming the minimizing symmetry. At order two the same calculation gives
 $$
 Z_{N,2}(3)=\frac{11}{1260}I+\frac1{252}\operatorname{Adj},\qquad
 \|Z_{N,2}(z)-Z_{N,2}(3)\|_1\le\frac{128}{9}(3-z).
@@ -205,7 +205,7 @@ The same comparison holds for successive boxes with losses bounded by $d_i\ge0$ 
 
 ### How to estimate the released energy from the interaction
 
-The [Lean comparison](response-comparison.md) checks the conditional block reduction, the changes of the quadratic self-energy and a discrete alternative to the size derivative. It includes an example where the self-energy changes by one unit while the two physical levels stay fixed. Estimates on the full signed energy change avoid that ambiguity.
+The [Lean comparison](response_comparison.md) checks the conditional block reduction, the changes of the quadratic self-energy and a discrete alternative to the size derivative. It includes an example where the self-energy changes by one unit while the two physical levels stay fixed. Estimates on the full signed energy change avoid that ambiguity.
 
 Here is a conditional calculation with a concrete operator to estimate. Work in the vacuum complement and measure energy relative to the true vacuum. In each momentum sector split candidate low directions from their orthogonal complement. Suppose a block description is available with
 $$
@@ -290,7 +290,7 @@ It decreases monotonically. For $\gamma<1$ the released energy is strictly less 
 
 ## Verification
 
-* The [Lean development](../../quantum/lean/gromov/quantum/softening.lean) checks seventeen implications. They include the cut count from even link incidences, the row and column identity, coefficient and stiffness comparisons, the log variation from matching one-variable series, summability of the momentum and size errors, the decreasing comparison in (12)–(13) on discrete boxes, and the scalar inequalities in (16). [Expanded hypotheses](../../quantum/lean/gromov/quantum/softening/statement_audit.lean) and [axiom audit](../../quantum/lean/gromov/quantum/softening/audit.lean).
+* The [Lean development](../../quantum/lean/Gromov/Quantum/Softening.lean) checks seventeen implications. They include the cut count from even link incidences, the row and column identity, coefficient and stiffness comparisons, the log variation from matching one-variable series, summability of the momentum and size errors, the decreasing comparison in (12)–(13) on discrete boxes, and the scalar inequalities in (16). [Expanded hypotheses](../../quantum/lean/Gromov/Quantum/Softening/StatementAudit.lean) and [axiom audit](../../quantum/lean/Gromov/Quantum/Softening/Audit.lean).
 * The field realization, lifting argument, graph estimate, spectral reduction, analytic momentum argument and passage to the integral remain paper arguments. A successful replay of the Lean implications does not verify those inputs.
 * [Deterministic checks](../../quantum/experiments/softening.py) use rational arithmetic for constants, enumerate connected insertion multisets with a marked input through order four on sides six and eight, and check a double row at the cut-count threshold. They compare the second-order momentum branches and the counterexamples. These are combinatorial and numerical checks, separate from the proof for arbitrary order and volume. [Output](../../quantum/data/softening.txt).
 

@@ -1,7 +1,0 @@
-import ym_mass_gap.quantum_rigidity.bending_matrix_rigidity_band
-
-#print axioms YMMassGap.BendingMatrixRigidityBand.matrix_valley_and_patch_cost
-#print axioms YMMassGap.BendingMatrixRigidityBand.plaquette_motion_vacuum_geometry_and_uniform_band
-#print axioms YMMassGap.BendingMatrixRigidityBand.quantum_rigidity_conservation_and_tests
-#print axioms YMMassGap.BendingMatrixRigidityBand.quantum_threshold_and_radius_identities
-#print axioms YMMassGap.BendingMatrixRigidityBand.soft_stress_and_thin_loops

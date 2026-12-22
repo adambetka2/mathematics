@@ -1,9 +1,3 @@
-"""Independent SU(2) corner checks and the Maxwell-limit electric response.
-
-The limiting integral is a Gaussian reference integral, not a measured gap.
-Tables use deterministic quadrature for the covariance and scrambled Sobol
-quadrature for the twelve-dimensional observable.
-"""
 from itertools import product
 from math import sqrt
 import numpy as np
@@ -42,7 +36,6 @@ def check_corners():
 
 
 def check_star():
-    # Project six spin-1/2 legs to exact singlets. Pair directions as 01,23,45.
     def lift(op, i):
         return np.kron(np.kron(np.eye(2**i), op), np.eye(2**(5-i)))
     J = [[lift(op, i) for op in generators(1)] for i in range(6)]
@@ -58,7 +51,6 @@ def check_star():
 
 
 def covariance():
-    # e^(-8t) I_0(2t)^2 [I_0(2t) - I_1(2t)]^2
     def integrand(t):
         a, b = ive(0, 2*t), ive(1, 2*t)
         return a*a*(a-b)**2
@@ -70,7 +62,6 @@ def covariance():
 
 
 def grid_check(L):
-    # Independent momentum-space calculation of temporal electric covariance.
     x = 2*np.pi*np.arange(L)/L
     a = 1-np.cos(x)
     s = 2*(a[:,None,None]+a[None,:,None]+a[None,None,:])
@@ -83,7 +74,6 @@ def grid_check(L):
 
 
 def trial(chol, seed, power):
-    # An entire scrambled Sobol net, evaluated in small blocks.
     sampler = qmc.Sobol(12, scramble=True, seed=seed)
     blocks = 2**(power-12)
     total = 0.

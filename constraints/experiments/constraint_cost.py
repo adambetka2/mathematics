@@ -1,10 +1,3 @@
-"""Check the adjoint Taylor coefficients used in SHARP_COST.md, with SymPy.
-
-Run with uv run python constraints/experiments/constraint_cost.py, without -O. This checks only the
-local polynomial test, outside Lean. Coordinates and signs follow the flat
-metric specialization of Gromov.Physics.Einstein.Defs.
-"""
-
 import sympy as sp
 
 x, y, z, t, h = sp.symbols("x y z t h", real=True)
@@ -21,7 +14,6 @@ def vacuum_data():
 
 
 def adjoint(K, N, Y):
-    """Use the full trace terms before making any Taylor expansion."""
     dY = Y.jacobian(coords).T
     H = sp.hessian(N, coords)
     lie = sum((Y[i] * K.diff(q) for i, q in enumerate(coords)), sp.zeros(3))
@@ -33,7 +25,6 @@ def adjoint(K, N, Y):
 
 
 def term(M, degree):
-    """Return the homogeneous Taylor polynomial of a specified degree."""
     scaled = M.xreplace({q: h * q for q in coords})
     return (scaled.diff(h, degree).subs(h, 0) / sp.factorial(degree)).applyfunc(
         sp.factor

@@ -10,13 +10,13 @@ We can explain how to use a bend to ask a question about a quantum field. We hav
 | Stage | What we learned | What survives into the next stage |
 |---|---|---|
 | Projected gravity | Bending an embedding can be invisible to an observer measuring intrinsic distances. | Ask what a local measurement can miss. The eleven-dimensional hypothesis remains speculative. |
-| [Gromov and De Leo](../../../results/gromov-77-multiplicity/README.md) | The differential of the metric map can have a local inverse on some sources and a large kernel on others. Our results have precise regularity and dimension ranges. | Exhibit a direction we can actually prescribe. Test for invisible directions separately. |
+| [Gromov and De Leo](../../../results/gromov-77-multiplicity/PROOF.md) | The differential of the metric map can have a local inverse on some sources and a large kernel on others. Our results have precise regularity and dimension ranges. | Exhibit a direction we can actually prescribe. Test for invisible directions separately. |
 | [Nonlinear PDEs and constraints](../../../constraints/README.md) | Remove obstructions, build a local inverse and control the remaining nonlinear error. | Keep quantitative bounds on corrective terms. An inverse whose norm diverges with refinement may give no physical estimate. |
 | [Stress and locality](orderings.md) | A single prescribed metric variation probes one stress component. Under explicit hypotheses its threshold locates the lightest excitation within a factor of two. | A practicable sufficient target is a **relative** loss of stress correlation over one fixed physical distance at arbitrarily late times. |
 | [Hamiltonian lattice theory](three.md) | Write the equation for the logarithm of the vacuum as a quadratic fixed point. Bound its remainder and the excitation operator in different norms. | We have a concrete estimate at fixed spacing. Its hypotheses and units matter. |
 | [Continuum Yang–Mills](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) | The target includes a nontrivial quantum field theory in four dimensions for every compact simple gauge group with a positive mass gap. | Existence, identification of observables, a uniform physical estimate and the continuum interpretation all remain open here. |
 
-The arrow from one row to the next records how the idea developed. It is not a chain of logical implications. The helix and the constraint calculation [use the geometry library directly](../../../ym/lean/ym_mass_gap/bending/helix.lean). The lattice argument borrows the method of quantitative correction. It does not use a theorem asserting a relation between gravity and the gauge group.
+The arrow from one row to the next records how the idea developed. It is not a chain of logical implications. The helix and the constraint calculation [use the geometry library directly](../../../ym/lean/MassGap/Bending/Helix.lean). The lattice argument borrows the method of quantitative correction. It does not use a theorem asserting a relation between gravity and the gauge group.
 
 ## The shortest way to see the issue
 
@@ -32,7 +32,7 @@ $$
 \lim_{t\to\infty}\frac{D(t+L)}{D(t)}=e^{-L\Gamma}.
 $$
 
-The lightest state in the **whole** excited space could be lighter. Call its energy infimum $m$. Under the [Probe hypotheses](../../../ym/lean/ym_mass_gap/bending/bridge.lean), translation charge and locality prevent the stress signal from missing too much,
+The lightest state in the **whole** excited space could be lighter. Call its energy infimum $m$. Under the [Probe hypotheses](../../../ym/lean/MassGap/Bending/Bridge.lean), translation charge and locality prevent the stress signal from missing too much,
 
 $$
 \boxed{\Gamma/2\le m\le\Gamma.}
@@ -46,9 +46,9 @@ Imagine measuring the same physical time $L$ on grids with time step $a$. A one-
 
 ## Two ways of making the missing estimate precise
 
-**From the vacuum equation.** At fixed spacing write $z=v+B(z,z)$ for a transformed log vacuum. If a candidate $w$ leaves residual at most $r$ and the derivative of the iteration has norm at most $e$, solve $r+eh+ch^2\le h$ with $e+2ch<1$. This gives an exact nearby solution. A compatible estimate on the transformed excitations then retains a fraction of their free energy. In our [three-color calculation](three.md), using charges attached to representations gives a better fraction. The [Lean result](../../../ym/lean/joint/orders3.lean) assumes the stated bounds on the operators, graded coefficients and sector equation. The actual compact-group construction is given on paper.
+**From the vacuum equation.** At fixed spacing write $z=v+B(z,z)$ for a transformed log vacuum. If a candidate $w$ leaves residual at most $r$ and the derivative of the iteration has norm at most $e$, solve $r+eh+ch^2\le h$ with $e+2ch<1$. This gives an exact nearby solution. A compatible estimate on the transformed excitations then retains a fraction of their free energy. In our [three-color calculation](three.md), using charges attached to representations gives a better fraction. The [Lean result](../../../ym/lean/Joint/Orders3.lean) assumes the stated bounds on the operators, graded coefficients and sector equation. The actual compact-group construction is given on paper.
 
-**From correlations in boxes.** We need far less than control of every matrix element. A [single averaged current](returns.md#one-averaged-current) suffices if its cost stays bounded and its pairing stays large. Only two finite-cutoff correlations need converge for that test at each chosen $t,L$. The alternative [time-block argument](../../../ym/lean/joint/time_blocks.lean) uses one far end of each growing box, with a subexponential allowance for volume factors. Neither test supplies its own witnesses.
+**From correlations in boxes.** We need far less than control of every matrix element. A [single averaged current](returns.md#one-averaged-current) suffices if its cost stays bounded and its pairing stays large. Only two finite-cutoff correlations need converge for that test at each chosen $t,L$. The alternative [time-block argument](../../../ym/lean/Joint/TimeBlocks.lean) uses one far end of each growing box, with a subexponential allowance for volume factors. Neither test supplies its own witnesses.
 
 ## What to try next
 

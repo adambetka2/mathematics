@@ -17,7 +17,6 @@ int main() {
     int nt = ym_init(0);
     printf("=== ymcore C++ rigor & performance self-test (P-core threads=%d) ===\n", nt);
 
-    // 1. Directed rounding self-test across ALL pool threads + Metal GPU
     double lo64 = 0, hi64 = 0;
     float lo32 = 0, hi32 = 0;
     int neon_ok = 0, metal_ok = 0;
@@ -30,13 +29,11 @@ int main() {
     assert(lo64 == 1.0 && hi64 == std::nextafter(1.0, INFINITY));
     assert(lo32 == 1.0f && hi32 == std::nextafterf(1.0f, INFINITY));
 
-    // 2. MPFR interval Bessel & LP poly certifier benchmark
     {
         double t0 = now_sec();
         double u_lo[12], u_hi[12];
         assert(ym_mpfr_bessel_ratios_iv(1.022, 11, 128, 34, u_lo, u_hi) == 0);
         assert(u_lo[2] <= u_hi[2] && (u_hi[2] - u_lo[2]) < 1e-15);
-        // Sample 5-moment polynomial check at n_sub = 2400
         double coeffs[6] = {0.0, 1e-6, 1e-5, 1e-5, 1e-6, 1e-7};
         double def = -1.0;
         double t1 = now_sec();
@@ -47,7 +44,6 @@ int main() {
         (void)t0;
     }
 
-    // 3. Section 4 controls benchmark (compare against 13.36s Python baseline!)
     {
         double c_tup[3] = {1.122, 1.073, 0.391};
         ym_section4_res_t s4{};
@@ -60,7 +56,6 @@ int main() {
         assert(std::abs(s4.global_inf_ab43 - 1.0459063925824599) < 1e-7);
     }
 
-    // 4. Section 3 exact K4 std (DMAX=11, DMAX_V=13, full 37-channel audit) benchmark at beta=1.022!
     {
         double M_tup[4] = {1.0072, 1.0072, 1.0440, 1.0155};
         double c_tup[3] = {1.122, 1.073, 0.391};
@@ -81,7 +76,6 @@ int main() {
         assert(std::abs(s3.audit_max - 0.9921762567051721) < 1e-6);
     }
 
-    // 5. Symgraph build (L=4 no-8-ALL: 1,557,292 orbits, 12,017,969 edges) + coset verify!
     {
         double t0 = now_sec();
         ym_symgraph_t *g = ym_symgraph_build_hypercube_no8(4, 7, nullptr, 1);

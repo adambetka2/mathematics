@@ -1,9 +1,3 @@
-"""Recompute the finite determinants by exact integer interpolation.
-
-Use data only from the original certificates. No kernel calculation, parity
-elimination or multiplication of Laurent series is used. Run in this folder
-with uv run python independent.py. Sympy is imported by the original data module.
-"""
 from math import factorial
 from order7 import base, block
 from curves import curves
@@ -26,7 +20,6 @@ def exact_div(a, b):
 
 
 def det(A):
-    """Fraction-free elimination over Z[i], including row pivoting."""
     sign, prev = 1, (1, 0)
     n = len(A)
     for k in range(n-1):
@@ -45,7 +38,6 @@ def det(A):
 
 
 def certify(n, evaluate):
-    """After shifting a Laurent polynomial by n, interpolate at 1,...,2n+1."""
     values = [evaluate(t) for t in range(1, 2*n+2)]
     coeff = [(0, 0)] * (2*n+1)
     basis = [1]
@@ -66,14 +58,9 @@ def certify(n, evaluate):
 
 
 def torus(t):
-    # Evaluate at x=0. Other x just rotate the paired rows. Drop the
-    # nonzero i^(p+q) factor in each column. Replace each paired real and
-    # imaginary part by the two complex rows B and conjugate B.
     cols = [(d-j, j) for d in range(1, 8) for j in range(d+1)]
     A = [[(x**p*y**q, 0) for p, q in cols] for X, Y in base
          for x, y in [(X, Y), (-X, -Y)]]
-    # The base phase factors t^Y and t^-Y cancel. Shift each of the
-    # remaining five rows by three, giving total shift 15 and degree ≤30.
     for X, C in block:
         plus, minus = [], []
         for p, q in cols:
@@ -90,7 +77,6 @@ def torus(t):
         if X:
             A.extend([plus, minus])
         else:
-            # 2i times the imaginary part of B_0.
             A.append([sub(a, b) for a, b in zip(plus, minus)])
     if len(A) != 35 or len(cols) != 35:
         raise ValueError("unexpected dimensions")
@@ -110,7 +96,6 @@ def curve(C, t):
 
 
 def low_order(k, case, t):
-    """Use both exponential rows instead of each cosine/sine pair."""
     base_pairs, X, amps = case
     cols = [(d-j, j) for d in range(1, k+1) for j in range(d+1)]
     A = [[(x**p*y**q, 0) for p, q in cols] for u, v in base_pairs
@@ -132,7 +117,6 @@ def low_order(k, case, t):
         if x:
             A.extend([plus, minus])
         else:
-            # Twice the real part for the low-order singleton.
             A.append([(a+c, b+d) for (a, b), (c, d) in zip(plus, minus)])
     if len(A) != len(cols):
         raise ValueError("unexpected low-order dimensions")

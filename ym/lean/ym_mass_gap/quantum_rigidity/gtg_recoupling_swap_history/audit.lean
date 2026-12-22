@@ -1,8 +1,0 @@
-import ym_mass_gap.quantum_rigidity.gtg_recoupling_swap_history
-
-#print axioms YMMassGap.GTGRecouplingSwapHistory.recoupling_center_defect_and_truncation
-#print axioms YMMassGap.GTGRecouplingSwapHistory.swap_local_split_and_2d_control
-#print axioms YMMassGap.GTGRecouplingSwapHistory.time_code_sector_envelope_and_exponents
-#print axioms YMMassGap.GTGRecouplingSwapHistory.smoothed_history_radius_and_scale
-#print axioms YMMassGap.GTGRecouplingSwapHistory.smoothed_stress_reflection_and_overlap
-#print axioms YMMassGap.GTGRecouplingSwapHistory.window_resampling_transfer_and_hermite

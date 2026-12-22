@@ -1,11 +1,10 @@
-"""Finite combinatorial checks for NeutralPurity.md. Run from math with Python 3."""
 from itertools import combinations, permutations, product
 from math import isclose, prod, sqrt
 
 
 AXES = range(4)
 EDGES = [(2, 3), (1, 3), (1, 2), (0, 1), (0, 2), (0, 3)]
-SIGNS = list(range(64))  # magnetic mask + 8 * temporal mask
+SIGNS = list(range(64))
 
 
 def parity(mask):
@@ -26,7 +25,6 @@ def projection_checks():
             unit = 1 << j
             if not m & unit:
                 continue
-            # Switch time with j+1. All extra edges in m become unitary insertions.
             p = list(AXES)
             p[0], p[j+1] = p[j+1], p[0]
             b = permute(m, p)
@@ -40,7 +38,6 @@ def projection_checks():
 
 
 def flat_signs():
-    # Quaternion classes modulo the center, represented by 1, I, J, IJ.
     masks = set()
     for q in product(range(4), repeat=4):
         masks.add(sum(1 << h for h, (i, j) in enumerate(EDGES)
@@ -80,7 +77,6 @@ def check_tree(lengths):
     assert known == links and len(used_faces) == 3*V-3
     for i, j in combinations(AXES, 2):
         for x in product(*(range(n) for n in lengths)):
-            # In the lower bound only a double wrap can have a nontrivial word.
             factors = [(i, 1), (j, 1), (i, -1), (j, -1)]
             word = []
             for h, sign in factors:

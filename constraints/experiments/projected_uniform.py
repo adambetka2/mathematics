@@ -1,9 +1,3 @@
-"""Independent fixed-source tests derived from the ten weighted fields.
-
-All row spaces are in monomial coordinates of polynomial lapse/shift pairs.
-Moments are independent on smooth sources supported in any smaller open ball.
-Run on the same checkout as projected_channels.py and projected_profile.py.
-"""
 import sympy as sp
 
 from constraint_cost import t, y, z
@@ -20,7 +14,6 @@ powers = (0,0,0,0,0,0,1,1,2,2)
 
 
 def tests(m, fields, fixed=None):
-    """Fixed t or all |t|<=1. Require <E_i,f>=O(r^(3-m) (|t|^p_i+r))."""
     for j, C in enumerate(fields):
         for i, p in enumerate(powers):
             if fixed is not None:
@@ -31,8 +24,6 @@ def tests(m, fields, fixed=None):
                 degree = max(sp.degree(q,t) for q in field)
                 if degree < 0:
                     continue
-                # A coefficient t^a is bounded after division if
-                # a/p >= 4-m-j. For p=0 the denominator is bounded below.
                 count = (degree+1 if j < 3-m else
                          max(0, int(sp.ceiling(p*(4-m-j)))))
                 for a in range(count):
@@ -55,8 +46,6 @@ def crossovers(E):
     print("uniform, m=0, 1/2, ..., 4", [len(v) for v in spaces])
     for k in range(8):
         check(equal_span(spaces[k], spaces[k]+spaces[k+1]), "strata not nested")
-    # Take rho = (d_y + 2 d_z) psi, int psi=1. Check all terms giving
-    # more than r^(-5/2), and the precise slope that realizes the bound.
     def pair(F):
         return sp.expand(-F[0].diff(y)-2*F[0].diff(z))
     check(all(pair(F) == 0 for F in spaces[5]),

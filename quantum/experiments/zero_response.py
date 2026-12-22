@@ -1,16 +1,7 @@
-"""Numerical check of ZeroResponse.md on the four links of one SU(2) face.
-
-Use Haar class quadrature, exact character identities and truncated expansions.
-This is a finite test of the formulas, not a proof of the estimates.
-"""
-
 import numpy as np
 
 
 def check_face(t: float, s: float, size: int = 128, order: int = 52) -> None:
-    # Under the temporal kernel before the potential is inserted, four
-    # independent central increments multiply the ordered face holonomy.
-    # Their multiplier is therefore the fourth power of the one-link one.
     theta = np.pi * np.arange(1, size + 1) / (size + 1)
     x = np.cos(theta)
     sine = np.sin(theta)
@@ -19,8 +10,6 @@ def check_face(t: float, s: float, size: int = 128, order: int = 52) -> None:
     angle = theta[:, None] * dim
     chars = np.sin(angle) / sine[:, None]
     dchars = (dim * np.cos(angle) - x[:, None] * chars) / sine[:, None]
-    # The left angular gradient has radial amplitude d/dtheta and unit
-    # imaginary direction. Its three components commute with convolution.
     vectors = dchars[:, 1:] / np.sqrt(dim[1:] ** 2 - 1)
     weight = haar * np.exp(t * (x - 1))
     multiplier = ((weight @ chars) / (weight.sum() * dim)) ** 4
@@ -37,8 +26,6 @@ def check_face(t: float, s: float, size: int = 128, order: int = 52) -> None:
     C = vector * (haar * a) / z[:, None]
     identity = np.eye(size)
 
-    # A single link of the four contributes the displayed radial gradient.
-    # The conditional Hessian bound is 4s+2t on this one-face graph.
     def norm(h):
         return np.sqrt(prob @ (h * h))
 

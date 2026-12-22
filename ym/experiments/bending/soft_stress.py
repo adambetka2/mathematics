@@ -1,14 +1,8 @@
-"""Positive-time stress detector checks on explicit spectral measures, not YM data.
-
-Run with Python 3 and mpmath. Units set tau = z = momentum-squared window = 1.
-The measures are an atom at mass 1, mu dmu, and their tiny admixture.
-"""
 from math import comb
 from mpmath import mp
 
 
 def shell_jet(x, limit):
-    """(-d/dx)^j [exp(-sqrt(x))/sqrt(x)] via integration by parts."""
     x = mp.mpf(x)
     a = mp.exp(-mp.sqrt(x)) / mp.sqrt(x)
     jet = [a, a * (1 + mp.sqrt(x)) / (2 * x)]

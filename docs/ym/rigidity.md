@@ -20,20 +20,20 @@ The central conjecture is that the geometry of propagation and the geometry of p
 
 **Decisive test.** Can we find a sequence of normalized, gauge-invariant states orthogonal to the vacuum whose energies approach the vacuum energy? To explain a gap, the feedback must enforce a common positive lower bound on excitation energies in physical units as the volume grows and the lattice spacing goes to zero.
 
-[Infinitesimal bending at the vacuum](../quantum/vacuum-jet.md) derives a test for this hypothesis. Keep the distance from the vacuum fixed and rotate the direction of the disturbance. A positive gap bounds how fast the fractional loss over a fixed Euclidean time can change. Whether Yang–Mills self-interaction enforces this bound in the continuum remains open.
+[Infinitesimal bending at the vacuum](../quantum/vacuum_jet.md) derives a test for this hypothesis. Keep the distance from the vacuum fixed and rotate the direction of the disturbance. A positive gap bounds how fast the fractional loss over a fixed Euclidean time can change. Whether Yang–Mills self-interaction enforces this bound in the continuum remains open.
 
 ### Can the vacuum itself tell us how much an excitation costs?
 
-Apply a static source $-tV$ with zero vacuum mean. Let $D_V(t)$ be the energy released as the vacuum readjusts. For a family whose vectors $V\Omega$ are dense in the excitation space, the [variational theorem](../../quantum/lean/gromov/quantum/interactions/static.lean) gives
+Apply a static source $-tV$ with zero vacuum mean. Let $D_V(t)$ be the energy released as the vacuum readjusts. For a family whose vectors $V\Omega$ are dense in the excitation space, the [variational theorem](../../quantum/lean/Gromov/Quantum/Interactions/Static.lean) gives
 
 $$
 \frac1\Delta=\sup_{V:\,\langle V^2\rangle>0}
 \limsup_{t\downarrow0}\frac{D_V(t)}{t^2\langle V^2\rangle}.
 $$
 
-A finite uniform response means a positive gap. An arbitrarily soft direction permits unbounded normalized response. [The derivation](../quantum/interactions.md) also gives the penalty for missing a direction. The [two-loop calculation](../quantum/vacuum-strip.md) detects an interaction after the intervening means are fixed, but detecting one interaction gives no uniform bound on the others. The continuum task is to derive that bound from the dynamics in physical units.
+A finite uniform response means a positive gap. An arbitrarily soft direction permits unbounded normalized response. [The derivation](../quantum/interactions.md) also gives the penalty for missing a direction. The [two-loop calculation](../quantum/vacuum_strip.md) detects an interaction after the intervening means are fixed, but detecting one interaction gives no uniform bound on the others. The continuum task is to derive that bound from the dynamics in physical units.
 
-The [thermal refinement argument](../quantum/thermal-response.md) expresses the separated response of the four-dimensional Wilson action in terms of neighboring loop orientations. Its scale comparison gives a conditional bound in physical units. The weak-coupling estimate for the spatially summed correlations remains open.
+The [thermal refinement argument](../quantum/thermal_response.md) expresses the separated response of the four-dimensional Wilson action in terms of neighboring loop orientations. Its scale comparison gives a conditional bound in physical units. The weak-coupling estimate for the spatially summed correlations remains open.
 
 ### Can a disturbance escape by spreading out?
 
@@ -45,7 +45,7 @@ $$
 
 The trace measures how much of the energy lost to spreading the field recovers. At $\mathcal A=m$ the angular rigidity is stationary under dilation. A lasting gap requires control over the accumulated loss as the box grows. Even $\mathcal A/m\to1$ can coexist with an energy that slowly falls to zero.
 
-The [fixed-spacing calculation](../quantum/anomaly-bound.md) refines the hypothesis. A loop can stiffen in isolation while the field finds a softer collective deformation. On even periodic spatial lattices the interacting $SU(2)$ gap stays uniformly positive over an explicit strong-coupling interval, starting from the electric gap. The open question is whether the growth of the vacuum deformation remains controlled in physical units as the spatial cutoff is removed.
+The [fixed-spacing calculation](../quantum/anomaly_bound.md) refines the hypothesis. A loop can stiffen in isolation while the field finds a softer collective deformation. On even periodic spatial lattices the interacting $SU(2)$ gap stays uniformly positive over an explicit strong-coupling interval, starting from the electric gap. The open question is whether the growth of the vacuum deformation remains controlled in physical units as the spatial cutoff is removed.
 
 ### What could limit the total softening?
 
@@ -55,6 +55,6 @@ The continuum hypothesis now has a quantitative test. At one physical size, boun
 
 ### Can the same interaction make some changes expensive and others cheap?
 
-The [weak-coupling calculation](bending/weak-box.md) gives a proposed answer for a periodic SU(2) box. As commuting fields grow, the quantum fluctuations transverse to them are squeezed. This generates a positive cost inside the vacuum's electric-flux sector. The very same dynamics concentrate the vacuum in eight regions. Changing relative signs between them can change the flux at exponentially small cost.
+The [weak-coupling calculation](bending/weak_box.md) gives a proposed answer for a periodic SU(2) box. As commuting fields grow, the quantum fluctuations transverse to them are squeezed. This generates a positive cost inside the vacuum's electric-flux sector. The very same dynamics concentrate the vacuum in eight regions. Changing relative signs between them can change the flux at exponentially small cost.
 
-The [estimate with all spatial modes](bending/growing-box.md) requires $N^{84}/\sqrt b\to0$ in the normalization $H/\kappa=-\Delta-bW$. It does not cover physical spatial refinement. [Which measurements see these levels](bending/local-visibility.md) depends on the winding paths available in their support. The [Gauss-law calculation](bending/gauss-cost.md) isolates a positive contribution valid at every coupling, together with the signed vacuum response that could cancel it. [Verification scope](bending/weak-box.md).
+The [estimate with all spatial modes](bending/growing_box.md) requires $N^{84}/\sqrt b\to0$ in the normalization $H/\kappa=-\Delta-bW$. It does not cover physical spatial refinement. [Which measurements see these levels](bending/local_visibility.md) depends on the winding paths available in their support. The [Gauss-law calculation](bending/gauss_cost.md) isolates a positive contribution valid at every coupling, together with the signed vacuum response that could cancel it. [Verification scope](bending/weak_box.md).

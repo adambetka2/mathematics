@@ -1,19 +1,4 @@
 #!/usr/bin/env python3
-"""
-Minimal extraction of the 4D SU(2) Wigner 6j^2 contraction core, ablation ladder,
-and exact 4-color D_4 sequential decimation diagnostics (strong coupling and 1-loop
-weak coupling).
-
-Sections:
-  1. Minimal Wigner 6j^2 + K_3 (1/d) core: alpha = 2/3 optimality, bare beta ceiling,
-     and perturbed fundamental-adjoint (beta_F, beta_A) contraction basin.
-  2. Peeling ablation ladder: all-spin SU(2) edge peeling vs Z_2 closed-surface
-     peeling (4D deg=6 and 3D deg=4) vs Wigner 6j^2 vertex recoupling.
-  3. Exact 4-color D_4 sequential decimation of Z^4: verifies 50% C_0 (K_{2,2,2,2}),
-     33.3% C_1 (triangle-free K_{4,4}), 16.7% disjoint 2D Yang-Mills planes (C_2, C_3),
-     exact 2-coloring of the C_0 link-conflict graph, and exact 1-loop weak-coupling
-     non-Abelian Hessian shift on C_0 and C_1 vs U(1).
-"""
 
 from collections import Counter
 import itertools
@@ -53,7 +38,6 @@ def wigner6j_sq(a, b, c, d, e, f):
 
 
 class Wigner6jCore:
-    """Minimal self-contained K_4 ({6j}^2) / K_3 (1/d) / K_2 bare tree solver."""
 
     def __init__(self, dmax=7, mq=20):
         self.dmax = dmax
@@ -178,7 +162,6 @@ class Wigner6jCore:
 
 
 def verify_d4_4color_and_1loop():
-    """Verify 4-color D_4 partition, 2-color C_0 link-disjointness, and 1-loop shifts."""
     L = 4
 
     def color_d4(x):
@@ -209,7 +192,6 @@ def verify_d4_4color_and_1loop():
     tot_p = sum(col_pairs.values())
     assert tot_p == 1536 and all(v == 256 for v in col_pairs.values())
 
-    # Verify exact 2-coloring of C_0 link-conflict graph on C_1 U C_2 U C_3:
     c0_sites = [x for x in even_pts if color_d4(x) == 0]
     link_to_c0 = {}
     for x in c0_sites:
@@ -228,7 +210,6 @@ def verify_d4_4color_and_1loop():
         a, b = tuple(xs)
         assert sub2(a) != sub2(b)
 
-    # Exact 1-loop weak-coupling Hessian shifts for C_0 (K_{2,2,2,2}) and C_1 (K_{4,4}):
     def qmul(a, b):
         w1, x1, y1, z1 = a; w2, x2, y2, z2 = b
         return np.array([

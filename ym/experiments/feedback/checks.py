@@ -1,4 +1,3 @@
-"""Deterministic finite checks of the identities in this directory. Requires NumPy."""
 import math
 import numpy as np
 
@@ -25,7 +24,6 @@ def wilson():
 
 
 def quaternion():
-    # Finite group Q8 in the order 1, i, j, k, -1, -i, -j, -k.
     def product(a, b):
         i, j = a % 4, b % 4
         flip = i*j != 0 and (j-i) % 3 != 1
@@ -38,9 +36,8 @@ def quaternion():
     assert np.all(m[m[x, y], z] == m[x, m[y, z]])
     tau = m[m[x, inv[y]], z]
     assert np.all(np.sort(tau, axis=1) == y)
-    assert np.any(tau[x, tau, z] != y)  # Not an involution.
+    assert np.any(tau[x, tau, z] != y)
     inc = m[inv[:, None], u]
-    # Central kinetic kernel has unequal weights on the three conjugacy classes.
     jump = np.array([0, .25, .15, .10, 0, .25, .15, .10])[inc]
     v = np.array([-.85, .18, .07, .27, .85, .18, .07, .27])
     w, basis = np.linalg.eigh(np.eye(8)-jump+np.diag(v))

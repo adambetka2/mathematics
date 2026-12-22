@@ -6,11 +6,11 @@ The [overview](../docs/constraints/overview.md) gives the formal statements. For
 
 **Vacuum family**
 
-[Vacuum](../docs/constraints/vacuum.md) · [Vacuum modes](../docs/constraints/vacuum-modes.md) · [Projected](../docs/constraints/projected.md)
+[Vacuum](../docs/constraints/vacuum.md) · [Vacuum modes](../docs/constraints/vacuum_modes.md) · [Projected](../docs/constraints/projected.md)
 
 **Cost of a repair**
 
-[Sharp cost](../docs/constraints/sharp-cost.md) · [Shrinking](../docs/constraints/shrinking.md) · [Cost law](../docs/constraints/cost-law.md)
+[Sharp cost](../docs/constraints/sharp_cost.md) · [Shrinking](../docs/constraints/shrinking.md) · [Cost law](../docs/constraints/cost_law.md)
 
 **Observations**
 

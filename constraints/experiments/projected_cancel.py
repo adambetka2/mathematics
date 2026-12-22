@@ -1,7 +1,3 @@
-"""Emit derivative and cancellation identities. Lean checks the supplied formulas.
-
-Run with --write to regenerate, or without arguments to compare the sources.
-"""
 import argparse
 import sympy as sp
 
@@ -76,8 +72,7 @@ theorem weighted{i} : Weighted f{i} {i} := by
 
 
 def identities(i, F):
-    parts = ["""-- The generated derivative scripts have common simp sets including the zero components.
-set_option linter.unnecessarySeqFocus false
+    parts = ["""set_option linter.unnecessarySeqFocus false
 set_option linter.unreachableTactic false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false""",*(derivatives(i,j,F[j]) for j in range(1,4 if i>=6 else 3))]
@@ -112,7 +107,7 @@ if __name__ == "__main__":
     p.add_argument("--write", action="store_true")
     write = p.parse_args().write
     for name, body in generate():
-        out = root/name.lower()
+        out = root/name
         if write:
             out.write_text(body,encoding="utf-8")
         elif out.read_text(encoding="utf-8") != body:

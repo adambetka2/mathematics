@@ -1,6 +1,6 @@
 # Can an imbalance produce mass?
 
-16 December 2026 · [Starting hypothesis](../rigidity.md) · [Earlier calculation](self-interaction.md) · [Quantum inertia](inertia.md) · [Which effect wins?](crossover.md)
+16 December 2026 · [Starting hypothesis](../rigidity.md) · [Earlier calculation](self_interaction.md) · [Quantum inertia](inertia.md) · [Which effect wins?](crossover.md)
 
 The hypothesis suggests two different mechanisms. One response can overtake another as we change the scale of observation. Alternatively two restrictions can each leave a free motion while disagreeing on **which** motion is free. I tested both. The distinction matters because a crossing can occur even when the absolute excitation energy is still far from zero.
 
@@ -93,7 +93,7 @@ $$
 
 The sign is destabilizing. Positive $d(0)$ with zero initial derivative grows. Over a period the evolution matrix has determinant one and trace greater than two, since the two fundamental solutions with initial data $(1,0)$ and $(0,1)$ have respectively value and derivative greater than one at the end of the period. Thus one multiplier exceeds one. A global color rotation cannot remove this change of component magnitudes. This is related to the known [instability of time-dependent SU(2) magnetic backgrounds](https://arxiv.org/abs/1411.3809).
 
-The protected transverse polarization coexists with an instability of the fields providing the protection. A stable theory must account for **both**. The [quantized homogeneous model](matrix-valley.md) does have a positive singlet gap after vacuum subtraction, yet its scale falls as $1/L$ at fixed coupling. Neither calculation settles the thermodynamic question.
+The protected transverse polarization coexists with an instability of the fields providing the protection. A stable theory must account for **both**. The [quantized homogeneous model](matrix_valley.md) does have a positive singlet gap after vacuum subtraction, yet its scale falls as $1/L$ at fixed coupling. Neither calculation settles the thermodynamic question.
 
 ## 3. What if the competing terms can cancel directly?
 

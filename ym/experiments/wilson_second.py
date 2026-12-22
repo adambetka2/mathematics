@@ -1,10 +1,3 @@
-"""Exact certificate for eliminating the internal walls of a 4^4 Wilson cell.
-
-Run with Python, numpy, scipy and python-flint. Floating point proposes an
-inverse numerator and two changes of basis. All conclusions are checked using
-integer arithmetic. Do not run with assertions disabled.
-"""
-
 from itertools import product
 
 import numpy as np
@@ -18,7 +11,6 @@ def Z(array):
 
 
 def cell():
-    # Keep one spoke at the root fixed and fix a tree on the 81 inner sites.
     _, free, faces = geometry(4)
     inside = set(product(range(1, 4), repeat=4))
     root = ((0, 1, 1, 1), 0)
@@ -37,7 +29,6 @@ def cell():
     a = np.zeros((len(active), len(index)), dtype=np.int64)
     words, outer = [], []
     for p, face in enumerate(active):
-        # Record the signed free factors and the position of the boundary twist.
         slots = [j for j, e in enumerate(face) if e not in edges]
         if slots:
             assert len(slots) == 1 or (
@@ -52,8 +43,6 @@ def cell():
             elif slots and j == slots[0]:
                 word.append((-1, 1))
         words.append(word)
-    # Choose removed twists by pivoting. A unimodular minor proves this is
-    # a full section for the changes of frame at the outer ends of the spokes.
     assert len(outer) == 648 and len(spokes) == 215
     incidence = a[outer][:, spokes]
     assert np.count_nonzero(a[:, spokes]) == np.count_nonzero(incidence)
@@ -66,8 +55,6 @@ def cell():
 
 
 def fill(a, words, rows):
-    # All arrays used in the phase sums are integers with denominator d.
-    # Gram entries are at most 864. The inverse numerator is checked exactly.
     d = 260649984
     gram = a.T @ a
     c = np.rint(np.linalg.inv(gram.astype(float)) * d).astype(np.int64)
@@ -103,8 +90,6 @@ def fill(a, words, rows):
 
 
 def spin4(c, f, pairs, omega, d):
-    # Return d^4 times the spin form. The only products of two large
-    # integers before conversion to FLINT use |c| <= 5e8, hence fit int64.
     i, j, signs, face = pairs
     w = Z(omega)
     z = Z(f)
@@ -122,13 +107,11 @@ def spin4(c, f, pairs, omega, d):
 
 
 def stars(active, f, d):
-    # For the graph K_{2,2,2,2}, use the Moore-Penrose inverse times 192.
     same_pair = np.kron(np.eye(4, dtype=np.int64), np.ones((2, 2), dtype=np.int64))
     eye = np.eye(8, dtype=np.int64)
     all_ones = np.ones((8, 8), dtype=np.int64)
     lap = 6 * eye - all_ones + same_pair
-    # Eigenvalues 6 on antisymmetric pairs, 8 on centered pair means.
-    g = 32 * eye - 4 * same_pair - 3 * all_ones  # 192 times inverse
+    g = 32 * eye - 4 * same_pair - 3 * all_ones
     assert not np.any(g.sum(axis=1))
     assert np.array_equal(g @ lap, 192 * eye - 24 * all_ones)
     assert d % 192 == 0
@@ -165,8 +148,6 @@ def positive(matrix, name):
     )
     b = Z(basis)
     h = (b * matrix * b.transpose()).tolist()
-    # Strictly positive diagonal dominance after exact integer congruence
-    # proves positive definiteness and simultaneously certifies full rank.
     margin = min(2 * row[i] - sum(map(abs, row)) for i, row in enumerate(h))
     assert margin > 0
     print(f"{name}: exact positive diagonal dominance, size={len(h)}")
@@ -177,8 +158,6 @@ def main():
         raise RuntimeError("Enable assertions")
     active, a, words, rows = cell()
     d, c, f, pairs, omega = fill(a, words, rows)
-    # Diagonal of the face-space projector. Both contractions are safe:
-    # each row of a has at most four nonzero entries, all unit.
     p = ((a @ c) * a).sum(axis=1)
     first, hit = stars(active, f, d)
     assert np.all(50 * (24 * p - 7 * d * hit) > 24 * d)

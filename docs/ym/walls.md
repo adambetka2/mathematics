@@ -1,12 +1,12 @@
 # Integrating spatial interiors on the weak-coupling trajectory
 
-16 December 2026 · [The single row](row.md) · [Conditional strands](../quantum/slab-interior.md) · [Wilson reflection estimates](../quantum/transport.md)
+16 December 2026 · [The single row](row.md) · [Conditional strands](../quantum/slab_interior.md) · [Wilson reflection estimates](../quantum/transport.md)
 
 **Paper derivation for review.** On the actual four-dimensional Wilson measure with logarithmically growing inverse coupling, the interiors of growing spatial boxes can be eliminated from the shear experiment. The remaining links lie on the walls of the boxes. Their fraction tends to zero. The effective action constructed below has a time range tending to zero in physical units. It preserves the normalization and the signed coefficients in (23) in the prescribed order of limits.
 
 This controls how much information can traverse an interior **with the walls fixed**. The resulting interactions between walls may still transmit a signal over arbitrary distances. The argument does not prove a mass gap or independence of the walls.
 
-The [four-dimensional box estimate](wilson-filling.md) treats a tiling with time walls as well. It bounds the change in the signed stiffness after the interior links are integrated out, including a separate estimate for rough cells between arbitrary exterior amplitudes.
+The [four-dimensional box estimate](wilson_filling.md) treats a tiling with time walls as well. It bounds the change in the signed stiffness after the interior links are integrated out, including a separate estimate for rough cells between arbitrary exterior amplitudes.
 
 ## 1. Statement
 
@@ -195,7 +195,7 @@ The same holds for the full marked coefficient. The norm, positivity and crossin
 
 ## 7. A surviving response can be read on every translated grid
 
-There is a stronger obstruction to proving smallness by changing the walls. We can replace a bounded shear by **one and the same local-in-time measurement** that nearly belongs to every wall space at once. The replacement has a controlled error in the whole signed row. The argument uses conditional expectation and a polynomial in two projections, related to the [local resampling question](../quantum/local-sweep.md). Here the estimates are made directly on the periodic Wilson law.
+There is a stronger obstruction to proving smallness by changing the walls. We can replace a bounded shear by **one and the same local-in-time measurement** that nearly belongs to every wall space at once. The replacement has a controlled error in the whole signed row. The argument uses conditional expectation and a polynomial in two projections, related to the [local resampling question](../quantum/local_sweep.md). Here the estimates are made directly on the periodic Wilson law.
 
 Take a real gauge-invariant time-odd mark $F$ at the center of the slab, supported in $|t|<L/16$ in centered coordinates, with $\|F\|_\infty\le B$ uniformly in the mesh. In particular use the **pulled-back** matched mark $L^4 B_{k,N,R}$ from (32), with $k$ fixed sufficiently large at each $L$. Increasing $k$ if necessary gives the support condition. Let $t(F)$ denote the ratio in (23) for this mark. For any spatial translate $v$ of the tiling let $\Pi_v$ be conditional expectation on the full walls $Y_v$ in the original Wilson measure. Norms below are in $L^2(\omega)$ unless specified otherwise.
 

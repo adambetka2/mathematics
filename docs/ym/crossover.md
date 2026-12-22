@@ -2,7 +2,7 @@
 
 We test the definitions in the [Yang–Mills module](../../ym/README.md). Its Wilson lattice result for $0<\beta<1/72$ and its continuum transfer implication are separate theorems.
 
-For positive $b,\mu,g,c$, put $\Delta=c\Lambda(b,\mu,g)$. For **any** `ContinuousOSSystem` $S$, the exact proposition in [crossover.lean](../../ym/lean/crossover/crossover.lean) is
+For positive $b,\mu,g,c$, put $\Delta=c\Lambda(b,\mu,g)$. For **any** `ContinuousOSSystem` $S$, the exact proposition in [crossover.lean](../../ym/lean/Crossover/Crossover.lean) is
 
 $$
 \operatorname{Nonempty}(\mathrm{UniformRGCrossover4D}(S,b,\mu,g,c))
@@ -32,7 +32,7 @@ For a physical application we would first fix the lattice systems and observable
 
 ## A test on actual Wilson approximations
 
-The [survival theorem](../../ym/lean/ym_mass_gap/lattice/survival.lean) takes the approximations $D_k$, time steps $a_k>0$ tending to zero and vacuum-preserving observable maps as data. We require convergence of their two-point forms at $\lfloor t/a_k\rfloor$ to the prescribed limiting forms for all observable pairs and $t\ge0$. This includes the equal-time norms. Let $m_k$ be any certified one-step transfer rates.
+The [survival theorem](../../ym/lean/MassGap/Lattice/Survival.lean) takes the approximations $D_k$, time steps $a_k>0$ tending to zero and vacuum-preserving observable maps as data. We require convergence of their two-point forms at $\lfloor t/a_k\rfloor$ to the prescribed limiting forms for all observable pairs and $t\ge0$. This includes the equal-time norms. Let $m_k$ be any certified one-step transfer rates.
 
 Suppose some $v\perp\Omega$ has $\langle v,T(t)v\rangle>0$ at a fixed $t>0$. Right continuity of the orbit at zero and $v\ne0$ suffice. For any $\delta>0$ with
 
@@ -40,9 +40,9 @@ $$
 e^{-\delta t}\lVert v\rVert^2 < \langle v,T(t)v\rangle,
 $$
 
-we must have $m_k<\delta a_k$ eventually. Otherwise pass to a subsequence where $m_k\ge\delta a_k$. The correlation limit stays the same, and the [scaling theorem](../../ym/lean/ym_mass_gap/quantum/osreconstruction.lean#L1644) forces the opposite inequality. Choosing $\delta$ large gives $m_k=O(a_k)$.
+we must have $m_k<\delta a_k$ eventually. Otherwise pass to a subsequence where $m_k\ge\delta a_k$. The correlation limit stays the same, and the [scaling theorem](../../ym/lean/MassGap/Quantum/OSReconstruction.lean) forces the opposite inequality. Choosing $\delta$ large gives $m_k=O(a_k)$.
 
-For the [Wilson system](../../ym/lean/ym_mass_gap/lattice/wilson4_d.lean#L6638), assume $0<\beta_k<1/72$ throughout. We can take $m_k=-\log(72\beta_k)$. Thus survival forces
+For the [Wilson system](../../ym/lean/MassGap/Lattice/Wilson4D.lean), assume $0<\beta_k<1/72$ throughout. We can take $m_k=-\log(72\beta_k)$. Thus survival forces
 
 $$
 0<1-72\beta_k\le -\log(72\beta_k)<\delta a_k
@@ -51,8 +51,8 @@ $$
 
 In particular no fixed coupling in this interval can retain a positive-time excited correlation in such a limit. This necessary condition arises solely from the decay estimate. It neither singles out a physical critical point nor shows that a surviving limit exists at the edge. It says nothing about sequences with $\beta_k\to\infty$.
 
-The [statement audit](../../ym/lean/ym_mass_gap/lattice/survival/statement_audit.lean) spells out the observable maps and convergence assumptions and checks the constant-coupling case. Run `./verify.sh survival` to replay all six roots.
+The [statement audit](../../ym/lean/MassGap/Lattice/Survival/StatementAudit.lean) spells out the observable maps and convergence assumptions and checks the constant-coupling case. Run `./verify.sh survival` to replay all six roots.
 
 ## Reproduction
 
-[statement_audit.lean](../../ym/lean/crossover/statement_audit.lean) spells out the propositions. Run `./verify.sh crossover` from `math/` to build the dependency, or set `YM_LEAN_PATH` to its compiled library directory. The script runs both audits, screens [all 18 declarations](../../ym/lean/crossover/audit.lean) for extra axioms and replays the export with four kernels.
+[statement_audit.lean](../../ym/lean/Crossover/StatementAudit.lean) spells out the propositions. Run `./verify.sh crossover` from `math/` to build the dependency, or set `YM_LEAN_PATH` to its compiled library directory. The script runs both audits, screens [all 18 declarations](../../ym/lean/Crossover/Audit.lean) for extra axioms and replays the export with four kernels.

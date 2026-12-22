@@ -26,13 +26,13 @@ Every momentum, no symmetry (must repeat the L=8 values):
 lam=   12.0 L=  8  theta0=4.00000000  c=-2.118105  lmin=0.5867
 lam=    1.0 L=  8  theta0=4.00000000  c=-3.138482  lmin=0.1902
 
-Compared with curved-hodge-dual-thomson-thermo-limit.txt, part 1B:
+Compared with curved-hodge.txt, part 1B:
   lam = 12: L = 4, 6, 8, 16, 20 agree to all printed digits (-4.2429 ... -2.0815).
   lam = 2, 6: agree within 0.0003.  lam = 1: within 0.4%.  lam = 0.5: within 2.1%.
 The L = 2 value -44.85 is a finite-size effect. The large-volume value is -2.08.
 
 Constant commuting backgrounds V_mu = exp(a e_3), lam = 12, a = coarse angle (twice the fine-link
-angle used in uv-w2-dual-thomson-breakthrough.txt part 5):
+angle used in dual-thomson.txt part 5):
 lam=   12.0 L=  2 a=0.00  theta0=4.00000000  c=-44.852679  lmin=0.5867
 lam=   12.0 L=  2 a=0.25  theta0=4.00000000  c=-25.494140  lmin=0.5867
 lam=   12.0 L=  2 a=0.50  theta0=4.00000000  c=-8.943336  lmin=0.5867

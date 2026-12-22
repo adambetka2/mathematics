@@ -19,7 +19,7 @@ Write $M(t)=-D'(t)/D(t)$. Exponential tilting makes this the mean energy and $M'
 
 ## 2. Compose two operators from the geometry work
 
-In spatial variables $\xi=(\xi_1,z)\in\mathbb R^3$, the [flat linearized Einstein Hamiltonian constraint](../../../constraints/lean/gromov/physics/einstein/flat_correction/operator.lean#L390) is
+In spatial variables $\xi=(\xi_1,z)\in\mathbb R^3$, the [flat linearized Einstein Hamiltonian constraint](../../../constraints/lean/Gromov/Physics/Einstein/FlatCorrection/Operator.lean) is
 $$
 \mathcal L h=\partial_i\partial_jh_{ij}-\Delta\operatorname{tr}h.
 $$
@@ -38,7 +38,7 @@ a=-z\cdot\nabla_z w=4|z|^2(1-|\xi|^2)
 $$
 inside the ball, extended by zero. The value and first derivatives of $w$ vanish at the boundary, so $h\in H^2_0$ and the extension creates no surface distribution. The equation holds weakly. A smooth profile supported strictly inside the ball can equally be used. The fixed source $q$ is orthogonal to $1,\xi_1,\xi_2,\xi_3$ by integration by parts. The momentum source is zero.
 
-This is precisely the admissible subspace of our [flat solver](../../../constraints/lean/gromov/physics/einstein/flat_correction/solver.lean#L130). Its projection [uses dual bumps](../../../constraints/lean/gromov/physics/einstein/flat_correction/projection.lean#L528), so $\operatorname{projH}q=0$. Hence $\mathcal L S_Hq=q$ and
+This is precisely the admissible subspace of our [flat solver](../../../constraints/lean/Gromov/Physics/Einstein/FlatCorrection/Solver.lean). Its projection [uses dual bumps](../../../constraints/lean/Gromov/Physics/Einstein/FlatCorrection/Projection.lean), so $\operatorname{projH}q=0$. Hence $\mathcal L S_Hq=q$ and
 $$
 h=S_Hq+(I-S_H\mathcal L)h,\qquad
 \mathcal L(I-S_H\mathcal L)h=0.

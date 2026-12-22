@@ -1,6 +1,6 @@
 # A transfer bound with two fluctuating boundaries
 
-[Electric energy and time loss](overlap-energy.md) · [One Wilson layer](layer.md) · [Global displacement from flat](layer-orbit.md) · [Lean audit](../../ym/lean/ym_mass_gap/overlap/audit.lean)
+[Electric energy and time loss](overlap_energy.md) · [One Wilson layer](layer.md) · [Global displacement from flat](layer_orbit.md) · [Lean audit](../../ym/lean/MassGap/Overlap/Audit.lean)
 
 ## 1. Statement
 
@@ -127,4 +127,4 @@ The coefficient in (2) is $b/(n\ell)$. For time $n\sim t/a$ and a fixed physical
 
 Run `uv run python ym/experiments/overlap.py` for [the numerical checks](../../ym/data/overlap.txt). The isolated-loop transfer is evaluated by SU(2) characters. Each of six settings checks (4) on all pairs of 240 angles, a linear polynomial test on two positive interval measures and (5)'s upper bound on the mean squared change for four different weights. The program checks consequences of (5), without computing its nonnegative square. At temporal coupling 60 and length four the two interval measures had overlap 0.01766 against the linear bound 0.32020. These are isolated-loop quadratures. They do not measure a four-dimensional vacuum gap.
 
-Run `./verify.sh ym-overlap` for the [integrated feature comparison](../../ym/lean/ym_mass_gap/overlap/feature.lean), [polynomial comparison](../../ym/lean/ym_mass_gap/overlap/angle.lean), [trigonometric, time and innovation estimates](../../ym/lean/ym_mass_gap/overlap.lean). Together with the [energy comparisons](overlap-energy.md), the 16 audited theorem roots use the stated intermediate assumptions. Constructing the Gaussian features from the Wilson integral, evaluating their moments, the block norm argument and the full physical specialization are on paper.
+Run `./verify.sh ym-overlap` for the [integrated feature comparison](../../ym/lean/MassGap/Overlap/Feature.lean), [polynomial comparison](../../ym/lean/MassGap/Overlap/Angle.lean), [trigonometric, time and innovation estimates](../../ym/lean/MassGap/Overlap.lean). Together with the [energy comparisons](overlap_energy.md), the 16 audited theorem roots use the stated intermediate assumptions. Constructing the Gaussian features from the Wilson integral, evaluating their moments, the block norm argument and the full physical specialization are on paper.

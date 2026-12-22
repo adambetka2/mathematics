@@ -1,6 +1,6 @@
 # A volume-independent gap from the curvature of the lattice vacuum
 
-16 December 2026 · [Vacuum geometry](vacuum-geometry.md) · [Local and collective response](plaquette-motion.md) · [Wilson time limit](wilson-time-limit.md) · [Quantum inverse](../../../quantum/README.md)
+16 December 2026 · [Vacuum geometry](vacuum_geometry.md) · [Local and collective response](plaquette_motion.md) · [Wilson time limit](wilson_time_limit.md) · [Quantum inverse](../../../quantum/README.md)
 
 **Paper result for continuous time and fixed spatial spacing.** On every periodic three-dimensional cubic lattice of side $N\ge5$, consider
 $H=\kappa(-\Delta-bW)$ with $\kappa>0$, $W=\sum_p\operatorname{Tr}(U_p)/2$ and the link metric for which $i\sigma_j/2$ are orthonormal. The sum uses each unoriented elementary face once. Put
@@ -23,7 +23,7 @@ The use of vacuum-weighted Ricci curvature in Yang–Mills has prior work, for e
 
 ## 1. Differentiate the vacuum equation
 
-Let $\Psi>0$ be the normalized ground state, $\ell=\log\Psi$ and $d\rho=e^{2\ell}dU$. The [ground-state calculation](vacuum-geometry.md) transforms $(H-E_0)/\kappa$ into $-\mathcal L$ where
+Let $\Psi>0$ be the normalized ground state, $\ell=\log\Psi$ and $d\rho=e^{2\ell}dU$. The [ground-state calculation](vacuum_geometry.md) transforms $(H-E_0)/\kappa$ into $-\mathcal L$ where
 
 $$
 -\Delta\ell-|\nabla\ell|^2=bW+E_0/\kappa,\qquad
@@ -180,7 +180,7 @@ e^{-4\kappa e^{4\pi G_*}t}\le\frac{C_N(t)}{C_N(0)}
 \le e^{-8\kappa t/5},\qquad G_*=\alpha U_*/2.} \tag{8}
 $$
 
-This gives both a genuine positive-time signal and a lower bound on the gap at fixed spatial spacing. It also bounds the physical [vacuum inverse](../../../quantum/README.md) at time $\tau$ by $(1-e^{-8\tau\kappa/5})^{-1}$. See [the time limit](wilson-time-limit.md) for its interpretation in terms of actual transfer kernels.
+This gives both a genuine positive-time signal and a lower bound on the gap at fixed spatial spacing. It also bounds the physical [vacuum inverse](../../../quantum/README.md) at time $\tau$ by $(1-e^{-8\tau\kappa/5})^{-1}$. See [the time limit](wilson_time_limit.md) for its interpretation in terms of actual transfer kernels.
 
 ## 6. A configuration that breaks the pointwise argument
 
@@ -207,7 +207,7 @@ The everywhere-positive weighted Ricci test must fail for $b>1/2+1/(4N^3)$. This
 
 ## 7. A weaker curvature target selected by the field
 
-Retain the complete integrated identity for the evolved direction $u_t$ from [Vacuum geometry, equation (2)](vacuum-geometry.md). If $\Gamma_v$ is the energy threshold of its original centered source $v$, then
+Retain the complete integrated identity for the evolved direction $u_t$ from [Vacuum geometry, equation (2)](vacuum_geometry.md). If $\Gamma_v$ is the energy threshold of its original centered source $v$, then
 
 $$
 \boxed{\displaystyle
@@ -221,4 +221,4 @@ Indeed the quotient times $\kappa$ equals
 $\langle y_t,(H-E_0)^2 y_t\rangle/\langle y_t,(H-E_0)y_t\rangle$.
 This is the tilted mean with an additional factor of energy in its positive spectral measure. It converges to the same edge. The formula includes both the vacuum curvature and the bending of the disturbance itself.
 
-For a continuum application one would first need convergent energy moments at each positive physical time for a properly normalized stress source. Only then take the large-time limit, or prove suitable uniform estimates. The [total-stress argument](prior-art.md) is a further input to pass from that source to the full continuum gap. A useful next bound would control the negative part of the vacuum curvature against the positive Hessian cost for those particular disturbances. The central example shows why bounding the pointwise worst case everywhere loses information.
+For a continuum application one would first need convergent energy moments at each positive physical time for a properly normalized stress source. Only then take the large-time limit, or prove suitable uniform estimates. The [total-stress argument](prior_art.md) is a further input to pass from that source to the full continuum gap. A useful next bound would control the negative part of the vacuum curvature against the positive Hessian cost for those particular disturbances. The central example shows why bounding the pointwise worst case everywhere loses information.

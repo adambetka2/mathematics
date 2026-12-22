@@ -1,11 +1,10 @@
-"""Generate exact moment tables and witnesses for integer left inverses."""
 from order7 import base, row, block, null_basis
 from sympy import Matrix
 from pathlib import Path
-with Path('basis.lean').open('w') as f:
+with Path('Basis.lean').open('w') as f:
     def emit(s): print(s,file=f)
     emit('''module
-public import higher_freeness.seven
+public import HigherFreeness.Seven
 
 @[expose] public section
 namespace Wave3.HigherFreeness.Seven

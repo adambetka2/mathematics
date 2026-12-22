@@ -1,9 +1,3 @@
-"""Deterministic checks for SlabInterior.md. Requires NumPy.
-
-The finite chain here tests identities and constants. It is not a Wilson
-simulation. The continuous three-step estimate uses a separate geometry check.
-"""
-
 from itertools import combinations, product
 from math import ceil, exp, log, pi, sqrt, tanh
 
@@ -72,8 +66,6 @@ def collar():
         m = 81*t**3
         ell = 2*ceil(beta*log(t))
         d = 8*ell/3
-        # Use the upper bound on (1-rho)^(-1) to avoid subtracting
-        # nearly equal floating point numbers at very weak coupling.
         upper = 0.5 + exp(1 + 1.5*beta)
         h = 3*ceil(upper*log(1 + beta*m*(4*d+1)*t**2))
         log_error_bound = log(beta*m*(4*d+1)) - (h//3)/upper
@@ -85,8 +77,6 @@ def collar():
 
 
 def conditional_test():
-    # Eight spins in S^3. An arm is labelled by a spectator history; the
-    # outside pin can vary independently of the local free-arm expression.
     beta = 0.8
     spins = np.vstack((np.eye(4), -np.eye(4)))
     dot = spins @ spins.T
@@ -137,8 +127,6 @@ def conditional_test():
         print(f"alpha={alpha}: max pointwise score error {max_score_error:.4g}, "
               f"max corrected speed {max_speed:.4g}, bound {bound:.4g}")
 
-    # At full cut, all nonfactorized terms of the selected chain come from
-    # the normalized overlap in its original free-window partition function.
     normalized = initial / np.sqrt(np.outer(np.diag(initial), np.diag(initial)))
     assert np.linalg.eigvalsh(normalized).min() >= -1e-12
     assert np.all(normalized >= exp(-2*beta)-1e-12)

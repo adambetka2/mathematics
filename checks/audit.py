@@ -1,4 +1,3 @@
-"""Shared Lean axiom, theorem-root, kernel-export, and interface-patch helper."""
 import json
 from pathlib import Path
 import re

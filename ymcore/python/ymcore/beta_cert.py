@@ -1,19 +1,4 @@
 #!/usr/bin/env python3
-"""
-High-speed certified 4D Wilson SU(2) vs U(1) contraction certifier powered by ymcore.
-
-Generalizes results/su2-u1-separation-102/{audit_certificate.py, push_l4.py} onto
-the reusable ymcore C++20/NEON/Metal/MPFR/GMP foundation:
-  - Section 0: Q_3-free boundary geometry, exact Peter-Weyl norms, peeling, BL DP
-  - Section 1: K=7 Holder decoupling with multithreaded 128-bit MPFR interval LP
-               certification & native C++20 SU(2) quadrature
-  - Section 2: B_4 no-8-ALL orbit graph (cached + BFS-reordered + N_0-coset blocked),
-               parallel hardware FE_UPWARD Collatz-Wielandt, Metal GPU / CPU NEON
-               directed-rounding 192-col propagation, NEON f64 tail, native bitmask DFS
-  - Section 3: Native C++20 exact GMP rational Wigner 6j^2, DMAX_V=13 exact K_4 std,
-               Knaster-Tarski 12-component verification, CORE 5 & AUDIT 37
-  - Section 4: Native C++20 Gate-1 4D U(1) DFT & Haar-matched Abelianized SU(2) controls
-"""
 
 import argparse
 import json
@@ -35,12 +20,6 @@ from ymcore.lean_cert import enforce_gate1_controls, export_lean_certificate
 
 
 def compute_P_4state_sharp(t, qmax, alpha=8.0):
-    """Sharp Cauchy-Schwarz S^3 peeling factorization (universal over all s_u, s_v >= 0).
-    Replaces loose R_full, R_1ns, R_2ns with exact CS factors:
-      R_full^CS(s) = 12 * (mu(s)^2 + (1/3)*(1 - mu(s))^2), mu(s) = (2s+1)/(2(s+2))
-      R_1ns^*(s) = R_2ns^*(s) = 12 * (s / (s+2))^2.
-    Cuts P_4state(t=1) by 46%..66% and asymp_m from 1.12073 -> 1.08469.
-    """
     def cS3(s): return 1.0 / ((2.0 ** s) * math.factorial(s + 1))
     def C_exact(t_, q_, k_): return sum(math.comb(k_, j) * ((-0.25) ** j) * cS3(t_ + q_ - j) for j in range(k_ + 1))
     def R_full(s):
@@ -72,7 +51,6 @@ def compute_P_4state_sharp(t, qmax, alpha=8.0):
 
 
 def verify_sharp_com_rational():
-    """Exact rational verification of C_om(2)=1, C_om(4)=2*sqrt(2), C_om(6)=503/100, C_om(2k)=19*k^2."""
     from fractions import Fraction
     import itertools
     t0 = time.time()
@@ -209,7 +187,6 @@ def default_mu_cert_1022(scale=1.0, scale_2nd=1.0):
 
 
 def verify_section_0():
-    """Self-contained exact Q_3-free MAX_ETA, rational Peter-Weyl norms, C_om(2k)=k^2, BL DP."""
     from fractions import Fraction
     t0 = time.time()
     L = 4
@@ -337,7 +314,6 @@ def verify_section_0():
 
 
 def compute_section_1_fast(beta: float, K: int = 7, use_iv: bool = True, n_sub_iv: int = 2400):
-    """K=7 Holder decoupling using ymcore C++20 quadrature + 128-bit MPFR intervals."""
     t0 = time.time()
     L = 4
     def canon_e(u, v): return (u, v) if u < v else (v, u)
@@ -482,7 +458,6 @@ def compute_section_1_fast(beta: float, K: int = 7, use_iv: bool = True, n_sub_i
                 for j in range(i + 1, len(scn)):
                     assert not (Istar[scn[i]] & st_set[scn[j]]) and not (Istar[scn[j]] & st_set[scn[i]])
 
-    # Native C++20 multithreaded block_max_norms!
     all_b = sorted(set(b for ss in specs_s.values() for sp in ss for b in sp))
     ncache = {}
     for b in all_b:
@@ -506,7 +481,6 @@ def compute_section_1_fast(beta: float, K: int = 7, use_iv: bool = True, n_sub_i
         assert res.success
         coeffs = res.x
         if use_iv:
-            # 128-bit MPFR multithreaded interval certification (~3 ms vs ~82s in mpmath.iv!)
             deficit = ymcore.certify_bessel_ratio_poly_iv(
                 beta, d_spin, K, float(s), coeffs, n_sub=n_sub_iv, prec_bits=128, m_terms=30,
             )
@@ -545,7 +519,6 @@ def compute_section_1_fast(beta: float, K: int = 7, use_iv: bool = True, n_sub_i
         lam1_lt[lt] = w1 ** 0.5
         lam32_lt[lt] = w32 ** 0.5
 
-    # Native C++20 multithreaded sq4_c & u3_c tables!
     sq4_c, u3_c, sq4_arr, u3_arr = ymcore.su2_sq4_u3_tables(beta, n_th=721, n_al=37)
     dt = time.time() - t0
     print(f"  [1] ymcore MPFR-128 iv verified in {dt:.2f}s (max MPFR LP deficit = {max_iv_def:.3e})", flush=True)
@@ -575,7 +548,6 @@ def run_section_2_fast(
                             float(iv(2, 4 * beta) / iv(1, 4 * beta)),
                             float(iv(2, 5 * beta) / iv(1, 5 * beta))], dtype=np.float64)
 
-    # Note: lam12_lt, lam1_lt, lam32_lt are ALREADY the sqrt block norms (lam*_lt_k7 in audit_certificate.py)
     lam12_lt_k7 = np.asarray(lam12_lt, dtype=np.float64)
     lam1_lt_k7 = np.asarray(lam1_lt, dtype=np.float64)
     lam32_lt_k7 = np.asarray(lam32_lt, dtype=np.float64)
@@ -595,7 +567,6 @@ def run_section_2_fast(
     c_arr = np.array([0.0, 0.0, c2, c3, c4], dtype=np.float64)
     c_by_k = {4: c4, 3: c3, 2: c2, 1: 0.0}
 
-    # Reconstruct local adj_top[ei] from graph.e_u, graph.e_v, graph.e_bd (<1 ms for nE=2304)
     e_u = graph.e_u; e_v = graph.e_v; e_bd = graph.e_bd
     e_lt = graph.e_lt; e_kv = graph.e_kv
     by_u = [[] for _ in range(256)]
@@ -615,7 +586,6 @@ def run_section_2_fast(
     P1_t3 = compute_P_4state(3, 4, alpha=8.0)
     Plim_4 = [21.25 ** q for q in range(5)]
 
-    # Exact 2-case Minkowski-in-l^{2(1-theta)} inside-Holder shift ratios (verbatim audit_certificate.py)
     assert 0.0 < th_mc <= 0.5
     thb = 1.0 - th_mc
     step_rat_t2_q = [P1_t3[q] / P1_t2[q] for q in range(5)]
@@ -641,7 +611,6 @@ def run_section_2_fast(
         assert t27 / (1.0 - 0.05) < 1e-12
         delta_even_lt[lt] = val + 1e-12
 
-    # Open-ear fixed point T1 with CERTIFIED post-fixed-point inequality T1_chk <= T1
     w1_edge = M_by_lt[e_lt] * ea * u1 * lam1_lt_k7[e_lt]
     w_ear_step = w1_edge + delta_even_lt[e_lt]
     T1 = np.full(nE, 0.14, dtype=np.float64)
@@ -821,7 +790,6 @@ def run_section_2_fast(
     if assert_ok:
         assert max_p_act <= p_act_cap
 
-    # Build edge weights q_dat_m & q_dat_u
     ec_kv = graph.e_kv[graph.uniq_last_e]
     q7_ku = graph.e_ku[graph.q_se7]; q7_kv = graph.e_kv[graph.q_se7]
     q7_kw = ec_kv[graph.last_e_orb7_ecidx[graph.q_cols7]]
@@ -841,7 +809,6 @@ def run_section_2_fast(
     q_dat_u = np.where(graph.q_sw7 != 0, w_e_base[graph.q_se7] * sw_base0[graph.q_se7], w_e_base[graph.q_se7])
     assert float(np.min(q_dat_m - q_dat_u)) >= -1e-14
 
-    # 2E: Parallel Collatz-Wielandt with hardware FE_UPWARD certification!
     t_cw = time.time()
     M7_sccT = csr_matrix((q_dat_m[graph.edge_ok7 != 0], (graph.c_scc7, graph.r_scc7)),
                          shape=(graph.n_scc7, graph.n_scc7)).tocsr()
@@ -857,7 +824,6 @@ def run_section_2_fast(
     if rho_tail >= 0.999:
         return None, None, rho_rig, rho_tail, 999.0, None, None, None, max_p_act, max_vis, {}
 
-    # Extend u_cert7 outside SCC (if any)
     u_full7 = np.zeros(graph.n_orb7, dtype=np.float64)
     u_full7[graph.scc_idx7] = u_cert7
     in_scc_mask = graph.in_scc7 != 0
@@ -872,7 +838,6 @@ def run_section_2_fast(
         del M7_allT
     u_orb_sums7 = graph.e_stab_sz * np.bincount(graph.last_e_orb7_ecidx, weights=u_full7, minlength=9)
 
-    # 2F: Equivariant 192-col propagation (Metal GPU or CPU NEON) + NEON f64 tail!
     t_prop = time.time()
     wl1_u = np.where(graph.lift_sw1 != 0, w_e_base[graph.lift_e4] * sw_base0[graph.lift_e4], w_e_base[graph.lift_e4])
     wl2_u = np.where(graph.lift_sw2 != 0, w_e_base[graph.lift_e5] * sw_base0[graph.lift_e5], w_e_base[graph.lift_e5])
@@ -924,7 +889,6 @@ def run_section_2_fast(
           f"(lo={w_lo:.2f}s, hi={w_hi:.2f}s, v_mix=[{min(v_mix):.4f},{max(v_mix):.4f}], cw_max={float(np.max(cw_full)):.2e})",
           flush=True)
 
-    # 2G: Native C++ bitmask short-loop DFS (m=4,6,8) + j=1,3/2 CW tails + fixed-point check!
     t_2g = time.time()
     w_edge50 = M_by_lt[graph.e_lt] * ea * u12 * lam_2ch
     sw_base_v = np.array([c_arr[kv] * (2.0 ** (2.0 / 3.0)) * ea * u12 / 2.0 for kv in range(5)], dtype=np.float64)
@@ -941,14 +905,12 @@ def run_section_2_fast(
         sw_m_m_arr, sw_m_s_arr, lam12_s_k7, lam_raw_arr, sq4_arr, u3_arr,
     )
 
-    # Build small 2304x2304 matrices for j=1, 3/2 CW tails
     nE = graph.nE
     ns_50 = nE
     state_by_u = [[] for _ in range(256)]
     for i in range(nE): state_by_u[int(graph.e_u[i])].append(i)
     cl1_lookup = {(int(graph.e_bd[i]), int(graph.e_u[i]), int(graph.e_v[i])): i for i in range(nE)}
-    e_canon_g0 = np.argmin(graph.G_e, axis=0)  # wait: find first g with G_e[g, e] == canon_rep
-    # Match exact e_canon_gs[e][0]
+    e_canon_g0 = np.argmin(graph.G_e, axis=0)
     e_canon_rep_val = np.min(graph.G_e, axis=0)
     e_canon_g0 = np.array([int(np.flatnonzero(graph.G_e[:, e] == e_canon_rep_val[e])[0]) for e in range(nE)], dtype=np.int32)
 
@@ -1126,7 +1088,6 @@ def main():
     ap.add_argument("--lean-out", type=str, default=None)
     args = ap.parse_args()
 
-    # Load preset parameters for beta=1.020 vs beta=1.022 unless overridden
     is_1020 = abs(args.beta - 1.020) < 1e-6
     c4 = args.c4 if args.c4 is not None else (1.128 if is_1020 else 1.122)
     c3 = args.c3 if args.c3 is not None else (1.075 if is_1020 else 1.073)
@@ -1165,7 +1126,6 @@ def main():
 
     tx = ymcore.TransferEngine(graph, backend=args.backend)
 
-    # Load initial MU tables (100% self-contained, zero dependency on archived scripts)
     if is_1020:
         MU2, MU2_2ND, MU1 = default_mu_cert_102(scale=1.00)
     else:
@@ -1199,7 +1159,6 @@ def main():
 
     assert converged, f"Section 2 failed to close at beta={args.beta}: rho_tail={rho_tail:.5f}, max_rat={max_rat:.5f}"
 
-    # Section 3: Native C++20 exact GMP 6j^2 solver
     s3 = ymcore.section3_solve(
         args.beta, M_TUP, C_TUP,
         (E_out[4], E_out[3], E_out[2]), (cl_out[4], cl_out[3], cl_out[2]),
@@ -1212,7 +1171,6 @@ def main():
           f"({s3['audit_37_worst'][0]}), kt={s3['kt_verified']}, ok_M={s3['ok_M']}", flush=True)
     assert s3["converged"] and s3["kt_verified"] and s3["ok_M"] and s3["core_max"] < 1.0 and s3["audit_37_max"] < 1.0
 
-    # Section 4: Native C++20 Gate-1 controls
     ctrl = ymcore.section4_controls(args.beta, C_TUP)
     print(f"  [4] ymcore Gate-1 controls in {ctrl['wall_sec']:.3f}s: exact_su2={tuple(round(x, 4) for x in ctrl['exact_su2_bare'])}, "
           f"ab43_inf={ctrl['global_inf_ab43']:.5f} > 1.0", flush=True)

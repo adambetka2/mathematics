@@ -1,6 +1,6 @@
 # Dynamical Gauge Tensor Geometry
 
-[Lean entry point](../../quantum/lean/gromov/quantum/gtg.lean) · [PDEs, chaos and vacuum](gtg-evolution.md) · [Yang–Mills adapter](../../ym/lean/ym_mass_gap/quantum_rigidity/gtg_dynamics.lean) · [Experiments](../../quantum/experiments/gtg_dynamics.py) · [Output](../../quantum/data/gtg-dynamics.txt)
+[Lean entry point](../../quantum/lean/Gromov/Quantum/GTG.lean) · [PDEs, chaos and vacuum](gtg_evolution.md) · [Yang–Mills adapter](../../ym/lean/MassGap/QuantumRigidity/GTGDynamics.lean) · [Experiments](../../quantum/experiments/gtg_dynamics.py) · [Output](../../quantum/data/gtg-dynamics.txt)
 
 The practical question is how much of a defect survives the corrections we allow, and how much of a state our surviving probes can detect. Both estimates use the same finite family of vectors in a real inner product space. Completeness enters only when needed to obtain a projection. The transfer results use the existing positive, symmetric vacuum block.
 
@@ -19,7 +19,7 @@ A lower bound $\sum_i r_i^2\ge a\|x\|^2$ for every centered state yields the exi
 
 ### What constitutes a valid test?
 
-[Odd traces](../../quantum/lean/gromov/quantum/odd.lean) give joint testing if the trace identity holds for all mixtures. Separate diagonal identities leave the cross terms unverified. Alternatively an endpoint difference $d(x)$ with squared norm twice the loss and pairings $\langle w_i,d(x)\rangle=2\langle j_i,x\rangle$ suffices. Subtracting projections of the probes onto directions orthogonal to every $d(x)$ preserves all sources and reduces the cost of each mixture by exactly the squared norm removed.
+[Odd traces](../../quantum/lean/Gromov/Quantum/Odd.lean) give joint testing if the trace identity holds for all mixtures. Separate diagonal identities leave the cross terms unverified. Alternatively an endpoint difference $d(x)$ with squared norm twice the loss and pairings $\langle w_i,d(x)\rangle=2\langle j_i,x\rangle$ suffices. Subtracting projections of the probes onto directions orthogonal to every $d(x)$ preserves all sources and reduces the cost of each mixture by exactly the squared norm removed.
 
 ### How refinement enters
 
@@ -31,21 +31,21 @@ For a single observable $x$, take $D_n=\|T^n x\|^2$. It suffices at arbitrarily 
 
 | File | Main use |
 |---|---|
-| [repair](../../quantum/lean/gromov/quantum/gtg/repair.lean) | Normal equations, joint elimination, isometric transport, shared corrections |
-| [collective](../../quantum/lean/gromov/quantum/gtg/collective.lean) | Gram budgets, matched coefficients and dual residual bounds |
-| [obstruction](../../quantum/lean/gromov/quantum/gtg/obstruction.lean) | Projection, exact dual alternative for attained fits, quadratic jets |
-| [dynamics](../../quantum/lean/gromov/quantum/gtg/dynamics.lean) | Odd and endpoint tests, removal of silent directions, loss and coercivity |
-| [reconstruction](../../quantum/lean/gromov/quantum/gtg/reconstruction.lean) | Lower coverage from penalized reconstruction |
-| [scales](../../quantum/lean/gromov/quantum/gtg/scales.lean) | Nested projections and depth-independent overlap |
-| [orbit](../../quantum/lean/gromov/quantum/gtg/orbit.lean) | Sparse contraction measurements and geometric decay |
+| [repair](../../quantum/lean/Gromov/Quantum/GTG/Repair.lean) | Normal equations, joint elimination, isometric transport, shared corrections |
+| [collective](../../quantum/lean/Gromov/Quantum/GTG/Collective.lean) | Gram budgets, matched coefficients and dual residual bounds |
+| [obstruction](../../quantum/lean/Gromov/Quantum/GTG/Obstruction.lean) | Projection, exact dual alternative for attained fits, quadratic jets |
+| [dynamics](../../quantum/lean/Gromov/Quantum/GTG/Dynamics.lean) | Odd and endpoint tests, removal of silent directions, loss and coercivity |
+| [reconstruction](../../quantum/lean/Gromov/Quantum/GTG/Reconstruction.lean) | Lower coverage from penalized reconstruction |
+| [scales](../../quantum/lean/Gromov/Quantum/GTG/Scales.lean) | Nested projections and depth-independent overlap |
+| [orbit](../../quantum/lean/Gromov/Quantum/GTG/Orbit.lean) | Sparse contraction measurements and geometric decay |
 
 ## Wilson stress application
 
-The [stress adapter](../../ym/lean/ym_mass_gap/quantum_rigidity/gtg_dynamics.lean) combines GTGPacking.translate_test with StressLimit.drop and one_step. At a fixed time $n$, the score envelope $S$ must bound every trial in the probe span and obey the finite-box estimates. On frequent cutoffs the packed response must reach $\epsilon A$ where $A\to D_n$. The limits, estimates and successes use one filter. For the Wilson application choose the [ordered period and mesh filter](../ym/wightman/stress-innovation.md). The two-step drop is $D_{n+2}\le(1-\epsilon)D_n$. With reflection and arbitrarily late hits, $D_n\le(1-\epsilon)^{n/2}D_0$.
+The [stress adapter](../../ym/lean/MassGap/QuantumRigidity/GTGDynamics.lean) combines GTGPacking.translate_test with StressLimit.drop and one_step. At a fixed time $n$, the score envelope $S$ must bound every trial in the probe span and obey the finite-box estimates. On frequent cutoffs the packed response must reach $\epsilon A$ where $A\to D_n$. The limits, estimates and successes use one filter. For the Wilson application choose the [ordered period and mesh filter](../ym/wightman/stress_innovation.md). The two-step drop is $D_{n+2}\le(1-\epsilon)D_n$. With reflection and arbitrarily late hits, $D_n\le(1-\epsilon)^{n/2}D_0$.
 
 **Open input.** Construct admissible Wilson probes, justify their score envelope and prove a uniform positive captured fraction along that refinement. The adapter treats real probe spaces. Using real components of complex trials requires checking the corresponding pairing and norm bounds. The rate above is per index of the stress sequence. Conversion to physical time and identification of the vacuum sector require the separate Yang–Mills argument.
 
-The [stress sequence proof](../../ym/lean/wightman/shift_gtg.lean) integrates reflection over the phases and checks log-convexity. Applying recurrence after each time shift promotes the recurring gain to a bound at every fixed separation. The [status note](../ym/status.md#what-the-vacuum-must-predict) gives a separate, sharper threshold for the normalized second difference. That threshold applies to a different quantity from the slab score.
+The [stress sequence proof](../../ym/lean/Wightman/ShiftGTG.lean) integrates reflection over the phases and checks log-convexity. Applying recurrence after each time shift promotes the recurring gain to a bound at every fixed separation. The [status note](../ym/status.md#what-the-vacuum-must-predict) gives a separate, sharper threshold for the normalized second difference. That threshold applies to a different quantity from the slab score.
 
 ## Reproduce the checks
 

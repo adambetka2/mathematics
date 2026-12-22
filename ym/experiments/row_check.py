@@ -1,5 +1,3 @@
-"""Checks for Row.md. Python 3, NumPy. No fitted Yang-Mills input."""
-
 from fractions import Fraction
 from math import comb, exp, log, pi, sqrt
 from itertools import product
@@ -8,7 +6,6 @@ import numpy as np
 
 
 def crossover(coeff):
-    """Return t, z_* and variance/M from coefficients normalized by c_0=1."""
     m = len(coeff) - 1
     scaled = [coeff[d] / comb(m, d) for d in range(0, m + 1, 2)]
     assert min(scaled) >= 0 and coeff[0] == 1 and coeff[-1] > 0
@@ -41,7 +38,6 @@ def crossover(coeff):
 
 
 def signed_test():
-    # Exact Python integers keep the trace signs reliable even at high powers.
     t = np.array([[53, 42, 38, 26], [42, 43, 27, 18],
                   [38, 27, 31, 21], [26, 18, 21, 16]], dtype=object)
     s = np.array([[0, 4, 0, -2], [-4, 0, 0, 2],
@@ -76,12 +72,6 @@ def signed_test():
 
 
 def covariance(m, mu, cutoff=9.0):
-    """Derivative covariances multiplied by L^4 on the continuum torus.
-
-    The time-time derivative covariance is sign reversed here. The spatial
-    momentum cutoff is on |n|/M, in units where the spatial momentum is
-    2 pi n/M. Sum in shells using cubic symmetry.
-    """
     radius = int(cutoff * m)
     sq = np.arange(-radius, radius + 1) ** 2
     counts = np.bincount(sq).astype(float)

@@ -2,8 +2,8 @@
 
 **Base commit**: `260d7c4f3ed2580ac0a69bee301e6f8541841cdd` (`origin/main`)  
 **Branch**: `codex/neon-confinement`  
-**Public Lean entry point**: `ym_mass_gap.strings` (`ym/lean/ym_mass_gap/strings.lean`)  
-**Submodules**: `ym/lean/ym_mass_gap/strings/{loops,confinement,purity_independence,casimir,channels,bridge,statement_audit,audit}.lean`
+**Public Lean entry point**: `MassGap.Strings` (`ym/lean/MassGap/Strings.lean`)  
+**Submodules**: `ym/lean/MassGap/Strings/{loops,confinement,purity_independence,casimir,channels,bridge,statement_audit,audit}.lean`
 
 ---
 
@@ -20,7 +20,7 @@
 3. **Yang–Mills Team Bridge — Neutral Return Amplitudes vs. Externally Sourced Flux Sector**:
    - Keeping the externally sourced center-flux sector strictly separate from the local neutral Hilbert space throughout, we prove the **sharp constant-1 comparison** in the **same** 4D periodic $SU(2)$ Wilson law at every $\beta \in \mathbb{R}$ (`wilson4D_periodic_vs_neutral_sq_le_sharp`):
      $$(\mu_\varnothing(F) - \mu_+(F))^2 \le \frac{Z_\varnothing - Z_{\{03\}}}{Z_\varnothing + Z_{\{03\}}}\, Q_\varnothing(F), \qquad 0 \le Q_+(F) \le \frac{Z_\varnothing}{Z_+} Q_\varnothing(F) \le 2\, Q_\varnothing(F).$$
-   - Because this bound uses only the separated reflected neutral return amplitude $Q_\varnothing(F)$ (never $\|F\|_\infty$ or coincident $\langle F^2\rangle$), it **survives continuum refinement** (`wilson4D_refinement_shift_vanishes`) and feeds directly into `ym_mass_gap.final` on the **total** probe family `Final.probes Q` (`continuum_mass_gap_of_wilson_flux_refinement`).
+   - Because this bound uses only the separated reflected neutral return amplitude $Q_\varnothing(F)$ (never $\|F\|_\infty$ or coincident $\langle F^2\rangle$), it **survives continuum refinement** (`wilson4D_refinement_shift_vanishes`) and feeds directly into `MassGap.Final` on the **total** probe family `Final.probes Q` (`continuum_mass_gap_of_wilson_flux_refinement`).
    - Conversely, we construct an explicit `lp 2` continuum `ContinuumTarget.Sector` (`single_channel_gap_leaves_other_channels_open`) showing that an isolated scalar glueball mass $m_0 > 0$ plus an exact sharp string tension $\sigma > 0$ still leaves orthogonal neutral channels gapless; this is explicitly a counterexample to single-channel sufficiency, **not** to 4D Yang–Mills.
 
 ---
@@ -98,7 +98,7 @@ Throughout, the externally sourced flux sector $(Z_+, Z_-, r_{\mathrm{vort}}, W_
    $$(\mu_\varnothing(F) - \mu_+(F))^2 \le \frac{Z_-}{Z_+}\, Q_\varnothing(F) = \frac{Z_\varnothing - Z_{\{03\}}}{Z_\varnothing + Z_{\{03\}}}\, Q_\varnothing(F).$$
    Whenever $Q_\varnothing(F) > 0$, this also gives the exact information-flow ceiling $(\mu_\varnothing(F) - \mu_+(F))^2 / Q_\varnothing(F) \le r_{\mathrm{vort}}$ (`wilson4D_flux_ratio_lower_of_neutral_shift`). Under `flip3Slice 0` invariance (automatic strictly inside `isSitePosLink0`), `wilson4D_neutral_return_bounds_projected_return` further proves $0 \le Q_+(F) \le (Z_\varnothing / Z_+) Q_\varnothing(F) \le 2 Q_\varnothing(F)$.
 2. **Simultaneous control and continuum refinement**:
-   `wilson4D_joint_wilson_and_neutral_control` binds the rectangular Wilson loop and the neutral expectation shift to the same `wilsonVortexRatio m M β`. Because the neutral shift depends only on the separated reflected return amplitude $Q_\varnothing(F_k)$ and **not** on $\|F_k\|_\infty$, it survives continuum refinement whenever $Q_\varnothing(F_k)$ stays bounded and `wilsonVortexRatio → 0` (`wilson4D_refinement_shift_vanishes`), and transfers `Periods.Linked` on the total probe family `Final.probes Q` into a sharp continuum mass gap `Final.AtMass Q m` via `ym_mass_gap.final` (`continuum_mass_gap_of_wilson_flux_refinement`).
+   `wilson4D_joint_wilson_and_neutral_control` binds the rectangular Wilson loop and the neutral expectation shift to the same `wilsonVortexRatio m M β`. Because the neutral shift depends only on the separated reflected return amplitude $Q_\varnothing(F_k)$ and **not** on $\|F_k\|_\infty$, it survives continuum refinement whenever $Q_\varnothing(F_k)$ stays bounded and `wilsonVortexRatio → 0` (`wilson4D_refinement_shift_vanishes`), and transfers `Periods.Linked` on the total probe family `Final.probes Q` into a sharp continuum mass gap `Final.AtMass Q m` via `MassGap.Final` (`continuum_mass_gap_of_wilson_flux_refinement`).
 3. **Necessity of totality (`single_channel_gap_leaves_other_channels_open`)**:
    On `ChannelHilbert := lp (fun _ : ℕ => ℂ) 2`, `multiChannelSector m₀ hm₀` constructs a full `ContinuumTarget.Sector` with vacuum $e_0$, an isolated scalar particle at $e_1$ of mass $m_0 > 0$, an independent exact area-law Wilson loop of tension $\sigma > 0$, and an orthogonal neutral tower $\{e_{n+2}\}$ at energies $1/(n+1) \to 0$, proving $\forall \delta, \neg S.\mathrm{HasGap}\,\delta$. This is a counterexample to single-channel/string-tension sufficiency, **not** to 4D Yang–Mills.
 
@@ -121,9 +121,9 @@ Throughout, the externally sourced flux sector $(Z_+, Z_-, r_{\mathrm{vort}}, W_
 
 Run from repository root `/home/antigravity/adambetka2/gromov-conjectures` using the pinned toolchain (`leanprover/lean4-nightly:nightly-2026-12-13`):
 
-1. **Forbidden-token scan** (`sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `set_option linter.*`) across `ym/lean/ym_mass_gap/strings.lean` and `ym/lean/ym_mass_gap/strings/`: **0 matches**.
-2. **`lake build +ym_mass_gap.strings`**: succeeded (7856 jobs).
-3. **`./checks/run.sh ym_mass_gap.strings ym/lean/ym_mass_gap/strings here`**: **PASSED** (exit code 0):
+1. **Forbidden-token scan** (`sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `set_option linter.*`) across `ym/lean/MassGap/Strings.lean` and `ym/lean/MassGap/Strings/`: **0 matches**.
+2. **`lake build +MassGap.Strings`**: succeeded (7856 jobs).
+3. **`./checks/run.sh MassGap.Strings ym/lean/MassGap/Strings here`**: **PASSED** (exit code 0):
    - `statement_audit.lean`: passed with `-DwarningAsError=true`.
    - `audit.lean`: passed with `-DwarningAsError=true`; checked **57 theorem roots**, axioms exclusively `[propext, Classical.choice, Quot.sound]`.
    - `leanexport` + `lake check --from-export ... --paranoid`: **all 4 kernels accepted all 53,132 declarations** (`Lean paranoid`, `con-leche`, `con-ron`, `Lean default`).

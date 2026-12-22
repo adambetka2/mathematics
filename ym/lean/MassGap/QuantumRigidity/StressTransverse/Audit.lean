@@ -1,0 +1,17 @@
+import MassGap.QuantumRigidity.StressTransverse
+
+#print axioms YMMassGap.StressTransverse.pole_free_u_quadratic
+#print axioms YMMassGap.StressTransverse.pole_free_A_lower
+#print axioms YMMassGap.StressTransverse.pole_free_integral_diverges
+#print axioms YMMassGap.StressTransverse.divergent_integral_implies_unbounded_t_log_sq
+#print axioms YMMassGap.StressTransverse.pole_present_A_integrable
+#print axioms YMMassGap.StressTransverse.traceless_proj_ratio
+#print axioms YMMassGap.StressTransverse.traceless_proj_trace_zero
+#print axioms YMMassGap.StressTransverse.traceless_proj_idempotent
+#print axioms YMMassGap.StressTransverse.pole_sigma_lower
+#print axioms YMMassGap.StressTransverse.pole_A2_lower
+#print axioms YMMassGap.StressTransverse.lower_edge_comparison
+#print axioms YMMassGap.StressTransverse.F_drop_bound
+#print axioms YMMassGap.StressTransverse.exists_b_decay
+#print axioms YMMassGap.StressTransverse.I4_kernel_scaling
+#print axioms YMMassGap.StressTransverse.equation_9_closure

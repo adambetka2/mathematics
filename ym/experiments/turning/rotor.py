@@ -1,4 +1,3 @@
-"""Independent angular-sector and SU(2) link controls. No simulation of Yang-Mills."""
 from itertools import product
 from functools import lru_cache
 import numpy as np
@@ -6,8 +5,6 @@ import numpy as np
 
 @lru_cache(maxsize=None)
 def sector(k):
-    # All distinguishable spin words, before Bose symmetry. Restrict to
-    # stabilizer charge m=0. J^2=J_- J_+ here, including multiplicities.
     source = [w for w in product((-1, 0, 1), repeat=k) if sum(w) == 0]
     target = [w for w in product((-1, 0, 1), repeat=k) if sum(w) == 1]
     row = {w:i for i,w in enumerate(target)}
@@ -21,7 +18,6 @@ def sector(k):
 
 
 def formula(B, g):
-    # Numerically stable smaller root.
     return min(2*B, 8*B*g/(3*B+g+np.hypot(3*B-g,2*np.sqrt(B*g))))
 
 
@@ -45,8 +41,6 @@ def spectrum():
 
 
 def link():
-    # A conditional SU(2) link law proportional to exp(beta*c), c=a.Rw.
-    # Haar c is uniform in [-1,1]. Take unit a,w and v=a+l*Rw.
     c, wt = np.polynomial.legendre.leggauss(192)
     print("\nNonuniform single link. Test v=a+l*Rw and constant w.")
     print(" beta       l       mismatch       electric      score term    identity error")

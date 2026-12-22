@@ -1,6 +1,6 @@
 # The leading log-vacuum Hessian at weak coupling on growing three-tori
 
-19 December 2026 · [Current identity](../../../ym/lean/ym_mass_gap/locality/curl.lean#L55) · [Two faces](../../quantum/vacuum-balance.md) · [Earlier low levels in a small box](../bending/weak-box.md)
+19 December 2026 · [Current identity](../../../ym/lean/MassGap/Locality/Curl.lean) · [Two faces](../../quantum/vacuum_balance.md) · [Earlier low levels in a small box](../bending/weak_box.md)
 
 **Paper proof for review.** This is a statement about the true continuous-time SU(2) vacuum at a spatial cutoff. It is an estimate on a density and on the cost of localized disturbances. It leaves extended infrared modes open. The key estimates are independent of how fast the side increases relative to the inverse electric parameter. No small-box restriction of the form $N^{84}h\ll 1$ is used. We pay for this by estimating an average of squared derivatives, not individual low eigenvalues.
 

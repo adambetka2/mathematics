@@ -1,5 +1,3 @@
-"""Deterministic finite checks of SlabAngle.md. Python 3, standard library."""
-
 from fractions import Fraction as Q
 from itertools import product
 from math import (acos, atan, ceil, cos, cosh, e, exp, isclose, log, pi, sin,
@@ -29,7 +27,6 @@ def multiply_all(*arrays):
 
 
 def eliminate():
-    # Exact numerator matching in a finite copy of the two-slice reduction.
     k = [[Q(1), Q(1, 3)], [Q(1, 3), Q(1)]]
     inv = [[Q(9, 8), Q(-3, 8)], [Q(-3, 8), Q(9, 8)]]
     spins = range(2)
@@ -100,7 +97,6 @@ def signed_profile():
         assert sum_sq == Q(25*ell**3 + 35*ell, 108)
         assert 0 <= min(1 - w for w in d) <= max(1 - w for w in d) <= Q(5, 3)
 
-    # Single observable with eigenvalues +1 and -1, noncommuting transfer.
     ell, b = 3, 16
     d = weights(ell)
     v = diagonal([1.0, -1.0])

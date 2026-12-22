@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 mkdir -p .scratch
 work=$(mktemp -d "$PWD/.scratch/gtg-star-check.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
-cp ym/lean/ym_mass_gap/shift/gtg_star.lean "$work/GTGStar.lean"
+cp ym/lean/MassGap/Shift/GTGStar.lean "$work/GTGStar.lean"
 export LEAN_PATH="$work:$(lake env printenv LEAN_PATH)"
 lean_cmd=$(lake env which lean)
 "$lean_cmd" --root="$work" -DwarningAsError=true -o "$work/GTGStar.olean" \

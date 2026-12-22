@@ -1,8 +1,3 @@
-"""Reproducible numerical verification for results/haldane-spin-2-chain/.
-
-Run with:
-    uv run --with numpy --with scipy python -B results/haldane-spin-2-chain/verify_numerics.py
-"""
 import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import eigsh
@@ -164,7 +159,7 @@ def main():
 
     print("\n=== 3. EXACT 4D YM & 1+1D POST-SQUARING LOG-CONVEXITY BOOTSTRAP THRESHOLDS ===")
     for d, r, s, label in [
-        (3, 3, 2, "4D YM (r=3, s=2) [same box as thermal.lean]"),
+        (3, 3, 2, "4D YM (r=3, s=2) [same box as Thermal.lean]"),
         (3, 4, 2, "4D YM (r=4, s=2)"),
         (3, 6, 2, "4D YM (r=6, s=2)"),
         (3, 8, 3, "4D YM (r=8, s=3)"),

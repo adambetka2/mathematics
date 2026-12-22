@@ -1,0 +1,97 @@
+module
+
+public import Gromov.Physics.Defect.Jets
+public import Gromov.Physics.Frames.Mode0
+
+@[expose] public section
+
+set_option autoImplicit false
+noncomputable section
+
+namespace Gromov.Physics.Defect
+open Finset MeasureTheory
+open Gromov.Physics Einstein Einstein.FlatCorrection
+open scoped ContDiff RealInnerProductSpace
+open Einstein.Augmented Gromov.Targets Gromov.Nash
+open scoped Matrix Topology
+open Einstein.SharpCost Shrinking Projected.Measurements Sensors Frames Obstruction
+
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 4096
+
+set_option linter.unnecessarySeqFocus false
+set_option linter.unreachableTactic false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+
+private def grad1 : Frames.Field (Vec 3) := fun _ _ => ![0, 0, 0]
+private def h1 : Frames.Field (SMat 3) := fun _ _ => ![![0, 0, 0], ![0, 0, 0], ![0, 0, 0]]
+private def z1 : Frames.Field (SMat 3) := fun _ _ => ![![0, 0, -1/3], ![0, 0, 0], ![1/3, 0, 0]]
+
+private lemma grad1_eq (t : ℝ) (x : Vec 3) (a : Fin 3) :
+    pderiv a (f0.n1 t) x = grad1 t x a := by
+  simp only [f0]
+  simp (disch := fun_prop) only [pow_succ, pow_zero, div_eq_mul_inv, pderiv_add, pderiv_sub,
+      pderiv_neg, pderiv_mul, pderiv_coord, pderiv_const]
+  fin_cases a <;> simp [grad1] <;> (try left) <;> ring
+
+private lemma h1_eq (t : ℝ) (x : Vec 3) (a b : Fin 3) :
+    hes f0.n1 t x a b = h1 t x a b := by
+  change pderiv a (fun y => pderiv b (f0.n1 t) y) x = _
+  simp only [grad1_eq]
+  fin_cases b <;> simp [grad1] <;>
+    simp (disch := fun_prop) only [pow_succ, pow_zero, div_eq_mul_inv, pderiv_add, pderiv_sub,
+      pderiv_neg, pderiv_mul, pderiv_coord, pderiv_const] <;>
+    fin_cases a <;> simp [h1] <;> (try left) <;> ring
+
+private lemma z1_eq (t : ℝ) (x : Vec 3) (a b : Fin 3) :
+    jac f0.v1 t x a b = z1 t x a b := by
+  unfold jac
+  fin_cases b <;> simp [f0] <;>
+    simp (disch := fun_prop) only [pow_succ, pow_zero, div_eq_mul_inv, pderiv_add, pderiv_sub,
+      pderiv_neg, pderiv_mul, pderiv_coord, pderiv_const] <;>
+    fin_cases a <;> simp [z1] <;> (try left) <;> ring
+
+private def grad2 : Frames.Field (Vec 3) := fun _ x => ![(x 1)/3 - (x 2)/6, (x 0)/3, -(x 0)/6]
+private def h2 : Frames.Field (SMat 3) := fun _ _ => ![![0, 1/3, -1/6], ![1/3, 0, 0], ![-1/6, 0, 0]]
+private def z2 : Frames.Field (SMat 3) := fun _ _ => ![![0, 0, 0], ![0, 0, 0], ![0, 0, 0]]
+
+private lemma grad2_eq (t : ℝ) (x : Vec 3) (a : Fin 3) :
+    pderiv a (f0.n2 t) x = grad2 t x a := by
+  simp only [f0]
+  simp (disch := fun_prop) only [pow_succ, pow_zero, div_eq_mul_inv, pderiv_add, pderiv_sub,
+      pderiv_neg, pderiv_mul, pderiv_coord, pderiv_const]
+  fin_cases a <;> simp [grad2] <;> (try left) <;> ring
+
+private lemma h2_eq (t : ℝ) (x : Vec 3) (a b : Fin 3) :
+    hes f0.n2 t x a b = h2 t x a b := by
+  change pderiv a (fun y => pderiv b (f0.n2 t) y) x = _
+  simp only [grad2_eq]
+  fin_cases b <;> simp [grad2] <;>
+    simp (disch := fun_prop) only [pow_succ, pow_zero, div_eq_mul_inv, pderiv_add, pderiv_sub,
+      pderiv_neg, pderiv_mul, pderiv_coord, pderiv_const] <;>
+    fin_cases a <;> simp [h2] <;> (try left) <;> ring
+
+private lemma z2_eq (t : ℝ) (x : Vec 3) (a b : Fin 3) :
+    jac f0.v2 t x a b = z2 t x a b := by
+  unfold jac
+  fin_cases b <;> simp [f0] <;>
+    simp (disch := fun_prop) only [pow_succ, pow_zero, div_eq_mul_inv, pderiv_add, pderiv_sub,
+      pderiv_neg, pderiv_mul, pderiv_coord, pderiv_const] <;>
+    fin_cases a <;> simp [z2] <;> (try left) <;> ring
+
+theorem cancels0 : Cancels f0 := by
+  constructor <;> intro t x a b
+  · rw [h1_eq]
+    fin_cases a <;> fin_cases b <;> rfl
+  · fin_cases a <;> fin_cases b <;>
+      simp only [a0,rev,curvature,drift,tr,Fin.sum_univ_three,h2_eq,z1_eq] <;>
+      simp [f0,h2,z1,baseK,baseD,vacDKFormula,matOne] <;> ring
+  · fin_cases a <;> fin_cases b <;>
+      simp only [b0,stress,tr,Fin.sum_univ_three,z1_eq] <;>
+      simp [f0,z1,baseK,matOne] <;> ring
+  · fin_cases a <;> fin_cases b <;>
+      simp only [b1,stress,tr,Fin.sum_univ_three,z2_eq] <;>
+      simp [f0,z2,baseK,firstK,matOne] <;> ring
+
+end Gromov.Physics.Defect

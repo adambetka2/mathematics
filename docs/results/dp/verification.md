@@ -1,6 +1,6 @@
 # Verification scope
 
-The [repository formalization](../../../results/kaul-mudrock-dp-coloring/README.md) now verifies the full expanded cube count, the uniform minimization argument, the finite low-rank identity (`DP.Cube.lowTable`), and the unconditional disproof over both full and arbitrary partial DP-covers (`DP.Cube.raw_not_eventually_polynomial_unconditional`, `DP.Cube.raw_partial_not_eventually_polynomial_unconditional`) directly inside the Lean 4 kernel using only standard axioms (`[propext, Classical.choice, Quot.sound]`, zero `native_decide`). The Python scripts and original `comparison.lean` below remain only as historical/independent cross-checks.
+The [repository formalization](../../../results/kaul-mudrock-dp-coloring/PROOF.md) now verifies the full expanded cube count, the uniform minimization argument, the finite low-rank identity (`DP.Cube.lowTable`), and the unconditional disproof over both full and arbitrary partial DP-covers (`DP.Cube.raw_not_eventually_polynomial_unconditional`, `DP.Cube.raw_partial_not_eventually_polynomial_unconditional`) directly inside the Lean 4 kernel using only standard axioms (`[propext, Classical.choice, Quot.sound]`, zero `native_decide`). The Python scripts and original `comparison.lean` below remain only as historical/independent cross-checks.
 
 ## Explicit sufficient threshold for the cube
 
@@ -20,7 +20,7 @@ Run from the root of the repository.
 
 ```sh
 uv run python -B docs/results/dp/check.py
-lake env lean docs/results/dp/comparison.lean
+lake env lean docs/results/dp/Comparison.lean
 ```
 
 The Python scripts use only the standard library. The checker regenerates [cube.json](cube.json). The graph uses vertex IDs 0–7 for the corner pairs and 8–19 for the center pairs. A triple (i,j,t) gives an undirected edge with transport the t-th power of the chosen involution. Coefficients in the JSON file start at the constant term.
@@ -28,7 +28,7 @@ The Python scripts use only the standard library. The checker regenerates [cube.
 * [cube.py](cube.py) counts 48 triangles with no twist, 108 untwisted squares and 84 twisted squares. For residual fixed count f=0 or 1 enumerate assignments to eight corners up to permuting and flipping the color pairs. Give the first appearance of each new pair its next index and canonical orientation. After k pairs have been used, there are q−f−2k choices for a fresh oriented member. For each completed corner pattern multiply the fresh-choice factors by one factor q−d for each center, where d counts distinct colors excluded by its four incident transports. Centers are independent. This yields the two exact polynomials with integer coefficients, with no interpolation or sampling.
 * [check.py](check.py) also enumerates actual labeled corner assignments for q=1,…,6 with the reversal involution. It checks the resulting counts 0, 0, 0, 0, 12606800, 5265844224. These are counts of the specified covers. No claim is made that they are optimal for small q.
 * [quaternion.py](quaternion.py) builds the graph and an explicit Q₈ connection. It checks the multiplication law and enumerates all simple cycles of lengths 3–5. It finds 532 trivial triangles, 884 trivial squares, one square with product −1, 2016 trivial pentagons and 62 pentagons with product −1. This verifies the short loops in the example, not the general presentation argument.
-* [Comparison.lean](comparison.lean) checks common fixed-color transport using the repository's gauge covariance theorem, three uniform comparisons **given** the derived estimates, and the polynomial obstruction **given** the coefficient gap. All five axiom reports returned only propext, Classical.choice and Quot.sound. The Lean file does not formalize the graph topology, inclusion–exclusion expansion, error estimates, polynomial computation or undecidability reduction. Those remain written proofs.
+* [Comparison.lean](Comparison.lean) checks common fixed-color transport using the repository's gauge covariance theorem, three uniform comparisons **given** the derived estimates, and the polynomial obstruction **given** the coefficient gap. All five axiom reports returned only propext, Classical.choice and Quot.sound. The Lean file does not formalize the graph topology, inclusion–exclusion expansion, error estimates, polynomial computation or undecidability reduction. Those remain written proofs.
 
 ## Prior-work search on 20 December 2026
 

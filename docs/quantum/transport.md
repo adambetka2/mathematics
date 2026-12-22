@@ -1,6 +1,6 @@
 # The cost of moving a Wilson boundary
 
-[Slice currents](currents.md) · [Odd probes](odd.md) · [Plaquette estimates](plaquettes.md) · [Conditional links](heat-bath.md)
+[Slice currents](currents.md) · [Odd probes](odd.md) · [Plaquette estimates](plaquettes.md) · [Conditional links](heat_bath.md)
 
 **Paper calculation.** At weak coupling, integrating an interior layer saves a fixed fraction of the ordinary price of a class of physical probes, uniformly in the size and coefficients of a spatial plaquette sum. The estimate extends to polynomial fields, including some with growing support. A local block estimate also gives a physical contraction for bounded-degree readings on fixed graphs whose loops have bounded fillings. There is an explicit minimization over arbitrarily many layers using only three local scalar readings. Its large-depth remainder matters. The remainder vanishes for gauge rotations, where the full conditional information even decays exponentially on a time scale of order $\beta$. Those rotations have zero response on physical observables.
 

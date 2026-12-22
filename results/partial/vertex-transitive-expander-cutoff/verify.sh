@@ -15,18 +15,18 @@ fi
 echo "  [OK] Zero sorry / admit / native_decide / custom axiom."
 
 echo "=== 2. Running repo paranoid kernel audit (checks/run.sh) ==="
-sh checks/run.sh expander_cutoff "$LEAN_DIR" none
+sh checks/run.sh ExpanderCutoff "$LEAN_DIR" none
 
 echo "=== 3. Strict -DwarningAsError=true check on every Lean source module ==="
 LEAN_FILES=(
-  "$LEAN_DIR/expander_cutoff/basic.lean"
-  "$LEAN_DIR/expander_cutoff/fisher_harnack.lean"
-  "$LEAN_DIR/expander_cutoff/left_right.lean"
-  "$LEAN_DIR/expander_cutoff/subadditive.lean"
-  "$LEAN_DIR/expander_cutoff/teleportation.lean"
-  "$LEAN_DIR/expander_cutoff/advanced.lean"
-  "$LEAN_DIR/expander_cutoff/parabolic.lean"
-  "$LEAN_DIR/expander_cutoff.lean"
+  "$LEAN_DIR/ExpanderCutoff/Basic.lean"
+  "$LEAN_DIR/ExpanderCutoff/FisherHarnack.lean"
+  "$LEAN_DIR/ExpanderCutoff/LeftRight.lean"
+  "$LEAN_DIR/ExpanderCutoff/Subadditive.lean"
+  "$LEAN_DIR/ExpanderCutoff/Teleportation.lean"
+  "$LEAN_DIR/ExpanderCutoff/Advanced.lean"
+  "$LEAN_DIR/ExpanderCutoff/Parabolic.lean"
+  "$LEAN_DIR/ExpanderCutoff.lean"
 )
 for f in "${LEAN_FILES[@]}"; do
   echo "  Checking $f ..."
@@ -35,6 +35,6 @@ done
 
 echo "=== 4. Running Reproducible Python Numerical Verification Suite ==="
 uv run --with numpy --with scipy --with networkx python -B \
-  results/partial/vertex-transitive-expander-cutoff/experiments/verify_cutoff_theorems.py
+  results/partial/vertex-transitive-expander-cutoff/experiments/verify_cutoff.py
 
 echo "=== ALL LEAN 4 PARANOID KERNEL AND NUMERICAL CHECKS PASSED ==="

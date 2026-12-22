@@ -1,6 +1,6 @@
 # The cost of a detectable disturbance up to the packet scale
 
-19 December 2026 · [Earlier patch bound](../bending/patch-cost.md) · [Path estimate](paths.md) · [Matching packets](packets.md)
+19 December 2026 · [Earlier patch bound](../bending/patch_cost.md) · [Path estimate](paths.md) · [Matching packets](packets.md)
 
 **Paper proof for review.** This strengthens the earlier cube argument for the continuous-time spatial SU(2) Hamiltonian. Two changes matter. The long polar windows give a score approximation for all the observed faces together. A short Gaussian smoothing interval lets us reserve the costly exact right inverse for only that interval. We keep the original information criterion, allowing the disturbance to depend on the entire configuration.
 
@@ -18,7 +18,7 @@ In particular the cost in h times electric units for bounded observables with si
 
 ## 2. Cube coordinates and their flat covariance
 
-Use the positive coordinate-ordered tree in the cube, rooted at its lower corner. Put $Y_c=\operatorname{Im}H_c/(\sqrt2 s)$ for every non-tree link c, where $H_c$ is that link after tree fixing. Put T for the signed cycle matrix, including all three colors. It has identity chord columns. Use $A_0$ for the free curl divided by $\sqrt8$ including the zero real quaternion rows, $K=(A_0 A_0^*)^{1/2}$. The following deterministic matrices are as in [the earlier construction, §3](../bending/patch-cost.md):
+Use the positive coordinate-ordered tree in the cube, rooted at its lower corner. Put $Y_c=\operatorname{Im}H_c/(\sqrt2 s)$ for every non-tree link c, where $H_c$ is that link after tree fixing. Put T for the signed cycle matrix, including all three colors. It has identity chord columns. Use $A_0$ for the free curl divided by $\sqrt8$ including the zero real quaternion rows, $K=(A_0 A_0^*)^{1/2}$. The following deterministic matrices are as in [the earlier construction, §3](../bending/patch_cost.md):
 $$
  L A_0=T/\sqrt8,\qquad \Sigma=L K L^*/2,\qquad
  L_*=\Sigma^{-1/2}L,\qquad z=\Sigma^{-1/2}Y .

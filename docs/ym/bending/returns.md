@@ -2,7 +2,7 @@
 
 [Research map](results.md) · [Hypotheses for the stress bound](orderings.md) · [Independent calculations](../../../ym/data/bending/bench.txt)
 
-In this note $D(t)=\int e^{-tE}d\mu(E)$ for a positive measure supported above $\Gamma\ge0$, with positive mass below every $B>\Gamma$. Only finiteness for $t>t_0\ge0$ is required. In statements using `Excited` there is no atom at zero. The [spectral analysis](../../../ym/lean/ym_mass_gap/bending/spectrum.lean) gives
+In this note $D(t)=\int e^{-tE}d\mu(E)$ for a positive measure supported above $\Gamma\ge0$, with positive mass below every $B>\Gamma$. Only finiteness for $t>t_0\ge0$ is required. In statements using `Excited` there is no atom at zero. The [spectral analysis](../../../ym/lean/MassGap/Bending/Spectrum.lean) gives
 
 $$
 M(t)=-D'(t)/D(t)\downarrow\Gamma,\qquad
@@ -14,7 +14,7 @@ Write $m$ for the bottom of the full excited spectrum. Every lower bound on $m$ 
 
 ## Four corners
 
-Assume a transverse Euclidean correlation $C(t,z)=D(\sqrt{t^2+|z|^2})$. Place four translated vectors at the corners of a square of side $R$, with the resulting Gram entries. Write $u=R^2$, $r_j=\sqrt{t^2+ju}$. [Square](../../../ym/lean/ym_mass_gap/bending/square.lean) and [Corners](../../../ym/lean/ym_mass_gap/bending/corners.lean) give
+Assume a transverse Euclidean correlation $C(t,z)=D(\sqrt{t^2+|z|^2})$. Place four translated vectors at the corners of a square of side $R$, with the resulting Gram entries. Write $u=R^2$, $r_j=\sqrt{t^2+ju}$. [Square](../../../ym/lean/MassGap/Bending/Square.lean) and [Corners](../../../ym/lean/MassGap/Bending/Corners.lean) give
 
 $$
 Q(t,u)=\frac{\|X_{00}-X_{10}-X_{01}+X_{11}\|^2}{4D(t)}
@@ -30,7 +30,7 @@ $$
 
 where $0<p<1$ and $Q(t,R_p^2)=p$. If the normalized squared projection of the corner combination onto even one trial vector is at least $p$ along unbounded times, then $m\ge-\log(1-\sqrt p)/b$. The projection here is divided by $4D(t)$.
 
-In the alternative [momentum calculation](../../../ym/lean/ym_mass_gap/bending/momentum.lean), the specified positive spectral fraction has limit $e^{-c^2/(2\Gamma)}$ for $\Gamma>0$ and zero otherwise. Interpreting this as weight above $|P_\perp|=c/\sqrt t$ uses the [physical Fourier identification](trial.md). Surviving squared overlap $p$ implies $m\ge c^2/[4\log(1/p)]$ under those assumptions.
+In the alternative [momentum calculation](../../../ym/lean/MassGap/Bending/Momentum.lean), the specified positive spectral fraction has limit $e^{-c^2/(2\Gamma)}$ for $\Gamma>0$ and zero otherwise. Interpreting this as weight above $|P_\perp|=c/\sqrt t$ uses the [physical Fourier identification](trial.md). Surviving squared overlap $p$ implies $m\ge c^2/[4\log(1/p)]$ under those assumptions.
 
 ## The affine ball without oscillatory kernels
 
@@ -40,7 +40,7 @@ $$
  H(s)=-72s^7+192s^5-216s^3+96s^2.
 $$
 
-Indeed the separation vector has volume factor $8(2\pi)s^2\,ds\,d\mu$. The midpoint lies in a lens whose two halves have axial distance $x-s$ from the center and transverse disk radius $\sqrt{1-x^2}$ for $s\le x\le1$. Averaging squared transverse midpoint distance gives $(1-x^2)/2$. The ball volumes, the disk area and the two halves give the integrand in [Lens.density](../../../ym/lean/ym_mass_gap/bending/lens.lean), with the angle measured by $d\mu/2$. This geometric change of variables is a paper step.
+Indeed the separation vector has volume factor $8(2\pi)s^2\,ds\,d\mu$. The midpoint lies in a lens whose two halves have axial distance $x-s$ from the center and transverse disk radius $\sqrt{1-x^2}$ for $s\le x\le1$. Averaging squared transverse midpoint distance gives $(1-x^2)/2$. The ball volumes, the disk area and the two halves give the integrand in [Lens.density](../../../ym/lean/MassGap/Bending/Lens.lean), with the angle measured by $d\mu/2$. This geometric change of variables is a paper step.
 
 A positive density replaces the signed kernel after integration by parts,
 
@@ -55,7 +55,7 @@ $$
  1-\frac{D(r)+u[-D'(r)]/(2r)}{D(t)}.
 $$
 
-[Radius](../../../ym/lean/ym_mass_gap/bending/radius.lean) proves this profile increases strictly with $u$ and at $u=bt$ tends to $\phi(b\Gamma)=1-(1+b\Gamma/2)e^{-b\Gamma/2}$. [Mixture](../../../ym/lean/ym_mass_gap/bending/mixture.lean) extends the calibration to any probability law on positive multipliers, including the intended multiplier $4s^2(1-\mu^2)$ once pushed forward. The half-radius constant from three independent quadratures is $7.08791481872$. For the exact power $D=t^{-10}$ the finite-time half-radius is approximately $0.89100109149t$. These decimal evaluations and the extension to [higher-degree fits](radius.md) are separate from the formal affine proof.
+[Radius](../../../ym/lean/MassGap/Bending/Radius.lean) proves this profile increases strictly with $u$ and at $u=bt$ tends to $\phi(b\Gamma)=1-(1+b\Gamma/2)e^{-b\Gamma/2}$. [Mixture](../../../ym/lean/MassGap/Bending/Mixture.lean) extends the calibration to any probability law on positive multipliers, including the intended multiplier $4s^2(1-\mu^2)$ once pushed forward. The half-radius constant from three independent quadratures is $7.08791481872$. For the exact power $D=t^{-10}$ the finite-time half-radius is approximately $0.89100109149t$. These decimal evaluations and the extension to [higher-degree fits](radius.md) are separate from the formal affine proof.
 
 ## A filter in time alone
 
@@ -66,7 +66,7 @@ D_k(t)=\int (1-e^{-hE})^k e^{-tE}\,d\mu(E)
 =\sum_{i=0}^k(-1)^i\binom{k}{i}D(t+ih).
 $$
 
-For even $k$ one can split the difference on the two reflected sides. [Difference](../../../ym/lean/ym_mass_gap/bending/difference.lean) proves the same edge and $t^kD_k(t)\to0$. The elementary bound $1-e^{-hE}\le hE$ and exponential integrability give domination. The binomial sum is the expansion of the recursive difference used in Lean.
+For even $k$ one can split the difference on the two reflected sides. [Difference](../../../ym/lean/MassGap/Bending/Difference.lean) proves the same edge and $t^kD_k(t)\to0$. The elementary bound $1-e^{-hE}\le hE$ and exponential integrability give domination. The binomial sum is the expansion of the recursive difference used in Lean.
 
 **A sufficient test that can fail in a gapped theory.** At $t_j=2^j T$, suppose
 
@@ -74,7 +74,7 @@ $$
  P_k(t_j)=\frac{t_j^k D_k(t_j)^2}{D_k(2t_j)}\ge p>0
 $$
 
-for every $j$ starting at zero. For any $B>\Gamma$ set $A(t)=(2t)^k e^{Bt}D_k(t)$. Then $pA(2t)\le A(t)^2$. If $A(T)<p$, repeated squaring drives $A$ to zero. Positive spectral mass below $B$ gives growth instead. Let $B\downarrow\Gamma$ and repeat at every later starting point. [Return](../../../ym/lean/ym_mass_gap/bending/return_result.lean) proves $\Gamma>0$ and, with the Ward input,
+for every $j$ starting at zero. For any $B>\Gamma$ set $A(t)=(2t)^k e^{Bt}D_k(t)$. Then $pA(2t)\le A(t)^2$. If $A(T)<p$, repeated squaring drives $A$ to zero. Positive spectral mass below $B$ gives growth instead. Let $B\downarrow\Gamma$ and repeat at every later starting point. [Return](../../../ym/lean/MassGap/Bending/ReturnResult.lean) proves $\Gamma>0$ and, with the Ward input,
 
 $$
 m\ge \frac1{2T}\log\frac{p}{(2T)^k D_k(T)}.
@@ -88,23 +88,23 @@ $$
 R_k(t)=D_k(t)/D(t),\qquad L_k(t)=R_k(t)^2/R_k(2t).
 $$
 
-[Relative.exact_edge](../../../ym/lean/ym_mass_gap/bending/relative.lean) proves
+[Relative.exact_edge](../../../ym/lean/MassGap/Bending/Relative.lean) proves
 
 $$
 \boxed{\liminf_{j\to\infty}L_k(2^j T)=(1-e^{-h\Gamma})^k.}
 $$
 
-For a positive threshold this follows by ordinary convergence. At zero, both numerator and denominator vanish. A strictly positive eventual lower bound would force doubly exponential decay of $R_k(2^jT)$ in $j$, contradicting equality of the two spectral edges. For $k=2$ this liminf equals the late square contrast with $b=2h$ by [consistency](../../../ym/lean/ym_mass_gap/bending/bridge.lean). A single ordinary adjacent-time ratio already measures the edge. The benefit of the new identity is a check across two geometries and two normalizations.
+For a positive threshold this follows by ordinary convergence. At zero, both numerator and denominator vanish. A strictly positive eventual lower bound would force doubly exponential decay of $R_k(2^jT)$ in $j$, contradicting equality of the two spectral edges. For $k=2$ this liminf equals the late square contrast with $b=2h$ by [consistency](../../../ym/lean/MassGap/Bending/Bridge.lean). A single ordinary adjacent-time ratio already measures the edge. The benefit of the new identity is a check across two geometries and two normalizations.
 
-[Power](../../../ym/lean/ym_mass_gap/bending/power.lean) and the [short-distance calculation](../../../ym/lean/joint/short_scale.lean) check the order of limits. If the limiting function is fixed first as $D(t)=A/t^{10}$, then $P_k(t)\sim 2^{10+k}(10)_k h^k A\,t^{-10}$, where $(10)_k$ is the rising factorial. Increasing $k$ cannot restore a gap in that limiting signal. This says nothing about the late-time regime at fixed bare parameters.
+[Power](../../../ym/lean/MassGap/Bending/Power.lean) and the [short-distance calculation](../../../ym/lean/Joint/ShortScale.lean) check the order of limits. If the limiting function is fixed first as $D(t)=A/t^{10}$, then $P_k(t)\sim 2^{10+k}(10)_k h^k A\,t^{-10}$, where $(10)_k$ is the rising factorial. Increasing $k$ cannot restore a gap in that limiting signal. This says nothing about the late-time regime at fixed bare parameters.
 
 ## Five points can reject a bad detector
 
-For $h\ge0$, put $v_j=D(\sqrt{t^2+jh})/D(t)$, $0\le j\le4$. [Hankel](../../../ym/lean/ym_mass_gap/bending/hankel.lean) proves that the $3\times3$ matrix $(v_{i+j})_{i,j=0}^2$ is positive semidefinite. The proof checks a single spectral atom by differences of the square root and integrates the quadratic form.
+For $h\ge0$, put $v_j=D(\sqrt{t^2+jh})/D(t)$, $0\le j\le4$. [Hankel](../../../ym/lean/MassGap/Bending/Hankel.lean) proves that the $3\times3$ matrix $(v_{i+j})_{i,j=0}^2$ is positive semidefinite. The proof checks a single spectral atom by differences of the square root and integrates the quadratic form.
 
-For the competing profile $v_j=q^j(1+Aj+Bj^2)$ use the vector $w=(q^2(1-2B),-2q,1)$. The quadratic form equals $-4q^4B^2$, independently of $A$. At $q=e^{-1}$ and $B=1/11$ the entrywise error somewhere must exceed $1/6000$. [StressShape](../../../ym/lean/joint/stress_shape.lean) checks the other calculation's shear profile with $A=2/11$. This rejects that particular limiting profile as a radial continuum detector, whether the spectrum has a gap or not. It does not exclude taking a different limit or renormalizing the detector.
+For the competing profile $v_j=q^j(1+Aj+Bj^2)$ use the vector $w=(q^2(1-2B),-2q,1)$. The quadratic form equals $-4q^4B^2$, independently of $A$. At $q=e^{-1}$ and $B=1/11$ the entrywise error somewhere must exceed $1/6000$. [StressShape](../../../ym/lean/Joint/StressShape.lean) checks the other calculation's shear profile with $A=2/11$. This rejects that particular limiting profile as a radial continuum detector, whether the spectrum has a gap or not. It does not exclude taking a different limit or renormalizing the detector.
 
-For a leading form factor $k_1(a|k_\perp|^2+c k_1^2)$, the quadratic coefficient is proportional to $a^2$. [Strain](../../../ym/lean/ym_mass_gap/bending/strain.lean) proves compatibility in this Gaussian scaling ansatz exactly when $a=0$ for a nonzero pair. Within the symmetric quadratic signed-permutation tensor family, the only conserved correction is $B(|d|^2\delta_{ij}-d_i d_j)$. Its trace cannot vanish identically unless $B=0$. A scalar with nonzero constant overlap $g$ can cancel $a$ uniquely by $B=-a/g$ if $c\ne0$. Matching this shape does not check the propagation speed, higher-order terms, locality of an actual improvement, or translation charge.
+For a leading form factor $k_1(a|k_\perp|^2+c k_1^2)$, the quadratic coefficient is proportional to $a^2$. [Strain](../../../ym/lean/MassGap/Bending/Strain.lean) proves compatibility in this Gaussian scaling ansatz exactly when $a=0$ for a nonzero pair. Within the symmetric quadratic signed-permutation tensor family, the only conserved correction is $B(|d|^2\delta_{ij}-d_i d_j)$. Its trace cannot vanish identically unless $B=0$. A scalar with nonzero constant overlap $g$ can cancel $a$ uniquely by $B=-a/g$ if $c\ne0$. Matching this shape does not check the propagation speed, higher-order terms, locality of an actual improvement, or translation charge.
 
 ## One averaged current
 
@@ -127,7 +127,7 @@ $$
  \left\|\sum_{i<n}g_i\right\|^2=\sum_{i<n}(C_i-C_{i+n})\le n(C_0-C_n).
 $$
 
-[Current.finite](../../../ym/lean/ym_mass_gap/bending/current.lean) gives $\rho^2an C_n^2\le K C_0(C_0-C_n)$. Pass first to $an\to L$, $C_0\to D(t)$ and $C_n\to D(t+L)$. No divided difference has to converge. At unbounded $t$ obtain
+[Current.finite](../../../ym/lean/MassGap/Bending/Current.lean) gives $\rho^2an C_n^2\le K C_0(C_0-C_n)$. Pass first to $an\to L$, $C_0\to D(t)$ and $C_n\to D(t+L)$. No divided difference has to converge. At unbounded $t$ obtain
 
 $$
 \rho^2 L e^{-2L\Gamma}\le K(1-e^{-L\Gamma}),\qquad
@@ -152,9 +152,9 @@ $$
 P(f,p)=\inf_{\|x\|=1,\ |\langle f,x\rangle|^2\ge p} Q(x,x).
 $$
 
-[Price](../../../ym/lean/ym_mass_gap/bending/price.lean) proves $P(f,p)\le pQ(f,f)+(1-p)m$ by mixing $f$ with near-minimizers and using the two roots of the overlap constraint. Hence a uniform lower bound of $pQ(f,f)+(1-p)L$ on every feasible state implies $m\ge L$ even at one time. This uses all feasible states, unlike the [finite data test](blind.md). A finite trial subspace generally gives an **upper** bound on this infimum.
+[Price](../../../ym/lean/MassGap/Bending/Price.lean) proves $P(f,p)\le pQ(f,f)+(1-p)m$ by mixing $f$ with near-minimizers and using the two roots of the overlap constraint. Hence a uniform lower bound of $pQ(f,f)+(1-p)L$ on every feasible state implies $m\ge L$ even at one time. This uses all feasible states, unlike the [finite data test](blind.md). A finite trial subspace generally gives an **upper** bound on this infimum.
 
-For cooled $f_t$ with $Q(f_t,f_t)=M(t)$ and the specified sector split at $\Gamma$, the reverse bound $p\Gamma+(1-p)m$ gives $P(f_t,p)\to p\Gamma+(1-p)m$. [ResponsePrice](../../../ym/lean/joint/response_price.lean) uses the parallel shifted inverse estimates. With $Z_t=(Q+s_t)^{-1}f_t$ in the form sense and $s_t\ge0$,
+For cooled $f_t$ with $Q(f_t,f_t)=M(t)$ and the specified sector split at $\Gamma$, the reverse bound $p\Gamma+(1-p)m$ gives $P(f_t,p)\to p\Gamma+(1-p)m$. [ResponsePrice](../../../ym/lean/Joint/ResponsePrice.lean) uses the parallel shifted inverse estimates. With $Z_t=(Q+s_t)^{-1}f_t$ in the form sense and $s_t\ge0$,
 
 $$
 \Gamma\le \langle f_t,Z_t\rangle^{-1}-s_t\le M(t).
@@ -164,13 +164,13 @@ The difference between the constrained price and $p$ times this inverse estimate
 
 ## From growing boxes to a rate
 
-[Boxes](../../../ym/lean/ym_mass_gap/bending/boxes.lean) needs only nonnegativity and log convexity through the measured end of a time window. Let $N_i\to\infty$, and require $C_i(j)\to D(t_0+j\Delta)$ for each **fixed** $j$ at physical $\Delta>0$. If eventually
+[Boxes](../../../ym/lean/MassGap/Bending/Boxes.lean) needs only nonnegativity and log convexity through the measured end of a time window. Let $N_i\to\infty$, and require $C_i(j)\to D(t_0+j\Delta)$ for each **fixed** $j$ at physical $\Delta>0$. If eventually
 
 $$
  C_i(N_i)\le K_i q^{N_i}+\alpha C_i(N_i),\quad
  \alpha<1,\quad 0<q<1,
 $$
 
-with subexponential $K_i$ in $N_i$, then $e^{-\Delta\Gamma}\le q$. A contrary fixed ratio propagates forward by log convexity and contradicts the distant estimate. This proof includes zeros. In [TimeBlocks](../../../ym/lean/joint/time_blocks.lean) the parallel estimate gives $q=1/2$ under its explicit comparison and $k\ge1$, $b\ge0$, $kb\le1/256$. This restriction already fails if $b>1/256$. Here the parameters are those of the comparison theorem, unrelated to the Hamiltonian coefficient in [Three](three.md).
+with subexponential $K_i$ in $N_i$, then $e^{-\Delta\Gamma}\le q$. A contrary fixed ratio propagates forward by log convexity and contradicts the distant estimate. This proof includes zeros. In [TimeBlocks](../../../ym/lean/Joint/TimeBlocks.lean) the parallel estimate gives $q=1/2$ under its explicit comparison and $k\ge1$, $b\ge0$, $kb\le1/256$. This restriction already fails if $b>1/256$. Here the parameters are those of the comparison theorem, unrelated to the Hamiltonian coefficient in [Three](three.md).
 
-[Slabs](../../../ym/lean/ym_mass_gap/bending/slabs.lean) supplies a second route via a pair of predictors. The exact identity $\|y-\|y\|^2v\|=\|y\|\|y-v\|$ for unit $v$ gives the sharper squared-norm contraction $q=1-(1-2\theta)\eta^2$ under the orthogonality and trial hypotheses there. The final physical conclusion requires such witnesses at the distant end of growing matched boxes.
+[Slabs](../../../ym/lean/MassGap/Bending/Slabs.lean) supplies a second route via a pair of predictors. The exact identity $\|y-\|y\|^2v\|=\|y\|\|y-v\|$ for unit $v$ gives the sharper squared-norm contraction $q=1-(1-2\theta)\eta^2$ under the orthogonality and trial hypotheses there. The final physical conclusion requires such witnesses at the distant end of growing matched boxes.

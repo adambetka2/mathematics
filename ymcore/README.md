@@ -6,7 +6,7 @@ Default repository-wide native C++20 / C11 / ARM64 NEON / Apple Metal / Accelera
 
 Full end-to-end certified $\beta = 1.022$ separation proof (`M_EXACT=38`, `DMAX=11`, `DMAX_V=13`, `AUDIT 37`, 2400-subinterval MPFR-128 LP, exact GMP rational $6j^2$, mandatory Gate-1 $U(1)$ & Abelianized controls):
 
-| Stage | Archived Baseline (`push_l4.py`) | `ymcore` CPU (`cert-cpu`) | `ymcore` Metal (`cert-gpu`) | Speedup (`cert-gpu`) |
+| Stage | Archived Baseline (`certified_scaling.py`) | `ymcore` CPU (`cert-cpu`) | `ymcore` Metal (`cert-gpu`) | Speedup (`cert-gpu`) |
 | :--- | ---: | ---: | ---: | ---: |
 | Section 0 ($Q_3$-free + Peter–Weyl + BL DP) | 0.46 s | 0.48 s | **0.23 s** | 2.0× |
 | Section 1 (2400-sub MPFR-128 iv + `sq4`/`u3`) | 81.87 s | 1.03 s | **1.01 s** | **81×** |

@@ -1,11 +1,9 @@
-"""Checks of the signed SU(2) force, its weak limit and the transfer multiplier."""
 import numpy as np
 from scipy.special import ive, roots_legendre
 from gtg_star import covariance
 
 
 def wave_moments(n, times):
-    # k_i = pi * u_i^2 folds onto the octant and resolves the soft modes.
     x, w = roots_legendre(n)
     u = (1+x)/2
     k = np.pi*u*u
@@ -59,7 +57,6 @@ def transfer_check():
     def positive():
         x = rng.normal(size=(27, 27))
         return x.T@x/27 + np.eye(27)
-    # Work in C eigenbasis and choose D as a function of W.
     c = np.exp(rng.uniform(-2, 0, 27))
     s = np.sqrt(c)
     W = positive()

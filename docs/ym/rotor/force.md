@@ -1,6 +1,6 @@
 # Can Yang–Mills supply its own rotating direction?
 
-[Overview](../self-rotor.md) · [Earlier auxiliary rotor](../turning.md) · [Signed curvature](../bending/color-cost.md) · [Continuum target](../continuum-target.md)
+[Overview](../self_rotor.md) · [Earlier auxiliary rotor](../turning.md) · [Signed curvature](../bending/color_cost.md) · [Continuum target](../continuum_target.md)
 
 **Paper derivation.** Work in the continuous-time spatial lattice Hamiltonian before taking any limit. The configurations are the links themselves. The intermediate rotation will come from a derivative of their magnetic energy. The main distinction is between a color excitation and the gauge-invariant signal left by two color insertions.
 
@@ -26,7 +26,7 @@ C_A |u|^2=\sum_a\Big|\sum_{j=1}^6 X_{j,a}u\Big|^2
 \le6\sum_{j,a}|X_{j,a}u|^2.
 $$
 
-The corresponding amplitude decays at least as fast as $e^{-sC_A/6}$. The [Lie algebra calculation](../../../ym/lean/ym_mass_gap/self_rotor/lie.lean) connects the precise site identity to the same Casimir as the [existing curvature operators](../../../ym/lean/ym_mass_gap/defs.lean). This gives $1/3$ for $SU(2)$ and $1/2$ for $SU(3)$ in the chosen bases. The decay also follows directly by differentiating the squared norm. There is no assumption of a singlet gap. The intermediate states are in the extended link Hilbert space, before projection onto singlets.
+The corresponding amplitude decays at least as fast as $e^{-sC_A/6}$. The [Lie algebra calculation](../../../ym/lean/MassGap/SelfRotor/Lie.lean) connects the precise site identity to the same Casimir as the [existing curvature operators](../../../ym/lean/MassGap/Defs.lean). This gives $1/3$ for $SU(2)$ and $1/2$ for $SU(3)$ in the chosen bases. The decay also follows directly by differentiating the squared norm. There is no assumption of a singlet gap. The intermediate states are in the extended link Hilbert space, before projection onto singlets.
 
 ### 2. A local derivative becomes a short history of the magnetic force
 
@@ -45,7 +45,7 @@ $$
 
 For $u\ge R+1$, $\|X S(u-R)\|\le\sqrt{1+4b}$. To check the local bound, drop the four incident plaquettes and detach the link. The ground energy of the remaining links is at least $E_0-4b$ by testing with the Haar constant on the detached link. Thus $X^*X\le K+4b$ as forms. In these units $\|F\|_\infty\le2b$. The smoothing time margin avoids unbounded operators at the endpoints. All identities follow first on smooth vectors on the finite compact group and then by the indicated norm bounds. The same bound works on a vacuum leg, since $S(s)\Psi=\Psi$.
 
-With $M\ge\max(\sqrt{1+4b},2b)$, the [truncation error](../../../ym/lean/ym_mass_gap/self_rotor/charge.lean) is at most $Me^{-R/3}$. Taking $R=\sqrt\kappa$ gives both $R/\kappa\to0$ and an error smaller than any inverse power of $\kappa$ when $b$ grows at most polynomially. The electric smoothing step has duration $1/\kappa$.
+With $M\ge\max(\sqrt{1+4b},2b)$, the [truncation error](../../../ym/lean/MassGap/SelfRotor/Charge.lean) is at most $Me^{-R/3}$. Taking $R=\sqrt\kappa$ gives both $R/\kappa\to0$ and an error smaller than any inverse power of $\kappa$ when $b$ grows at most polynomially. The electric smoothing step has duration $1/\kappa$.
 
 A warning about the numerical value of the color cost follows immediately. Adding a local Gauss Casimir to the extended Hamiltonian can shift the intermediate energy by $\gamma$ without changing **any singlet evolution**. Then the commutator on singlets acquires $\gamma X$. Multiplying the transported derivative by $e^{\gamma s}$ compensates the shift exactly. One cannot read a physical mass from that intermediate energy.
 
@@ -59,7 +59,7 @@ S(u) h_e S(v)
 =(Y_u-Z_u/3)^*(Y_v-Z_v/3)-Z_u^* Z_v/9.
 $$
 
-The first equality differentiates a half-trace twice on one link. The mixed terms in the second use integration by parts. The omitted additive constant disappears upon centering. Replacing both $Y$ by their force integrals costs at most $5M^2 e^{-R/3}$ in operator norm by [the pair calculation](../../../ym/lean/ym_mass_gap/self_rotor/pair.lean). In particular there is a signed cancellation even though each separate Gram form at equal times is positive.
+The first equality differentiates a half-trace twice on one link. The mixed terms in the second use integration by parts. The omitted additive constant disappears upon centering. Replacing both $Y$ by their force integrals costs at most $5M^2 e^{-R/3}$ in operator norm by [the pair calculation](../../../ym/lean/MassGap/SelfRotor/Pair.lean). In particular there is a signed cancellation even though each separate Gram form at equal times is positive.
 
 There is also a time-odd combination. Put $V_p=b(1-w_p)$ and $F_{ep}=-X_e V_p$. The exchange current $I_{ep}=i[T_e,V_p]$ satisfies, with $Z_{ep,u}=F_{ep}S(u)$,
 
@@ -100,7 +100,7 @@ Take the centered two-point function at a fixed physical separation $t>0$. Pad b
 
 Every individual adjoint has mean zero. Centering the pair removes the contraction within each time window. The two remaining products of two-point functions each have two legs crossing the separation. Each leg is bounded by the product of the multiplier norms times $e^{-(\kappa t-2R)/3}$ by the color estimate. If the vertices differ the corresponding two-point functions vanish by independent vertex rotations. Thus only the **integrated connected four-point function** is left in the limit. Here connected means subtracting all three pairings of four specified components **before** summation, in the same temporal-gauge extension. Its value need not be positive before taking the limit.
 
-Concretely, let $x$ and $y$ be the exact and truncated centered vectors and $K_4$ the integrated fourth cumulant. If $\|x\|\le P$, $\|x-y\|\le P e^{-r}$ and each of the two crossed pairings is at most $P^2e^{-r}$ in absolute value, [Lean verifies](../../../ym/lean/ym_mass_gap/self_rotor/cumulant.lean)
+Concretely, let $x$ and $y$ be the exact and truncated centered vectors and $K_4$ the integrated fourth cumulant. If $\|x\|\le P$, $\|x-y\|\le P e^{-r}$ and each of the two crossed pairings is at most $P^2e^{-r}$ in absolute value, [Lean verifies](../../../ym/lean/MassGap/SelfRotor/Cumulant.lean)
 
 $$
 \big|\|x\|^2-K_4\big|\le 5P^2 e^{-r}.
@@ -116,8 +116,8 @@ $$
 K_{z,n}(t+h)\le e^{-\delta h}K_{z,n}(t)
 $$
 
-at arbitrarily large physical $t$, each on arbitrarily fine meshes, implies the same drop for $D_z$ at **every** $s\ge0$. The reason is pointwise. $e^{-hE}-e^{-h\delta}$ has the same sign as $e^{-(t-s)E}-e^{-(t-s)\delta}$ when $s\le t$. Multiply them, weight by $e^{-sE}$ and integrate. Iteration then excludes spectral weight below $\delta$. The [force estimate](../../../ym/lean/ym_mass_gap/self_rotor/diagonal.lean) uses the [shared spectral argument](../../../ym/lean/ym_mass_gap/shared/diagonal.lean) in that order of limits.
+at arbitrarily large physical $t$, each on arbitrarily fine meshes, implies the same drop for $D_z$ at **every** $s\ge0$. The reason is pointwise. $e^{-hE}-e^{-h\delta}$ has the same sign as $e^{-(t-s)E}-e^{-(t-s)\delta}$ when $s\le t$. Multiply them, weight by $e^{-sE}$ and integrate. Iteration then excludes spectral weight below $\delta$. The [force estimate](../../../ym/lean/MassGap/SelfRotor/Diagonal.lean) uses the [shared spectral argument](../../../ym/lean/MassGap/Shared/Diagonal.lean) in that order of limits.
 
-A common rate on a total family suffices. The [Baire argument](../../../ym/lean/ym_mass_gap/continuum_target/category.lean) permits variable rates on a nonmeagre set if every nonempty open patch of the continuous family spans densely. A single observed glueball does not satisfy those hypotheses. The [common target](../../../ym/lean/ym_mass_gap/final.lean) also accepts the independently normalized signed shear route.
+A common rate on a total family suffices. The [Baire argument](../../../ym/lean/MassGap/ContinuumTarget/Category.lean) permits variable rates on a nonmeagre set if every nonempty open patch of the continuous family spans densely. A single observed glueball does not satisfy those hypotheses. The [common target](../../../ym/lean/MassGap/Final.lean) also accepts the independently normalized signed shear route.
 
 What did the field supply by itself? A color derivative, a restoring cost for it and an exact way for the color to disappear in a pair. The long-distance behavior of that neutral pair is still a dynamical question. The [control](control.md) shows that the individual restoring cost cannot answer it.

@@ -1,6 +1,6 @@
 # A square-root estimate for transported sums of plaquettes
 
-19 December 2026 · [Two vacuum errors](dynamics.md) · [Cube estimate](cube.md) · [Lean identities](../../../ym/lean/ym_mass_gap/locality/motion.lean)
+19 December 2026 · [Two vacuum errors](dynamics.md) · [Cube estimate](cube.md) · [Lean identities](../../../ym/lean/MassGap/Locality/Motion.lean)
 
 **Paper proof for review.** This estimate is for the same continuous-time SU(2) link Hamiltonian as in [the energy comparison](polar.md). It controls the accumulation of plaquette errors even when the transporting paths and the plaquettes are correlated. We use $m=\min(\lfloor N/3\rfloor,\lfloor h^{-1/4}\rfloor)$, $s=\sqrt h\le m^{-2}$. The symbols s and $s(k)$ for lattice frequencies are distinct.
 
@@ -14,7 +14,7 @@ In fact X is Killing, commutes with the Laplacian and differentiates the gradien
 $$
  H(X^2\ell)=-X^2 V/h^2+2|D X\ell|^2 .
 $$
-At a minimum of the left argument its H image is nonpositive, and $|D X\ell|^2\ge(X^2\ell)^2$. Uniformly $|X^2 V|\le C$ by summing $C\sum_{e\in p}|u_e|^2$ over faces. This extends the [one-link argument](../bending/gauss-cost.md) to all unit directions, so the resulting quadratic inequality holds pointwise even on a direction subsequently selected using the configuration. The second derivative of that selected field is not included in (1).
+At a minimum of the left argument its H image is nonpositive, and $|D X\ell|^2\ge(X^2\ell)^2$. Uniformly $|X^2 V|\le C$ by summing $C\sum_{e\in p}|u_e|^2$ over faces. This extends the [one-link argument](../bending/gauss_cost.md) to all unit directions, so the resulting quadratic inequality holds pointwise even on a direction subsequently selected using the configuration. The second derivative of that selected field is not included in (1).
 
 In particular $\|s g_i\|_{L^4}\le C$ uniformly. Integrate first the derivative of $g_i$ and then that of $g_i^3$ under the true law, using $-X_i g_i\le C/h$. For any link set B of at most $C m^3$ links,
 $$
@@ -31,7 +31,7 @@ $$
  =-s\langle G^3\operatorname{div}v\rangle
  -3h\langle G^2(v^*Dg\,v+g\cdot D_v v)\rangle .
 $$
-Use (1) on the first quadratic term and (2) to get $\|h g\cdot D_v v\|_2\le C s m^2\le C$. Thus the fourth moment is bounded by $C(\|G\|_4^3+\|G\|_4^2)$. The second-moment version, including the derivative of v, is [adaptive_second](../../../ym/lean/ym_mass_gap/locality/motion.lean).
+Use (1) on the first quadratic term and (2) to get $\|h g\cdot D_v v\|_2\le C s m^2\le C$. Thus the fourth moment is bounded by $C(\|G\|_4^3+\|G\|_4^2)$. The second-moment version, including the derivative of v, is [adaptive_second](../../../ym/lean/MassGap/Locality/Motion.lean).
 
 ## 2. A sum in a common window
 

@@ -13,9 +13,6 @@
 
 extern "C" {
 
-/* ============================================================================
- * 0. Runtime, Thread Pool & Hardware Self-Test
- * ============================================================================ */
 
 int ym_init(int num_threads) {
     ymcore::ThreadPool::instance().configure(num_threads);
@@ -45,7 +42,6 @@ int ym_self_test_directed_rounding(
     double lo64 = 0.0, hi64 = 0.0;
     float lo32 = 0.0f, hi32 = 0.0f;
 
-    // Test directed rounding on EVERY thread in the persistent P-core pool!
     pool.run_on_all_threads([&](int tid) {
         double dlo = 0, dhi = 0;
         float flo = 0, fhi = 0;
@@ -65,9 +61,6 @@ int ym_self_test_directed_rounding(
     return any_fail.load();
 }
 
-/* ============================================================================
- * 1. ym_rigor Exports
- * ============================================================================ */
 
 int ym_mpfr_besseli_iv(int d, double x_lo, double x_hi,
                        int prec_bits, int m_terms,
@@ -118,9 +111,6 @@ int ym_su2_sq4_u3_tables(double beta, int n_th, int n_al, double *sq4_out_15, do
     return ymcore::su2_sq4_u3_tables_impl(beta, n_th, n_al, sq4_out_15, u3_out_10);
 }
 
-/* ============================================================================
- * 2. ym_symgraph Exports
- * ============================================================================ */
 
 ym_symgraph_t *ym_symgraph_build_hypercube_no8(
     int L, int mem_depth, const char *cache_dir, int reorder_bfs) {
@@ -235,9 +225,6 @@ int ym_symgraph_exact_cycles_dfs(
         lam12_s_k7, lam_raw_6, sq4_tab_15, u3_tab_10, out_4, total_hits_out);
 }
 
-/* ============================================================================
- * 3. ym_transfer Exports
- * ============================================================================ */
 
 void ym_cast_f64_to_f32_directed(size_t n, int rmode, const double *src, float *dst) {
     ym_cast_f64_to_f32_directed_range(0, n, rmode, src, dst);
@@ -290,9 +277,6 @@ int ym_propagate_tail_f64_session(
         g, M_exact, M_q_end, rmode, q_dat, X0_inout, X1_inout, by_m_r0_out, by_m_r1_out);
 }
 
-/* ============================================================================
- * 4. ym_reptheory Exports
- * ============================================================================ */
 
 int64_t ym_wigner6j_count(int dmax) {
     return ymcore::wigner6j_count_impl(dmax);
@@ -331,9 +315,6 @@ int ym_section4_controls(double beta_su2, const double c_tup[3], ym_section4_res
     return ymcore::section4_controls_impl(beta_su2, c_tup, res_out);
 }
 
-/* ============================================================================
- * 5. ym_lattice Exports
- * ============================================================================ */
 
 ym_lat4_t *ym_lat4_create(int32_t L0, int32_t L1, int32_t L2, int32_t L3) {
     return ymcore::lat4_create_impl(L0, L1, L2, L3);
@@ -455,9 +436,6 @@ int ym_lat4_u1_wilson_loops(
     return ymcore::lat4_u1_wilson_loops_impl(lat, th, n_loops, R_arr, T_arr, vals_out);
 }
 
-/* ============================================================================
- * 6. ym_spectral Exports
- * ============================================================================ */
 
 int ym_spec_sym_eig_f64(
     int32_t n, const double *A_rowmajor,
@@ -571,9 +549,6 @@ int ym_spec_w2_ape_batch_eval(
         lat, U_batch, Vc_in, xi_in, NB, n_ape, alpha, lam, S_out, gS_out, h_xi_out);
 }
 
-/* ============================================================================
- * 7. ym_slab Exports
- * ============================================================================ */
 
 ym_slab_graph_t *ym_slab_build(int32_t T, int32_t D, const char *cache_dir) {
     return ymcore::slab_build_impl(T, D, cache_dir);
@@ -665,4 +640,4 @@ int ym_slab_section3_solve(
     return ymcore::slab_section3_solve_impl(beta, c2, M22, E2, cl2, a_kp, res_out);
 }
 
-} // extern "C"
+}

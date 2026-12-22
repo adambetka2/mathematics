@@ -1,8 +1,3 @@
-"""SU(2) column integral by disk quadrature and transverse Fourier modes.
-
-The projected staple fields can turn arbitrarily inside a fixed plane.
-The temporal seam rotates that plane and its orthogonal complement separately.
-"""
 import numpy as np
 from scipy.special import iv
 
@@ -15,7 +10,6 @@ def process(b, size, radial, angular, modes):
     xy = (rho[:, None]*np.exp(1j*phi)).ravel()
     weight = np.repeat(w/(2*angular), angular)
     disk = xy[:, None].conj()*xy[None, :]
-    # An orthogonal 2-plane rotation of angle theta on the seam.
     def kernels(theta):
         base = np.exp(b*((disk*np.exp(1j*theta)).real-1))
         return [base*iv(m, b*np.outer(s, s)) for m in range(modes)]
@@ -35,8 +29,6 @@ def process(b, size, radial, angular, modes):
 
     uniform = 4*np.ones(size, complex)
     zero = integral(uniform)
-    # Insert a transverse coordinate twice in the aligned trace.
-    # The field axis and insertion lie in the same disk plane.
     ds = np.sqrt(weight*np.exp(4*b*(xy.real-1.)))
     c = np.zeros(size)
     mean = 0.
@@ -58,7 +50,6 @@ def process(b, size, radial, angular, modes):
     den = 1 - 4*np.fft.rfft(green).real[1:]
     ratios = np.r_[mean, num/den]
     assert ratios.min() >= np.exp(-9/(2*b)) and ratios.max() <= 1+1e-8
-    # Two static, noncommuting spatial directions with equal angles.
     angle = .015
     reduced = 4*np.sqrt(1-np.sin(angle)**2*(1-np.cos(angle)**4))
     potential = (zero-integral(reduced*np.ones(size)))/(2*size)
@@ -80,7 +71,6 @@ def process(b, size, radial, angular, modes):
         B = (abs(h)*abs(u)-(h.conj()*u).real).sum()
         lower = b**2*A/(2*(4+6*b))+b**3*B/(4+6*b)**2
         loss = zero-integral(h, twist)
-        # Compare with the alternating-kernel trace bound directly.
         pairs = np.mean([integral(np.tile([x,y], size//2)) for x,y in zip(h,u)])
         mirrored = zero-pairs
         assert loss+1e-6 >= mirrored >= lower-1e-6

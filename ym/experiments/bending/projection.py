@@ -1,4 +1,3 @@
-"""Two independent evaluations of the ball projection and the transverse momentum band."""
 from math import exp, pi
 
 import numpy as np
@@ -11,7 +10,6 @@ from experiment import check, free_scaled, near
 
 
 def ball_kernel(s):
-    # phi' = -3 j_2(s)/s. Handle small arguments by the series.
     s = np.asarray(s,dtype=float)
     a = np.maximum(1e-8, s)
     phi, phip = 3*spherical_jn(1,a)/a, -3*spherical_jn(2,a)/a
@@ -24,7 +22,6 @@ def coordinates(n):
 
 
 def direct_ball(tau):
-    # tau is b Gamma. u=|z|^2 in a normalized uniform three-ball.
     u, w = coordinates(64)
     a = np.sqrt(u)
     t = tau*np.outer(a,a)
@@ -49,7 +46,6 @@ def finite_ball(t,m, n=44, b=1.):
 
 
 def tail_by_position(t, m, c):
-    # The Fourier transform of a transverse disk is the radial J1 integral.
     def integrand(u):
         r = np.sqrt(t*t+t*u*u)
         growth = np.exp(-2*m*t*u*u/(r+t))
@@ -60,14 +56,12 @@ def tail_by_position(t, m, c):
 
 
 def massless_tail_by_spectrum(t, c):
-    # t E has Gamma(10,1) law for D(t) proportional to t^-10.
     q, w = roots_genlaguerre(144,9)
     y = np.sqrt(q*q+c*c*t)
     return w @ (q/y*np.exp(q-y))/w.sum()
 
 
 def massless_exact(t, c):
-    # The transform of (1+|z|^2/t^2)^-5 is a Gaussian mixture with Gamma(5,1) parameter.
     a = c*np.sqrt(t)
     return 2*(a/2)**5*kv(5,a)/24
 
@@ -82,7 +76,6 @@ def check_kernels():
         a,b = direct_ball(tau),spectral_ball(tau)
         near(a,b,"residual integral",atol=2e-11)
         print(f"{tau:7.3f}        {abs(a):.10f}            {b:.10f}")
-    # Projecting a constant onto affine functions is exact.
     near(ball_kernel(0.),0.,'constant removed')
 
 
@@ -95,8 +88,6 @@ def run():
         for m in (0.,1.):
             low,high = [tail_by_position(t,m,c) for c in (1.,3.)]
             if m==0:
-                # The disk transform subtracts two order-one numbers. Test it
-                # in absolute error, then use the positive formula for tiny tails.
                 for p,c in ((low,1.),(high,3.)):
                     exact = massless_exact(t,c)
                     near(p,exact,"disk transform",atol=1e-9)
@@ -125,7 +116,6 @@ def radius_test():
     s = np.linspace(.2,35,411)
     for L in (0,1,2,3,6):
         N = L+1
-        # Direct orthogonal projection using a QR decomposition of polynomial samples.
         Q = np.linalg.qr(np.sqrt(w[:,None])*legvander(x,L))[0]
         wave = np.sqrt(w[:,None])*np.exp(1j*np.outer(x,s))
         direct = np.sum(abs(wave-Q @ (Q.T @ wave))**2,axis=0)
@@ -154,7 +144,6 @@ def radius_test():
     print("Affine calibration at half height =",critical)
     print("Time       massless R50/t     massive R50^2/t    massive Gamma estimate")
     for t in (8.,32.,128.,512.,2048.):
-        # The scale-free example depends only on b/t. The massive one is of order b.
         massless = brentq(lambda x:finite_ball(t,0.,n=28,b=x*x*t)-.5,.1,4.)
         massive = brentq(lambda b:finite_ball(t,1.,n=24,b=b)-.5,.1,7.)
         if t==8.:

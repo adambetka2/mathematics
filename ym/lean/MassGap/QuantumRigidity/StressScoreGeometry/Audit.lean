@@ -1,0 +1,16 @@
+import MassGap.QuantumRigidity.StressScoreGeometry
+
+#print axioms YMMassGap.StressScoreGeometry.discrete_weitzenbock_3d
+#print axioms YMMassGap.StressScoreGeometry.cube_curl_div_coercivity
+#print axioms YMMassGap.StressScoreGeometry.graph_div_ker_finrank
+#print axioms YMMassGap.StressScoreGeometry.inner_cube_div_free_dim
+#print axioms YMMassGap.StressScoreGeometry.vertical_gauge_dim_ge
+#print axioms YMMassGap.StressScoreGeometry.taylor_remainder_E0_bound
+#print axioms YMMassGap.StressScoreGeometry.moment_scaling_E0
+#print axioms YMMassGap.StressScoreGeometry.single_direction_score_loss
+#print axioms YMMassGap.StressScoreGeometry.score_upper_bound
+#print axioms YMMassGap.StressScoreGeometry.simultaneous_patch_bound
+#print axioms YMMassGap.StressScoreGeometry.outer_product_nuclear_bound
+#print axioms YMMassGap.StressScoreGeometry.expected_outer_product_nuclear_bound
+#print axioms YMMassGap.StressScoreGeometry.hs_to_nuclear_bound
+#print axioms YMMassGap.StressScoreGeometry.section6_high_prob_assembly

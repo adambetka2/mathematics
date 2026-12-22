@@ -1,9 +1,3 @@
-"""Independent finite tests for LocalFlux.md and SparseSpectrum.md.
-
-No Yang--Mills spectral simulation. The free-field check uses a spatial
-nearest-neighbor scalar with continuous time and one prepared source.
-"""
-
 from itertools import product
 from math import pi, sqrt
 
@@ -15,7 +9,6 @@ rng = np.random.default_rng(20261216)
 
 
 def holonomy(u, start, steps):
-    """Signed steps 1,...,4 with negative values for reversed links."""
     x = np.asarray(start).copy()
     mat = np.eye(2)
     for step in steps:
@@ -67,7 +60,6 @@ def lattice():
             [holonomy(v, x, [i] * n) for i in range(1, 4)], np.multiply(signs, wound)
         )
 
-        # A patch crossing every seam, tested link by link on its lifted cube.
         def vertex(lift, signs=signs):
             return np.prod([signs[i] ** (lift[i] // n) for i in range(3)])
 
@@ -86,8 +78,6 @@ def lattice():
 
 
 def residual():
-    # z and sigma are independent fair signs at equilibrium. The flip rate
-    # of sigma is delta*(1+z/2). The neutral coordinate flips at rate r.
     states = list(product([-1, 1], repeat=2))
     z, sign = np.array(states, dtype=float).T
     r = 0.3
@@ -114,7 +104,6 @@ def residual():
 
 
 def reflection():
-    # Both sides of the spatial torus and an atom at slope zero.
     half = 128
     rates = np.array([0, 0.003, 0.025, 0.09, 0.31])
     amps = rng.normal(size=10) + 1j * rng.normal(size=10)
@@ -145,8 +134,6 @@ def reflection():
 
 
 def free_counts():
-    # L=2*pi*j, N=4*j*j, k=1 exactly. The massless test has an IR
-    # regulator 1/L to avoid the free zero oscillator on a finite torus.
     cutoff, k = 2.0, 1.0
     for m in (0.0, 0.8):
         ball = (cutoff**2 - m**2) ** 1.5 / (6 * pi**2)
@@ -157,7 +144,6 @@ def free_counts():
             a = length / (4 * j**2)
             mass = m or 1 / length
             cap = cutoff**2 - mass**2
-            # 2|sin(a*p/2)|/a >= 2|p|/pi on the first Brillouin zone.
             nmax = int(pi * cutoff * j / 2) + 1
             assert nmax < 2 * j**2
             points = np.arange(-nmax, nmax + 1) / j
@@ -175,8 +161,6 @@ def free_counts():
 
 
 def fourier():
-    # Free prepared field with an initial time buffer. Use the actual
-    # periodic spatial correlator, then take second differences in position.
     print("Free Fourier test: N, L^3 times weight at (1,1,1), weight of plane p1=0")
     for j in (2, 3, 4, 5, 6):
         n = 4 * j**2
@@ -187,7 +171,7 @@ def fourier():
         density = np.exp(-energy) / (2 * energy)
         cov = np.fft.ifftn(density).real / a**3
         plane = cov[:, 0, 0].mean() / cov[0, 0, 0]
-        s = 2 * j  # pi in physical units
+        s = 2 * j
         for axis in range(3):
             for _ in range(2):
                 cov = np.roll(cov, s, axis) + np.roll(cov, -s, axis) - 2 * cov
@@ -200,9 +184,6 @@ def fourier():
 
 
 def balanced():
-    # A shift of a prime number of iid fair spins is one cycle unless
-    # it is the identity. Its disagreements have a binomial law conditioned
-    # on even parity. This tests the Gaussian calculation without sampling.
     c = 0.9
     target = np.arccos(c) / pi
     print(

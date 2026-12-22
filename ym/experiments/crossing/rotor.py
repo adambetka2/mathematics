@@ -1,6 +1,3 @@
-"""Center-even SU(2) class functions. Deterministic quadrature and spectral tests.
-The analytic Hamiltonian is chosen for falsification. No Wilson data or fit.
-"""
 from functools import lru_cache
 import numpy as np
 from scipy.special import roots_legendre
@@ -21,7 +18,6 @@ def bump(t):
 
 
 def step(t):
-    # The normalized smooth step from 0 to 1 on [-1,1].
     out = (t >= 1).astype(float)
     one = np.zeros_like(t)
     two = np.zeros_like(t)
@@ -42,7 +38,6 @@ def T(b, z):
 
 
 def stationary(b, n):
-    # z=cos(theta) removes both Haar endpoint singularities.
     knots = np.arccos([1., 31/32, 29/32, b**-2, -b**-2, -1.])
     points, weights = zip(*(integrate(a, c, n) for a, c in zip(knots, knots[1:])))
     z = np.cos(np.concatenate(points))
@@ -78,8 +73,6 @@ def stationary(b, n):
 
 
 def evolve(b, n):
-    # Orthonormal radial basis sin((j+1/2) theta)/sin(theta/2).
-    # All products for the two matrices are trigonometric polynomials.
     theta = np.pi*(np.arange(6*n)+.5)/(6*n)
     z = np.cos(theta)
     w = (1-z)/len(theta)
@@ -100,7 +93,6 @@ def evolve(b, n):
     y = y[:,1:16]*np.sign(y[0,1:16])
     V = y.T@V@y
     V = (V+V.T)/2
-    # Mix the lowest mode with a positive reading from a fixed higher band.
     high = np.linalg.eigh(V[1:,1:])[1][:,-1]
     high *= np.sign(high[np.argmax(abs(high))])
     g = np.r_[0., high]

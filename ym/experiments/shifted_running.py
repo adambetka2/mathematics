@@ -1,11 +1,3 @@
-"""Nine finite-amplitude readings in shift-running.md.
-
-Tests the bare Wilson action and a manufactured gauge-invariant path
-action with longer transports and two-, three- and four-slot terms.
-The second test is a check of the cancellation for the algebraic
-class, not an implementation of the published RG trajectory.
-"""
-
 from itertools import combinations
 
 import numpy as np
@@ -44,7 +36,6 @@ def forward(v, u, i):
 
 
 def densities(u, beta):
-    # Return the two negative log likelihoods per site, up to constants.
     identity = np.eye(u.shape[-1])
     bare = path = loop = 0.0
     f = {}
@@ -53,7 +44,6 @@ def densities(u, beta):
         bare += np.mean(pair(p - identity, p - identity)) / 2
         q = f[i, j] = algebra(p)
         w = forward(forward(q, u, i), u, j)
-        # 0.36 + (0.25 + 0.55)^2 = 1.
         t = 0.25 * q + 0.55 * w
         path += np.mean(pair(t, t) + 0.3 * pair(q, q) ** 2) / 2
         loop += np.mean(pair(w - q, w - q)) / 7
@@ -79,7 +69,6 @@ def run(n, rng):
         c += pair(v, v) / 2
     u, k = expm(a), expm(draw(3, 3, 3, 3))
     np.testing.assert_allclose(densities(u, 1), densities(gauge(u, k), 1), rtol=2e-13)
-    # Parallel scales chosen so that B^(-1/2) falls by a factor four.
     errors = []
     print(f"SU({n}), c_X={c:.5f}")
     print("B           direct error (bare/path)      extrapolated error (bare/path)")
@@ -99,7 +88,6 @@ def run(n, rng):
         errors.append(abs(folded - beta))
         print(f"{scale:10.0f}   {obs[0][0]-beta:11.4e} {obs[0][1]-beta:11.4e}"
               f"         {folded[0]-beta:11.4e} {folded[1]-beta:11.4e}")
-    # Leading residual may cross zero. Compare in the asymptotic range.
     assert np.all(errors[-1] < errors[-3] / 10)
     assert np.all(errors[-1] < 2e-2)
 

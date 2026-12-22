@@ -1,10 +1,3 @@
-"""Exact coefficient test for the two-parameter cost law.
-
-Use X=(x,y,z) on the unit ball. E(r) is a polynomial lapse and shift carrying
-the ten constant/first-order initial data. Columns are chosen to separate
-the slope and rotation directions after eliminating four regular rows.
-There is no use of floating point arithmetic.
-"""
 from functools import lru_cache
 
 import sympy as sp
@@ -17,7 +10,6 @@ weights = [1]*6 + [t]*2 + [t**2]*2
 
 
 def center(s):
-    """Inverse of W -> (a0,a5,a6,a9,N,Yx,Yy,Yz,px,oyz)."""
     u, v, w, h, n, X, Y, Z, p, a = s
     return (n, p, (-t*p -2*Y+Z-v)/3, (Y-Z/2-h)/3,
             X, Y, Z, (w+Y-7*t*n/2)/3, (-u-2*t*n+t*a)/3, a)
@@ -28,10 +20,6 @@ def pairs():
 
 
 def compatibility(A, B):
-    """Curl of trace-reversed alpha and strain incompatibility of beta.
-
-    Applied to the flat formal adjoint they vanish, also for distributions.
-    """
     H = A - I*A.trace()/2
     E = I*B.trace()/4 - B/2
     X = [H[j,k].diff(coords[i])-H[i,k].diff(coords[j])

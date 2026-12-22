@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 mkdir -p .scratch
 work=$(mktemp -d "$PWD/.scratch/gtg-energy-check.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
-cp ym/lean/ym_mass_gap/shift/gtg_energy.lean "$work/GTGEnergy.lean"
+cp ym/lean/MassGap/Shift/GTGEnergy.lean "$work/GTGEnergy.lean"
 export LEAN_PATH="$work:$(lake env printenv LEAN_PATH)"
 lean_cmd=$(lake env which lean)
 "$lean_cmd" --root="$work" -DwarningAsError=true -o "$work/GTGEnergy.olean" \

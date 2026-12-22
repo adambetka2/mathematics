@@ -84,7 +84,7 @@ D_j=\frac{(1-\lambda^2)^2}{1+\lambda^{2L}}
 $$
 For $L=4n+6$ the two terms exchange places at $n+1$. The ratio is one even when the infinite chain is gapped. The two boundary losses cancel exactly.
 
-[The independent checks](../../../ym/experiments/checks.py) sum the four endpoint probabilities and compute the conditional expectations via finite bridges. These numbers are ratios to $D_n$, not fractions of the original unsmeared variance.
+[The independent checks](../../../ym/experiments/wilson_recovery.py) sum the four endpoint probabilities and compute the conditional expectations via finite bridges. These numbers are ratios to $D_n$, not fractions of the original unsmeared variance.
 
 | $L$ | $n$ | $\lambda$ | near loss | far loss | $D_{n+1}/D_n$ |
 |---:|---:|---:|---:|---:|---:|

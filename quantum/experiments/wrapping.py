@@ -1,5 +1,3 @@
-"""Reproduce the controls in Wrapping.md. Python 3, standard library only."""
-
 from fractions import Fraction as Q
 from itertools import product
 from math import (acos, asin, asinh, atan, cos, cosh, exp, expm1, isclose, log,
@@ -25,7 +23,6 @@ def tr_prod(a, b):
 
 
 def signed_test():
-    # K_ij = 2^(-5 * [i != j]). Work in units of 10 log 2 for the scores.
     states = list(product(range(2), repeat=2))
 
     def seam(z, derivative=False):
@@ -57,8 +54,6 @@ def signed_test():
 
 
 def angular_test():
-    # Two-state temporal kernel with eigenvalues 3/2 and 1/2 at zero field.
-    # The field is inserted at sites with half weight on either side.
     b, w, beta = 5, 3, 0.6
 
     def transfer(s):
@@ -75,7 +70,6 @@ def angular_test():
     def path(s):
         k = transfer(s)
         dk = [[exp(s), 0.0], [0.0, -exp(-s)]]
-        # Derivative recursion for the w-step slab.
         p, dp = k, dk
         for _ in range(w - 1):
             first, second = mul(dp, k), mul(p, dk)
@@ -132,8 +126,6 @@ def endpoint_test():
 
 
 def scalar_test():
-    # Integrate D analytically in the first variable and numerically in v.
-    # v = a z / (2(1-z)) maps [0,1) onto the entire positive half-line.
     a, rho = 2.1, 0.7
     n = 4096
     integral = 0.0

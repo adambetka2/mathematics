@@ -1,4 +1,3 @@
-"""Equation checks on individual invariant-mass shells, without lattice data."""
 from math import exp, hypot, pi, sin, sqrt
 import numpy as np
 from scipy.integrate import quad
@@ -17,7 +16,6 @@ def w(p):
 
 
 def direct(m, t, weight):
-    # u=t(E-m), dp=E/(tp) du. The output has exp(mt) factored out.
     def f(u):
         p = sqrt(u*(2*m*t+u))/t
         E = m+u/t
@@ -31,14 +29,12 @@ def unweighted(m, t, power):
 
 
 def local(m, t):
-    # Construct J from K and the contraction of the temporal row.
     j = 15*m**4*unweighted(m, t, 0) + 20*m*m*unweighted(m, t, 2)
     assert abs(j/(m*m*t*t*unweighted(m, t, 4))-1) < 1e-8
     return j
 
 
 def check_contractions():
-    # Continue each boosted spatial polarization back to Euclidean slots.
     wick = np.diag([1j, 1, 1, 1])
     for k in (0., .1, 1., 10.):
         boost = np.eye(4)
@@ -58,7 +54,6 @@ def check_contractions():
 
 
 def check_transverse():
-    # Sum an orthonormal basis for the five rest spin-two polarizations.
     elements = [np.diag([1., -1., 0.])/sqrt(2),
                 np.diag([1., 1., -2.])/sqrt(6)]
     for i, j in ((0, 1), (0, 2), (1, 2)):
@@ -78,8 +73,6 @@ def check_transverse():
 
 
 def check_uv():
-    # dnu=m dm gives the scale-invariant raw energy two-point function.
-    # At t=1 use x=|p|/E. The raw momentum weight is x^6 E^7.
     def average(f):
         return quad(lambda x: x**6*f(x), 0., 1.)[0]*7
     ratio = integral(lambda E: E**8*exp(-E))/integral(lambda E: E**7*exp(-E))
@@ -93,7 +86,6 @@ def check_uv():
 
 
 def transform(m, t):
-    # Same scaling as direct(). K includes scalar and shear, with shell weight 1.
     def K(v):
         return 30*pi*m**5*kve(1, m*v)/v
     def tail(u):

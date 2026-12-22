@@ -1,6 +1,6 @@
 # Can an arbitrarily sharp local reading detect a soft state?
 
-[Force comparison](force.md) · [Heat bound](excursions.md) · [Earlier patch proof](../bending/patch-cost.md) · [Lean upgrade](../../../ym/lean/ym_mass_gap/self_rotor/rare.lean)
+[Force comparison](force.md) · [Heat bound](excursions.md) · [Earlier patch proof](../bending/patch_cost.md) · [Lean upgrade](../../../ym/lean/MassGap/SelfRotor/Rare.lean)
 
 **A paper deduction, conditional on the estimates in the earlier patch proof and on the reflection argument.** A bounded reading going to a constant tells us little about the same reading divided by its tiny standard deviation. Here the estimate is uniform over the **entire normalized algebra** of a small cube, including arbitrarily rare, cutoff-dependent events. Only the abstract inequalities in the Lean link are formalized. The inputs about lattice fields are mathematical arguments to check.
 
@@ -58,7 +58,7 @@ In the *original* link variables this gives an $L^2(\mathrm{rest};L^\infty(\math
 
 ## 3. Compare local events
 
-Use the notation of [the standardized patch coordinates](../bending/patch-cost.md). On the event $V_{\rm box}=\sum_{p\subset\mathcal B}(1-w_p)\le\lambda/G$ all chord holonomies are within $Cr^2\sqrt{\lambda/G}$ of the identity by filling each loop with at most $Cr^2$ elementary faces. This bound is eventually small for the application of (1). When it exceeds a fixed small constant the bound (1) can be made trivial by increasing $C$ because $r^{14}\lambda\le G$ and $\lambda\ge r^3$. The discarded probability under **the packet** is at most $3\exp(Cr^3-\lambda/6)$ by (4) of [Excursions](excursions.md) and separation into three orientations.
+Use the notation of [the standardized patch coordinates](../bending/patch_cost.md). On the event $V_{\rm box}=\sum_{p\subset\mathcal B}(1-w_p)\le\lambda/G$ all chord holonomies are within $Cr^2\sqrt{\lambda/G}$ of the identity by filling each loop with at most $Cr^2$ elementary faces. This bound is eventually small for the application of (1). When it exceeds a fixed small constant the bound (1) can be made trivial by increasing $C$ because $r^{14}\lambda\le G$ and $\lambda\ge r^3$. The discarded probability under **the packet** is at most $3\exp(Cr^3-\lambda/6)$ by (4) of [Excursions](excursions.md) and separation into three orientations.
 
 Write $Y_c=\operatorname{Im}H_c/(\sqrt2 s)$ and $z=\Sigma^{-1/2}Y$. In the positive chart the Haar Jacobian in $Y$ is bounded above by $C^kG^{-3k/2}$. Passing to $z$ costs at most $(Cr^3)^{3k}$ by (5) of the patch calculation. Moreover
 
@@ -79,7 +79,7 @@ This uses an additive Gaussian approximation. A relative density estimate near a
 
 ## 4. Turn the bounded test into a normalized test
 
-Let $v=\Psi u$ be any real unit singlet in $(0,E]$, so that $\mathbb E_\rho u=0$ and $\mathbb E_\rho |D u|^2\le E$. Put $h=\mathbb E_\rho[u\mid(H_c)_c]$. Truncate $u$ at $\pm T$ and re-center. The $L^1$ error is at most $2/T$ and truncation does not increase its gradient cost. Using the [earlier bounded estimate](../bending/patch-cost.md), which itself uses an exact right inverse for the observation differential, gives
+Let $v=\Psi u$ be any real unit singlet in $(0,E]$, so that $\mathbb E_\rho u=0$ and $\mathbb E_\rho |D u|^2\le E$. Put $h=\mathbb E_\rho[u\mid(H_c)_c]$. Truncate $u$ at $\pm T$ and re-center. The $L^1$ error is at most $2/T$ and truncation does not increase its gradient cost. Using the [earlier bounded estimate](../bending/patch_cost.md), which itself uses an exact right inverse for the observation differential, gives
 
 $$
 \int |h|\,d\mu\le C\big(T^{-1}+\sqrt{rE/G}+T r^{10}G^{-1/9}\big)
@@ -88,7 +88,7 @@ $$
 
 with $T=G^{1/18}/r^5$. Conditional Jensen gives $\int_A |h|^2\,d\mu\le\nu(A)$ for every event. On $A=\{|h|>1\}$, Markov gives $\mu(A)\le\epsilon$. On its complement $|h|^2\le|h|$. Therefore $\|h\|_2^2\le\epsilon+\nu(A)$. Apply (3). Every gauge-invariant local $f$ factors through the chords. Its normalized pairing with $v$ is at most $\|h\|_2$. Taking $v$ in the direction of $P_E f\Psi$ proves (1).
 
-The [formal calculation](../../../ym/lean/ym_mass_gap/self_rotor/rare.lean) checks the conditional $L^2$ upgrade, projection and centering bounds. It does not formalize tree gauge, the heat kernel, the right inverse, or the Gaussian comparison.
+The [formal calculation](../../../ym/lean/MassGap/SelfRotor/Rare.lean) checks the conditional $L^2$ upgrade, projection and centering bounds. It does not formalize tree gauge, the heat kernel, the right inverse, or the Gaussian comparison.
 
 ## What escapes
 

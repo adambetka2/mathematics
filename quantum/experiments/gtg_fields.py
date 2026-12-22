@@ -1,4 +1,3 @@
-"""Independent numerical checks for quantum/notes/gtg-fields.md. Standard output is the record."""
 import itertools
 import math
 import numpy as np
@@ -39,7 +38,6 @@ bracket = lambda x, y: np.einsum("abc,a,b->c", EPS, x, y)
 
 
 def energy_law():
-    """Off shell: d_t e - div S = sum_i <F_0i, D_0 F_0i - sum_j D_j F_ji>."""
     print("Yang-Mills energy identity at random potentials (no equation imposed)")
     waves = rng.integers(-2, 3, size=(4, 4, 3, 4)).astype(float)
     amp, phase = rng.normal(size=(2, 4, 4, 3))
@@ -104,7 +102,6 @@ def running():
     M = C / (1 - theta)
     v = b / (2 * C * (1 + M))
     for n in (100, 1000, 10000):
-        # The fine coupling is tuned so that the trajectory stays in the domain for n steps.
         u0 = 1 / (b * n + 10)
         u, r, us = u0, M * u0**2, [u0]
         ok = True

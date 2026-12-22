@@ -1,4 +1,3 @@
-"""SU(2) test of the straight-leg obstruction and a curved closure control."""
 from math import cos, sin, sqrt
 from itertools import product
 
@@ -16,7 +15,6 @@ def exp_leg(t,x,y):
 
 
 def defect(q):
-    # For a unit quaternion this is 1-Re tr(U)/2, stable near identity.
     s,x,y,z=q
     return ((1-s)**2+x*x+y*y+z*z)/2
 
@@ -38,8 +36,6 @@ if __name__=='__main__':
         print(f'{angle:6.4f}  {t:5.3f}     {target:10.8f}   {d:12.9f}   {r:.4g}')
         assert abs(target-d)<t*t and r<1e-14
 
-# Local SU(2) control. With probability p both holonomies have the same
-# scalar part 1-d. Conditional on activity the two imaginary axes are independent.
 def ratio(p,d):
     return 4*(2-d)**2/(3*p)
 
@@ -58,7 +54,6 @@ if __name__=='__main__':
     mean,observed=.0201,6.9334
     p=matching_activity(mean,observed)
     d=mean/p
-    # Rotation-invariant moments can be checked on the three coordinate axes.
     axes=[(1-d,*(sqrt(d*(2-d))*int(i==j) for j in range(3))) for i in range(3)]
     def conj(u):
         return (u[0],-u[1],-u[2],-u[3])

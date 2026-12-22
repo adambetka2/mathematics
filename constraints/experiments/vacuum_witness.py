@@ -1,9 +1,3 @@
-"""Exact local test for PR #3. Run with Python 3 and SymPy, without -O.
-
-Conventions follow constraints/lean/gromov/physics/Einstein/Defs.lean.
-This is a symbolic check outside Lean. We do not assume rank at any step.
-"""
-
 from itertools import combinations
 
 import sympy as sp
@@ -21,7 +15,6 @@ origin = dict.fromkeys(coords, 0)
 
 
 def connection(K):
-    """Flat metric specialization of kidConnApply, retaining its trace term."""
     dK = [K.diff(q) for q in coords]
     div = sp.Matrix([sum(dK[i][i, j] for i in axes) for j in axes])
     tau = K.trace()
@@ -48,10 +41,8 @@ def connection(K):
 
 
 def curvature_on_axis(mats):
-    """Stack F_xy, F_xz, F_yz. Differentiate before restricting to the axis."""
 
     def axis(A):
-        # x > -1 on our patch, so the positive square root is 1 + x.
         return (
             A.subs({y: 0, z: 0}).xreplace({sp.Abs(1 + x): 1 + x}).applyfunc(sp.cancel)
         )
@@ -69,7 +60,6 @@ def curvature_on_axis(mats):
 
 
 def check():
-    # Calibrate normalization and signs on Neon's Lean example.
     h, j, m = connection(sp.diag(1 + y, 2 + z, 4 + x))
     assert h.subs(origin) == 28 and j == sp.Matrix([-2, -2, -2])
     old = curvature_on_axis(m)[0].subs(x, 0)
@@ -86,7 +76,6 @@ def check():
     Fx = (F.diff(x) + F * Mx).subs(x, 0)
     F = F.subs(x, 0)
     assert not (F.free_symbols | Fx.free_symbols) - {t}
-    # The Lean Gram matrix sums over ordered pairs, hence the factor 2.
     gram = sp.factor((2 * F.T * F).det(method="domain-ge"))
     assert gram == 9437184 * t**12 * (7 * t**2 + 6) ** 2
     assert F.subs(t, 0).rank() == 6
@@ -96,9 +85,6 @@ def check():
     assert base == 4 * t**6 * (7 * t**2 + 6)
     assert sp.expand(extended - 96 * (3 * t**2 + 11) * (t**4 + 9 * t**2 + 12)) == 0
 
-    # Work in the rational function field. F = C A with a constant C
-    # containing the identity, so the rows of A^{-1} measure recovery on im F
-    # up to fixed factors. A second pole may be invisible in the physical values.
     inv = A.inv().applyfunc(sp.cancel)
     assert not (F * inv).applyfunc(sp.cancel).free_symbols
 
@@ -117,12 +103,7 @@ def check():
 
 
 def axis_check(F, Fx):
-    """Use only the on-vacuum transport law and hand-derived jets on y=z=0.
-
-    Here s=1/(1+x), so the x derivative is -s² d/ds. The trace term
-    vanishes identically since H and J vanish on the patch.
-    """
-    s = sp.Symbol("s")  # 1/(1+x)
+    s = sp.Symbol("s")
     K = sp.Matrix([[0, 0, 0], [0, -2, 1], [0, 1, -sp.Rational(1, 2)]])
 
     def sympair(i, j, a):
@@ -140,8 +121,6 @@ def axis_check(F, Fx):
     pairs = [(0, 1), (0, 2), (1, 2)]
 
     def evaluate(k, j=None):
-        # On a vacuum solution the phi term in kidConnApply vanishes identically.
-        # A and B here are the differentiated coefficients for the linear terms.
         A = K if j is None else d[j]
         B = d if j is None else [e.get((j, h), sp.zeros(3)) for h in range(3)]
         C = K.trace() * K if j is None else d[j].trace() * K + K.trace() * d[j]

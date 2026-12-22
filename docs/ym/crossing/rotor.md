@@ -1,6 +1,6 @@
 # Can an exact zero have arbitrarily small mean energy?
 
-[Overview](../crossing.md) · [Calculation](../../../ym/experiments/crossing/rotor.py) · [Output](../../../ym/data/crossing/rotor.txt) · [Lean estimates](../../../ym/lean/ym_mass_gap/crossing/rotor.lean)
+[Overview](../crossing.md) · [Calculation](../../../ym/experiments/crossing/rotor.py) · [Output](../../../ym/data/crossing/rotor.txt) · [Lean estimates](../../../ym/lean/MassGap/Crossing/Rotor.lean)
 
 Yes, across a family of strictly positive analytic vacua, even when the full relative residual of the vacuum Hessian tends to zero. This falsifies a proposed general mechanism. The potential is deliberately chosen by specifying the vacuum. No identification with a Wilson action is made.
 
