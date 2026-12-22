@@ -2,17 +2,6 @@
 
 Having some time during Christmas break, I've decided to pursue some open conjectures in differential geometry, non linear PDEs, gromov (hehe) and well, see if I can be smart enough to challenge the mother of all physical mysteries in mathematics - YM mass gap. Search is heavily guided by me, a human in a human pants, but most of the proving is of course done by the models: astra 6.3, neon, and fable. Whatever SoTa is available for a mere peasant like me.
 
-✅ Fully Lean-verified
-
-| Folder | What is in it |
-| --- | --- |
-| [yang-mills](yang-mills/) | Everything on Yang–Mills: the Lean library, the [proofs](yang-mills/proofs/), experiments, data and the compute engine |
-| [conjectures/solved](conjectures/solved/) | Published problems settled in full |
-| [conjectures/partial](conjectures/partial/) | Partial results, and Lean proofs of theorems that others published first |
-| [frameworks](frameworks/) | Methods used in several proofs |
-| [lean](lean/) | The list of everything the build checks |
-| [scripts](scripts/) | Tools that run and verify the checks |
-
 ## Results
 
 Fully verified resolutions of previously open problems from the published literature. Read down the left half, then the right.
