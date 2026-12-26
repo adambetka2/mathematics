@@ -4,9 +4,9 @@
 
 **Theorem.** Let $M$ be a smooth, Hausdorff, second-countable manifold without boundary of dimension $n\ge1$, let $p\ge3$ be odd and let $S_p=\binom{n+p-1}{p}$. Let $g$ be a smooth homogeneous form of degree $p$ on the tangent bundle, that is, locally a finite sum $\sum_j a_j\prod_{k=1}^p dz_{jk}$ with smooth $a_j$, $z_{jk}$. Then there are smooth functions $f_1,\dots,f_N$ on $M$ with
 ```math
-g=\sum_{i=1}^N (df_i)^p,\qquad N=\begin{cases}(p+2)(S_p+n)&\text{if }M\text{ is compact},\\ 2p\,(S_p+n)&\text{in general.}\end{cases}
+g=\sum_{i=1}^N (df_i)^p,\qquad N=(p+2)(S_p+n).
 ```
-These are upper bounds; the minimum remains open.
+This upper bound applies to compact and noncompact manifolds alike. The minimum remains open. (`Wave3.Waring.global_bound`)
 
 ## Proof
 
@@ -24,17 +24,15 @@ g=\sum_{j=1}^m c_j\,(dz_j)^p .
 ```
 Locally the coefficients are $B^T(BB^T)^{-1}$ applied to $g$, where the columns of $B$ are the powers of the gradients; they are glued with a partition of unity. (`smooth_coeff`, `local_atom`, `glue_local`, `glue_coeff`, `coefficients`)
 
-**Step 3. One weighted power on a general manifold.** There is a smooth map $H\colon\mathbb R^2\to\mathbb R^{2p}$ with
+**Step 3. One weighted power.** [The whole-plane formula](../gromov-44-minimum-power-width/lean/MinimumWidth/Powers/Classification.lean) gives a real-analytic map $H\colon\mathbb R^2\to\mathbb R^{p+2}$ with
 ```math
-\sum_{i=1}^{2p}(dH_i)^p=y\,(dx)^p
+\sum_{i=1}^{p+2}(dH_i)^p=y\,(dx)^p .
 ```
-on the whole plane, from the affine line formula of the [higher order PDE results](../gromov-higher-order-pde/). (`global_plane`) Pulling back along $(z_j,c_j)\colon M\to\mathbb R^2$ writes $c_j(dz_j)^p$ as $2p$ exact powers. (`transfer`, `general_cost`)
+Pull it back along $(z_j,c_j)\colon M\to\mathbb R^2$. The chain rule gives $c_j(dz_j)^p$ as $p+2$ exact powers with no boundedness condition on $c_j$. (`transfer`, `weighted_power`)
 
-**Step 4. One weighted power on a compact manifold.** There is $H\colon\mathbb R^2\to\mathbb R^{p+2}$, smooth on the strip $|y|<1$, with $`\sum_i(dH_i)^p=y\,(dx)^p`$ there. (`strip_full`) On compact $M$ choose $C>\sup|c_j|$, apply the strip formula to $(z_j,c_j/C)$ and multiply every output by $C^{1/p}$, which is allowed since $p$ is odd. This writes $c_j(dz_j)^p$ as $p+2$ exact powers. (`compact_cost`)
+**Step 4. Conclusion.** Concatenating the $m$ blocks from Step 3 gives the claimed number of functions. (`assemble`, `global_bound`)
 
-**Step 5. Conclusion.** Apply Step 3 or Step 4 to each of the $m$ terms of Step 2 and add. $\qquad\blacksquare$ (`assemble`, `compact`, `general`)
-
-**Remark.** For $p=3$ a global five-term formula improves the general bound to $5(S_3+n)$; see [exact cubes](../gromov-28-exact-cubes/).
+The previous general construction with $2p$ components per block and the compact construction via a strip are retained below. See also the [cubic case](../gromov-28-exact-cubes/).
 
 ## Lean
 
@@ -61,3 +59,5 @@ on the whole plane, from the affine line formula of the [higher order PDE result
 | [Assembly.lean](lean/DifferentialWaring/Assembly.lean) | Adding the terms |
 | [Proof.lean](lean/DifferentialWaring/Proof.lean) | Compact and general bounds |
 | [Audit.lean](lean/DifferentialWaring/Audit.lean) | The statements in full, with axiom reports |
+| [GlobalBound.lean](lean/DifferentialWaring/GlobalBound.lean) | The $p+2$ construction without compactness |
+| [GlobalAudit.lean](lean/DifferentialWaring/GlobalAudit.lean) | Full statement and axiom reports |

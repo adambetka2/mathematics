@@ -1,0 +1,5 @@
+# Differential powers on noncompact manifolds
+
+[Gromov, question 13, p. 9](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=9) asks for the least universal number of exact powers. For odd degree at least three, the previous work in this folder gives an upper bound of $(p+2)(S_p+n)$ in the compact case and $2p(S_p+n)$ otherwise, with $S_p=\binom{n+p-1}{p}$. The count of the unknowns in Gromov's discussion gives no matching lower bound. I found no general minimum in the source, the OpenAlex list of citations or the other preprint and formal-library searches.
+
+The application here is a bound for all smooth symmetric tensors on arbitrary second-countable Hausdorff smooth manifolds without boundary of positive dimension. The target is the existing [CompactBound](../lean/DifferentialWaring/Statement.lean) for all these manifolds, without a compactness hypothesis. The [power formula](../../gromov-44-minimum-power-width/lean/MinimumWidth/Powers/Classification.lean) permits arbitrary real coefficients, so it can be applied to each term of the spanning construction. This is a partial result for 13. It does not determine the minimum.
