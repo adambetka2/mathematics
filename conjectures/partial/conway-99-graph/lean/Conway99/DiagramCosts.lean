@@ -26,17 +26,22 @@ def cost (rs : List ℕ) (b k d : ℕ) : ℕ :=
   let m := entry rs d
   bif Nat.beq k d then 3 else 3 + bit m b + bit m k - size m
 
+def scale (i j : ℕ) := bif Nat.blt j i then 5 else bif Nat.blt i j then 3 else 4
+
+def weighted (rs : List ℕ) (b k d : ℕ) :=
+  scale (size (entry rs b)) (size (entry rs d)) * cost rs b k d
+
 def present (rs : List ℕ) (a b : ℕ) := Nat.beq (bit (entry rs b) a) 1
 
 def checks (rs c : List ℕ) (a b : ℕ) : Bool :=
   Nat.blt a 7 && present rs a b &&
     range7.all fun k => !(present rs k b) || Nat.beq k a ||
       range7.all fun d => !(present rs a d) || Nat.beq d b ||
-        Nat.ble (balance c a b k d) (cost rs b k d + reverse c a b k d)
+        Nat.ble (balance c a b k d) (weighted rs b k d + reverse c a b k d)
 
 def certified (ds rs c : List ℕ) : Bool :=
   rs == cyclic ||
-    (Nat.ble (ds.sum + 3 * amount c 1) (14 + 3 * amount c 0) &&
+    (Nat.ble (3 * ds.sum + 2 * amount c 1) (42 + 2 * amount c 0) &&
       (c.map (· / 16)).eraseDups.all fun p => checks rs c (p/7) (p%7))
 
 def verify (ds : List ℕ) : List (List ℕ) → List (List ℕ) → Bool

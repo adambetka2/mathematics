@@ -15,7 +15,9 @@ variable {x y z a b u v w : V} {i j k l : Node} {s t e f : Bool}
 
 namespace Root
 
-variable (r : Root G x)
+section
+
+variable {full : Bool} (r : Root G x full)
 
 noncomputable def cell (i j : Node) : Finset V :=
   univ.image fun p : Bool × Bool => r.point i j p.1 p.2
@@ -68,6 +70,10 @@ lemma cell_eq_or (ij : i ≠ j) (kl : k ≠ l) (y₁ : y ∈ r.cell i j) (y₂ :
   have p := (r.cell_uses kl y₂ (k := i)).mp ((r.cell_uses ij y₁).mpr (Or.inl rfl))
   have q := (r.cell_uses kl y₂ (k := j)).mp ((r.cell_uses ij y₁).mpr (Or.inr rfl))
   rcases p with rfl | rfl <;> rcases q with rfl | rfl <;> simp_all
+
+end
+
+variable (r : Root G x)
 
 lemma arc_unique (a : r.arc i j) (b : r.arc k l) (y₁ : y ∈ r.cell i j)
     (y₂ : y ∈ r.cell k l) : i = k ∧ j = l := by

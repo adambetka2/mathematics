@@ -65,6 +65,9 @@ lemma Routing.total {c : List ℕ}
 def Routing.price (y : V) :=
   charge g (r.head y) (r.tail (r.mate y)) (r.head (r.shift y))
 
+def Routing.fee (y : V) :=
+  rate g (r.head y) (r.head (r.shift y)) * r.price y
+
 lemma Routing.transport (c : List ℕ) :
     (∑ y ∈ S, credit c (r.tail y) (r.head y) (2+(r.tail (r.mate y)).val)) =
       (∑ y ∈ S, credit c (r.tail (r.mate y)) (r.head y) (2+(r.tail y).val)) ∧
@@ -77,10 +80,10 @@ lemma Routing.transport (c : List ℕ) :
     exact sum_congr rfl fun y hy => by rw [(r.shifted y hy).2.1, (r.shifted y hy).2.2.1]
 
 lemma Routing.valid_bound {c : List ℕ} (p : Valid g c) :
-    4 * order g ≤ 56 + 3 * ∑ y ∈ S, r.price y := by
+    6 * order g ≤ 84 + ∑ y ∈ S, r.fee y := by
   have K (y : V) (hy : y ∈ S) :
       balance c (r.tail y) (r.head y) (r.tail (r.mate y)) (r.head (r.shift y)) ≤
-        r.price y + reverse c (r.tail y) (r.head y) (r.tail (r.mate y)) (r.head (r.shift y)) := by
+        r.fee y + reverse c (r.tail y) (r.head y) (r.tail (r.mate y)) (r.head (r.shift y)) := by
     obtain ⟨hu,_,ahu,nu⟩ := r.paired y hy
     obtain ⟨hv,_,thv,nv⟩ := r.shifted y hy
     exact p.turns _ _ _ _ (by rw [← ahu]; exact r.arc _ hu) nu
@@ -101,18 +104,56 @@ lemma Routing.in_count (d : Node) :
   intro y _
   by_cases e : r.head y = d <;> simp [e]
 
-lemma Routing.small_head {d : Node} (two : incoming g d = 2) :
-    8 ≤ ∑ y ∈ S, r.price y := by
-  have L (y : V) (_ : y ∈ S) : (if r.head (r.shift y) = d then 1 else 0) ≤ r.price y := by
+lemma Routing.weight_two {d : Node} (two : incoming g d = 2) {y : V}
+    (e : r.head (r.shift y) = d) : 1 ≤ r.price y := by
+  unfold price charge
+  rw [e,two]
+  split <;> omega
+
+lemma Routing.two_count {d : Node} (two : incoming g d = 2) :
+    (∑ y ∈ S, if r.head (r.shift y) = d then 1 else 0) = 8 := by
+  rw [r.shift_sum (fun y => if r.head y = d then 1 else 0),r.in_count,two]
+
+lemma Routing.small_head (h : Legal g) {d : Node} (two : incoming g d = 2) :
+    40 ≤ ∑ y ∈ S, r.fee y := by
+  by_cases u : ∃ b, b ≠ d ∧ incoming g b = 2
+  · obtain ⟨b,bd,b2⟩ := u
+    have L (y : V) (_ : y ∈ S) :
+        3 * (if r.head (r.shift y) = d then 1 else 0) +
+        3 * (if r.head (r.shift y) = b then 1 else 0) ≤ r.fee y := by
+      have m : 3 ≤ rate g (r.head y) (r.head (r.shift y)) := by
+        simp only [rate, scale, Bool.cond_eq_ite]
+        split_ifs <;> decide
+      have k := Nat.mul_le_mul_right (r.price y) m
+      unfold fee
+      split_ifs with a t t
+      · exact (bd (t.symm.trans a)).elim
+      · have := r.weight_two two a
+        omega
+      · have := r.weight_two b2 t
+        omega
+      · omega
+    have k := sum_le_sum L
+    rw [sum_add_distrib,← mul_sum,← mul_sum,r.two_count two,r.two_count b2] at k
+    omega
+  have L (y : V) (hy : y ∈ S) :
+      5 * (if r.head (r.shift y) = d then 1 else 0) ≤ r.fee y := by
     split
     · rename_i e
-      unfold price charge
-      rw [e,two]
-      split <;> omega
-    · exact Nat.zero_le _
-  have K := sum_le_sum L
-  rw [r.shift_sum (fun y => if r.head y = d then 1 else 0),r.in_count,two] at K
-  exact K
+      have v : incoming g (r.head y) ≠ 2 :=
+        fun t => u ⟨_,(e ▸ (r.shifted y hy).2.2.2).symm,t⟩
+      have p : 0 < incoming g (r.head y) :=
+        sum_pos' (fun _ _ => Nat.zero_le _) ⟨_,mem_univ _,by rw [r.arc y hy]; decide⟩
+      have l := h.ins (r.head y)
+      have a : rate g (r.head y) (r.head (r.shift y)) = 5 := by
+        simp only [rate,e,two,scale,Bool.cond_eq_ite,Nat.blt_eq]
+        split_ifs <;> omega
+      rw [fee,a]
+      exact Nat.mul_le_mul_left _ (r.weight_two two e)
+    · simp
+  have k := sum_le_sum L
+  rw [← mul_sum,r.two_count two] at k
+  exact k
 
 lemma Legal.order_le (h : Legal g) : order g ≤ 21 := by
   have K (a : Node) : (∑ b, (g a b + g b a)) ≤ 6 := by

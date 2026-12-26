@@ -40,7 +40,7 @@ lemma carry {a' b' y' z' : V}
   have l := (r.bond_iff i j (!s) t).mp (r.other_bond ij bond)
   rwa [r.point_eq ij yn' ya' y'b,r.point_eq ij zn' za' z'b'] at l
 
-lemma shifts_adjacent (d : r.arc i j) (s t : Bool) :
+lemma shifts_adjacent (cv : Covered G) (d : r.arc i j) (s t : Bool) :
     G.Adj (r.alongAxis i true (r.point i j s t))
       (r.alongAxis i true (r.point i j s (!t))) := by
   have ys := r.sides d.1 s t
@@ -51,7 +51,7 @@ lemma shifts_adjacent (d : r.arc i j) (s t : Bool) :
   have cz := r.follows xz ⟨s,zs.2.1⟩ true
   have n (v : V) (xv : v ∈ across G x) : v ≠ r.pt i s :=
     fun e => (mem_across.mp xv).2 (e.symm ▸ r.touch _ _)
-  obtain ⟨p⟩ := root_exists r.h r.cover (r.pt i s)
+  obtain ⟨p⟩ := root_exists r.h cv (r.pt i s)
   exact p.carry (r.touch i s).symm (r.flip i s) (r.touch _ _)
     ys.2.1.symm zs.2.1.symm ((r.bond_iff i j s t).mp (r.along d s)) xy
     (mem_across.mp (r.separate d.1 s t)).1.symm
@@ -60,15 +60,16 @@ lemma shifts_adjacent (d : r.arc i j) (s t : Bool) :
     (n _ cy.1) (n _ cz.1) (r.contact_at cy xy ys.2.1) (r.contact_at cz xz zs.2.1)
     cy.2.1.symm cz.2.1.symm
 
-lemma fold_shift (d : r.arc i j) (hy : y ∈ r.cell i j) :
+lemma fold_shift (d : r.arc i j) (hy : y ∈ r.cell i j)
+    (ad : G.Adj (r.alongAxis i true y) (r.alongAxis i true (r.alongAxis i false y))) :
     r.alongAxis i true (r.alongAxis i false y) =
       r.alongAxis i false (r.alongAxis i true y) := by
   obtain ⟨s,t,rfl⟩ := r.mem_cell.mp hy
-  rw [r.fold_tail d]
+  rw [r.fold_tail d] at ad ⊢
   have cy := r.follows (r.coords d.1 s t).1 ⟨s,(r.sides d.1 s t).2.1⟩ true
   have cz := r.follows (r.coords d.1 s (!t)).1 ⟨s,(r.sides d.1 s (!t)).2.1⟩ true
   exact (r.follows_eq cy.1 (show r.contact i false _ _ from
-    ⟨cz.1, r.shifts_adjacent d s t,!s,r.follows_sign (r.coords d.1 s t).1
+    ⟨cz.1, ad,!s,r.follows_sign (r.coords d.1 s t).1
       (r.sides d.1 s t).2.1 true,r.follows_sign (r.coords d.1 s (!t)).1
       (r.sides d.1 s (!t)).2.1 true⟩)).symm
 
@@ -79,11 +80,14 @@ lemma fold_cell (d : r.arc i j) (hy : y ∈ r.cell i j) :
   rw [r.fold_tail d, r.fold_head d]
   exact ⟨r.belongs _ _ _ _,rfl⟩
 
-lemma shift_cell (d : r.arc i j) (hy : y ∈ r.cell i j)
+lemma shift_cell (cv : Covered G) (d : r.arc i j) (hy : y ∈ r.cell i j)
     (b : r.arc i l) (q : r.alongAxis i true y ∈ r.cell i l) :
     r.alongAxis i true (r.alongAxis i false y) ∈ r.cell i l := by
   rw [r.fold_shift d hy]
-  exact (r.fold_cell b q).1
+  · exact (r.fold_cell b q).1
+  obtain ⟨s,t,rfl⟩ := r.mem_cell.mp hy
+  rw [r.fold_tail d]
+  exact r.shifts_adjacent cv d s t
 
 end Root
 

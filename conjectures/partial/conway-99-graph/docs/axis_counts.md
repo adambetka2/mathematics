@@ -6,7 +6,7 @@ For any finite simple graph `G` with Mathlib's `IsSRGWith 99 14 1 2` let $P$ cou
 
 [PrismLimit.lean](../lean/Conway99/PrismLimit.lean) proves the following in `Conway99.Cells`.
 
-* `prism_limit` gives $P\le851$.
+* `prism_limit` gives $P\le851$. The [square defects argument](square_defects.md) strengthens this to $P\le850$.
 * `covered_moment` gives $7B+24P\ge22176$ if every ordered diagonal has a prism direction.
 * `covered_iff` identifies that condition with $U=0$. In this case `covered_limit` gives $P\le849$ and $g\le52$.
 
@@ -58,14 +58,16 @@ $$
 
 ## The seven axes
 
-The target at the root is $8(D-14)\le7\sum b(y)$ over active points. It suffices to consider $D\ge15$. No indegree or outdegree equals one by the $R,Q$ pairings. If any indegree is two, the eight points whose $Q$ partner belongs to that head give $\sum p(y)\ge8$, enough since $D\le21$.
+For $y$ with head $b$ and $Q(y)$ with head $d$, put $w(b,d)=4+\operatorname{sgn}(n_b-n_d)$. We charge $w(b,d)p(y)$ at $y$. Because the contributing $z$ in the sector all have head $d$, we can weight pairs by these same rates. After extending the sum to all active pairs, reversing pairs shows that the total charge is at most $4\sum b(y)$, since $w(b,d)+w(d,b)=8$. The formal proof in [SectorWeights.lean](../lean/Conway99/SectorWeights.lean) also allows for the loss of the parallel flip when other vertices have uncovered squares.
 
-For the remaining diagrams, sort by decreasing indegree, breaking ties by maximizing the incoming adjacency table lexicographically in the order specified in [DiagramOrder.lean](../lean/Conway99/DiagramOrder.lean). The enumerator uses only a necessary test for this last condition, so it may retain isomorphic copies. It considers 64 degree sequences and 1,406 labelled diagrams. For each diagram except the cyclic case below we certify integers $\lambda_{ab},u_{abk},w_{abd}$ such that
+The target at the root is $6(D-14)\le4\sum b(y)$ over active points. It suffices to consider $D\ge15$. No indegree or outdegree equals one by the $R,Q$ pairings. A head of indegree two gets eight points via $Q$, each supplying $p(y)\ge1$. With two such heads the charge is at least 48. With just one the other head at each of these eight points has indegree at least three, so the charge is at least 40. This covers $D\le20$ whenever an indegree is two.
+
+For the remaining diagrams, sort by decreasing indegree, breaking ties by maximizing the incoming adjacency table lexicographically in the order specified in [DiagramOrder.lean](../lean/Conway99/DiagramOrder.lean). The enumerator uses only a necessary test for this last condition, so it may retain isomorphic copies. It considers 90 degree sequences and 1,759 labelled diagrams. For each diagram except the cyclic case below we certify integers $\lambda_{ab},u_{abk},w_{abd}$ such that
 $$
-3\sum_{a\to b}\lambda_{ab}\ge D-14,\qquad
-\lambda_{ab}+u_{abk}+w_{abd}\le p(y)+u_{kba}+w_{adb}
+2\sum_{a\to b}\lambda_{ab}\ge3(D-14),\qquad
+\lambda_{ab}+u_{abk}+w_{abd}\le w(b,d)p(y)+u_{kba}+w_{adb}
 $$
-for every allowed $a,b,k,d$. Summing cancels the $u,w$ terms by the two involutions. Each arc occurs four times. Hence $\sum p(y)\ge4(D-14)/3$.
+for every allowed $a,b,k,d$. Summing cancels the $u,w$ terms by the two involutions. Each arc occurs four times. Hence $\sum w(b,d)p(y)\ge6(D-14)$.
 
 The sparse certificate stores repetitions of $112a+16b+t$, with $t=0,1$ giving the positive and negative contributions to $\lambda$, $t=2+k$ giving $u$ and $t=9+d$ giving $w$. [axis_costs.py](../experiments/axis_costs.py) finds these entries by integer optimization. The proof in [AxisBound.lean](../lean/Conway99/AxisBound.lean) depends on the kernel calculations in [DegreeCertificates.lean](../lean/Conway99/DegreeCertificates.lean), including coverage and the inequalities. The optimizer is outside the proof. To regenerate from the Conway directory run `uv run --with scipy python experiments/axis_costs.py --write`.
 
@@ -87,6 +89,6 @@ Summing over $F_j$ gives at least 24 because the sum of $v_k$ there vanishes by 
 
 ## Returning to the graph
 
-At each $x$ the sum of prism directions over $y$ equals $168-4D$. Sum $8(D-14)\le7\sum b(y)$ over all 99 roots and use the count of twelve ordered diagonals per prism. This gives `covered_moment`. At $P=852$, [ExceptionalSquares.lean](../lean/Conway99/ExceptionalSquares.lean) gives $U=0$ and $B\le144$, contradicting the moment inequality. Together with `prism_endpoint` this proves `prism_limit`. Under $U=0$, the relation $P=693+3g$ gives the stated covered bounds.
+At each $x$ the sum of prism directions over $y$ equals $168-4D$. The weighted bound implies $8(D-14)\le7\sum b(y)$ because $b(y)\ge0$. Sum $8(D-14)\le7\sum b(y)$ over all 99 roots and use the count of twelve ordered diagonals per prism. This gives `covered_moment`. At $P=852$, [ExceptionalSquares.lean](../lean/Conway99/ExceptionalSquares.lean) gives $U=0$ and $B\le144$, contradicting the moment inequality. Together with `prism_endpoint` this proves `prism_limit`. Under $U=0$, the relation $P=693+3g$ gives the stated covered bounds.
 
 From the repository root, `lake build +Conway99.PrismLimit` builds the proof. The public declarations can be checked with `#print axioms Conway99.Cells.prism_limit` and the corresponding commands for `covered_limit` and `covered_moment`.

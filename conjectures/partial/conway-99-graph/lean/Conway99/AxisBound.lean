@@ -13,17 +13,19 @@ open Finset
 
 variable {V : Type*} {S : Finset V} {g : Matrix7}
 
-theorem price_bound (r : Routing S g) (o : ∀ i j, g i j + g j i ≤ 1) (s : Sorted g) :
-    rows g = cyclic ∨ 8 * order g ≤ 112 + 7 * ∑ y ∈ S, r.price y := by
+theorem fee_bound (r : Routing S g) (o : ∀ i j, g i j + g j i ≤ 1) (s : Sorted g) :
+    rows g = cyclic ∨ 6 * order g ≤ 84 + ∑ y ∈ S, r.fee y := by
   have h := r.legal o
   have cap := h.order_le
   by_cases small : order g ≤ 14
   · exact Or.inr (by omega)
-  by_cases two : ∃ d, incoming g d = 2
-  · obtain ⟨d,e⟩ := two
-    have := r.small_head e
+  by_cases p : order g = 21 ∨ ∀ i, incoming g i ≠ 2
+  swap
+  · push Not at p
+    obtain ⟨le,d,e⟩ := p
+    have := r.small_head h e
     exact Or.inr (by omega)
-  obtain ⟨cs,ok⟩ := certificates (degrees_case h s (by omega) cap (not_exists.mp two))
+  obtain ⟨cs,ok⟩ := certificates (degrees_case h s (by omega) cap p)
   obtain ⟨c,p⟩ := verify_mem ok (listed h s)
   rcases valid_of_certificate h p with eq | cert
   · exact Or.inl eq
@@ -42,9 +44,9 @@ lemma cycle_order : order cycleMatrix = 18 := by
   decide +kernel
 
 theorem routing_bound (r : Routing S g) (o : ∀ i j, g i j + g j i ≤ 1) (s : Sorted g)
-    (n : ℕ) (p : (∑ y ∈ S, r.price y) ≤ n) (q : g = cycleMatrix → 6 ≤ n) :
-    8 * order g ≤ 112 + 7 * n := by
-  rcases price_bound r o s with eq | bound
+    (n : ℕ) (p : (∑ y ∈ S, r.fee y) ≤ n) (q : g = cycleMatrix → 24 ≤ n) :
+    6 * order g ≤ 84 + n := by
+  rcases fee_bound r o s with eq | bound
   · have e := cycle_eq (r.legal o) eq
     rw [e,cycle_order]
     have := q e

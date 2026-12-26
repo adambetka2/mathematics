@@ -15,7 +15,9 @@ variable {x y z a b u v w : V} {i j k l : Node} {s t e f : Bool}
 
 namespace Root
 
-variable (r : Root G x)
+section
+
+variable {full : Bool} (r : Root G x full)
 
 def bond (i j : Node) (s : Bool) :=
   G.Adj (r.point i j s true) (r.point i j s false)
@@ -83,8 +85,12 @@ lemma point_dirs (ij : i ≠ j) (s t : Bool) :
   rw [directions, mass,r.point_tips ij,
     sum_pair (mem_across.mp (r.separate ij (!s) (!t))).1,a,r.link ij]
 
+end
+
+variable (r : Root G x)
+
 lemma bond_or (ij : i ≠ j) (s t : Bool) : r.bond i j s ∨ r.bond j i t := by
-  have n := r.cover _ _ (r.coords ij s t).1
+  have n := r.cover rfl _ (r.coords ij s t).1
   rw [r.point_dirs ij] at n
   split_ifs at n <;> simp_all only [or_true,true_or,lt_self_iff_false,add_zero]
 
@@ -96,7 +102,7 @@ lemma dual_full (ij : i ≠ j) (a : r.bond i j s) (b : r.bond j i t) :
   have p : directions G x (r.point i j s t) = 2 := by rw [r.point_dirs ij]; simp [a,b]
   have z := corner_far r.h xy xz c (by omega)
   have u := (full_turn r.h xy xz).mpr c
-  have v := frame_closes r.h xy xz c p (r.cover _ _ xz)
+  have v := frame_closes r.h xy xz c p (r.cover rfl _ xz)
   have w := (last_turn r.h xy z u v).trans p
   rw [turn_symm r.h x] at u
   have m := last_turn r.h xz (far_rotate xy z) u w

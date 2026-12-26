@@ -15,7 +15,7 @@ variable {x y z a b u v w : V} {i j k l : Node} {s t e f : Bool}
 
 namespace Root
 
-variable (r : Root G x)
+variable {full : Bool} (r : Root G x full)
 
 lemma separate (ij : i ≠ j) (s t : Bool) : r.pt j t ∈ across G (r.pt i s) := by
   refine mem_across.mpr ⟨fun h => ij (r.inj h).1,fun p => ?_⟩

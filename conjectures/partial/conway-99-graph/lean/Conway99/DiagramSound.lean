@@ -19,6 +19,20 @@ lemma cost_eq (h : Legal g) (b k d : Node) :
     cost (rows g) b k d = charge g b k d := by
   simp only [cost, Bool.cond_eq_ite, Nat.beq_eq, rows_bit h, rows_size h, charge, Fin.val_inj]
 
+def rate (g : Matrix7) (b d : Node) := scale (incoming g b) (incoming g d)
+
+lemma rate_le (b d : Node) : rate g b d ≤ 5 := by
+  simp only [rate, scale, Bool.cond_eq_ite]
+  split_ifs <;> decide
+
+lemma rate_sum (g : Matrix7) (b d : Node) : rate g b d + rate g d b = 8 := by
+  simp only [rate, scale, Bool.cond_eq_ite, Nat.blt_eq]
+  split_ifs <;> omega
+
+lemma weighted_eq (h : Legal g) (b k d : Node) :
+    weighted (rows g) b k d = rate g b d * charge g b k d := by
+  simp only [weighted,rows_size h, cost_eq h,rate]
+
 lemma present_eq (h : Legal g) (a b : Node) :
     present (rows g) a b = true ↔ g a b = 1 := by
   simp only [present,Nat.beq_eq,rows_bit h]
@@ -37,10 +51,10 @@ lemma verify_mem {L C : List (List ℕ)} (pr : verify ds L C = true) (hr : rs �
       · exact ih pr.2 hr
 
 structure Valid (g : Matrix7) (c : List ℕ) : Prop where
-  bound : order g + 3 * amount c 1 ≤ 14 + 3 * amount c 0
+  bound : 3 * order g + 2 * amount c 1 ≤ 42 + 2 * amount c 0
   located : ∀ p ∈ c, ∃ a b : Node, g a b = 1 ∧ p = code a b (p % 16)
   turns : ∀ a b k d : Node, g k b = 1 → k ≠ a → g a d = 1 → d ≠ b →
-    balance c a b k d ≤ charge g b k d + reverse c a b k d
+    balance c a b k d ≤ rate g b d * charge g b k d + reverse c a b k d
 
 lemma no_credit (c : List ℕ) (a b : Node) (t : ℕ) (ht : t < 16)
     (miss : 7 * a.val + b.val ∉ (c.map (· / 16)).eraseDups) :
@@ -75,7 +89,7 @@ lemma valid_of_certificate (h : Legal g)
         Bool.or_eq_true,Nat.beq_eq, Fin.val_inj, ka, false_or] at l
       have m := List.all_eq_true.mp l d.val (member_range.mpr d.isLt)
       simpa only [(present_eq h a d).mpr ad,Bool.not_true,Bool.false_or,
-        Bool.or_eq_true, Nat.beq_eq, Fin.val_inj, db, false_or, Nat.ble_eq, cost_eq h] using m
+        Bool.or_eq_true, Nat.beq_eq, Fin.val_inj, db, false_or, Nat.ble_eq, weighted_eq h] using m
     · rw [balance, no_credit c a b 0 (by decide) mem, no_credit c a b (2+k.val) (by omega) mem,
         no_credit c a b (9+d.val) (by omega) mem]
       exact Nat.zero_le _

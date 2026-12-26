@@ -138,17 +138,16 @@ lemma degrees_sum (g : Matrix7) : (degrees g).sum = order g := by
   simp [degrees, order, Node, Fin.sum_univ_succ]
 
 lemma degrees_member (l : List ℕ) (n : ℕ)
-    (bounds : ∀ i, i < l.length → entry l i ≤ n ∧ entry l i ≤ 6 ∧ entry l i ≠ 1 ∧ entry l i ≠ 2)
+    (bounds : ∀ i, i < l.length → entry l i ≤ n ∧ entry l i ≤ 6 ∧ entry l i ≠ 1)
     (sort : ∀ i j, i ≤ j → j < l.length → entry l j ≤ entry l i) :
     l ∈ degreeLists l.length n := by
   induction l generalizing n with
   | nil => simp [degreeLists]
   | cons d l ih =>
-    obtain ⟨le,k,b,c⟩ := bounds 0 (by simp)
+    obtain ⟨le,k,b⟩ := bounds 0 (by simp)
     change d ≤ n at le
     change d ≤ 6 at k
     change d ≠ 1 at b
-    change d ≠ 2 at c
     rw [List.length_cons, degreeLists, List.mem_flatMap]
     refine ⟨d, by simp only [List.mem_cons, List.not_mem_nil]; omega, ?_⟩
     simp only [Bool.cond_eq_ite, Nat.ble_eq, le, ↓reduceIte]
@@ -159,9 +158,13 @@ lemma degrees_member (l : List ℕ) (n : ℕ)
     · exact sort (i+1) (j+1) (by omega) (by simpa using f)
 
 lemma degrees_case (h : Legal g) (s : Sorted g) (large : 15 ≤ order g) (cap : order g ≤ 21)
-    (noTwo : ∀ i, incoming g i ≠ 2) : degrees g ∈ casesByDegree := by
+    (noTwo : order g = 21 ∨ ∀ i, incoming g i ≠ 2) : degrees g ∈ casesByDegree := by
   rw [casesByDegree, List.mem_filter, degrees_sum]
-  refine ⟨?_,by simp [large,cap]⟩
+  have e : order g = 21 ∨ 2 ∉ degrees g := by
+    refine noTwo.imp_right fun nt h2 => ?_
+    obtain ⟨i,hi⟩ := List.mem_ofFn.mp h2
+    exact nt i hi
+  refine ⟨?_,by simpa [large,cap] using e⟩
   have K : (degrees g).length = 7 := List.length_ofFn
   rw [← K]
   apply degrees_member
@@ -169,7 +172,7 @@ lemma degrees_case (h : Legal g) (s : Sorted g) (large : 15 ≤ order g) (cap : 
     rw [K] at hj
     let i : Node := ⟨j,hj⟩
     rw [show entry (degrees g) j = incoming g i from entry_ofFn _ i]
-    exact ⟨h.bound i,h.bound i,h.ins i,noTwo i⟩
+    exact ⟨h.bound i,h.bound i,h.ins i⟩
   · intro j k jk hk
     rw [K] at hk
     let x : Node := ⟨j,by omega⟩

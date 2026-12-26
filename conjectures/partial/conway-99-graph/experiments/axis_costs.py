@@ -53,6 +53,8 @@ def constraints(rows):
                     if d == b or not (m >> a & 1):
                         continue
                     cost = 3 if k == d else max(0, 3 + (m >> b & 1) + (m >> k & 1) - m.bit_count())
+                    gap = rows[b].bit_count() - m.bit_count()
+                    cost *= 4 + (gap > 0) - (gap < 0)
                     yield (
                         cost,
                         code(a, b, 0),
@@ -67,11 +69,14 @@ def constraints(rows):
 def certificate(rows):
     if rows == CYCLIC:
         return []
-    quota = (sum(m.bit_count() for m in rows) - 12) // 3
+    quota = (3 * (sum(m.bit_count() for m in rows) - 14) + 1) // 2
     costs = list(constraints(rows))
-    direct = {v[1] for v in costs} - {v[1] for v in costs if not v[0]}
+    lower = {}
+    for cost, arc, *_ in costs:
+        lower[arc] = min(lower.get(arc, cost), cost)
+    direct = [k for k, n in sorted(lower.items(), key=lambda p: -p[1]) for _ in range(n)]
     if len(direct) >= quota:
-        return sorted(direct)[:quota]
+        return direct[:quota]
     variables = sorted({t for v in costs for t in v[1:]})
     columns = {t: j for j, t in enumerate(variables)}
     entries = [
@@ -90,7 +95,7 @@ def certificate(rows):
     fit = milp(
         np.ones(len(variables)),
         integrality=1,
-        bounds=Bounds(0, 4),
+        bounds=Bounds(0, 16),
         constraints=LinearConstraint(mat, -np.inf, bound),
     )
     if not fit.success:
@@ -104,8 +109,8 @@ def certificate(rows):
 def produce():
     sequences = sorted(
         d[::-1]
-        for d in combinations_with_replacement((0, 3, 4, 5, 6), 7)
-        if 15 <= sum(d) <= 21
+        for d in combinations_with_replacement((0, 2, 3, 4, 5, 6), 7)
+        if 15 <= sum(d) <= 21 and (2 not in d or sum(d) == 21)
     )
     return [(list(d), [certificate(r) for r in diagrams(d)]) for d in sequences]
 

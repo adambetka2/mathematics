@@ -84,13 +84,23 @@ lemma inner_data (hy : y ∈ active G x) :
   have z := (r.fold_cell d m).1
   exact ⟨r.single_mem d z,r.labels d z⟩
 
-lemma shift_inner (hy : y ∈ active G x) :
-    r.head (r.shift (r.inner y)) = r.head (r.shift y) := by
+def Fault (y : V) := r.shift (r.inner y) ≠ r.inner (r.shift y)
+
+noncomputable instance (y : V) : Decidable (r.Fault y) := by unfold Fault; infer_instance
+
+lemma fault_not_adjacent (hy : y ∈ active G x) (q : r.Fault y) :
+    ¬ G.Adj (r.shift y) (r.shift (r.inner y)) := by
+  intro adj
+  apply q
   obtain ⟨d,m⟩ := r.label_spec hy
-  have p : r.shift (r.inner y) = r.inner (r.shift y) := by
-    rw [shift,(r.inner_data hy).2.1,show r.inner (r.shift y) = r.alongAxis (r.tail (r.shift y)) false (r.shift y) from rfl,(r.shift_data hy).2.2.1]
-    exact r.fold_shift d m
-  rw [p,(r.inner_data (r.shift_data hy).1).2.2]
+  rw [shift,shift,(r.inner_data hy).2.1] at adj
+  rw [shift,(r.inner_data hy).2.1,show r.inner (r.shift y) =
+    r.alongAxis (r.tail (r.shift y)) false (r.shift y) from rfl,(r.shift_data hy).2.2.1]
+  exact r.fold_shift d m adj
+
+lemma shift_inner (hy : y ∈ active G x) (n : ¬ r.Fault y) :
+    r.head (r.shift (r.inner y)) = r.head (r.shift y) := by
+  rw [not_not.mp n,(r.inner_data (r.shift_data hy).1).2.2]
 
 noncomputable def routing : Axis.Routing (active G x) r.matrix where
   tail := r.tail

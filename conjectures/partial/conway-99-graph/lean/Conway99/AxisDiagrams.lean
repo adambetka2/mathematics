@@ -70,11 +70,12 @@ def options (i d : ℕ) : List ℕ :=
 
 def degreeLists : ℕ → ℕ → List (List ℕ)
   | 0, _ => [[]]
-  | l + 1, n => [0,3,4,5,6].flatMap fun d =>
+  | l + 1, n => [0,2,3,4,5,6].flatMap fun d =>
       bif Nat.ble d n then (degreeLists l d).map (d :: ·) else []
 
 def casesByDegree : List (List ℕ) :=
-  (degreeLists 7 6).filter fun ds => Nat.ble 15 ds.sum && Nat.ble ds.sum 21
+  (degreeLists 7 6).filter fun ds =>
+    Nat.ble 15 ds.sum && Nat.ble ds.sum 21 && (Nat.beq ds.sum 21 || !(ds.contains 2))
 
 def entry (l : List ℕ) (n : ℕ) : ℕ := l[n]?.getD 0
 

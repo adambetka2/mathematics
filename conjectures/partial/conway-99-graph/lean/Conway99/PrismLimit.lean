@@ -1,6 +1,6 @@
 module
 
-public import Conway99.CycleBound
+public import Conway99.SectorWeights
 
 @[expose] public section
 set_option autoImplicit false
@@ -17,27 +17,23 @@ namespace Root
 
 variable (r : Root G x)
 
-lemma routed (s : Axis.Sorted r.matrix) :
+lemma routed (cv : Covered G) (s : Axis.Sorted r.matrix) :
     8 * (Axis.order r.matrix : ℤ) ≤ 112 + 7 * ∑ y ∈ active G x, tally G x y := by
-  let n := ∑ y ∈ active G x, tally G x y
-  have K : (↑(∑ y ∈ active G x, r.routing.price y) : ℤ) ≤ n := by
-    rw [Nat.cast_sum]
-    exact sum_le_sum fun _ m => r.sector_bound m
-  have L := Axis.routing_bound r.routing r.matrix_oriented s n.toNat (by omega)
-    fun e => by have := r.cycle_bound e; omega
-  unfold n at *
+  have H := r.weighted_bound s
+  rw [r.loss_zero cv] at H
+  have K := sum_nonneg (s := active G x) fun y _ => tally_nonneg G x y
   omega
 
 include r in
-lemma local_count :
+lemma local_count (cv : Covered G) :
     224 ≤ 7 * (∑ y ∈ across G x, tally G x y) + 2 * ∑ y ∈ across G x, directions G x y := by
   obtain ⟨q,s⟩ := r.sorted_root
-  have p := q.routed s
+  have p := q.routed cv s
   have v := sum_le_sum_of_subset_of_nonneg (f := tally G x) (show active G x ⊆ across G x from
     filter_subset _ _) fun _ _ _ => tally_nonneg _ _ _
   have f (y : V) (m : y ∈ across G x) :
       directions G x y + (if directions G x y = 1 then 1 else 0) = 2 := by
-    have := r.cover x y m
+    have := r.cover rfl y m
     have := direction_bounds r.h m
     split <;> omega
   have K := sum_congr rfl f
@@ -50,7 +46,7 @@ end Root
 
 theorem covered_moment (h : G.IsSRGWith 99 14 1 2) (cv : Covered G) :
     22176 ≤ 7 * bareTriples G + 24 * ((prismPairs G).card : ℤ) := by
-  have K := sum_le_sum (s := univ) fun x _ => (root_exists h cv x).some.local_count
+  have K := sum_le_sum (s := univ) fun x _ => (root_exists h cv x).some.local_count cv
   rw [sum_const,card_univ,h.card,nsmul_eq_mul,sum_add_distrib,← mul_sum,← mul_sum] at K
   change _ ≤ 7 * bareTriples G + 2 * prisms G at K
   rw [prism_count h] at K

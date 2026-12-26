@@ -75,8 +75,13 @@ lemma hit_mate (m : y ∈ active G x) (d : r.head y ≠ l) :
   · rename_i e
     rw [r.fan_hit n.1 e (by rw [n.2.2.1]; exact d),n.2.2.1]
 
+noncomputable def errors (y : V) : ℤ := if r.Fault y then 1 else 0
+
+lemma errors_nonneg (y : V) : 0 ≤ r.errors y := by unfold errors; split <;> decide
+
 lemma sector_bound (m : y ∈ active G x) :
-    (r.routing.price y : ℤ) ≤ tally G x y := by
+    (r.routing.price y : ℤ) ≤ r.errors y +
+      ∑ z ∈ r.sector (r.tail y) (r.head y) (r.head (r.shift y)), share G x y z := by
   let a := r.tail y
   let b := r.head y
   let k := r.tail (r.mate y)
@@ -104,23 +109,28 @@ lemma sector_bound (m : y ∈ active G x) :
     have t := r.inner_data (M z hz)
     exact r.sector_mem.mpr ⟨r.in_fan.mpr ⟨t.1,t.2.2.trans (r.in_fan.mp p).2⟩,
       by rwa [t.2.1],by rwa [t.2.1]⟩
-  have H := r.cover_set m (S := S) (T := r.fan d) (fun _ hz => M _ hz) A B
+  have H := r.cover_part m (S := S) (T := r.fan d) (fun _ hz => M _ hz) A B
     (fun z hz => r.mate_fan (sub hz))
-  have P := r.sector_hit u.1
-  rw [u.2.1,u.2.2,r.shift_inner m] at P
+  have P : 1 + hit G S (r.inner y) ≤ hit G (r.fan d) (r.inner y) + r.errors y := by
+    by_cases q : r.Fault y
+    · rw [errors,ite_eq_left q,add_comm]
+      exact add_le_add_left (hit_sub sub) _
+    · have h := r.sector_hit u.1
+      rw [u.2.1,u.2.2,r.shift_inner m q] at h
+      rw [errors,ite_eq_right q,add_zero]
+      exact h
   have Q : hit G (r.fan d) (r.inner y) = hit G (r.fan d) y := by
     rw [r.fan_hit m ad bd,r.fan_hit u.1 (by rwa [u.2.1]) (by rwa [u.2.2]),u.2.1,u.2.2]
   have R := hit_sub (G := G) (y := r.mate y) sub
   rw [r.hit_mate m bd] at R
-  change 1 + hit G S (r.inner y) ≤ hit G (r.fan d) (r.inner y) at P
   rw [Q] at P
   have W : 1 + hit G S y ≤ hit G (r.fan d) y := r.sector_hit m
   have E := r.sector_card (r.tail_ne m) d
   have F := r.fan_hit m ad bd
-  have N := tally_nonneg G x y
+  have N := add_nonneg (r.errors_nonneg y) (sum_nonneg (s := S) fun z _ => share_nonneg G x y z)
   change (Axis.charge r.matrix b k d : ℤ) ≤ _
   unfold Axis.charge
-  unfold S a b k at *
+  unfold S a b k d at *
   split_ifs at R ⊢ <;> omega
 
 end Root

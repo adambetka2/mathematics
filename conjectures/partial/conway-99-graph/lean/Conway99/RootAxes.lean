@@ -14,12 +14,15 @@ open Axis (Node)
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 variable {x y z a b u v w : V} {i j k l : Node} {s t e f : Bool}
 
+def Good (G : SimpleGraph V) [DecidableRel G.Adj] (x : V) :=
+  ∀ y ∈ across G x, 0 < directions G x y
+
 def Covered (G : SimpleGraph V) [DecidableRel G.Adj] :=
   ∀ x, ∀ y ∈ across G x, 0 < directions G x y
 
-structure Root (G : SimpleGraph V) [DecidableRel G.Adj] (x : V) where
+structure Root (G : SimpleGraph V) [DecidableRel G.Adj] (x : V) (full : Bool := true) where
   h : G.IsSRGWith 99 14 1 2
-  cover : Covered G
+  cover : full = true → Good G x
   pt : Node → Bool → V
   touch : ∀ i s, G.Adj x (pt i s)
   flip : ∀ i s, G.Adj (pt i s) (pt i (!s))
@@ -71,8 +74,8 @@ lemma pencil_size (h : G.IsSRGWith 99 14 1 2) (x : V) : (pencil G x).card = 7 :=
     sum_const, smul_eq_mul] at m
   omega
 
-theorem root_exists (h : G.IsSRGWith 99 14 1 2) (cv : Covered G) (x : V) :
-    Nonempty (Root G x) := by
+theorem chart_exists (h : G.IsSRGWith 99 14 1 2) (x : V) {full : Bool}
+    (cv : full = true → Good G x) : Nonempty (Root G x full) := by
   let L : Node ≃ ↥(pencil G x) :=
     (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe,pencil_size h])).symm
   have K (i : Node) : ∃ f : Bool → V, (∀ s, G.Adj x (f s)) ∧
@@ -97,5 +100,11 @@ theorem root_exists (h : G.IsSRGWith 99 14 1 2) (cv : Covered G) (x : V) :
     let l : ↥(pencil G x) :=
       ⟨axisAt G x a,mem_image.mpr ⟨a,(G.mem_neighborFinset _ _).mpr xa,rfl⟩⟩
     exact ⟨L.symm l, ((F _).2.2 a).mp (by rw [L.apply_symm_apply]; exact mem_insert_self _ _)⟩
+
+lemma root_exists (h : G.IsSRGWith 99 14 1 2) (cv : Covered G) (x : V) :
+    Nonempty (Root G x) := chart_exists h x (fun _ => cv x)
+
+lemma any_chart (h : G.IsSRGWith 99 14 1 2) (x : V) :
+    Nonempty (Root G x false) := chart_exists h x (by simp)
 
 end Conway99.Cells
