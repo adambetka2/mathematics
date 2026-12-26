@@ -21,13 +21,13 @@ In cases 1 and 2 the weights can all be taken equal to $1$.
 Call $A$ closed if it contains the linear functions, its elements are differentiable, and it is closed under directional derivatives $`x\mapsto df(x)\,v`$. Complex polynomials, real polynomials and entire functions are closed. (`polynomial_closed`, `entire_closed`)
 
 **Step 1. Weighted sums are forms.** Let $A$ be closed. For $\varphi\in A$,
-$`d\varphi(x)\,v=\sum_k \partial_k\varphi(x)\,v_k`$ is a form of degree $1$ with coefficients in $A$. (`first`) Forms of degrees $p$ and $q$ multiply to a form of degree $p+q$, by the polarization of [entire differential powers](../../solved/gromov-45-entire-differential-powers/). (`product`) So each $`\big(\psi_i\,d\varphi_i\big)^p`$ is a form of degree $p$, and so is their sum. (`necessary`)
+$`d\varphi(x)\,v=\sum_k \partial_k\varphi(x)\,v_k`$ is a form of degree $1$ with coefficients in $A$. (`first`) Forms of degrees $p$ and $q$ multiply to a form of degree $p+q$, by the polarization of [entire differential powers](../gromov-45-entire-differential-powers/). (`product`) So each $`\big(\psi_i\,d\varphi_i\big)^p`$ is a form of degree $p$, and so is their sum. (`necessary`)
 
 **Step 2. Forms are sums of exact powers.** Let $A$ be closed and $p\ge2$. A form $`a(x)\,\ell(v)^p`$ with $a\in A$ and $\ell=dz$ for a linear function $z$ satisfies
 ```math
 a\,(dz)^p=\Big(d(az)\,(dz)^{p-1}-\tfrac12\,da\,d(z^2)\,(dz)^{p-2}\Big),
 ```
-and $a,z,az,z^2\in A$. Polarization then writes it as a linear combination of $p$-th powers $(df)^p$ with $f\in A$. This is the argument of [entire differential powers](../../solved/gromov-45-entire-differential-powers/) with $y$ replaced by $a$. By linearity the same holds for every form with coefficients in $A$. (`expand`, using `cancel`)
+and $a,z,az,z^2\in A$. Polarization then writes it as a linear combination of $p$-th powers $(df)^p$ with $f\in A$. This is the argument of [entire differential powers](../gromov-45-entire-differential-powers/) with $y$ replaced by $a$. By linearity the same holds for every form with coefficients in $A$. (`expand`, using `cancel`)
 
 **Step 3. Removing the coefficients.** If every scalar has a $p$-th root, then $`c\,(df)^p=(d(c^{1/p}f))^p`$, so a linear combination of $p$-th powers is a plain sum $\sum_i (df_i)^p$ with $f_i\in A$. This is a weighted sum with all weights $1$. Over $\mathbb C$ roots exist for every $p$. Over $\mathbb R$ they exist when $p$ is odd. (`realize`, `classify`)
 

@@ -24,7 +24,7 @@ g=\sum_{j=1}^m c_j\,(dz_j)^p .
 ```
 Locally the coefficients are $B^T(BB^T)^{-1}$ applied to $g$, where the columns of $B$ are the powers of the gradients; they are glued with a partition of unity. (`smooth_coeff`, `local_atom`, `glue_local`, `glue_coeff`, `coefficients`)
 
-**Step 3. One weighted power.** [The whole-plane formula](../gromov-44-minimum-power-width/lean/MinimumWidth/Powers/Classification.lean) gives a real-analytic map $H\colon\mathbb R^2\to\mathbb R^{p+2}$ with
+**Step 3. One weighted power.** [The whole-plane formula](../../solved/gromov-44-minimum-power-width/lean/MinimumWidth/Powers/Classification.lean) gives a real-analytic map $H\colon\mathbb R^2\to\mathbb R^{p+2}$ with
 ```math
 \sum_{i=1}^{p+2}(dH_i)^p=y\,(dx)^p .
 ```

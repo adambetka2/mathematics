@@ -13,6 +13,7 @@ Fully verified resolutions of previously open problems from the published litera
 | [De Leo · k-free maps on T² (all k ≥ 7)](conjectures/solved/de-leo-k-free-tori/) | ✅ | [k-Fold](conjectures/solved/dp-kfold-color-functions/) & [Hypergraph](conjectures/solved/dp-hypergraph-color-functions/) DP color functions (k ≥ 1, r ≥ 3 non-poly) | ✅ |
 | [Gromov 45 · Entire differential powers (p ≥ 2)](conjectures/solved/gromov-45-entire-differential-powers/) | ✅ | [Duhamel–Cazenave spectral corpus (31/31 inequalities & controls)](conjectures/solved/duhamel-cazenave-spectral-graphs/) | ✅ |
 | [De Leo · Formal homotopy classes on Tⁿ (all n ≥ 3)](conjectures/solved/de-leo-formal-homotopy-classes/) | ✅ | [De Leo · Cross-free maps (2,3) & (3,3)](conjectures/solved/de-leo-cross-free-odd-tori/) | ✅ |
+| [Gromov 44 · Smooth and analytic minimum on the plane](conjectures/solved/gromov-44-minimum-power-width/PROOF.md) | ✅ | [Gromov 59 · Polynomial and entire weighted powers (p ≥ 3)](conjectures/solved/gromov-59-weighted-differential-powers/PROOF.md) | ✅ |
 
 ## Methods & Yang–Mills program
 

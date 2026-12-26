@@ -294,7 +294,7 @@ globs = ["LocalEmbedding.+"]
 
 [[lean_lib]]
 name = "MinimumWidth"
-srcDir = "conjectures/partial/gromov-44-minimum-power-width/lean"
+srcDir = "conjectures/solved/gromov-44-minimum-power-width/lean"
 roots = ["MinimumWidth"]
 globs = ["MinimumWidth.+"]
 
@@ -390,7 +390,7 @@ globs = ["StrainCorrection.+"]
 
 [[lean_lib]]
 name = "WeightedPowers"
-srcDir = "conjectures/partial/gromov-59-weighted-differential-powers/lean"
+srcDir = "conjectures/solved/gromov-59-weighted-differential-powers/lean"
 roots = ["WeightedPowers"]
 globs = ["WeightedPowers.+"]
 

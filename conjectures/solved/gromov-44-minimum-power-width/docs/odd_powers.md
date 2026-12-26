@@ -10,7 +10,7 @@ $$
 $$
 at every point and on every tangent vector if and only if $p$ is odd, $p\ge3$ and $q\ge p+2$. The same equivalence is required for real analytic maps. The variable $x$ here is Gromov's $z$.
 
-The [strip theorem](../../gromov-higher-order-pde/lean/HigherOrderPDE/Waring/Cone/Sharp.lean) determines the smooth minimum on $|y|<1$. The [cubic result](../PROOF.md) treats the smooth whole plane in degree three. A whole-plane construction for all odd degrees would determine the minimum and allow arbitrary real coefficients in a universal exact-power formula. My searches of the citation list for Gromov in OpenAlex, preprints, problem registries and formal libraries turned up no general solution. Several indexes could only be searched through public web results. Semantic Scholar rate limited requests. This is a report on the search, with no claim of exhaustiveness.
+The [strip theorem](../../../partial/gromov-higher-order-pde/lean/HigherOrderPDE/Waring/Cone/Sharp.lean) determines the smooth minimum on $|y|<1$. The [cubic result](../PROOF.md) treats the smooth whole plane in degree three. A whole-plane construction for all odd degrees would determine the minimum and allow arbitrary real coefficients in a universal exact-power formula. My searches of the citation list for Gromov in OpenAlex, preprints, problem registries and formal libraries turned up no general solution. Several indexes could only be searched through public web results. Semantic Scholar rate limited requests. This is a report on the search, with no claim of exhaustiveness.
 
 ## Proposed evolution
 

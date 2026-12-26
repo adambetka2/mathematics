@@ -13,7 +13,7 @@ if and only if $p$ is odd, $p\ge3$ and $q\ge p+2$. The same equivalence holds fo
 
 ## Proof for all degrees
 
-**Necessity.** The same sign test excludes every even degree including zero. For $p=1$, the sum of the components is constant on every vertical line, yet its horizontal derivative is $y$. For $p>0$, restriction to $|y|<1$ gives $q\ge p+2$ by [the strip lower bound](../gromov-higher-order-pde/lean/HigherOrderPDE/Waring/Cone/Line.lean). Zero components can be appended in positive degree.
+**Necessity.** The same sign test excludes every even degree including zero. For $p=1$, the sum of the components is constant on every vertical line, yet its horizontal derivative is $y$. For $p>0$, restriction to $|y|<1$ gives $q\ge p+2$ by [the strip lower bound](../../partial/gromov-higher-order-pde/lean/HigherOrderPDE/Waring/Cone/Line.lean). Zero components can be appended in positive degree.
 
 **Initial curve.** Suppose $p\ge3$ is odd. Take $p+2$ distinct nodes $r_i$ and nonzero weights $w_i$ with moments zero in degrees $0,\ldots,p$ and one in degree $p+1$. Set $B_i^p=w_i$, $A_i=r_iB_i$, and prescribe initial velocity $B'_i=r_i^{p-1}B_i$. The moment rows have Vandermonde rank. Two coordinate rows complete them to an invertible matrix. Solve first for the velocity of $B$ and then for that of $A$ by differentiating the equations for
 $$
@@ -38,7 +38,7 @@ $$
 $$
 K_i(x,y)=\rho(y)P_i(x,s(y))+\int_0^y \tau(t) B_i(0,s(t))\,dt
 $$
-has derivatives $(\rho A_i,\tau B_i)$, so $\sum_i (dK_i)^p=\lambda y\,(dx)^p$. Analyticity of the one-variable primitive follows from [the analytic primitive lemma](../gromov-2-analytic-parallelizable/lean/AnalyticImmersions/Primitive.lean). See [AnalyticPrimitive](lean/MinimumWidth/Powers/AnalyticPrimitive.lean).
+has derivatives $(\rho A_i,\tau B_i)$, so $\sum_i (dK_i)^p=\lambda y\,(dx)^p$. Analyticity of the one-variable primitive follows from [the analytic primitive lemma](../../partial/gromov-2-analytic-parallelizable/lean/AnalyticImmersions/Primitive.lean). See [AnalyticPrimitive](lean/MinimumWidth/Powers/AnalyticPrimitive.lean).
 
 **Whole plane.** For $\chi(x)=\varepsilon s(x)$ the derivative is everywhere positive. The map
 $$
@@ -56,7 +56,7 @@ No smooth map into $\mathbb R^q$ with $q\le4$ has this property, so the minimum 
 
 ### Cubic proof
 
-**Step 1. Lower bound.** Any smooth solution on the strip $|y|<1$ with $q$ components for the $p$-th power has $q\ge p+2$, so $q\ge5$ for $p=3$. (`HigherOrderPDE.Waring.Cone.lower`, from [higher order PDE](../gromov-higher-order-pde/))
+**Step 1. Lower bound.** Any smooth solution on the strip $|y|<1$ with $q$ components for the $p$-th power has $q\ge p+2$, so $q\ge5$ for $p=3$. (`HigherOrderPDE.Waring.Cone.lower`, from [higher order PDE](../../partial/gromov-higher-order-pde/))
 
 **Step 2. The equations.** Write $`dH=A\,dx+B\,dy`$ with $A,B$ valued in $\mathbb R^5$, and let $P(a)=\sum_ia_i^3$ with polarization $T$. The identity for all $(u,v)$ is equivalent to
 ```math

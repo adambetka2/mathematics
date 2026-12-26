@@ -2,7 +2,9 @@ module
 public import DifferentialPowers.Proof
 public import NashTwist.Proof
 public import WeightedPowers.Proof
+public import WeightedPowers.Classification
 public import RepresentationTopology.Proof
+public import RepresentationTopology.FixedFibres
 public import AreaQuantifier.Proof
 public import ContinuumQuantifier.Proof
 public import Quadrics.Proof
@@ -26,6 +28,7 @@ public import SplitSignature.Proof
 public import MinimumWidth.GeneralQuadratic
 public import FormalRealizations.Global
 public import DifferentialWaring.Proof
+public import DifferentialWaring.GlobalBound
 public import ExactCubes.UpperBounds
 public import AnalyticTargets.Arbitrary
 public import AmbientDiffeomorphisms.Proof
@@ -49,6 +52,7 @@ public import NullDust.Flat
 public import RadialLT.Main
 public import HaldaneSpinTwo
 public import ExpanderCutoff
+public import ExpanderCutoff.Statement
 public import PluralityStablest
 public import HaldaneFull
 public import HomotopyClasses.SmoothHomotopy
@@ -71,13 +75,20 @@ public import Analyticity.Rigidity
 public import SplitSignature.Constructions
 public import Quadrics.Extensions
 public import MixedDecomposition.Sufficiency
+public import MixedDecomposition.Classification
+public import MixedDecomposition.Formal
+public import MixedDecomposition.SurfaceObstruction
 public import WeightedPullbacks.Sufficiency
+public import WeightedPullbacks.MetricThreshold
 public import JetDimension.Sufficiency
+public import JetDimension.SecondOrder
+public import JetDimension.QuotientThreshold
 public import SteinSources.Models
 public import AnalyticImmersions.General
 public import Fibration.Extensions
 public import Globalization.Quantitative
 public import MinimumWidth.GlobalFive
+public import MinimumWidth.Powers.Classification
 public import FranklUnionClosed
 public import HadamardDet
 public import Conway99

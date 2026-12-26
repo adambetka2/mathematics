@@ -22,7 +22,7 @@ They are found locally and glued with a partition of unity. (`coefficients`)
 ```math
 \sum_{i=1}^5 (dH_i)^3 = y\,(dx)^3
 ```
-on the whole plane. This is the case $p=3$ of the [minimum power width](../gromov-44-minimum-power-width/). (`Wave3.Width.five`)
+on the whole plane. This is the case $p=3$ of the [minimum power width](../../solved/gromov-44-minimum-power-width/). (`Wave3.Width.five`)
 
 Given smooth functions $z$ and $c$ on $M$, pull this identity back along $(z,c)\colon M\to\mathbb R^2$. The functions $H_i(z,c)$ are smooth on $M$ and
 ```math
