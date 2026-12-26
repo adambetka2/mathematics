@@ -1,6 +1,52 @@
-# Minimum number of cubes for $`y\,(dx)^3`$ on the plane
+# Minimum number of exact powers for $y\,(dx)^p$ on the plane
 
-[Gromov, question 44](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=43) asks for the least number of exact $p$-th powers needed to write a given form; in the cubic case on the whole plane the known bounds were $5\le l\le6$, and this folder shows $l=5$.
+[Gromov, question 44, p. 43](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=43) asks for a minimum in the smooth and real-analytic classes. We use $x$ for his $z$. The preceding display and question 49 use $p$th powers. The question itself prints squares on the right. [Both statements](lean/MinimumWidth/Powers/Statement.lean) are treated here.
+
+**Theorem.** For natural numbers $p,q$, there is a smooth $H\colon\mathbb R^2\to\mathbb R^q$ with
+$$
+\sum_{i=1}^{q}\big(dH_i(x,y)[u,v]\big)^p = y u^p
+\qquad (x,y,u,v\in\mathbb R)
+$$
+if and only if $p$ is odd, $p\ge3$ and $q\ge p+2$. The same equivalence holds for real-analytic $H$. For squares on the right the equation is impossible for all $p,q$, since $y=-1$ and $u=1$ give a negative right side in the displayed convention.
+
+[Classification.lean](lean/MinimumWidth/Powers/Classification.lean) proves `question44`, `minimum_smooth` and `minimum_analytic` in `Wave3.Width.Powers`. [Obstructions.lean](lean/MinimumWidth/Powers/Obstructions.lean) proves `literal_squares`. [Audit.lean](lean/MinimumWidth/Powers/Audit.lean) checks the expanded statement and reports the axioms. Run `lake build MinimumWidth`.
+
+## Proof for all degrees
+
+**Necessity.** The same sign test excludes every even degree including zero. For $p=1$, the sum of the components is constant on every vertical line, yet its horizontal derivative is $y$. For $p>0$, restriction to $|y|<1$ gives $q\ge p+2$ by [the strip lower bound](../gromov-higher-order-pde/lean/HigherOrderPDE/Waring/Cone/Line.lean). Zero components can be appended in positive degree.
+
+**Initial curve.** Suppose $p\ge3$ is odd. Take $p+2$ distinct nodes $r_i$ and nonzero weights $w_i$ with moments zero in degrees $0,\ldots,p$ and one in degree $p+1$. Set $B_i^p=w_i$, $A_i=r_iB_i$, and prescribe initial velocity $B'_i=r_i^{p-1}B_i$. The moment rows have Vandermonde rank. Two coordinate rows complete them to an invertible matrix. Solve first for the velocity of $B$ and then for that of $A$ by differentiating the equations for
+$$
+T_j=\sum_i A_i^j B_i^{p-j}.
+$$
+The resulting analytic curve has $T_p=s$, $T_j=0$ for $j<p$ and $\sum_i A_i B_i^{p-2}B'_i=0$. Replacing $s$ by $\lambda s$ for small $\lambda>0$ gives convergent initial data on a disk of radius greater than one, with $T_p=\lambda s$. See [Nodes](lean/MinimumWidth/Powers/Nodes.lean), [InitialFlow](lean/MinimumWidth/Powers/InitialFlow.lean) and [Seed](lean/MinimumWidth/Powers/Seed.lean).
+
+**Evolution.** Put $L=(1-s^2)\partial_s+s/p$. The top moment equation loses rank at $s=0$. Before imposing it, solve for a velocity $X$ using the lower moment equations and one differentiated constraint. Write $F=p\sum_i A_i^{p-1}X_i$. Use the evolution
+$$
+A_x=X+aA+\mu LA,\qquad B_x=LA+\mu LB,
+\qquad
+\mu=-\frac{F(x,0)}{\lambda},\qquad
+a=-\frac{F(x,s)-F(x,0)}{p\lambda s}.
+$$
+The divided difference is a coefficient shift even at zero. Introducing variables for $\sum_i A_i^j B_i^{p-1-j}\partial_s B_i$ keeps the entire system first order in $s$. The [constraint calculation](docs/odd_powers.md) shows that the moment equations propagate, then identifies the auxiliary variables in descending order. Absorbing the shear $A\gets A+\mu B$ gives
+$$
+B_x=LA,\qquad \sum_i (u A_i+v B_i)^p=\lambda s\,u^p.
+$$
+[Convergence](lean/MinimumWidth/Powers/Convergence.lean) proves common geometric bounds by induction on the $x$ order using the Wiener estimates from the cubic proof. [StripData](lean/MinimumWidth/Powers/StripData.lean) obtains these two formal identities. [AnalyticSeries](lean/MinimumWidth/Powers/AnalyticSeries.lean) groups the series by total degree to prove real analyticity. [StripEvaluation](lean/MinimumWidth/Powers/StripEvaluation.lean) evaluates the identities on $|x|<\varepsilon$, $|s|<1$.
+
+**Primitive.** Write $s(y)=y/\sqrt{1+y^2}$, $\rho(y)=(1+y^2)^{1/(2p)}$ and $\tau(y)=\rho(y)/\sqrt{1+y^2}$. Let $P$ be the termwise $x$-primitive of $A$ with $P(0,s)=0$. Then $LP=B(x,s)-B(0,s)$. Thus
+$$
+K_i(x,y)=\rho(y)P_i(x,s(y))+\int_0^y \tau(t) B_i(0,s(t))\,dt
+$$
+has derivatives $(\rho A_i,\tau B_i)$, so $\sum_i (dK_i)^p=\lambda y\,(dx)^p$. Analyticity of the one-variable primitive follows from [the analytic primitive lemma](../gromov-2-analytic-parallelizable/lean/AnalyticImmersions/Primitive.lean). See [AnalyticPrimitive](lean/MinimumWidth/Powers/AnalyticPrimitive.lean).
+
+**Whole plane.** For $\chi(x)=\varepsilon s(x)$ the derivative is everywhere positive. The map
+$$
+H(x,y)=K\!\left(\chi(x),\frac{y}{\lambda\chi'(x)^p}\right)
+$$
+is real analytic everywhere and satisfies the required identity by the chain rule. This is [Plane.lean](lean/MinimumWidth/Powers/Plane.lean), theorem `analytic_minimal`.
+
+## Earlier cubic construction
 
 **Theorem.** There is a smooth map $H=(H_1,\dots,H_5)\colon\mathbb R^2\to\mathbb R^5$ with
 ```math
@@ -8,7 +54,7 @@
 ```
 No smooth map into $\mathbb R^q$ with $q\le4$ has this property, so the minimum is $5$. (`five`, `minimum_whole_plane`)
 
-## Proof
+### Cubic proof
 
 **Step 1. Lower bound.** Any smooth solution on the strip $|y|<1$ with $q$ components for the $p$-th power has $q\ge p+2$, so $q\ge5$ for $p=3$. (`HigherOrderPDE.Waring.Cone.lower`, from [higher order PDE](../gromov-higher-order-pde/))
 
@@ -51,7 +97,7 @@ Lean also proves that a five-component solution cannot be simple in the vertical
 3. The cubic $P$ cannot vanish on the plane spanned by $H_y$ and $H_{yy}$ at every point. Otherwise $A$, $H_y$, $H_{yy}$ would be totally isotropic for the form with entries $B_i$ near a point of maximal support, which forces $H_y,H_{yy}$ to be dependent everywhere; then the projection $B_iB_j/\sum_kB_k^2$ is constant in $y$ and $H$ has the ruled form of item 1. (`parallel`, `affine`, `obstruction`)
 4. In particular no solution is quadratic in $y$, $`H=D(x)+y\,E(x)+y^2F(x)`$, since then $H_y(x,y)+sH_{yy}(x,y)=H_y(x,y+s)$ and item 3 fails. (`quadratic`)
 
-## Lean
+## Lean files for the cubic case
 
 | File | Content |
 |---|---|
