@@ -62,3 +62,26 @@ At fixed $x$, send $y$ to the second common neighbor $w$ of the two marks in $X$
 To see why this is impossible, for a nine-set $S$ with 17 edges put $v=A1_S-3\cdot1_S-\mathbf1$. Then $Av=-4v$, $\sum v=0$ and $\|v\|^2=14$. The total mass of either sign is at most seven, so $|v_i|\le1$. For $N=\{v=-1\}$, let $d_i$ count neighbors of $i$ in $N$. Pointwise $d_i(d_i-1)\ge6(v_i^2+v_i)$, and the sum of the left side is at most 84 by counting common neighbors of pairs in $N$. The right side sums to 84. Thus every zero entry has at most one neighbor in $N$, contradicting the shared neighbor. See [NineMoments.lean](../lean/Conway99/NineMoments.lean).
 
 Consequently $p(x,y)+p(x,w)$ is at most two plus the number of closed triples on those two ordered diagonals. Summing and dividing by two gives $12P\le8316+36g$. In the other direction, a diagonal in a grid has two prism directions, giving $8316+36g\le12P+4U$.
+
+## Two prism directions
+
+In the same namespace [DoubleDirections.lean](../lean/Conway99/DoubleDirections.lean) gives two further inequalities. Let $B_0$ count **ordered** triples as above with $r_x=r_y=r_z=0$. Each unordered triple determining this nine-vertex configuration contributes six.
+
+* `double_bound` gives $180P+24U+B_0\le149688+72g$.
+* `square_trade` gives $9P+U\le7676$.
+
+Here is the additional count. Put $F_x=[r_x=2]\min(r_y,r_z)$, with $F_y,F_z$ defined cyclically. The triple inequality strengthens to
+$$
+F_x+F_y+F_z+[r_x=r_y=r_z=0]\le K+2c .
+$$
+For example, if $r_x=r_z=1$ then $s_y$ and $s_z$ cannot both be positive. The precise implication is `incompatible_sum` in [TripleFork.lean](../lean/Conway99/TripleFork.lean).
+
+Take a diagonal $(x,y)$ with $p=2$. In either order call the two marks at $y$ by $u,v$. These are nonadjacent. The two common-neighbor sets $C_{xu}$ and $C_{xv}$ each consist of one member of $C_{xy}$ and the mark from $X$ on the other side. Thus $(x,u,v)$ is an eligible triple with $r_x=2$. How often can that ordered triple arise? The original $y$ must be a neighbor of $v$ marked at $u$ for the pair $(u,x)$, and must also be a neighbor of $u$ marked at $v$ for $(v,x)$. This gives the bound $\min(r_u,r_v)$. Therefore $\sum F_x\ge2\#\{(x,y):p=2\}=2(12P+4U-8316)$. Summing the pointwise inequality proves the first bound. Combining it with `prism_grid_bound` gives the second. At $P=852$, $24U+B_0\le144$, so $U\le6$.
+
+## Switching at 852 prisms
+
+[ExceptionalSquares.lean](../lean/Conway99/ExceptionalSquares.lean) proves `square_endpoint`. If $P=852$, then $g=53$, $U=0$ and $B_0\le144$. Moreover `no_exceptional` says each ordered diagonal has precisely one prism direction plus the number of grids containing it. These are necessary conditions. They do not exclude 852 prisms.
+
+The switching idea comes from [Zhang's argument at 53 grids](https://github.com/mxym/math/blob/main/research/conway-99-involution/uncovered-squares/Switch.md). The bound of six allows a short count on the vertices of the uncovered squares. Assign a square the sign $1+c'-p$, where $c'$ counts its containing grids. The sign is independent of the chosen diagonal, as both the prisms and grids being counted contain the square. At equality in the opposite-corner bound the signs in each opposite pair sum to zero. A sign on edge $xa$ therefore occurs with opposite sign on $xb$ if $xab$ is a triangle. Going around the triangle in the other direction shows the original sign occurs on $xb$ as well.
+
+Let $A$ be the set of vertices in uncovered squares. Each $x\in A$ sees at least four others in $A$, the two adjacent corners in a square and their mates in the triangles through $x$. At least three uncovered squares contain $x$. In fact the two mates must be used by further uncovered squares, and these must be distinct since the square using both mates has the opposite sign. Thus $3|A|\le4U\le24$. On the other hand, counting length-two walks within $A$ gives $|A|\ge9$ whenever $A$ is nonempty. Hence $A$ is empty.
