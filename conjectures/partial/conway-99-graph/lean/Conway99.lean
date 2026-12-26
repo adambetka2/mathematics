@@ -1,6 +1,7 @@
 module
 
 public import Conway99.Statement
+public import Conway99.LocalRigidity
 public import Conway99.SrgSpectral
 public import Conway99.NoCayley
 public import Conway99.Automorphisms
