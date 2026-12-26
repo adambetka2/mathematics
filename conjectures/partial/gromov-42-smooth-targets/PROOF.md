@@ -9,17 +9,9 @@ Throughout, $M$ and $N$ are nonempty smooth Hausdorff second-countable manifolds
 1. the map $X\mapsto X^*h$ is locally open: for $X\in U$ and every neighborhood $V$ of $X$ there is a neighborhood $W$ of $X^*h$ such that every smooth symmetric tensor $g\in W$ equals $Y^*h$ for some $Y\in U\cap V$;
 2. short parametric homotopies lift: for a compact Hausdorff parameter space $P$, a family $X_p\in U$ solving $X_p^*h=g$, and a homotopy $H_{t,p}$ solving the equation on an open $V\supset K$ with $K$ compact and $H_{0,p}=X_p$ on $V$, there are $\varepsilon>0$, an open $W$ with $K\subset W\subset V$, a compact $D\subset V$ and a family $Y_{t,p}\in U$ solving $Y_{t,p}^*h=g$ on all of $M$ with $Y_{0,p}=X_p$, $Y_{t,p}=X_p$ outside $D$, and $Y_{t,p}=H_{t,p}$ on $W$ for $t\le\varepsilon$. A constant homotopy lifts to the constant family.
 
-**Theorem 2 (dimension pairs).** $\mathrm{Case}(n,q)$, and hence the conclusion of Theorem 1, holds whenever $q>s_n$ and one of the following holds, with $r=q-s_n$:
+**Theorem 2 (dimension pairs).** Put $r=q-s_n$. For every $r>0$ and $0<n<3(r+3)$ the linear and nonlinear conclusions hold. This includes $(11,67)$ at the first positive excess. (`case42_nullity_two`, `nonlinear_case42_nullity_two`)
 
-1. $n\le9$, or $n\le3r+5$, or $n\le4r+3$ and $n<3(r+3)$, or $q\ge s_n+2n$ (from the curved targets result);
-2. $(n,q)=(10,56)$;
-3. $10\le n\le2r+8$, including $(12,80)$;
-4. $10\le n$, $r\ge2$, $n\le4r+4$ and $n<3(r+3)$, including $(16,139)$, $(19,194)$ and $(20,214)$;
-5. $n<3(r+3)$ and $(n,q)\ne(11,67)$, including $(13,93)$, $(14,107)$ and $(17,156)$.
-
-Parts 2 to 4 are contained in part 5 and are steps of its proof.
-
-**Theorem 3 (what remains).** Gromov's statement holds for all $n\ge1$, $q>s_n$ if and only if $\mathrm{Case}(n,q)$ holds for $(11,67)$ and for all pairs with $n\ge12$ and $n\ge3(q-s_n+3)$. The case $(11,67)$ follows if the radical of the graded annihilator ideal $\mathrm{ann}(11,67)$ is closed under the horizontal Poisson bracket; this hypothesis is not proved.
+**Theorem 3 (what remains).** Gromov's statement holds for all $n\ge1$, $q>s_n$ if and only if $\mathrm{Case}(n,q)$ holds for every $r>0$ and $3(r+3)\le n$. The first such pair is $(12,79)$. (`conjecture42_iff_higher_nullity`)
 
 **Theorem 4 (compact analytic targets).** If $N$ is compact and every point of $N$ has a chart in which $h$ is real analytic at that point, the conclusion of Theorem 1 holds for every $n\ge1$ and $q>s_n$.
 
@@ -47,25 +39,23 @@ on compact sets, with $C$ depending on bounds for $h$ and $X$. (`curvedRemainder
 
 ### Theorem 2
 
-The curved targets result reduces a failure of $\mathrm{Case}(n,q)$ to an algebraic object: a prime of the graded jet ring that is stable under the horizontal bracket, either moving with a ratio parameter or persistent. Part 1 is that result. (`curved_nonlinear_n_le_9`, `curved_nonlinear_reorder`, `curved_nonlinear_free`)
+The curved targets result reduces a failure of $\mathrm{Case}(n,q)$ to a moving or persistent obstruction in the graded jet ring. The earlier cases give the starting range. (`curved_nonlinear_n_le_9`, `curved_nonlinear_reorder`, `curved_nonlinear_free`)
 
 **Step 6. Moving components at $(10,56)$.** Prescribing four jet entries shows that a moving component is planar. (`prescribe4`, `ten_fifty_six_moving_planar`) Varying ratios are excluded by a universal fourth-order identity. (`no_moving_ten_fifty_six`) Stationary ratios are put in one of finitely many normal forms under $GL_3$, and each normal form is excluded by a finite certificate evaluated by the Lean kernel. (`hidden_B1b_zero`, `hidden_B2b_zero`, `hidden_Brk2_zero`, `hidden_B4c_R3_zero`, `no_stationary_ten_fifty_six`) So a failure at $(10,56)$ is persistent. (`no_displacement_ten_fifty_six`, `ten_fifty_six_persistent_only`)
 
-**Step 7. Persistent components at $(10,56)$.** The symbol pairs are classified up to equivalence, and in each class a residual point has kernel of dimension at most three, which contradicts persistence. (`symbolPair_classification`, `branchP_no_dimKerGe4`, `no_residualPoint4`, `no_persistent_ten_fifty_six`) This proves part 2. (`ten_fifty_six`)
+**Step 7. Persistent components at $(10,56)$.** The symbol pairs are classified up to equivalence, and in each class a residual point has kernel of dimension at most three, which contradicts persistence. (`symbolPair_classification`, `branchP_no_dimKerGe4`, `no_residualPoint4`, `no_persistent_ten_fifty_six`) (`ten_fifty_six`)
 
 **Step 8. The loss-four region.** For $n<3(r+3)$ the cost count forces the symbol kernel to have nullity at most two, and in the region $n\le2r+8$ exactly two. The arguments of Steps 6 and 7 do not use $r=1$ and apply on the whole region. (`cost_forces_nullity_le_two`, `loss4_nullity_eq_two`, `loss4_persistent_only`, `no_persistent_loss4`, `case42_loss4`, `case42_12_80`)
 
-**Step 9. The reordered region.** Using the budget $n-1$ for a persistent component extends the third-order exclusion from $n\le4r+3$ to $n\le4r+4$. (`can_move_budget`, `no_persistent_reorder_4r4`) Moving components there are excluded by a quotient of dimension at most two and a kernel of dimension at most four, with a further kernel certificate when $n\le2r+10$. (`algIndep_of_first_steer`, `hidden4_B1b_Cs5_zero`, `case42_4r4_loss6`, `case42_16_139`, `no_displacement_4r4`, `case42_4r4`, `case42_19_194`, `case42_20_214`) This proves part 4.
+**Step 9. The reordered region.** Using the budget $n-1$ for a persistent component extends the third-order exclusion from $n\le4r+3$ to $n\le4r+4$. (`can_move_budget`, `no_persistent_reorder_4r4`) Moving components there are excluded by a quotient of dimension at most two and a kernel of dimension at most four, with a further kernel certificate when $n\le2r+10$. (`algIndep_of_first_steer`, `hidden4_B1b_Cs5_zero`, `case42_4r4_loss6`, `case42_16_139`, `no_displacement_4r4`, `case42_4r4`, `case42_19_194`, `case42_20_214`)
 
-**Step 10. All pairs below $n=3(r+3)$ except $(11,67)$.** Combining the persistent exclusions with the moving exclusions on $10\le n$, $r\ge2$, $n<3(r+3)$ and the earlier ranges gives part 5. (`no_persistent_nullity_two_r2`, `dilation_lift_nullity_two_r2`, `no_displacement_nullity_two_r2`, `case42_nullity_two_r2`, `case42_nullity_two_except_11_67`) Part 3 is Step 8. $\qquad\blacksquare$
+**Step 10. Reduction to $(11,67)$.** Combining the persistent and moving exclusions on $10\le n$, $r\ge2$, $n<3(r+3)$ with the earlier ranges leaves just $(11,67)$ in Theorem 2. (`no_persistent_nullity_two_r2`, `no_displacement_nullity_two_r2`, `case42_nullity_two_except_11_67`)
+
+**Step 11. The pair $(11,67)$.** Here the loss-five moving argument leaves only a persistent component. Its residual module is generated by two elements with three rows of relations. The minor Hamiltonians force the six entries of these rows to vanish at each minimal prime under the residual point. At such a prime the two discriminants of every two-row matrix vanish together, by the [determinant and weight argument](docs/determinant_flow.md). This forces a scalar matrix identity, which descends to the residual point. There the fifteen independent positions of the bracket matrix admit at least eleven independent variations, whereas the identity allows at most ten. This excludes the persistent component and proves both conclusions. $\qquad\blacksquare$ (`no_residual5`, `no_persistent_loss5`, `case42_11_67`, `nonlinear_case42_11_67`)
 
 ### Theorem 3
 
-**Step 11. Reduction.** Every pair with $n\le11$ or $n<3(q-s_n+3)$ other than $(11,67)$ is covered by Theorem 2. (`reduced42_next`, `conjecture42_iff_remaining_cases`, `nonlinear_all_of_remaining_cases`)
-
-**Step 12. The pair $(11,67)$.** Here loss four fails and loss five holds. Moving components are excluded at loss five, so a failure is persistent and rules out the flat multiplier lift; hence the flat multiplier lift implies the case. (`no_displacement_11_67`, `eleven_sixty_seven_reduction`) The ambient ideal $I(11,67)$ is nonzero. (`ambient_I_ne_bot_11_67`) A residual point at loss five admits no saving, so it is rigid: a derivation that fixes finitely many values fixes the ratio. A residual point is excluded when the horizontal derivations have zero curl, which holds for linear layers. (`no_saving`, `rigidity`, `no_residual5_of_curl`, `curl_of_linearLayers`) If the radical of $\mathrm{ann}(11,67)$ is closed under the horizontal bracket, no persistent component exists and the case follows. $\qquad\blacksquare$ (`no_persistent_11_67_of_radical_involutive`, `case42_11_67_of_radical_involutive`)
-
-Lean also proves a Noetherian form of Gabber's involutivity theorem: for a finite module over a Noetherian $\mathbb Q$-algebra with a first-order deformation of a bracket, every minimal prime of the annihilator, and hence its radical, is closed under the bracket. (`minimal_prime_involutive`, `cohen_coefficient_field`, `noetherian_gabber`, `noetherian_gabber_radical`) It is not applied to $(11,67)$ here.
+**Step 12. Reduction.** Split at $n=3(r+3)$ and use Theorem 2 below this threshold. $\qquad\blacksquare$ (`conjecture42_iff_higher_nullity`)
 
 ### Theorem 4
 
@@ -126,6 +116,28 @@ Theorem 1 also holds for targets $\mathbb R^q$ whose metric coefficients lie in 
 | [Remaining/NullityTwoR2.lean](lean/Gromov/CurvedNonlinear/Remaining/NullityTwoR2.lean) | All pairs with $n<3(r+3)$ except $(11,67)$ |
 | [Remaining/Loss5Saving.lean](lean/Gromov/CurvedNonlinear/Remaining/Loss5Saving.lean) | Rigidity at loss five |
 | [Remaining/NoetherianGabber.lean](lean/Gromov/CurvedNonlinear/Remaining/NoetherianGabber.lean) | Noetherian Gabber theorem |
-| [Remaining/ElevenAmbient.lean](lean/Gromov/CurvedNonlinear/Remaining/ElevenAmbient.lean) | $I(11,67)\ne0$ and the final reduction |
+| [Remaining/ElevenAmbient.lean](lean/Gromov/CurvedNonlinear/Remaining/ElevenAmbient.lean) | $I(11,67)\ne0$ and the reduction to residual points |
+| [Remaining/SquareBracket.lean](lean/Gromov/CurvedNonlinear/Remaining/SquareBracket.lean) | A square-zero criterion for the bracket |
+| [Remaining/NilpotentSymbol.lean](lean/Gromov/CurvedNonlinear/Remaining/NilpotentSymbol.lean) | Nilpotence at residual points |
+| [Remaining/IntegralWeights.lean](lean/Gromov/CurvedNonlinear/Remaining/IntegralWeights.lean) | Integral generalized weights |
+| [Remaining/WeightFiltration.lean](lean/Gromov/CurvedNonlinear/Remaining/WeightFiltration.lean) | Weights along powers of an ideal |
+| [Remaining/ExtremeWeights.lean](lean/Gromov/CurvedNonlinear/Remaining/ExtremeWeights.lean) | Action at the largest and smallest weights |
+| [Remaining/DeterminantForm.lean](lean/Gromov/CurvedNonlinear/Remaining/DeterminantForm.lean) | Hamiltonian of a normalized determinant |
+| [Remaining/OrderedDeterminant.lean](lean/Gromov/CurvedNonlinear/Remaining/OrderedDeterminant.lean) | Ordering products and computing scalar corrections |
+| [Remaining/LiftedAction.lean](lean/Gromov/CurvedNonlinear/Remaining/LiftedAction.lean) | The induced operator on the undeformed module |
+| [Remaining/DeterminantExclusion.lean](lean/Gromov/CurvedNonlinear/Remaining/DeterminantExclusion.lean) | Exclusion of a normalized two-row matrix |
+| [Remaining/GramFreedom.lean](lean/Gromov/CurvedNonlinear/Remaining/GramFreedom.lean) | Scalar matrix identities and derivations |
+| [Remaining/BracketFreedom.lean](lean/Gromov/CurvedNonlinear/Remaining/BracketFreedom.lean) | At least eleven variations of the bracket data |
+| [Remaining/FreePair.lean](lean/Gromov/CurvedNonlinear/Remaining/FreePair.lean) | A free right basis of size two |
+| [Remaining/FreeDeformation.lean](lean/Gromov/CurvedNonlinear/Remaining/FreeDeformation.lean) | Extension of deformed modules |
+| [Remaining/QuadraticExtension.lean](lean/Gromov/CurvedNonlinear/Remaining/QuadraticExtension.lean) | Adjoining a square root in the residue field |
+| [Remaining/BinaryForms.lean](lean/Gromov/CurvedNonlinear/Remaining/BinaryForms.lean) | Changes of coordinates for binary forms |
+| [Remaining/MinorTransform.lean](lean/Gromov/CurvedNonlinear/Remaining/MinorTransform.lean) | Common vanishing of the discriminants |
+| [Remaining/CommonQuadrics.lean](lean/Gromov/CurvedNonlinear/Remaining/CommonQuadrics.lean) | Proportionality of quadratic forms |
+| [Remaining/PlaneForms.lean](lean/Gromov/CurvedNonlinear/Remaining/PlaneForms.lean) | Discriminants on row planes |
+| [Remaining/SymbolRows.lean](lean/Gromov/CurvedNonlinear/Remaining/SymbolRows.lean) | Scalar identity for three rows |
+| [Remaining/PrimeSymbol.lean](lean/Gromov/CurvedNonlinear/Remaining/PrimeSymbol.lean) | Localization at a minimal prime |
+| [Remaining/ResidualExclusion.lean](lean/Gromov/CurvedNonlinear/Remaining/ResidualExclusion.lean) | Contradiction at a residual point |
+| [Remaining/NullityTwo.lean](lean/Gromov/CurvedNonlinear/Remaining/NullityTwo.lean) | The pair $(11,67)$ and Theorems 2 and 3 |
 | [Remaining/Audit.lean](lean/Gromov/CurvedNonlinear/Remaining/Audit.lean) | Axiom reports for the final reduction |
 | [Audit.lean](lean/Gromov/CurvedNonlinear/Audit.lean) | Axiom reports for Theorem 1 and $(10,56)$ |

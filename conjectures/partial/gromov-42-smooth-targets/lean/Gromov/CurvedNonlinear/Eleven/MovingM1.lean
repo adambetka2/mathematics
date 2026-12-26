@@ -201,15 +201,27 @@ def HUniv (k : Bool) (y : K) : K :=
   (∑ i : H, ∑ j : H, ∑ l : H, ay l * Ty i l * ay j * By i j) +
   2 * (∑ i : H, ∑ j : H, ∑ l : H, ay i * By i j * Ty j l * ay l)
 
-theorem HUniv_eq_zero (k : Bool) (r : K)
-    {E : Type} [Field E] [CharZero E] {w : RingS n q →+* E} {u : E}
+theorem wedge_of_direction (k : Bool) (r : K)
+    {E : Type} [Field E] {w : RingS n q →+* E} {u : E}
     (hj : Quadratic.Closed (horizontal q) (RingHom.ker w))
+    (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r) :
+    ∀ i x, x ∈ RingHom.ker w →
+      poisson (horizontal q) (Torsion.wedge B k i) x ∈ RingHom.ker w := by
+  intro i x hx
+  apply hj _ _ _ hx
+  simp only [Torsion.wedge, RingHom.mem_ker, map_sub, map_mul, hd.proportional]
+  ring
+
+theorem HUniv_eq_zero_of_wedges (k : Bool) (r : K)
+    {E : Type} [Field E] [CharZero E] {w : RingS n q →+* E} {u : E}
+    (hj : ∀ i x, x ∈ RingHom.ker w →
+      poisson (horizontal q) (Torsion.wedge B k i) x ∈ RingHom.ker w)
     (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r)
     (hh : ∃ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
       (column B k) (column B (!k))) i ≠ 0) (y : K) :
     HUniv B k y = 0 := by
   have he (m : Bool) : ∀ i, eval₂Hom p ξ (column B m i) = 0 := fun i => B.zero_out i m
-  obtain ⟨D, hEv, hD⟩ := hamilton_with_pulse hd hj (he k) (he (!k))
+  obtain ⟨D, hEv, hD⟩ := Gromov.CurvedNonlinear.MovingM1.pulse_of_minors hd hj (he k) (he (!k))
   have hz := universal_fourth_abstract_at hd hEv hD (he (!k)) hh y
   have hay : atAxis (eval₂Hom p ξ) y (axis (poisson (horizontal q))
       (column B k) (column B (!k))) = quadLine (info B k) y := by
@@ -217,6 +229,15 @@ theorem HUniv_eq_zero (k : Bool) (r : K)
   dsimp only at hz
   rw [hay] at hz
   exact hz
+
+theorem HUniv_eq_zero (k : Bool) (r : K)
+    {E : Type} [Field E] [CharZero E] {w : RingS n q →+* E} {u : E}
+    (hj : Quadratic.Closed (horizontal q) (RingHom.ker w))
+    (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r)
+    (hh : ∃ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
+      (column B k) (column B (!k))) i ≠ 0) (y : K) :
+    HUniv B k y = 0 :=
+  HUniv_eq_zero_of_wedges B k r (wedge_of_direction B k r hj hd) hd hh y
 
 def dotADfY (k : Bool) (y : K) : Vec n K →ₗ[K] K :=
   ∑ m : H, quadLine (info B k) y m • ((LinearMap.proj m).comp (projection B.F (member B k y)))
@@ -1106,20 +1127,21 @@ private lemma exists_nonprop_dotADfY (k : Bool) (i_r : H) (r : K)
   rw [Polynomial.eval_mul, hPa_eval, hPL_eval] at hm1
   exact ⟨wstar, (m1 : K), hLr_wstar, (mul_ne_zero_iff.mp hm1).2, (mul_ne_zero_iff.mp hm1).1⟩
 
-theorem no_moving_loss5 (k : Bool) (r : K) {b c_sym : Sym n K} {t : SymSlot n}
+theorem no_moving_loss5_of_wedges (k : Bool) (r : K) {b c_sym : Sym n K} {t : SymSlot n}
     (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c_sym t 5) (hf : Slice.Freedom p ξ)
     {E : Type} [Field E] [CharZero E] {w : RingS n q →+* E} {u : E}
-    (hj : Quadratic.Closed (horizontal q) (RingHom.ker w))
+    (hj : ∀ i x, x ∈ RingHom.ker w →
+      poisson (horizontal q) (Torsion.wedge B k i) x ∈ RingHom.ker w)
     (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r)
     (hh : ∃ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
       (column B k) (column B (!k))) i ≠ 0) : False := by
   classical
   have he (m : Bool) : ∀ i, eval₂Hom p ξ (column B m i) = 0 := fun i => B.zero_out i m
-  obtain ⟨D, hEv⟩ := hamilton hd hj (he k) (he (!k))
+  obtain ⟨D, hEv, _⟩ := pulse_of_minors hd hj (he k) (he (!k))
   let U : Data K := info B k
   have hid : Coupled.Identity U := fun y => by
     simpa only [U, info, read_axis anti, test_axis anti] using continuum hd hEv (he (!k)) hh y
-  have hHy : ∀ y : K, HUniv B k y = 0 := HUniv_eq_zero B k r hj hd hh
+  have hHy : ∀ y : K, HUniv B k y = 0 := HUniv_eq_zero_of_wedges B k r hj hd hh
   obtain ⟨i_r, hi_r'⟩ := hh
   have hi_r : quadLine U r i_r ≠ 0 := by
     have hay : atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
@@ -1719,6 +1741,15 @@ theorem no_moving_loss5 (k : Bool) (r : K) {b c_sym : Sym n K} {t : SymSlot n}
           have hfac : (2 * (U.2.2 i_r * U.2.2 i_r)) * x5 = 0 := by linear_combination -htf
           exact (mul_eq_zero.mp hfac).resolve_left (mul_ne_zero two_ne_zero (mul_ne_zero hi0 hi0))
         exact ⟨rfl, rfl, rfl, rfl, hx5⟩
+
+theorem no_moving_loss5 (k : Bool) (r : K) {b c_sym : Sym n K} {t : SymSlot n}
+    (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c_sym t 5) (hf : Slice.Freedom p ξ)
+    {E : Type} [Field E] [CharZero E] {w : RingS n q →+* E} {u : E}
+    (hj : Quadratic.Closed (horizontal q) (RingHom.ker w))
+    (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r)
+    (hh : ∃ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
+      (column B k) (column B (!k))) i ≠ 0) : False :=
+  no_moving_loss5_of_wedges B k r hn hq h hf (wedge_of_direction B k r hj hd) hd hh
 
 end BoardM1Loss5
 

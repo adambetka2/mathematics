@@ -178,12 +178,13 @@ def liftPulse {R : Type} [CommRing R] (P : R → R → R) (f g : H → R) (m : H
 def pulseCross {R : Type} [CommRing R] (P : R → R → R) (f g : H → R) (m i j : H) : R[X] :=
   Mixed.pulse P f g m (P (f i) (g j)) - Polynomial.X * Mixed.pulse P f g m (P (g i) (g j))
 
-lemma hamilton_with_pulse {ι S K L : Type} [Fintype ι] [CommRing S] [Algebra ℚ S]
+lemma pulse_of_minors {ι S K L : Type} [Fintype ι] [CommRing S] [Algebra ℚ S]
     [Field K] [Field L] [CharZero L]
     {d : ι → Derivation ℚ S S} {p : MvPolynomial ι S →+* K} {φ : MvPolynomial ι S →+* L}
     {f g : H → MvPolynomial ι S} {u : L} {t : K}
     (hd : Mixed.Direction p φ f g u t)
-    (hj : Quadratic.Closed d (RingHom.ker φ))
+    (hj : ∀ h x, x ∈ RingHom.ker φ →
+      poisson d (f (nxt h) * g (prv h) - f (prv h) * g (nxt h)) x ∈ RingHom.ker φ)
     (hf : ∀ i, p (f i) = 0) (hg : ∀ i, p (g i) = 0) :
     ∃ D : H → Derivation ℚ L L,
       Evolution (poisson d) p φ f g u D ∧
@@ -191,15 +192,12 @@ lemma hamilton_with_pulse {ι S K L : Type} [Fintype ι] [CommRing S] [Algebra �
         eval₂RingHom φ u (Mixed.pulse (poisson d) f g (nxt h) x) * φ (g (prv h)) -
         eval₂RingHom φ u (Mixed.pulse (poisson d) f g (prv h) x) * φ (g (nxt h))) := by
   let M := fun h => f (nxt h) * g (prv h) - f (prv h) * g (nxt h)
-  have he (h) : M h ∈ RingHom.ker φ := by
-    simp only [M, RingHom.mem_ker, map_sub, map_mul, hd.proportional]
-    ring
   have hh (h) : ∃ δ : Derivation ℚ L L, ∀ x, δ (φ x) = φ (poisson d (M h) x) := by
     simp_rw [← hamiltonian_apply]
     apply Gromov.Curved.Conormal.extend
     intro x hx
     rw [hamiltonian_apply]
-    exact hj _ (he h) _ hx
+    exact hj h x hx
   choose D hD using hh
   have hc : ∀ h x, ∃ y, D h (φ x) = φ y ∧ p y = 0 := fun h x => by
     refine ⟨_, hD h x, ?_⟩
@@ -212,6 +210,24 @@ lemma hamilton_with_pulse {ι S K L : Type} [Fintype ι] [CommRing S] [Algebra �
       hd.proportional, Mixed.pulse, send_C, send_X]
     ring
   exact ⟨D, evolve hd anti hc hpulse, hpulse⟩
+
+lemma hamilton_with_pulse {ι S K L : Type} [Fintype ι] [CommRing S] [Algebra ℚ S]
+    [Field K] [Field L] [CharZero L]
+    {d : ι → Derivation ℚ S S} {p : MvPolynomial ι S →+* K} {φ : MvPolynomial ι S →+* L}
+    {f g : H → MvPolynomial ι S} {u : L} {t : K}
+    (hd : Mixed.Direction p φ f g u t)
+    (hj : Quadratic.Closed d (RingHom.ker φ))
+    (hf : ∀ i, p (f i) = 0) (hg : ∀ i, p (g i) = 0) :
+    ∃ D : H → Derivation ℚ L L,
+      Evolution (poisson d) p φ f g u D ∧
+      (∀ h x, D h (φ x) =
+        eval₂RingHom φ u (Mixed.pulse (poisson d) f g (nxt h) x) * φ (g (prv h)) -
+        eval₂RingHom φ u (Mixed.pulse (poisson d) f g (prv h) x) * φ (g (nxt h))) := by
+  apply pulse_of_minors hd _ hf hg
+  intro h x hx
+  apply hj _ _ _ hx
+  simp only [RingHom.mem_ker, map_sub, map_mul, hd.proportional]
+  ring
 
 theorem universal_fourth_abstract {R K L : Type} [CommRing R] [Field K] [Field L]
     [CharZero K] [CharZero L]

@@ -1068,15 +1068,16 @@ variable {n q : ℕ} {K ν : Type} [Field K] [CharZero K] [Fintype ν]
     {M : Matrix ν (SymSlot n) K} {b c : Sym n K} {t : SymSlot n}
 variable {d : ℕ} {A : Adapter p ν} (B : Quadratic.Board A ξ d)
 
-theorem no_stationary_loss5 [IsAlgClosed K] (k : Bool) (r : K)
+theorem no_stationary_loss5_of_wedges [IsAlgClosed K] (k : Bool) (r : K)
     (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c t 5) (hf : Slice.Freedom p ξ)
     {E : Type} [Field E] [CharZero E] {w : Quadratic.RingS n q →+* E} {u : E}
-    (hj : Quadratic.Closed (horizontal q) (RingHom.ker w))
+    (hj : ∀ i x, x ∈ RingHom.ker w →
+      poisson (horizontal q) (Torsion.wedge B k i) x ∈ RingHom.ker w)
     (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r)
     (hz : ∀ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
       (column B k) (column B (!k))) i = 0) : False := by
   have he (m : Bool) : ∀ i, eval₂Hom p ξ (column B m i) = 0 := fun i => B.zero_out i m
-  obtain ⟨D, hEv, hD⟩ := hamilton_with_pulse hd hj (he k) (he (!k))
+  obtain ⟨D, hEv, hD⟩ := Gromov.CurvedNonlinear.MovingM1.pulse_of_minors hd hj (he k) (he (!k))
   obtain ⟨v4, hv4_ne, hv4_hid⟩ := stationary_witness4 hd hEv hz
   obtain ⟨v21, hv21_ne, hv21_hid⟩ := stationary_witness21L hd hEv hD hz
   have hz_quad : ∀ i, quadLine (info B k) r i = 0 := by
@@ -1104,24 +1105,43 @@ theorem no_stationary_loss5 [IsAlgClosed K] (k : Bool) (r : K)
             exact exclude_4c_5 hM hdet hcof hsym htr fun hax0 =>
               stationary_witness_R3 anti hd hEv hD (he (!k)) hz hax0
 
+theorem no_stationary_loss5 [IsAlgClosed K] (k : Bool) (r : K)
+    (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c t 5) (hf : Slice.Freedom p ξ)
+    {E : Type} [Field E] [CharZero E] {w : Quadratic.RingS n q →+* E} {u : E}
+    (hj : Quadratic.Closed (horizontal q) (RingHom.ker w))
+    (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r)
+    (hz : ∀ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
+      (column B k) (column B (!k))) i = 0) : False :=
+  no_stationary_loss5_of_wedges B k r hn hq h hf (wedge_of_direction B k r hj hd) hd hz
+
+theorem no_direction_loss5_of_wedges [IsAlgClosed K] (k : Bool) (r : K)
+    (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c t 5) (hf : Slice.Freedom p ξ)
+    {E : Type} [Field E] [CharZero E] {w : Quadratic.RingS n q →+* E} {u : E}
+    (hj : ∀ i x, x ∈ RingHom.ker w →
+      poisson (horizontal q) (Torsion.wedge B k i) x ∈ RingHom.ker w)
+    (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r) : False := by
+  by_cases hh : ∃ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
+      (column B k) (column B (!k))) i ≠ 0
+  · exact no_moving_loss5_of_wedges B k r hn hq h hf hj hd hh
+  · push Not at hh
+    exact no_stationary_loss5_of_wedges B k r hn hq h hf hj hd hh
+
 theorem no_direction_loss5 [IsAlgClosed K] (k : Bool) (r : K)
     (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c t 5) (hf : Slice.Freedom p ξ)
     {E : Type} [Field E] [CharZero E] {w : Quadratic.RingS n q →+* E} {u : E}
     (hj : Quadratic.Closed (horizontal q) (RingHom.ker w))
-    (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r) : False := by
-  by_cases hh : ∃ i, atAxis (eval₂Hom p ξ) r (axis (poisson (horizontal q))
-      (column B k) (column B (!k))) i ≠ 0
-  · exact no_moving_loss5 B k r hn hq h hf hj hd hh
-  · push Not at hh
-    exact no_stationary_loss5 B k r hn hq h hf hj hd hh
+    (hd : Mixed.Direction (eval₂Hom p ξ) w (column B k) (column B (!k)) u r) : False :=
+  no_direction_loss5_of_wedges B k r hn hq h hf (wedge_of_direction B k r hj hd) hd
 
 include B in
 
-theorem exclude_loss5 [IsAlgClosed K] {J : Ideal (Quadratic.RingS n q)}
+theorem columns_vanish_loss5 [IsAlgClosed K] {J : Ideal (Quadratic.RingS n q)}
     (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c t 5) (hf : Slice.Freedom p ξ)
     (hp : J.IsPrime) (hl : J ≤ RingHom.ker (eval₂Hom p ξ))
-    (hj : Quadratic.Closed (horizontal q) J)
-    (hs : ∀ s, (A.bundle.submatrix s _root_.id).det ∈ J) : False := by
+    (hj : ∀ k i, Torsion.wedge B k i ∈ J → ∀ x, x ∈ J →
+      poisson (horizontal q) (Torsion.wedge B k i) x ∈ J)
+    (hs : ∀ s, (A.bundle.submatrix s _root_.id).det ∈ J) :
+    ∀ k i, column B k i ∈ J := by
   obtain ⟨E, hE, w, hw, _⟩ := fraction_at J hp
   have : CharZero E := (RingHom.charZero_iff
     (w.comp (algebraMap ℚ (Quadratic.RingS n q))).injective).mp inferInstance
@@ -1136,21 +1156,42 @@ theorem exclude_loss5 [IsAlgClosed K] {J : Ideal (Quadratic.RingS n q)}
       linear_combination w (B.out j true) * he i - w (B.out i true) * he j
     · apply mul_left_cancel₀ hb
       linear_combination w (B.out i false) * he j - w (B.out j false) * he i
+  intro k i
+  by_contra hnz
   have hv : ∃ i, w (column B false i) ≠ 0 ∨ w (column B true i) ≠ 0 := by
-    by_contra! hh
-    have hz (j) : column B false j ∈ J := by rw [← hw]; exact (hh j).1
-    have hu' (j) : column B true j ∈ J := by rw [← hw]; exact (hh j).2
-    have h1 : (info B false).1 = 0 := by
-      funext i; exact hl (hj _ (hz (nxt i)) _ (hz (prv i)))
-    have h2 : (info B false).2.1 = 0 := by
-      funext i j; exact hl (hj _ (hz i) _ (hu' j))
-    have h3 : (info B false).2.2 = 0 := by
-      funext i; exact hl (hj _ (hu' (nxt i)) _ (hu' (prv i)))
-    exact (Six.lift B false 0 hn hq h hf).plain.no_zero h1 h2 h3
+    rw [← hw, RingHom.mem_ker] at hnz
+    cases k
+    · exact ⟨i, Or.inl hnz⟩
+    · exact ⟨i, Or.inr hnz⟩
   rw [← hw] at hj hl
+  have hwedge (k : Bool) (i : Cut) : Torsion.wedge B k i ∈ RingHom.ker w := by
+    simp only [Torsion.wedge, RingHom.mem_ker, map_sub, map_mul]
+    cases k
+    · exact sub_eq_zero.mpr (hm _ _)
+    · simp only [Bool.not_true]
+      rw [mul_comm (w (column B true (nxt i))), mul_comm (w (column B true (prv i)))]
+      exact sub_eq_zero.mpr (hm _ _)
   rcases orient hl hm hv with ⟨u, r, hd⟩ | ⟨u, r, hd⟩
-  · exact no_direction_loss5 B false r hn hq h hf hj hd
-  · exact no_direction_loss5 B true r hn hq h hf hj hd
+  · exact no_direction_loss5_of_wedges B false r hn hq h hf (fun l => hj false l (hwedge false l)) hd
+  · exact no_direction_loss5_of_wedges B true r hn hq h hf (fun l => hj true l (hwedge true l)) hd
+
+include B in
+
+theorem exclude_loss5 [IsAlgClosed K] {J : Ideal (Quadratic.RingS n q)}
+    (hn : 11 ≤ n) (hq : 0 < q) (h : Room A.mat ξ b c t 5) (hf : Slice.Freedom p ξ)
+    (hp : J.IsPrime) (hl : J ≤ RingHom.ker (eval₂Hom p ξ))
+    (hj : Quadratic.Closed (horizontal q) J)
+    (hs : ∀ s, (A.bundle.submatrix s _root_.id).det ∈ J) : False := by
+  have hh := columns_vanish_loss5 B hn hq h hf hp hl (fun _ _ h0 => hj _ h0) hs
+  have hz := hh false
+  have hu' := hh true
+  have h1 : (info B false).1 = 0 := by
+    funext i; exact hl (hj _ (hz (nxt i)) _ (hz (prv i)))
+  have h2 : (info B false).2.1 = 0 := by
+    funext i j; exact hl (hj _ (hz i) _ (hu' j))
+  have h3 : (info B false).2.2 = 0 := by
+    funext i; exact hl (hj _ (hu' (nxt i)) _ (hu' (prv i)))
+  exact (Six.lift B false 0 hn hq h hf).plain.no_zero h1 h2 h3
 
 end CompleteMoving5
 

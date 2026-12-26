@@ -3,6 +3,7 @@ import Gromov.CurvedNonlinear.Remaining.NullityTwoR2
 import Gromov.CurvedNonlinear.Remaining.Loss5Saving
 import Gromov.CurvedNonlinear.Remaining.NoetherianGabber
 import Gromov.CurvedNonlinear.Remaining.ElevenAmbient
+import Gromov.CurvedNonlinear.Remaining.NullityTwo
 
 open Gromov.CurvedNonlinear.Frontier
 
@@ -139,3 +140,12 @@ private theorem audit_eleven_ambient_all :
 #print axioms ambient_I_ne_bot_11_67
 #print axioms case42_11_67_of_radical_involutive
 #print axioms conjecture42_iff_remaining_cases
+
+#print axioms Minor.exclusion
+#print axioms no_residual5
+#print axioms no_persistent_loss5
+#print axioms case42_11_67
+#print axioms nonlinear_case42_11_67
+#print axioms case42_nullity_two
+#print axioms nonlinear_case42_nullity_two
+#print axioms conjecture42_iff_higher_nullity

@@ -1,6 +1,6 @@
-# Loss-five rigidity on the persistent branch at 11 to 67
+# Smooth targets in dimensions 11 to 67
 
-[Gromov, question 42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks whether the operator sending a map $M^n\to(N^q,h)$ to the induced metric is infinitesimally invertible on generic maps when $q>n(n+1)/2$ and $h$ is any smooth pseudo-metric. The pair $(n,q)=(11,67)$, just above $s_{11}=66$, is the one case left open in [smooth targets](../gromov-42-smooth-targets/). There, a failure at $(11,67)$ is reduced to a persistent prime of the jet ring (`eleven_sixty_seven_persistent_only`). This folder proves algebraic restrictions on the residual points of that branch.
+[Gromov, question 42](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/nash-copy-Oct9.pdf#page=42) asks whether the operator sending a map $M^n\to(N^q,h)$ to the induced metric is infinitesimally invertible on generic maps when $q>n(n+1)/2$ and $h$ is any smooth pseudo-metric. For $(n,q)=(11,67)$ the excess is one. The locked statements `Exclusion` and `SmoothTarget` from [Statement.lean](lean/SmoothTargets/Statement.lean) are proved by `Wave3.SmoothTargets.exclusion` and `Wave3.SmoothTargets.smooth_target` in [Exclusion.lean](lean/SmoothTargets/Exclusion.lean). They use the [determinant argument](../gromov-42-smooth-targets/docs/determinant_flow.md). The earlier rigidity results below describe the intermediate obstruction.
 
 **Result.** Let $K$ be an algebraically closed field of characteristic zero, $n\ge11$, $q\ge1$. Let $p$ be a $K$-point of the jet polynomial ring, $\xi\in K^n$ a covector and $B$ a board, forming a residual point of loss five: $\ker p$ is stable under the horizontal derivations and mobile, some $\xi_t=1$, the annihilator test vanishes at $\xi$, the slice freedom is $n-1$, and the board has room five (`ResidualPoint5`). Then:
 
@@ -12,8 +12,6 @@
    $`\displaystyle D_i\xi_j-D_j\xi_i+(D_t\xi_i)\xi_j-(D_t\xi_j)\xi_i=0,`$
 
    then the vertical derivations below the top satisfy the Frobenius symbol identity, and a residual point admits no such system. (`symbol_step`, `no_frobenius`)
-
-**Open.** Whether the persistent branch at $(11,67)$ is empty, and hence whether question 42 holds at $(11,67)$, is not decided here. The statement `Exclusion` (no persistent prime at $`(11,67)`$) and `SmoothTarget` (the case $(11,67)$ itself) are defined in Statement.lean and not proved.
 
 ## Proof
 

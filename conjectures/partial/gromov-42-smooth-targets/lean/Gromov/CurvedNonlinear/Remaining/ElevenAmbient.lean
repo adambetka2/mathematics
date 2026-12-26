@@ -1107,14 +1107,12 @@ lemma freedom_relax_budget {n q : ℕ} {K : Type} [Field K] [CharZero K]
   have h0 : obs' e ⟨j, lt_of_lt_of_le hj hle⟩ = 0 := congrFun he ⟨j, lt_of_lt_of_le hj hle⟩
   simpa [obs', hj] using h0
 
-theorem exclude_mobile_of_rad_closed_loss5 {n q : ℕ} (hreg : InLoss5Region n q)
+theorem mobile_reduces_loss5 {n q : ℕ} (hreg : InLoss5Region n q)
     {P : Ideal (Pol n q)} (hp : P.IsPrime) (hI : Ambient.I n q ≤ P)
     (hs : Stable (horizontal q) P) (hm : mobile P)
-    {J₀ : Ideal (Symb n q)} (hrad : J₀.radical = J₀) (hJ₀_cl : Quadratic.Closed (horizontal q) J₀)
-    (hann_le : ann n q ≤ J₀)
-    (hJ₀_ker : ∀ {K : Type} [Field K] [CharZero K] {r : Pol n q →+* K} {η : Fin n → K},
-      RingHom.ker r = P → (∀ F ∈ ann n q, eval₂Hom r η F = 0) → J₀ ≤ RingHom.ker (eval₂Hom r η)) :
-    False := by
+    (finish : ∀ {K ν : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ν]
+      {r : Pol n q →+* K} {η : Fin n → K} {A : Adapter r ν} {d : ℕ} (B : Board A η d),
+      RingHom.ker r = P → ResidualPoint5 B → False) : False := by
   have hn : 11 ≤ n := hreg.1
   have hq : slots n < q := hreg.2.1
   have hu : 2 * n ≤ q := two_mul_le_of_loss5 hn hq
@@ -1146,11 +1144,6 @@ theorem exclude_mobile_of_rad_closed_loss5 {n q : ℕ} (hreg : InLoss5Region n q
       rw [this, RingHom.comp_apply]
     rw [hcomp, hl F hF, map_zero]
   have hm' : mobile (RingHom.ker r') := hker_r' ▸ hm
-  have hJ₀_le : J₀ ≤ RingHom.ker (eval₂Hom r' η') := hJ₀_ker hker_r' hl'
-  have : (RingHom.ker (eval₂Hom r' η')).IsPrime := RingHom.ker_isPrime (eval₂Hom r' η')
-  obtain ⟨J, hJ_min, hJ_le⟩ := Ideal.exists_minimalPrimes_le hJ₀_le
-  have hJ_cl : Quadratic.Closed (horizontal q) J :=
-    minimal_prime_involutive (horizontal q) hrad hJ₀_cl hJ_min
   obtain ⟨μ, hμ, ⟨A⟩⟩ := adapt r' (Adapter.rank (no_tests hm') hu)
   have hf_sub : Slice.Freedom r' η' (n - 1) := SymbolPair.free hm' hη'
   have hf : Slice.Freedom r' η' := freedom_relax_budget (Nat.sub_le n 1) hf_sub
@@ -1164,8 +1157,30 @@ theorem exclude_mobile_of_rad_closed_loss5 {n q : ℕ} (hreg : InLoss5Region n q
       hbc.fixed_simple hη'_ne hh (hf.fixed A) (hq.trans_le A.count))
   have hroom := room5_of_loss5 hreg hbc hc hη'_ne (hf.fixed A)
   obtain ⟨d, _, ⟨B⟩⟩ := hroom.board (by omega)
-  exact Eleven.exclude_loss5 B hn (by omega) hroom hf hJ_min.1.1 hJ_le hJ_cl
-    (fun s => hJ_min.1.2 (hann_le (hv s)))
+  exact finish B hker_r' ⟨by rwa [hker_r'], hm', ⟨j,hη'⟩, fun _ h => hl' _ h, hf_sub,
+    Many.change_basis B hroom⟩
+
+theorem exclude_mobile_of_rad_closed_loss5 {n q : ℕ} (hreg : InLoss5Region n q)
+    {P : Ideal (Pol n q)} (hp : P.IsPrime) (hI : Ambient.I n q ≤ P)
+    (hs : Stable (horizontal q) P) (hm : mobile P)
+    {J₀ : Ideal (Symb n q)} (hrad : J₀.radical = J₀) (hJ₀_cl : Quadratic.Closed (horizontal q) J₀)
+    (hann_le : ann n q ≤ J₀)
+    (hJ₀_ker : ∀ {K : Type} [Field K] [CharZero K] {r : Pol n q →+* K} {η : Fin n → K},
+      RingHom.ker r = P → (∀ F ∈ ann n q, eval₂Hom r η F = 0) → J₀ ≤ RingHom.ker (eval₂Hom r η)) :
+    False := by
+  apply mobile_reduces_loss5 hreg hp hI hs hm
+  intro K ν _ _ _ _ r η A d B hker h
+  have hJ₀_le : J₀ ≤ RingHom.ker (eval₂Hom r η) := hJ₀_ker hker (fun _ hf => h.test hf)
+  have : (RingHom.ker (eval₂Hom r η)).IsPrime := RingHom.ker_isPrime _
+  obtain ⟨J, hJ_min, hJ_le⟩ := Ideal.exists_minimalPrimes_le hJ₀_le
+  have hJ_cl : Quadratic.Closed (horizontal q) J :=
+    minimal_prime_involutive (horizontal q) hrad hJ₀_cl hJ_min
+  have hf : Slice.Freedom r η := freedom_relax_budget (Nat.sub_le n 1) h.budget
+  refine Eleven.exclude_loss5 B hreg.1 (by have := hreg.2.1; omega) h.room hf
+    hJ_min.1.1 hJ_le hJ_cl ?_
+  intro s
+  rw [A.sub]
+  exact hJ_min.1.2 (hann_le (minor_mem _ _ (A.normal_c s)))
 
 theorem ambient_I_ne_bot_loss5 :
     ∀ n q : ℕ, InLoss5Region n q → Ambient.I n q ≠ ⊥ := by
