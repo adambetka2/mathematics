@@ -157,7 +157,7 @@ lemma degrees_member (l : List ℕ) (n : ℕ)
       exact ⟨sort 0 _ (Nat.zero_le _) h,(bounds _ h).2⟩
     · exact sort (i+1) (j+1) (by omega) (by simpa using f)
 
-lemma degrees_case (h : Legal g) (s : Sorted g) (large : 15 ≤ order g) (cap : order g ≤ 21)
+lemma degrees_case (h : Legal g) (s : Sorted g) (large : 13 ≤ order g) (cap : order g ≤ 21)
     (noTwo : order g = 21 ∨ ∀ i, incoming g i ≠ 2) : degrees g ∈ casesByDegree := by
   rw [casesByDegree, List.mem_filter, degrees_sum]
   have e : order g = 21 ∨ 2 ∉ degrees g := by

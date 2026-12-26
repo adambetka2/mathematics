@@ -75,7 +75,7 @@ def degreeLists : ℕ → ℕ → List (List ℕ)
 
 def casesByDegree : List (List ℕ) :=
   (degreeLists 7 6).filter fun ds =>
-    Nat.ble 15 ds.sum && Nat.ble ds.sum 21 && (Nat.beq ds.sum 21 || !(ds.contains 2))
+    Nat.ble 13 ds.sum && Nat.ble ds.sum 21 && (Nat.beq ds.sum 21 || !(ds.contains 2))
 
 def entry (l : List ℕ) (n : ℕ) : ℕ := l[n]?.getD 0
 

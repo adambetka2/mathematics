@@ -62,7 +62,7 @@ For $y$ with head $b$ and $Q(y)$ with head $d$, put $w(b,d)=4+\operatorname{sgn}
 
 The target at the root is $6(D-14)\le4\sum b(y)$ over active points. It suffices to consider $D\ge15$. No indegree or outdegree equals one by the $R,Q$ pairings. A head of indegree two gets eight points via $Q$, each supplying $p(y)\ge1$. With two such heads the charge is at least 48. With just one the other head at each of these eight points has indegree at least three, so the charge is at least 40. This covers $D\le20$ whenever an indegree is two.
 
-For the remaining diagrams, sort by decreasing indegree, breaking ties by maximizing the incoming adjacency table lexicographically in the order specified in [DiagramOrder.lean](../lean/Conway99/DiagramOrder.lean). The enumerator uses only a necessary test for this last condition, so it may retain isomorphic copies. It considers 90 degree sequences and 1,759 labelled diagrams. For each diagram except the cyclic case below we certify integers $\lambda_{ab},u_{abk},w_{abd}$ such that
+For the remaining diagrams, sort by decreasing indegree, breaking ties by maximizing the incoming adjacency table lexicographically in the order specified in [DiagramOrder.lean](../lean/Conway99/DiagramOrder.lean). The enumerator uses only a necessary test for this last condition, so it may retain isomorphic copies. Including the additional cases for the [stronger grid trade](grid_trade.md), it considers 99 degree sequences and 1,855 labelled diagrams. For each diagram with $D\ge15$ except the cyclic case below we certify integers $\lambda_{ab},u_{abk},w_{abd}$ such that
 $$
 2\sum_{a\to b}\lambda_{ab}\ge3(D-14),\qquad
 \lambda_{ab}+u_{abk}+w_{abd}\le w(b,d)p(y)+u_{kba}+w_{adb}

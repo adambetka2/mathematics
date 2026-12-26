@@ -4,7 +4,7 @@ The target stays [Conway's question 2](https://oeis.org/A248380/a248380.pdf) and
 
 * `defect_moment` gives $133056+432g\le 8B+192U+180P$.
 * `defect_trade` gives $1260P\le1064448+144g$.
-* `prism_bound` gives $P\le850$.
+* `prism_bound` gives $P\le850$. The [grid trade](grid_trade.md) strengthens this to $P\le849$.
 
 Here $P$ counts unordered pairs of disjoint triangles joined by three edges, $g$ counts induced three-by-three rook grids, $U$ counts squares contained in no prism, and $B$ counts ordered bare triples, as in [Prism moments](prism_moments.md). The argument extends [Counting prisms by axes](axis_counts.md), which gives the background and credits for the covered case. No automorphism or global coverage hypothesis is used.
 

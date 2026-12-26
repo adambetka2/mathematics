@@ -51,7 +51,8 @@ lemma verify_mem {L C : List (List ℕ)} (pr : verify ds L C = true) (hr : rs �
       · exact ih pr.2 hr
 
 structure Valid (g : Matrix7) (c : List ℕ) : Prop where
-  bound : 3 * order g + 2 * amount c 1 ≤ 42 + 2 * amount c 0
+  bound : 4 * order g + 3 * amount c 1 ≤ 50 + 3 * amount c 0 ∨
+    order g = 17 ∧ 5 + amount c 1 ≤ amount c 0
   located : ∀ p ∈ c, ∃ a b : Node, g a b = 1 ∧ p = code a b (p % 16)
   turns : ∀ a b k d : Node, g k b = 1 → k ≠ a → g a d = 1 → d ≠ b →
     balance c a b k d ≤ rate g b d * charge g b k d + reverse c a b k d
@@ -67,12 +68,13 @@ lemma no_credit (c : List ℕ) (a b : Node) (t : ℕ) (ht : t < 16)
 
 lemma valid_of_certificate (h : Legal g)
     (pr : certified (degrees g) (rows g) c = true) :
-    rows g = cyclic ∨ Valid g c := by
+    rows g = cyclic ∨ rows g = blockRows ∨ Valid g c := by
   simp only [certified, Bool.or_eq_true, beq_iff_eq, Bool.and_eq_true,
-    Nat.ble_eq, degrees_sum, List.all_eq_true] at pr
-  rcases pr with p | ⟨bound,s⟩
+    Nat.ble_eq, Nat.beq_eq, degrees_sum, List.all_eq_true] at pr
+  rcases pr with (p | p) | ⟨bound,s⟩
   · exact Or.inl p
-  refine Or.inr ⟨bound, ?_, ?_⟩
+  · exact Or.inr (Or.inl p)
+  refine Or.inr (Or.inr ⟨bound, ?_, ?_⟩)
   · intro p hp
     have e := s (p / 16) (List.mem_eraseDups.mpr (List.mem_map.mpr ⟨p,hp,rfl⟩))
     rw [checks, Bool.and_eq_true, Bool.and_eq_true, Nat.blt_eq] at e

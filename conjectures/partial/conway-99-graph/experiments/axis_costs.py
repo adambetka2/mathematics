@@ -10,6 +10,7 @@ from scipy.sparse import coo_matrix
 
 NODES = range(7)
 CYCLIC = (126, 116, 120, 114, 0, 0, 0)
+BLOCK = (124, 124, 120, 0, 0, 0, 0)
 PATTERNS = [
     [
         tuple(m for m in range(128) if m.bit_count() == k and not (m >> i & 1))
@@ -67,9 +68,10 @@ def constraints(rows):
 
 
 def certificate(rows):
-    if rows == CYCLIC:
+    if rows in (CYCLIC, BLOCK):
         return []
-    quota = (3 * (sum(m.bit_count() for m in rows) - 14) + 1) // 2
+    order = sum(m.bit_count() for m in rows)
+    quota = 5 if order == 17 else (4 * order - 48) // 3
     costs = list(constraints(rows))
     lower = {}
     for cost, arc, *_ in costs:
@@ -110,7 +112,7 @@ def produce():
     sequences = sorted(
         d[::-1]
         for d in combinations_with_replacement((0, 2, 3, 4, 5, 6), 7)
-        if 15 <= sum(d) <= 21 and (2 not in d or sum(d) == 21)
+        if 13 <= sum(d) <= 21 and (2 not in d or sum(d) == 21)
     )
     return [(list(d), [certificate(r) for r in diagrams(d)]) for d in sequences]
 

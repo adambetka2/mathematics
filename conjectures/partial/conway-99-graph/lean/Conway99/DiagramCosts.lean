@@ -9,6 +9,8 @@ namespace Conway99.Axis
 
 def cyclic : List ℕ := [126,116,120,114,0,0,0]
 
+def blockRows : List ℕ := [124,124,120,0,0,0,0]
+
 def code (a b t : ℕ) := 112 * a + 16 * b + t
 
 def credit (c : List ℕ) (a b t : ℕ) := c.count (code a b t)
@@ -40,8 +42,9 @@ def checks (rs c : List ℕ) (a b : ℕ) : Bool :=
         Nat.ble (balance c a b k d) (weighted rs b k d + reverse c a b k d)
 
 def certified (ds rs c : List ℕ) : Bool :=
-  rs == cyclic ||
-    (Nat.ble (3 * ds.sum + 2 * amount c 1) (42 + 2 * amount c 0) &&
+  rs == cyclic || rs == blockRows ||
+    ((Nat.ble (4 * ds.sum + 3 * amount c 1) (50 + 3 * amount c 0) ||
+        (Nat.beq ds.sum 17 && Nat.ble (5 + amount c 1) (amount c 0))) &&
       (c.map (· / 16)).eraseDups.all fun p => checks rs c (p/7) (p%7))
 
 def verify (ds : List ℕ) : List (List ℕ) → List (List ℕ) → Bool

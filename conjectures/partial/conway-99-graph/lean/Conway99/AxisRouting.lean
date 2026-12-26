@@ -80,7 +80,8 @@ lemma Routing.transport (c : List ℕ) :
     exact sum_congr rfl fun y hy => by rw [(r.shifted y hy).2.1, (r.shifted y hy).2.2.1]
 
 lemma Routing.valid_bound {c : List ℕ} (p : Valid g c) :
-    6 * order g ≤ 84 + ∑ y ∈ S, r.fee y := by
+    16 * order g ≤ 200 + 3 * (∑ y ∈ S, r.fee y) ∨
+      order g = 17 ∧ 20 ≤ ∑ y ∈ S, r.fee y := by
   have K (y : V) (hy : y ∈ S) :
       balance c (r.tail y) (r.head y) (r.tail (r.mate y)) (r.head (r.shift y)) ≤
         r.fee y + reverse c (r.tail y) (r.head y) (r.tail (r.mate y)) (r.head (r.shift y)) := by
